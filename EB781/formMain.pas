@@ -1,5 +1,5 @@
 ﻿{/////////////////////////////////////////
-Módosítási napló:  tesz
+Módosítási napló:
 https://docs.google.com/spreadsheets/d/1rKpNWaT2J9okkOLP5wvPKX0IrhBmRxCa66mGF0GWEAw/edit?gid=0#gid=0
 ////////////////////////////////////////////}
 {
