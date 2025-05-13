@@ -38,8 +38,8 @@ object fromIoLayout: TfromIoLayout
       Font.Style = []
       ParentFont = False
       WordWrap = True
-      ExplicitWidth = 510
-      ExplicitHeight = 50
+      ExplicitLeft = 190
+      ExplicitTop = -3
     end
     object Panel1: TPanel
       Left = 1
@@ -48,9 +48,6 @@ object fromIoLayout: TfromIoLayout
       Height = 55
       Align = alLeft
       TabOrder = 0
-      ExplicitLeft = 80
-      ExplicitTop = 24
-      ExplicitHeight = 41
       object lbl3: TLabel
         Left = 1
         Top = 1
@@ -69,10 +66,9 @@ object fromIoLayout: TfromIoLayout
         Align = alBottom
         ItemHeight = 13
         TabOrder = 0
-        Text = 'cbPortGroups'
         OnChange = cbPortGroupsChange
-        ExplicitTop = 1
-        ExplicitWidth = 21
+        ExplicitLeft = -4
+        ExplicitTop = 30
       end
     end
   end
@@ -83,23 +79,31 @@ object fromIoLayout: TfromIoLayout
     Height = 41
     Align = alBottom
     TabOrder = 1
-    object btnInfo: TButton
-      Left = 217
+    ExplicitTop = 376
+    object btnInfoChange: TSpeedButton
+      Left = 76
       Top = 1
-      Width = 104
+      Width = 128
       Height = 39
       Align = alLeft
-      Caption = 'Inf'#243
-      TabOrder = 0
+      AllowAllUp = True
+      GroupIndex = 1
+      Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
+      OnClick = btnInfoChangeClick
+      ExplicitLeft = 223
+      ExplicitTop = 5
     end
-    object btnDeAssign: TButton
+    object btnAssign: TButton
       Left = 1
       Top = 1
       Width = 75
       Height = 39
       Align = alLeft
       Caption = 'T'#225'rs'#237't'#225's'
-      TabOrder = 1
+      TabOrder = 0
+      OnClick = btnAssignClick
+      ExplicitLeft = -5
+      ExplicitTop = 5
     end
     object btnWriteFile: TButton
       Left = 620
@@ -108,7 +112,7 @@ object fromIoLayout: TfromIoLayout
       Height = 39
       Align = alRight
       Caption = 'Ment'#233's'
-      TabOrder = 2
+      TabOrder = 1
     end
     object btnReadFromFile: TButton
       Left = 479
@@ -117,16 +121,18 @@ object fromIoLayout: TfromIoLayout
       Height = 39
       Align = alRight
       Caption = 'Olvas'#225's'
-      TabOrder = 3
+      TabOrder = 2
     end
-    object Button1: TButton
-      Left = 76
+    object btnDeAssign: TButton
+      Left = 338
       Top = 1
       Width = 141
       Height = 39
-      Align = alLeft
+      Align = alRight
       Caption = 'T'#225'rs'#237't'#225's t'#246'rl'#233'se'
-      TabOrder = 4
+      TabOrder = 3
+      ExplicitLeft = 332
+      ExplicitTop = -3
     end
   end
   object pnlStatus: TPanel
@@ -136,6 +142,7 @@ object fromIoLayout: TfromIoLayout
     Height = 20
     Align = alBottom
     TabOrder = 2
+    ExplicitTop = 417
     object lbllblSatus: TLabel
       Left = 1
       Top = 1
@@ -143,19 +150,18 @@ object fromIoLayout: TfromIoLayout
       Height = 18
       Align = alClient
       Caption = 'lbllblSatus'
-      ExplicitWidth = 47
-      ExplicitHeight = 13
+      ExplicitLeft = 0
+      ExplicitTop = 5
     end
   end
   object pnlDevPort: TPanel
-    Left = 185
+    Left = 0
     Top = 57
     Width = 185
     Height = 314
     Align = alLeft
     TabOrder = 3
-    ExplicitTop = 0
-    ExplicitHeight = 302
+    ExplicitLeft = 185
     object Label1: TLabel
       Left = 1
       Top = 1
@@ -174,7 +180,7 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = 5
+      ExplicitLeft = -3
       ExplicitTop = 8
     end
     object memoPortInfo: TMemo
@@ -183,23 +189,22 @@ object fromIoLayout: TfromIoLayout
       Width = 183
       Height = 89
       Align = alBottom
-      Color = clSilver
-      Enabled = False
-      Lines.Strings = (
-        'memoVarInfo')
+      BorderStyle = bsNone
+      Color = clMenu
+      ReadOnly = True
       TabOrder = 1
-      ExplicitTop = 212
+      ExplicitLeft = -3
+      ExplicitTop = 220
     end
   end
   object pnlLeft: TPanel
-    Left = 0
+    Left = 185
     Top = 57
     Width = 185
     Height = 314
     Align = alLeft
     TabOrder = 4
-    ExplicitTop = 0
-    ExplicitHeight = 302
+    ExplicitLeft = 0
     object lbl1: TLabel
       Left = 1
       Top = 1
@@ -218,7 +223,8 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitHeight = 198
+      ExplicitLeft = 5
+      ExplicitTop = 20
     end
     object memoVarInfo: TMemo
       Left = 1
@@ -226,12 +232,12 @@ object fromIoLayout: TfromIoLayout
       Width = 183
       Height = 89
       Align = alBottom
-      Color = clSilver
-      Enabled = False
-      Lines.Strings = (
-        'memoVarInfo')
+      BorderStyle = bsNone
+      Color = clMenu
+      ReadOnly = True
       TabOrder = 1
-      ExplicitTop = 212
+      ExplicitLeft = 5
+      ExplicitTop = 220
     end
   end
   object pnlRight: TPanel
@@ -241,10 +247,6 @@ object fromIoLayout: TfromIoLayout
     Height = 314
     Align = alClient
     TabOrder = 5
-    ExplicitLeft = 0
-    ExplicitTop = 0
-    ExplicitWidth = 384
-    ExplicitHeight = 302
     object lbl2: TLabel
       Left = 1
       Top = 1
@@ -254,18 +256,24 @@ object fromIoLayout: TfromIoLayout
       Caption = 'T'#225'rs'#237'tott v'#225'ltoz'#243'k'
       ExplicitWidth = 84
     end
-    object strngrd1: TStringGrid
+    object strGrid: TJvStringGrid
       Left = 1
       Top = 14
       Width = 390
       Height = 299
       Align = alClient
-      ColCount = 3
+      ColCount = 4
       FixedCols = 0
       RowCount = 2
       TabOrder = 0
-      ExplicitWidth = 382
-      ExplicitHeight = 287
+      Alignment = taLeftJustify
+      FixedFont.Charset = DEFAULT_CHARSET
+      FixedFont.Color = clWindowText
+      FixedFont.Height = -11
+      FixedFont.Name = 'Tahoma'
+      FixedFont.Style = []
+      ExplicitLeft = 5
+      ExplicitTop = 10
     end
   end
 end

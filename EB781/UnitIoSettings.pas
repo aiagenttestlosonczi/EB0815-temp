@@ -4,7 +4,13 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, Grids, ExtCtrls, AdvPageControl, ComCtrls, IniFiles;
+  Dialogs, StdCtrls, Grids, ExtCtrls, AdvPageControl, ComCtrls, IniFiles,
+  Buttons, tableHandler, JvExGrids, JvStringGrid, CommonTypes;
+
+
+
+//type
+//  TStringArray = array of string;
 
 type
   TfromIoLayout = class(TForm)
@@ -16,25 +22,35 @@ type
     lbl1: TLabel;
     listPlcVariables: TListBox;
     lbl2: TLabel;
-    strngrd1: TStringGrid;
     pnlDevPort: TPanel;
     Label1: TLabel;
     listDevPorts: TListBox;
-    btnInfo: TButton;
-    btnDeAssign: TButton;
+    btnAssign: TButton;
     lbllblSatus: TLabel;
     btnWriteFile: TButton;
     btnReadFromFile: TButton;
     lblHdr: TLabel;
-    Button1: TButton;
+    btnDeAssign: TButton;
     memoVarInfo: TMemo;
     memoPortInfo: TMemo;
     cbPortGroups: TComboBox;
     lbl3: TLabel;
     Panel1: TPanel;
+    btnInfoChange: TSpeedButton;
+    strGrid: TJvStringGrid;
 
     procedure FormCreate(Sender: TObject);
     procedure cbPortGroupsChange(Sender: TObject);
+    procedure memoVarInfoDblClick(Sender: TObject);
+    procedure btnInfoChangeClick(Sender: TObject);
+    procedure setGrid();
+    procedure addToGrid;
+    procedure btnAssignClick(Sender: TObject);
+    procedure presetPlc();
+    procedure presetUi();
+
+
+    //procedure loadIniFile;
 
   private
     { Private declarations }
@@ -43,99 +59,213 @@ type
 
   public
     { Public declarations }
-    procedure setPortGroups();
-    procedure setNrOfPortsOnPlc (s : String; count : integer);
-    procedure setPlcVariableNames (s : string; varNames : array of string);
+    procedure setMetrixVars(arrIn : TStringArray; arrOut : TStringArray);
   end;
 
 var
   fromIoLayout: TfromIoLayout;
-  portGroups : Array[0..1] of String;
-  plcInVariables : array of String;
-  plcOutVariables : array of String;
-  plcInPorts : array of Integer;
-  plcOutPorts : array of Integer;
+  Plc : device;
+  sysVars : metrixVars;
 
+
+const
+  PLC_INPUT_COUNT : Integer = 24;
+  PLC_OUTPUT_COUNT : Integer = 24;
+  PLC_INPORTS_NAME : string = 'PLC_Inputs';
+  PLC_OUTPORTS_NAME : string = 'PLC_Outputs';
 
 implementation
 {$R *.dfm}
 
-procedure TfromIoLayout.setPlcVariableNames(s: string; varNames: array of string);
-var
-  i, len: integer;
-begin
-  len := Length(varNames);
-  if s = 'IN' then
-      begin
-        SetLength(plcInVariables, len);
-        for i := 0 to len - 1 do plcInVariables[i] := varNames[i];
-      end
-  else if s = 'OUT' then
-      begin
-        SetLength(plcOutVariables, len);
-        for i := 0 to len - 1 do plcOutVariables[i] := varNames[i];
-      end;
-end;
-
-procedure TfromIoLayout.setNrOfPortsOnPlc(s: string; count: Integer);
+procedure TfromIoLayout.setMetrixVars(arrIn : TStringArray; arrOut : TStringArray);
 var
   i : integer;
 begin
-  if s = 'IN' then
+
+  SetLength(sysVars.inVars, Length(arrIn));
+  for i := 0 to Length(arrIn) - 1 do
     begin
-       SetLength(plcInPorts, count);
-       for i := 0 to count - 1 do  plcInPorts[i] := i;
-    end
-  else if s = 'OUT' then
+        sysVars.InVars[i].name := arrIn[i];
+        sysVars.InVars[i].comment := 'n.a.';
+        sysVars.InVars[i].used := false;
+    end;
+
+  SetLength(sysVars.outVars ,Length(arrOut));
+  for i := 0 to Length(arrOut) - 1 do
     begin
-        SetLength(plcOutPorts, count);
-        for i := 0 to count - 1 do  plcOutPorts[i] := i;
-      end;
+        sysVars.OutVars[i].name := arrOut[i];
+        sysVars.OutVars[i].comment := 'n.a.';
+        sysVars.OutVars[i].used := false;
+    end;
 
 end;
 
+procedure TfromIoLayout.presetUi;
+begin
+  cbPortGroups.Items.Add(Plc.inPorts.name);
+  cbPortGroups.Items.Add(Plc.outPorts.name);
+end;
+
+procedure TfromIoLayout.presetPlc;
+var
+  i : integer;
+begin
+   plc.name := 'PLC';
+   plc.inPorts.name := PLC_INPORTS_NAME;
+   plc.outPorts.name := PLC_OUTPORTS_NAME;
+
+   Plc.inPorts.nrOfports := PLC_INPUT_COUNT;
+   SetLength(Plc.inPorts.ports,PLC_INPUT_COUNT);
+   for i := 0 to PLC_INPUT_COUNT-1 do
+    begin
+      Plc.inPorts.ports[i].number := i+1;
+      Plc.inPorts.ports[i].isUsed := false;
+    end;
+
+   Plc.outPorts.nrOfports := PLC_OUTPUT_COUNT;
+   SetLength(Plc.outPorts.ports,PLC_OUTPUT_COUNT);
+   for i := 0 to PLC_OUTPUT_COUNT-1 do
+     begin
+      Plc.outPorts.ports[i].number := i+1;
+      Plc.outPorts.ports[i].isUsed := false;
+     end;
+
+end;
+
+procedure TfromIoLayout.addToGrid;
+var
+  i, lastRow : integer;
+  isLastRowEmpty : boolean;
+  data : array [0..3] of String;
+
+
+begin
+  data [0] := listDevPorts.items[listDevPorts.ItemIndex];
+  data [1] := memoPortInfo.Lines.ToString;
+  data [2] := listPlcVariables.items[listPlcVariables.ItemIndex];
+  data [3] := memoVarInfo.Lines.ToString;
+
+
+  lastRow := strGrid.RowCount-1;
+  isLastRowEmpty := true;
+  for i := 0 to 3 do
+    begin
+      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
+      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
+      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
+      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
+    end;
+  if not isLastRowEmpty then tableHandler.addRowAfter(strGrid, lastRow);
+
+  tableHandler.updateRow(strGrid,lastRow,data);
+
+
+
+
+end;
+
+
+procedure TfromIoLayout.setGrid();
+var
+  header : array[0..3] of String;
+begin
+  header[0] := 'PLC Port';
+  header[1] := 'Port komment';
+  header[2] := 'Metrix változó';
+  header[3] := 'Változó komment';
+
+  tableHandler.setHeader(strGrid, header);
+end;
+
+
+procedure TfromIoLayout.btnAssignClick(Sender: TObject);
+begin
+   addToGrid();
+end;
+
+procedure TfromIoLayout.btnInfoChangeClick(Sender: TObject);
+var
+  i : integer;
+  memos : Array[0..1] of TMemo;
+  senderObj : TSpeedButton;
+
+begin
+  senderObj:= Sender as TSpeedButton;
+
+  memos[0] := memoVarInfo;
+  memos[1] := memoPortInfo;
+
+  for  i:= 0 to Length(memos) - 1 do
+  begin
+    memos[i].ReadOnly :=  not senderObj.Down;
+    if senderObj.Down then
+      begin
+         memos[i].Color := clInfoBk;
+         memos[i].BorderStyle := bsSingle;
+      end
+    else
+      begin
+        memos[i].Color := clMenu;
+        memos[i].BorderStyle := bsNone;
+      end;
+  end;
+end;
 
 procedure TfromIoLayout.cbPortGroupsChange(Sender: TObject);
 var
   i: integer;
   selected : String;
+  portsToList : packOfPorts;
+  varsToList : packOfVariables;
 begin
   selected := cbPortGroups.Text;
 
-  if selected = 'PLC INPUTS' then
+  if selected = PLC_INPORTS_NAME then
     begin
-      listPlcVariables.Items.Clear;
-      listDevPorts.Items.Clear;
-      for i := 0 to Length(plcInVariables)-1 do listPlcVariables.Items.Add(plcInVariables[i]);
-      for i := 0 to Length(plcInPorts)-1 do listDevPorts.Items.Add(IntToStr(plcInPorts[i]));
+      portsToList := plc.inPorts;
+      varsToList := sysVars.inVars;
     end
-  else if selected =  'PLC OUTPUTS' then
+  else if selected = PLC_OUTPORTS_NAME then
     begin
-      listPlcVariables.Items.Clear;
-      listDevPorts.Items.Clear;
-      for i := 0 to Length(plcOutVariables)-1 do listPlcVariables.Items.Add(plcOutVariables[i]);
-      for i := 0 to Length(plcOutPorts)-1 do listDevPorts.Items.Add(IntToStr(plcOutPorts[i]));
+      portsToList := plc.outPorts;
+      varsToList := sysVars.OutVars;
     end;
+
+  listDevPorts.Items.Clear();
+  listPlcVariables.Items.Clear();
+
+  for i := 0 to portsToList.nrOfports-1 do
+    if not portsToList.ports[i].isUsed then listDevPorts.Items.Add(IntToStr(portsToList.ports[i].number));
+
+  for i := 0 to Length(varsToList) - 1 do
+    if not varsToList[i].used then listPlcVariables.Items.Add(varsTolist[i].name);
 
 end;
 
 
 procedure TfromIoLayout.FormCreate(Sender: TObject);
 begin
-  setPortGroups();
+
+  //setPortGroups();
+  setGrid();
+  presetPlc();
+  presetUI();
+  //loadIniFile();
+
 
   //if FileExists('VTM.ini') then ShowMessage('igen');
 
   //iniFile := TInifile.Create('VTM.ini');
 end;
 
-procedure TfromIoLayout.setPortGroups;
+procedure TfromIoLayout.memoVarInfoDblClick(Sender: TObject);
 var
-  i:integer;
+  obj : TControl;
 begin
-  portGroups[0] := 'PLC INPUTS';
-  portGroups[1] := 'PLC OUTPUTS';
-  for i := 0 to Length(portGroups) - 1 do  cbPortGroups.Items.Add(portGroups[i]);
+  obj := sender as TControl;
+  obj.Enabled := not obj.Enabled;
+  memoVarInfo.Enabled := true;
 end;
+
 
 end.
