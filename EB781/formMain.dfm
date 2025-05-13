@@ -772,10 +772,6 @@ object frmMain: TfrmMain
       TextColor = 12490615
       OnEnter = TabbelepShow
       OnShow = TabbelepShow
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       DesignSize = (
         1303
         825)
@@ -17183,10 +17179,6 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GroupBox10: TAdvGroupBox
         Left = 3
         Top = 3
@@ -20746,10 +20738,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnEnter = TabmeresEnter
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       DesignSize = (
         1303
         825)
@@ -21790,8 +21778,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -505
-          Width = 441
+          Top = -547
+          Width = 399
           Height = 191
           BorderColor = clCream
           Transparent = False
@@ -25246,10 +25234,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel3: TPanel
                 Left = 0
                 Top = 0
@@ -25498,7 +25482,7 @@ object frmMain: TfrmMain
                   Font.Name = 'Tahoma'
                   Font.Pitch = fpFixed
                   Font.Style = []
-                  ItemHeight = 0
+                  ItemHeight = 17
                   ParentFont = False
                   TabOrder = 3
                   Text = '1 S1'
@@ -26656,10 +26640,6 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object SPanel: TPanel
         Left = 0
         Top = 0
@@ -26879,10 +26859,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = TabSheet2Show
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           DesignSize = (
             1295
             797)
@@ -27548,10 +27524,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object GroupBox2: TAdvGroupBox
             Left = 8
             Top = 3
@@ -27686,7 +27658,7 @@ object frmMain: TfrmMain
               Font.Height = -16
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
-              ItemHeight = 0
+              ItemHeight = 19
               ItemIndex = 0
               ParentFont = False
               TabOrder = 0
@@ -30032,9 +30004,6 @@ object frmMain: TfrmMain
                       Font.Color = clInfoBk
                       ParentFont = False
                     end
-                    inherited cbSLP: TComboBox
-                      ItemHeight = 0
-                    end
                     inherited cbInverz: TCheckBox
                       Font.Color = clInfoBk
                       ParentFont = False
@@ -30281,9 +30250,6 @@ object frmMain: TfrmMain
                     inherited ModeGroupe: TRadioGroup
                       Font.Color = clInfoBk
                       ParentFont = False
-                    end
-                    inherited cbSLP: TComboBox
-                      ItemHeight = 0
                     end
                     inherited cbInverz: TCheckBox
                       Font.Color = clInfoBk
@@ -30563,10 +30529,6 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object Label12: TLabel
         Left = 363
         Top = 387
@@ -41854,7 +41816,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 109
       Top = 40
-      Width = 363
+      Width = 359
       Height = 99
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -42270,7 +42232,7 @@ object frmMain: TfrmMain
     Left = 58
     Top = 667
     Bitmap = {
-      494C010104009400A00A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400A80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

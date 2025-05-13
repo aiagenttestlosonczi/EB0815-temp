@@ -34,7 +34,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, // unit5,
+  ColorButton, FOGUnit, CommonTypes, // unit5,
   ZipForge,
   //CryptingIni,
   TWCam;
@@ -64,8 +64,8 @@ type
     LVDT: array[1..100] of integer;
   end;
 
-type
-  TStringArray = array of string;
+//type
+//  TStringArray = array of string;
 
 type
   Robot_puffer = packed record

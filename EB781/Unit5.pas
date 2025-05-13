@@ -258,10 +258,11 @@ end;
 
 procedure TForm5.btnIoSettingsClick(Sender: TObject);
 begin
-  fromIoLayout.setPlcVariableNames('IN',frmMain.getPlcInVarNames);
-  fromIoLayout.setPlcVariableNames('OUT',frmMain.getPlcOutVarNames);
-  fromIoLayout.setNrOfPortsOnPlc('IN',frmMain.getPlcInPortCount);
-  fromIoLayout.setNrOfPortsOnPlc('OUT',frmMain.getPlcOutPortCount);
+//  fromIoLayout.setPlcVariableNames('IN',frmMain.getPlcInVarNames);
+//  fromIoLayout.setPlcVariableNames('OUT',frmMain.getPlcOutVarNames);
+//  fromIoLayout.setNrOfPortsOnPlc('IN',frmMain.getPlcInPortCount);
+//  fromIoLayout.setNrOfPortsOnPlc('OUT',frmMain.getPlcOutPortCount);
+  fromIoLayout.setMetrixVars(frmMain.getPlcInVarNames, frmMain.getPlcOutVarNames);
   fromIoLayout.Visible := True;
 end;
 
