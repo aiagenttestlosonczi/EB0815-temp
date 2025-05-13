@@ -1,0 +1,32 @@
+object Prw: TPrw
+  Left = 0
+  Top = 0
+  Caption = 'Prw'
+  ClientHeight = 823
+  ClientWidth = 666
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object PrintPreview1: TPrintPreview
+    Left = 0
+    Top = 0
+    Width = 666
+    Height = 823
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Arial'
+    Font.Style = []
+    TabOrder = 0
+    ExplicitLeft = -770
+    ExplicitTop = -485
+    ExplicitWidth = 1413
+    ExplicitHeight = 826
+  end
+end

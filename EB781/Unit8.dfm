@@ -1,0 +1,44 @@
+object DLG2020: TDLG2020
+  Left = 0
+  Top = 0
+  BorderStyle = bsNone
+  BorderWidth = 1
+  Caption = 'DLG2020'
+  ClientHeight = 267
+  ClientWidth = 342
+  Color = 7361596
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsStayOnTop
+  GlassFrame.Enabled = True
+  GlassFrame.Left = 1
+  GlassFrame.Top = 1
+  GlassFrame.Right = 1
+  GlassFrame.Bottom = 1
+  OldCreateOrder = False
+  Position = poDesktopCenter
+  PixelsPerInch = 96
+  TextHeight = 13
+  object btnBelep: TPanel
+    Left = 197
+    Top = 203
+    Width = 139
+    Height = 39
+    BevelOuter = bvNone
+    Caption = 'oke'
+    Color = 7361596
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWhite
+    Font.Height = -21
+    Font.Name = 'Open Sans Semibold'
+    Font.Style = []
+    ParentBackground = False
+    ParentFont = False
+    TabOrder = 0
+    TabStop = True
+    OnClick = btnBelepClick
+  end
+end

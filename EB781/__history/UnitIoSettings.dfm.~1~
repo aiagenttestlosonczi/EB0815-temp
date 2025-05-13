@@ -1,0 +1,265 @@
+object fromIoLayout: TfromIoLayout
+  Left = 0
+  Top = 0
+  Caption = 'I/O Layout settings'
+  ClientHeight = 432
+  ClientWidth = 762
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object pageController: TAdvPageControl
+    Left = 0
+    Top = 41
+    Width = 762
+    Height = 330
+    ActivePage = pagePlcIn
+    ActiveFont.Charset = DEFAULT_CHARSET
+    ActiveFont.Color = clWindowText
+    ActiveFont.Height = -11
+    ActiveFont.Name = 'Tahoma'
+    ActiveFont.Style = []
+    Align = alClient
+    TabBackGroundColor = clBtnFace
+    TabMargin.RightMargin = 0
+    TabOverlap = 0
+    Version = '1.6.0.0'
+    TabOrder = 0
+    object pagePlcIn: TAdvTabSheet
+      Caption = 'pagePlcIn'
+      Color = clBtnFace
+      ColorTo = clNone
+      TabColor = clBtnFace
+      TabColorTo = clNone
+      ExplicitLeft = 8
+      ExplicitTop = 28
+      ExplicitHeight = 404
+      object pnlLeft: TPanel
+        Left = 0
+        Top = 0
+        Width = 185
+        Height = 302
+        Align = alLeft
+        TabOrder = 0
+        ExplicitLeft = 136
+        ExplicitTop = 192
+        ExplicitHeight = 41
+        object lbl1: TLabel
+          Left = 1
+          Top = 1
+          Width = 183
+          Height = 13
+          Align = alTop
+          Alignment = taCenter
+          Caption = 'METRIX v'#225'ltoz'#243'k'
+          ExplicitWidth = 80
+        end
+        object listPlcInVariables: TListBox
+          Left = 1
+          Top = 14
+          Width = 183
+          Height = 287
+          Align = alClient
+          ItemHeight = 13
+          TabOrder = 0
+          ExplicitLeft = 96
+          ExplicitTop = 120
+          ExplicitWidth = 121
+          ExplicitHeight = 97
+        end
+      end
+      object pnlRight: TPanel
+        Left = 370
+        Top = 0
+        Width = 384
+        Height = 302
+        Align = alClient
+        TabOrder = 1
+        ExplicitLeft = 424
+        ExplicitTop = 192
+        ExplicitWidth = 185
+        ExplicitHeight = 41
+        object lbl2: TLabel
+          Left = 1
+          Top = 1
+          Width = 382
+          Height = 13
+          Align = alTop
+          Caption = 'T'#225'rs'#237'tott v'#225'ltoz'#243'k'
+          ExplicitWidth = 84
+        end
+        object strngrd1: TStringGrid
+          Left = 1
+          Top = 14
+          Width = 382
+          Height = 287
+          Align = alClient
+          ColCount = 3
+          FixedCols = 0
+          RowCount = 2
+          TabOrder = 0
+          ExplicitLeft = 5
+          ExplicitTop = 13
+          ExplicitHeight = 266
+        end
+      end
+      object Panel1: TPanel
+        Left = 185
+        Top = 0
+        Width = 185
+        Height = 302
+        Align = alLeft
+        TabOrder = 2
+        ExplicitLeft = 1
+        ExplicitTop = 14
+        ExplicitHeight = 266
+        object Label1: TLabel
+          Left = 1
+          Top = 1
+          Width = 183
+          Height = 13
+          Align = alTop
+          Alignment = taCenter
+          Caption = 'lbl dev IOs'
+          ExplicitWidth = 51
+        end
+        object ListBox1: TListBox
+          Left = 1
+          Top = 14
+          Width = 183
+          Height = 287
+          Align = alClient
+          ItemHeight = 13
+          TabOrder = 0
+          ExplicitLeft = -3
+          ExplicitTop = 13
+          ExplicitHeight = 266
+        end
+      end
+    end
+    object pagePlcOut: TAdvTabSheet
+      Caption = 'pagePlcOut'
+      Color = clBtnFace
+      ColorTo = clNone
+      TabColor = clBtnFace
+      TabColorTo = clNone
+      ExplicitLeft = 24
+      ExplicitTop = 0
+      ExplicitWidth = 100
+      ExplicitHeight = 100
+    end
+  end
+  object pnlHdr: TPanel
+    Left = 0
+    Top = 0
+    Width = 762
+    Height = 41
+    Align = alTop
+    TabOrder = 1
+    ExplicitWidth = 754
+    object lblHdr: TLabel
+      Left = 1
+      Top = 1
+      Width = 760
+      Height = 39
+      Align = alClient
+      Alignment = taCenter
+      Caption = 
+        'M'#243'dos'#237't'#225'sok '#233'rv'#233'nybe l'#233'ptet'#233's'#233'hez '#250'jra kell ind'#237'tani a METRIX-et' +
+        '!'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -21
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      ExplicitWidth = 616
+      ExplicitHeight = 25
+    end
+  end
+  object pnlBtns: TPanel
+    Left = 0
+    Top = 371
+    Width = 762
+    Height = 41
+    Align = alBottom
+    TabOrder = 2
+    ExplicitTop = 351
+    object btnInfo: TButton
+      Left = 217
+      Top = 1
+      Width = 104
+      Height = 39
+      Align = alLeft
+      Caption = 'Inf'#243
+      TabOrder = 0
+    end
+    object btnDeAssign: TButton
+      Left = 1
+      Top = 1
+      Width = 75
+      Height = 39
+      Align = alLeft
+      Caption = 'T'#225'rs'#237't'#225's'
+      TabOrder = 1
+      ExplicitLeft = 216
+      ExplicitTop = 8
+      ExplicitHeight = 25
+    end
+    object btnWriteFile: TButton
+      Left = 620
+      Top = 1
+      Width = 141
+      Height = 39
+      Align = alRight
+      Caption = 'Ment'#233's'
+      TabOrder = 2
+      ExplicitLeft = 76
+    end
+    object btnReadFromFile: TButton
+      Left = 479
+      Top = 1
+      Width = 141
+      Height = 39
+      Align = alRight
+      Caption = 'Olvas'#225's'
+      TabOrder = 3
+      ExplicitLeft = 76
+    end
+    object Button1: TButton
+      Left = 76
+      Top = 1
+      Width = 141
+      Height = 39
+      Align = alLeft
+      Caption = 'T'#225'rs'#237't'#225's t'#246'rl'#233'se'
+      TabOrder = 4
+    end
+  end
+  object pnlStatus: TPanel
+    Left = 0
+    Top = 412
+    Width = 762
+    Height = 20
+    Align = alBottom
+    TabOrder = 3
+    ExplicitTop = 391
+    object lbllblSatus: TLabel
+      Left = 1
+      Top = 1
+      Width = 760
+      Height = 18
+      Align = alClient
+      Caption = 'lbllblSatus'
+      ExplicitLeft = 352
+      ExplicitTop = 8
+      ExplicitWidth = 47
+      ExplicitHeight = 13
+    end
+  end
+end

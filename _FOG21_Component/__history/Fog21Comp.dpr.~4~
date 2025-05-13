@@ -1,0 +1,12 @@
+program Fog21Comp;
+
+uses
+  Forms,
+  FOGUnit in 'FOGUnit.pas';
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.Run;
+end.

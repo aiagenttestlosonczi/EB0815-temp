@@ -1,0 +1,25 @@
+PLC input
+I1 db KINT
+I2 db BENT
+I3 Csúcs NYITVA
+I4 Csúcs ZÁRVA
+I5 
+I6 
+I7 
+I8 
+I9 ajtó ZÁRVA
+I10 EM_OK
+I11 START nyg
+I12 2D, sárga nyg
+I13 
+I14 
+I15 
+I16 
+I17
+I18
+I19
+I20
+I21
+I22
+I23
+I24

@@ -1,0 +1,47 @@
+unit UnitIoSettings;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, Grids, ExtCtrls, AdvPageControl, ComCtrls;
+
+type
+  TfromIoLayout = class(TForm)
+    pageController: TAdvPageControl;
+    pagePlcIn: TAdvTabSheet;
+    pagePlcOut: TAdvTabSheet;
+    pnlHdr: TPanel;
+    pnlLeft: TPanel;
+    pnlRight: TPanel;
+    pnlBtns: TPanel;
+    pnlStatus: TPanel;
+    lbl1: TLabel;
+    listPlcInVariables: TListBox;
+    lbl2: TLabel;
+    strngrd1: TStringGrid;
+    Panel1: TPanel;
+    Label1: TLabel;
+    ListBox1: TListBox;
+    btnInfo: TButton;
+    btnDeAssign: TButton;
+    lbllblSatus: TLabel;
+    btnWriteFile: TButton;
+    btnReadFromFile: TButton;
+    lblHdr: TLabel;
+    Button1: TButton;
+    pnl1: TPanel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fromIoLayout: TfromIoLayout;
+
+implementation
+
+{$R *.dfm}
+
+end.

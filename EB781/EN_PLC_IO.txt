@@ -1,0 +1,82 @@
+//  PLC IO default names
+
+  PLCOutputs =  '"PLC OUTPUTs.",'+
+                '"O1 -",'+
+                '"O2 -",'+
+                '"O3 Light curtain OFF",'+
+                '"O4 Main valve ON",'+
+                '"O5 Pusher down (close)",'+
+                '"O6 -",'+
+                '"O7 Airgage ON",'+
+                '"O8 Sensors UP",'+
+                '"O9 Light ON",'+
+			'"O10 Cleanind air ON",'+  
+              	'"O11 Sensors pull-in",'+
+                '"O12 Sensors push-out",'+
+                '"O13 -",'+
+                '"O14 LED Start btn",'+
+               // '"O14 -",'+
+                '"O15 LED Stop btn",'+
+                '"O16 -"';
+
+
+
+
+  PLCInputs =  '"PLC INPUTs",'+
+                '"I1 Sensor head below",'+
+                '"I2 Sensor head above",'+
+                '"I3 Pusher OPEN",'+
+                '"I4 Pusher Closed",'+
+                '"I5 -",'+
+                '"I6 -",'+ 
+                '"I7 -",'+  
+                '"I8 -",'+
+                '"I9 -",'+
+                '"I10 Emergency OK",'+
+                '"I11 START btn1",'+
+                '"I12 -",'+
+                '"I13 Measure Stop btn",'+
+                '"I14 -",'+
+                '"I15 Etalon seat",'+
+                '"I16 -",'+
+                '"I17 -",'+
+                '"I18 -",'+
+                '"I19 -",'+   
+                '"I20","I21","I22","I23","I24",'+
+                '"I25 Air press.1",'+
+                '"I26 P.seat1",'+
+                '"I27 P.seat2",'+
+                '"I28 P.seat3",'+
+                '"I29 PSen5",'+
+                '"I30 PSen6",'+
+                '"I31 PSen7",'+
+                '"I32 PSen8"';
+
+
+
+   ROBOTOutputs ='"Robot OUTPUTs",'+
+                 '"RO1 Gage Ready",'+
+                 '"RO2 Part OK",'+
+                 '"RO3 Part Scrap",'+
+                 '"RO4 Meas. in progress ",'+
+                 '"RO5 Workpiece seat busy",'+
+                 '"RO6 Etalon seat busy",'+
+                 '"RO7 Lower sample seat busy",'+
+                 '"RO8 Upper sample seat busy",'+
+                 '"RO9 Etalon request",'+
+                 '"RO10 Lower sample request",'+
+                 '"RO11 Upper sample request",'+
+                 '"RO12 Part to Quarantine",'+
+                 '"RO13","RO14","RO15","RO16"';
+
+
+   ROBOTInputs ='"Robot INPUTs",'+
+                '"RI1 Start measurement",'+
+                '"RI2 Start calibration",'+
+                '"RI3 Start lower sample val.",'+
+                '"RI4 Start upper sample val.",'+
+                '"RI5 Part from NC1",'+
+                '"RI6 Part from NC2",'+
+                '"RI7",'+
+                '"RI8","RI9","RI10","RI11","RI12","RI13","RI14","RI15","RI16"';
+

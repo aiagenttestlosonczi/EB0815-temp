@@ -1,0 +1,36 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{DFCA3994-3040-412E-A770-C05EBD70DA47}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="FOG2021V2.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="FOG2021V2">
+			<MSBuild Projects="FOG2021V2.dproj"/>
+		</Target>
+		<Target Name="FOG2021V2:Clean">
+			<MSBuild Targets="Clean" Projects="FOG2021V2.dproj"/>
+		</Target>
+		<Target Name="FOG2021V2:Make">
+			<MSBuild Targets="Make" Projects="FOG2021V2.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="FOG2021V2"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="FOG2021V2:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="FOG2021V2:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

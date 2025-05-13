@@ -1,0 +1,20 @@
+
+//  AXIS PRO-m V1.0 PLC I/O
+//	2020.01.28
+//output	PLC kimenetek	Mûködtetett elem
+Motor0.5A=O#01          //
+Motor2A=O#02            //Motor
+FF_kikapcs.=O#03        //Fényfüggöny ki /EM panelra
+LevegõBE=O#04           //Fõszelep
+CsúcsZár=O#05           //V1a Szelep
+CsúcsNyit=O#06          //V1ba Szelep
+MunkadarabBE=O#07       //V2 Szelep
+dbLetolás=O#08          //V3 Szelep
+CsúcstTisztítás=O#09    //V4 Szelep
+SzenzorElhúzás=O#10     //V5 Szelep
+nc11=O#11               //nc
+n12=O#12                //nc
+LED1=O#13               //(zöld)	Start 1 nyomógomb led
+LED2=O#14               //(zöld)	Start 2 nyomógomb led
+LED3=O#15	        //LED (piros)	Stop nyomógomb led
+Világítás=O#16	        //DC/DC converter+led

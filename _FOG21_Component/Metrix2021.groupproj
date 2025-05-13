@@ -1,0 +1,60 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{2CE34D67-47CC-4FF6-BAED-BFDCD4FD87C1}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="FOG2021V2.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="..\MetrixMultilangFog21\METRIX_2021.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="..\_FogUtesTest21\FogUtes21.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="FOG2021V2">
+			<MSBuild Projects="FOG2021V2.dproj"/>
+		</Target>
+		<Target Name="FOG2021V2:Clean">
+			<MSBuild Targets="Clean" Projects="FOG2021V2.dproj"/>
+		</Target>
+		<Target Name="FOG2021V2:Make">
+			<MSBuild Targets="Make" Projects="FOG2021V2.dproj"/>
+		</Target>
+		<Target Name="METRIX_2021">
+			<MSBuild Projects="..\MetrixMultilangFog21\METRIX_2021.dproj"/>
+		</Target>
+		<Target Name="METRIX_2021:Clean">
+			<MSBuild Targets="Clean" Projects="..\MetrixMultilangFog21\METRIX_2021.dproj"/>
+		</Target>
+		<Target Name="METRIX_2021:Make">
+			<MSBuild Targets="Make" Projects="..\MetrixMultilangFog21\METRIX_2021.dproj"/>
+		</Target>
+		<Target Name="FogUtes21">
+			<MSBuild Projects="..\_FogUtesTest21\FogUtes21.dproj"/>
+		</Target>
+		<Target Name="FogUtes21:Clean">
+			<MSBuild Targets="Clean" Projects="..\_FogUtesTest21\FogUtes21.dproj"/>
+		</Target>
+		<Target Name="FogUtes21:Make">
+			<MSBuild Targets="Make" Projects="..\_FogUtesTest21\FogUtes21.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="FOG2021V2;METRIX_2021;FogUtes21"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="FOG2021V2:Clean;METRIX_2021:Clean;FogUtes21:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="FOG2021V2:Make;METRIX_2021:Make;FogUtes21:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

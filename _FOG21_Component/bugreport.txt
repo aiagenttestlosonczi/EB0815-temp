@@ -1,0 +1,1980 @@
+date/time          : 2022-11-15, 17:48:51, 491ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 2 hours 51 minutes
+program up time    : 51 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5905/12146 MB (free/total)
+free disk space    : (C:) 903,39 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,58 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $a86f4b3a, $3738f258, $3738f258
+exception number   : 2
+exception class    : EAccessViolation
+exception message  : Access violation at address 005054E4 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+005054e4 +0c0 FOG2021V2.exe FOGUnit   1132 +11 TFOG21.cbInverzClick
+004c511f +06f FOG2021V2.exe Controls           TControl.Click
+004a78a4 +00c FOG2021V2.exe StdCtrls           TCustomCheckBox.Click
+004a7928 +048 FOG2021V2.exe StdCtrls           TCustomCheckBox.SetState
+004a7880 +028 FOG2021V2.exe StdCtrls           TCustomCheckBox.Toggle
+004a7a7d +009 FOG2021V2.exe StdCtrls           TCustomCheckBox.CNCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls           TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls           TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls           TButtonControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls           TControl.Perform
+004c920b +023 FOG2021V2.exe Controls           DoControlMsg
+004c9c07 +00b FOG2021V2.exe Controls           TWinControl.WMCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls           TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls           TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls           TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes            StdWndProc
+76305d4a +06a user32.dll                       SendMessageW
+76305ba6 +016 user32.dll                       CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls           TWinControl.DefaultHandler
+004c553c +010 FOG2021V2.exe Controls           TControl.WMLButtonUp
+004c4bb6 +2d2 FOG2021V2.exe Controls           TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls           TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls           TButtonControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls           TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes            StdWndProc
+76305e5b +00b user32.dll                       DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms              TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms              TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms              TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16  +4 initialization
+7587fef7 +017 KERNEL32.DLL                     BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207ba40
+ecx = 00505540
+edx = 020f521c
+esi = 004a7898
+edi = 0019f598
+eip = 005054e4
+esp = 0019f3cc
+ebp = 0019f3ec
+
+stack dump:
+0019f3cc  01 ba 07 02 3c f7 19 00 - 5c 4b 40 00 ec f3 19 00  ....<...\K@.....
+0019f3dc  40 ba 07 02 00 00 00 00 - 40 ba 07 02 20 63 ff 01  @.......@... c..
+0019f3ec  3c f5 19 00 25 51 4c 00 - 40 ba 07 02 a9 78 4a 00  <...%QL.@....xJ.
+0019f3fc  40 ba 07 02 2d 79 4a 00 - 40 ba 07 02 98 f5 19 00  @...-yJ.@.......
+0019f40c  85 78 4a 00 83 7a 4a 00 - b9 4b 4c 00 98 f5 19 00  .xJ..zJ..KL.....
+0019f41c  6c f7 19 00 40 ba 07 02 - 3a 83 30 76 30 55 4e 6d  l...@...:.0v0UNm
+0019f42c  0e b1 05 23 04 f5 19 00 - 7f 85 30 76 7c 83 30 76  ...#......0v|.0v
+0019f43c  65 da 81 27 30 55 4e 6d - e0 12 c1 00 14 05 22 00  e..'0UNm......".
+0019f44c  f3 00 00 00 00 00 00 00 - 00 00 00 00 14 05 22 00  ..............".
+0019f45c  cd ab ba dc 30 55 4e 6d - f3 00 00 00 14 05 22 00  ....0UNm......".
+0019f46c  50 f5 19 00 3a 83 30 76 - d6 b6 05 23 14 05 22 00  P...:.0v...#..".
+0019f47c  50 f5 19 00 7f 85 30 76 - 24 00 00 00 01 00 00 00  P.....0v$.......
+0019f48c  00 00 00 00 00 00 00 00 - 70 00 00 00 ff ff ff ff  ........p.......
+0019f49c  ff ff ff ff 4e 81 30 76 - 7f 85 30 76 00 00 00 00  ....N.0v..0v....
+0019f4ac  00 00 00 00 c8 11 63 00 - 00 00 00 00 10 60 00 80  ......c......`..
+0019f4bc  00 00 00 00 00 00 00 00 - 48 13 63 00 00 00 00 00  ........H.c.....
+0019f4cc  00 00 00 00 00 00 00 00 - 30 55 4e 6d 00 00 00 00  ........0UNm....
+0019f4dc  01 00 00 00 00 00 00 00 - 14 05 22 00 10 60 00 80  .........."..`..
+0019f4ec  4e 81 30 76 7f 85 30 76 - 00 f7 19 00 20 33 31 76  N.0v..0v.... 31v
+0019f4fc  a9 87 ae 51 fe ff ff ff - 3c f5 19 00 07 7a 30 76  ...Q....<....z0v
+
+disassembling:
+00505424      public FOGUnit.TFOG21.cbInverzClick:  ; function entry point
+00505424 1121   push    ebp
+00505425        mov     ebp, esp
+00505427        add     esp, -$c
+0050542a        push    ebx
+0050542b        xor     ecx, ecx
+0050542d        mov     [ebp-$c], ecx
+00505430        mov     [ebp-8], edx
+00505433        mov     [ebp-4], eax
+00505436        xor     eax, eax
+00505438        push    ebp
+00505439        push    $5054ff                ; System.@HandleFinally
+0050543e        push    dword ptr fs:[eax]
+00505441        mov     fs:[eax], esp
+00505444 1122   mov     eax, [ebp-4]
+00505447        cmp     byte ptr [eax+$40c], 0
+0050544e        jnz     loc_5054e9
+0050544e
+00505454 1125   mov     eax, [ebp-4]
+00505457        mov     eax, [eax+$32c]
+0050545d        mov     edx, [eax]
+0050545f        call    dword ptr [edx+$dc]
+0050545f
+00505465        test    al, al
+00505467        jz      loc_50547d
+00505467
+00505469        mov     eax, [ebp-4]
+0050546c        add     eax, $360cc
+00505471        mov     edx, $505518
+00505476        call    -$fff7f ($4054fc)      ; System.@LStrAsg
+00505476
+0050547b        jmp     loc_50548f
+0050547b
+0050547b      ; ---------------------------------------------------------
+0050547b
+0050547d      loc_50547d:
+0050547d 1126   mov     eax, [ebp-4]
+00505480        add     eax, $360cc
+00505485        mov     edx, $50552c
+0050548a        call    -$fff93 ($4054fc)      ; System.@LStrAsg
+0050548a
+0050548f      loc_50548f:
+0050548f 1127   mov     eax, [ebp-4]
+00505492        mov     edx, [eax+$360cc]
+00505498        mov     eax, [ebp-4]
+0050549b        call    +$c08 ($5060a8)        ; FOGUnit.TFOG21.SendCMD
+0050549b
+005054a0 1128   cmp     dword ptr [ebp-8], 0
+005054a4        jz      loc_5054e9
+005054a4
+005054a6 1131   xor     edx, edx
+005054a8        mov     eax, [ebp-4]
+005054ab        call    -$ce8 ($5047c8)        ; FOGUnit.TFOG21.cbRUNClick
+005054ab
+005054b0 1132   mov     eax, [ebp-4]
+005054b3        mov     eax, [eax+$32c]
+005054b9        mov     edx, [eax]
+005054bb        call    dword ptr [edx+$dc]
+005054bb
+005054c1        push    eax
+005054c2        lea     edx, [ebp-$c]
+005054c5        mov     eax, [ebp-4]
+005054c8        mov     eax, [eax+$3f0]
+005054ce        call    -$4207b ($4c3458)      ; Controls.TControl.GetText
+005054ce
+005054d3        mov     edx, [ebp-$c]
+005054d6        mov     ecx, $505540
+005054db        mov     eax, [ebp-4]
+005054de        mov     eax, [eax+$4ac]
+005054e4      > mov     ebx, [eax]
+005054e6        call    dword ptr [ebx+$14]
+005054e6
+005054e9      loc_5054e9:
+005054e9 1134   xor     eax, eax
+005054eb        pop     edx
+005054ec        pop     ecx
+005054ed        pop     ecx
+005054ee        mov     fs:[eax], edx
+005054f1        push    $505506
+005054ee
+005054f6      loc_5054f6:
+005054f6        lea     eax, [ebp-$c]
+005054f9        call    -$ff296 ($406268)      ; System.@UStrClr
+005054f9
+005054fe        ret
+005054fe
+005054fe      ; ---------------------------------------------------------
+005054fe
+005054ff        jmp     -$100a28 ($404adc)     ; System.@HandleFinally
+005054ff
+00505504        jmp     loc_5054f6
+00505504
+00505504      ; ---------------------------------------------------------
+00505504
+00505506        pop     ebx
+00505507        mov     esp, ebp
+00505509        pop     ebp
+0050550a        ret
+
+date/time          : 2022-11-15, 17:48:54, 484ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 2 hours 51 minutes
+program up time    : 54 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5932/12146 MB (free/total)
+free disk space    : (C:) 903,39 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,59 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $248a7655, $41eb57fe, $41eb57fe
+exception number   : 3
+exception class    : EAccessViolation
+exception message  : Access violation at address 00505610 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00505610 +0c0 FOG2021V2.exe FOGUnit   1148 +9 TFOG21.cbWDTClick
+004c511f +06f FOG2021V2.exe Controls          TControl.Click
+004a78a4 +00c FOG2021V2.exe StdCtrls          TCustomCheckBox.Click
+004a7928 +048 FOG2021V2.exe StdCtrls          TCustomCheckBox.SetState
+004a7880 +028 FOG2021V2.exe StdCtrls          TCustomCheckBox.Toggle
+004a7a7d +009 FOG2021V2.exe StdCtrls          TCustomCheckBox.CNCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c07 +00b FOG2021V2.exe Controls          TWinControl.WMCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c553c +010 FOG2021V2.exe Controls          TControl.WMLButtonUp
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207bf80
+ecx = 0050566c
+edx = 020f487c
+esi = 004a7898
+edi = 0019f598
+eip = 00505610
+esp = 0019f3cc
+ebp = 0019f3ec
+
+stack dump:
+0019f3cc  01 bf 07 02 3c f7 19 00 - 5c 4b 40 00 ec f3 19 00  ....<...\K@.....
+0019f3dc  80 bf 07 02 00 00 00 00 - 80 bf 07 02 20 63 ff 01  ............ c..
+0019f3ec  3c f5 19 00 25 51 4c 00 - 80 bf 07 02 a9 78 4a 00  <...%QL......xJ.
+0019f3fc  80 bf 07 02 2d 79 4a 00 - 80 bf 07 02 98 f5 19 00  ....-yJ.........
+0019f40c  85 78 4a 00 83 7a 4a 00 - b9 4b 4c 00 98 f5 19 00  .xJ..zJ..KL.....
+0019f41c  6c f7 19 00 80 bf 07 02 - 3a 83 30 76 30 55 4e 6d  l.......:.0v0UNm
+0019f42c  0e b1 05 23 04 f5 19 00 - 7f 85 30 76 7c 83 30 76  ...#......0v|.0v
+0019f43c  65 da 81 27 30 55 4e 6d - 50 c3 c1 00 e6 04 10 00  e..'0UNmP.......
+0019f44c  f3 00 00 00 00 00 00 00 - 00 00 00 00 e6 04 10 00  ................
+0019f45c  cd ab ba dc 30 55 4e 6d - f3 00 00 00 e6 04 10 00  ....0UNm........
+0019f46c  50 f5 19 00 3a 83 30 76 - d6 b6 05 23 e6 04 10 00  P...:.0v...#....
+0019f47c  50 f5 19 00 7f 85 30 76 - 24 00 00 00 01 00 00 00  P.....0v$.......
+0019f48c  00 00 00 00 00 00 00 00 - 70 00 00 00 ff ff ff ff  ........p.......
+0019f49c  ff ff ff ff 4e 81 30 76 - 7f 85 30 76 00 00 00 00  ....N.0v..0v....
+0019f4ac  00 00 00 00 c8 11 63 00 - 00 00 00 00 10 60 00 80  ......c......`..
+0019f4bc  00 00 00 00 00 00 00 00 - 48 13 63 00 00 00 00 00  ........H.c.....
+0019f4cc  00 00 00 00 00 00 00 00 - 30 55 4e 6d 00 00 00 00  ........0UNm....
+0019f4dc  01 00 00 00 00 00 00 00 - e6 04 10 00 10 60 00 80  .............`..
+0019f4ec  4e 81 30 76 7f 85 30 76 - 00 f7 19 00 20 33 31 76  N.0v..0v.... 31v
+0019f4fc  a9 87 ae 51 fe ff ff ff - 3c f5 19 00 07 7a 30 76  ...Q....<....z0v
+
+disassembling:
+00505550      public FOGUnit.TFOG21.cbWDTClick:  ; function entry point
+00505550 1139   push    ebp
+00505551        mov     ebp, esp
+00505553        add     esp, -$c
+00505556        push    ebx
+00505557        xor     ecx, ecx
+00505559        mov     [ebp-$c], ecx
+0050555c        mov     [ebp-8], edx
+0050555f        mov     [ebp-4], eax
+00505562        xor     eax, eax
+00505564        push    ebp
+00505565        push    $50562b                ; System.@HandleFinally
+0050556a        push    dword ptr fs:[eax]
+0050556d        mov     fs:[eax], esp
+00505570 1140   mov     eax, [ebp-4]
+00505573        cmp     byte ptr [eax+$40c], 0
+0050557a        jnz     loc_505615
+0050557a
+00505580 1142   mov     eax, [ebp-4]
+00505583        mov     eax, [eax+$3b0]
+00505589        mov     edx, [eax]
+0050558b        call    dword ptr [edx+$dc]
+0050558b
+00505591        test    al, al
+00505593        jz      loc_5055a9
+00505593
+00505595        mov     eax, [ebp-4]
+00505598        add     eax, $360cc
+0050559d        mov     edx, $505644
+005055a2        call    -$1000ab ($4054fc)     ; System.@LStrAsg
+005055a2
+005055a7        jmp     loc_5055bb
+005055a7
+005055a7      ; ---------------------------------------------------------
+005055a7
+005055a9      loc_5055a9:
+005055a9 1143   mov     eax, [ebp-4]
+005055ac        add     eax, $360cc
+005055b1        mov     edx, $505658
+005055b6        call    -$1000bf ($4054fc)     ; System.@LStrAsg
+005055b6
+005055bb      loc_5055bb:
+005055bb 1144   cmp     dword ptr [ebp-8], 0
+005055bf        jz      loc_505615
+005055bf
+005055c1 1145   mov     eax, [ebp-4]
+005055c4        mov     edx, [eax+$360cc]
+005055ca        mov     eax, [ebp-4]
+005055cd        call    +$ad6 ($5060a8)        ; FOGUnit.TFOG21.SendCMD
+005055cd
+005055d2 1147   xor     edx, edx
+005055d4        mov     eax, [ebp-4]
+005055d7        call    -$e14 ($5047c8)        ; FOGUnit.TFOG21.cbRUNClick
+005055d7
+005055dc 1148   mov     eax, [ebp-4]
+005055df        mov     eax, [eax+$3b0]
+005055e5        mov     edx, [eax]
+005055e7        call    dword ptr [edx+$dc]
+005055e7
+005055ed        push    eax
+005055ee        lea     edx, [ebp-$c]
+005055f1        mov     eax, [ebp-4]
+005055f4        mov     eax, [eax+$3f0]
+005055fa        call    -$421a7 ($4c3458)      ; Controls.TControl.GetText
+005055fa
+005055ff        mov     edx, [ebp-$c]
+00505602        mov     ecx, $50566c
+00505607        mov     eax, [ebp-4]
+0050560a        mov     eax, [eax+$4ac]
+00505610      > mov     ebx, [eax]
+00505612        call    dword ptr [ebx+$14]
+00505612
+00505615      loc_505615:
+00505615 1150   xor     eax, eax
+00505617        pop     edx
+00505618        pop     ecx
+00505619        pop     ecx
+0050561a        mov     fs:[eax], edx
+0050561d        push    $505632
+0050561a
+00505622      loc_505622:
+00505622        lea     eax, [ebp-$c]
+00505625        call    -$ff3c2 ($406268)      ; System.@UStrClr
+00505625
+0050562a        ret
+0050562a
+0050562a      ; ---------------------------------------------------------
+0050562a
+0050562b        jmp     -$100b54 ($404adc)     ; System.@HandleFinally
+0050562b
+00505630        jmp     loc_505622
+00505630
+00505630      ; ---------------------------------------------------------
+00505630
+00505632        pop     ebx
+00505633        mov     esp, ebp
+00505635        pop     ebp
+00505636        ret
+
+date/time          : 2022-11-15, 17:48:56, 796ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 2 hours 51 minutes
+program up time    : 57 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5926/12146 MB (free/total)
+free disk space    : (C:) 903,39 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,66 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $248a7655, $0ffbe59e, $0ffbe59e
+exception number   : 4
+exception class    : EAccessViolation
+exception message  : Access violation at address 00505610 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00505610 +0c0 FOG2021V2.exe FOGUnit   1148 +9 TFOG21.cbWDTClick
+004c511f +06f FOG2021V2.exe Controls          TControl.Click
+004a78a4 +00c FOG2021V2.exe StdCtrls          TCustomCheckBox.Click
+004a7928 +048 FOG2021V2.exe StdCtrls          TCustomCheckBox.SetState
+004a7888 +030 FOG2021V2.exe StdCtrls          TCustomCheckBox.Toggle
+004a7a7d +009 FOG2021V2.exe StdCtrls          TCustomCheckBox.CNCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c07 +00b FOG2021V2.exe Controls          TWinControl.WMCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c553c +010 FOG2021V2.exe Controls          TControl.WMLButtonUp
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207bf80
+ecx = 0050566c
+edx = 020f51dc
+esi = 004a7898
+edi = 0019f598
+eip = 00505610
+esp = 0019f3cc
+ebp = 0019f3ec
+
+stack dump:
+0019f3cc  00 bf 07 02 3c f7 19 00 - 5c 4b 40 00 ec f3 19 00  ....<...\K@.....
+0019f3dc  80 bf 07 02 00 00 00 00 - 80 bf 07 02 20 63 ff 01  ............ c..
+0019f3ec  3c f5 19 00 25 51 4c 00 - 80 bf 07 02 a9 78 4a 00  <...%QL......xJ.
+0019f3fc  80 bf 07 02 2d 79 4a 00 - 80 bf 07 02 98 f5 19 00  ....-yJ.........
+0019f40c  8d 78 4a 00 83 7a 4a 00 - b9 4b 4c 00 98 f5 19 00  .xJ..zJ..KL.....
+0019f41c  6c f7 19 00 80 bf 07 02 - 3a 83 30 76 30 55 4e 6d  l.......:.0v0UNm
+0019f42c  0e b1 05 23 04 f5 19 00 - 7f 85 30 76 7c 83 30 76  ...#......0v|.0v
+0019f43c  65 da 81 27 30 55 4e 6d - 50 c3 c1 00 e6 04 10 00  e..'0UNmP.......
+0019f44c  f3 00 00 00 00 00 00 00 - 00 00 00 00 e6 04 10 00  ................
+0019f45c  cd ab ba dc 30 55 4e 6d - f3 00 00 00 e6 04 10 00  ....0UNm........
+0019f46c  50 f5 19 00 3a 83 30 76 - d6 b6 05 23 e6 04 10 00  P...:.0v...#....
+0019f47c  50 f5 19 00 7f 85 30 76 - 24 00 00 00 01 00 00 00  P.....0v$.......
+0019f48c  00 00 00 00 00 00 00 00 - 70 00 00 00 ff ff ff ff  ........p.......
+0019f49c  ff ff ff ff 4e 81 30 76 - 7f 85 30 76 00 00 00 00  ....N.0v..0v....
+0019f4ac  00 00 00 00 c8 11 63 00 - 00 00 00 00 10 60 00 80  ......c......`..
+0019f4bc  00 00 00 00 00 00 00 00 - 48 13 63 00 00 00 00 00  ........H.c.....
+0019f4cc  00 00 00 00 00 00 00 00 - 30 55 4e 6d 00 00 00 00  ........0UNm....
+0019f4dc  01 00 00 00 00 00 00 00 - e6 04 10 00 10 60 00 80  .............`..
+0019f4ec  4e 81 30 76 7f 85 30 76 - 00 f7 19 00 20 33 31 76  N.0v..0v.... 31v
+0019f4fc  a9 87 ae 51 fe ff ff ff - 3c f5 19 00 07 7a 30 76  ...Q....<....z0v
+
+disassembling:
+00505550      public FOGUnit.TFOG21.cbWDTClick:  ; function entry point
+00505550 1139   push    ebp
+00505551        mov     ebp, esp
+00505553        add     esp, -$c
+00505556        push    ebx
+00505557        xor     ecx, ecx
+00505559        mov     [ebp-$c], ecx
+0050555c        mov     [ebp-8], edx
+0050555f        mov     [ebp-4], eax
+00505562        xor     eax, eax
+00505564        push    ebp
+00505565        push    $50562b                ; System.@HandleFinally
+0050556a        push    dword ptr fs:[eax]
+0050556d        mov     fs:[eax], esp
+00505570 1140   mov     eax, [ebp-4]
+00505573        cmp     byte ptr [eax+$40c], 0
+0050557a        jnz     loc_505615
+0050557a
+00505580 1142   mov     eax, [ebp-4]
+00505583        mov     eax, [eax+$3b0]
+00505589        mov     edx, [eax]
+0050558b        call    dword ptr [edx+$dc]
+0050558b
+00505591        test    al, al
+00505593        jz      loc_5055a9
+00505593
+00505595        mov     eax, [ebp-4]
+00505598        add     eax, $360cc
+0050559d        mov     edx, $505644
+005055a2        call    -$1000ab ($4054fc)     ; System.@LStrAsg
+005055a2
+005055a7        jmp     loc_5055bb
+005055a7
+005055a7      ; ---------------------------------------------------------
+005055a7
+005055a9      loc_5055a9:
+005055a9 1143   mov     eax, [ebp-4]
+005055ac        add     eax, $360cc
+005055b1        mov     edx, $505658
+005055b6        call    -$1000bf ($4054fc)     ; System.@LStrAsg
+005055b6
+005055bb      loc_5055bb:
+005055bb 1144   cmp     dword ptr [ebp-8], 0
+005055bf        jz      loc_505615
+005055bf
+005055c1 1145   mov     eax, [ebp-4]
+005055c4        mov     edx, [eax+$360cc]
+005055ca        mov     eax, [ebp-4]
+005055cd        call    +$ad6 ($5060a8)        ; FOGUnit.TFOG21.SendCMD
+005055cd
+005055d2 1147   xor     edx, edx
+005055d4        mov     eax, [ebp-4]
+005055d7        call    -$e14 ($5047c8)        ; FOGUnit.TFOG21.cbRUNClick
+005055d7
+005055dc 1148   mov     eax, [ebp-4]
+005055df        mov     eax, [eax+$3b0]
+005055e5        mov     edx, [eax]
+005055e7        call    dword ptr [edx+$dc]
+005055e7
+005055ed        push    eax
+005055ee        lea     edx, [ebp-$c]
+005055f1        mov     eax, [ebp-4]
+005055f4        mov     eax, [eax+$3f0]
+005055fa        call    -$421a7 ($4c3458)      ; Controls.TControl.GetText
+005055fa
+005055ff        mov     edx, [ebp-$c]
+00505602        mov     ecx, $50566c
+00505607        mov     eax, [ebp-4]
+0050560a        mov     eax, [eax+$4ac]
+00505610      > mov     ebx, [eax]
+00505612        call    dword ptr [ebx+$14]
+00505612
+00505615      loc_505615:
+00505615 1150   xor     eax, eax
+00505617        pop     edx
+00505618        pop     ecx
+00505619        pop     ecx
+0050561a        mov     fs:[eax], edx
+0050561d        push    $505632
+0050561a
+00505622      loc_505622:
+00505622        lea     eax, [ebp-$c]
+00505625        call    -$ff3c2 ($406268)      ; System.@UStrClr
+00505625
+0050562a        ret
+0050562a
+0050562a      ; ---------------------------------------------------------
+0050562a
+0050562b        jmp     -$100b54 ($404adc)     ; System.@HandleFinally
+0050562b
+00505630        jmp     loc_505622
+00505630
+00505630      ; ---------------------------------------------------------
+00505630
+00505632        pop     ebx
+00505633        mov     esp, ebp
+00505635        pop     ebp
+00505636        ret
+
+date/time          : 2022-11-15, 17:48:58, 245ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 2 hours 51 minutes
+program up time    : 58 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5934/12146 MB (free/total)
+free disk space    : (C:) 903,39 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,66 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $248a7655, $41eb57fe, $41eb57fe
+exception number   : 5
+exception class    : EAccessViolation
+exception message  : Access violation at address 00505610 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00505610 +0c0 FOG2021V2.exe FOGUnit   1148 +9 TFOG21.cbWDTClick
+004c511f +06f FOG2021V2.exe Controls          TControl.Click
+004a78a4 +00c FOG2021V2.exe StdCtrls          TCustomCheckBox.Click
+004a7928 +048 FOG2021V2.exe StdCtrls          TCustomCheckBox.SetState
+004a7880 +028 FOG2021V2.exe StdCtrls          TCustomCheckBox.Toggle
+004a7a7d +009 FOG2021V2.exe StdCtrls          TCustomCheckBox.CNCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c07 +00b FOG2021V2.exe Controls          TWinControl.WMCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c553c +010 FOG2021V2.exe Controls          TControl.WMLButtonUp
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207bf80
+ecx = 0050566c
+edx = 020f487c
+esi = 004a7898
+edi = 0019f598
+eip = 00505610
+esp = 0019f3cc
+ebp = 0019f3ec
+
+stack dump:
+0019f3cc  01 bf 07 02 3c f7 19 00 - 5c 4b 40 00 ec f3 19 00  ....<...\K@.....
+0019f3dc  80 bf 07 02 00 00 00 00 - 80 bf 07 02 20 63 ff 01  ............ c..
+0019f3ec  3c f5 19 00 25 51 4c 00 - 80 bf 07 02 a9 78 4a 00  <...%QL......xJ.
+0019f3fc  80 bf 07 02 2d 79 4a 00 - 80 bf 07 02 98 f5 19 00  ....-yJ.........
+0019f40c  85 78 4a 00 83 7a 4a 00 - b9 4b 4c 00 98 f5 19 00  .xJ..zJ..KL.....
+0019f41c  6c f7 19 00 80 bf 07 02 - 3a 83 30 76 30 55 4e 6d  l.......:.0v0UNm
+0019f42c  0e b1 05 23 04 f5 19 00 - 7f 85 30 76 7c 83 30 76  ...#......0v|.0v
+0019f43c  65 da 81 27 30 55 4e 6d - 50 c3 c1 00 e6 04 10 00  e..'0UNmP.......
+0019f44c  f3 00 00 00 00 00 00 00 - 00 00 00 00 e6 04 10 00  ................
+0019f45c  cd ab ba dc 30 55 4e 6d - f3 00 00 00 e6 04 10 00  ....0UNm........
+0019f46c  50 f5 19 00 3a 83 30 76 - d6 b6 05 23 e6 04 10 00  P...:.0v...#....
+0019f47c  50 f5 19 00 7f 85 30 76 - 24 00 00 00 01 00 00 00  P.....0v$.......
+0019f48c  00 00 00 00 00 00 00 00 - 70 00 00 00 ff ff ff ff  ........p.......
+0019f49c  ff ff ff ff 4e 81 30 76 - 7f 85 30 76 00 00 00 00  ....N.0v..0v....
+0019f4ac  00 00 00 00 c8 11 63 00 - 00 00 00 00 10 60 00 80  ......c......`..
+0019f4bc  00 00 00 00 00 00 00 00 - 48 13 63 00 00 00 00 00  ........H.c.....
+0019f4cc  00 00 00 00 00 00 00 00 - 30 55 4e 6d 00 00 00 00  ........0UNm....
+0019f4dc  01 00 00 00 00 00 00 00 - e6 04 10 00 10 60 00 80  .............`..
+0019f4ec  4e 81 30 76 7f 85 30 76 - 00 f7 19 00 20 33 31 76  N.0v..0v.... 31v
+0019f4fc  a9 87 ae 51 fe ff ff ff - 3c f5 19 00 07 7a 30 76  ...Q....<....z0v
+
+disassembling:
+00505550      public FOGUnit.TFOG21.cbWDTClick:  ; function entry point
+00505550 1139   push    ebp
+00505551        mov     ebp, esp
+00505553        add     esp, -$c
+00505556        push    ebx
+00505557        xor     ecx, ecx
+00505559        mov     [ebp-$c], ecx
+0050555c        mov     [ebp-8], edx
+0050555f        mov     [ebp-4], eax
+00505562        xor     eax, eax
+00505564        push    ebp
+00505565        push    $50562b                ; System.@HandleFinally
+0050556a        push    dword ptr fs:[eax]
+0050556d        mov     fs:[eax], esp
+00505570 1140   mov     eax, [ebp-4]
+00505573        cmp     byte ptr [eax+$40c], 0
+0050557a        jnz     loc_505615
+0050557a
+00505580 1142   mov     eax, [ebp-4]
+00505583        mov     eax, [eax+$3b0]
+00505589        mov     edx, [eax]
+0050558b        call    dword ptr [edx+$dc]
+0050558b
+00505591        test    al, al
+00505593        jz      loc_5055a9
+00505593
+00505595        mov     eax, [ebp-4]
+00505598        add     eax, $360cc
+0050559d        mov     edx, $505644
+005055a2        call    -$1000ab ($4054fc)     ; System.@LStrAsg
+005055a2
+005055a7        jmp     loc_5055bb
+005055a7
+005055a7      ; ---------------------------------------------------------
+005055a7
+005055a9      loc_5055a9:
+005055a9 1143   mov     eax, [ebp-4]
+005055ac        add     eax, $360cc
+005055b1        mov     edx, $505658
+005055b6        call    -$1000bf ($4054fc)     ; System.@LStrAsg
+005055b6
+005055bb      loc_5055bb:
+005055bb 1144   cmp     dword ptr [ebp-8], 0
+005055bf        jz      loc_505615
+005055bf
+005055c1 1145   mov     eax, [ebp-4]
+005055c4        mov     edx, [eax+$360cc]
+005055ca        mov     eax, [ebp-4]
+005055cd        call    +$ad6 ($5060a8)        ; FOGUnit.TFOG21.SendCMD
+005055cd
+005055d2 1147   xor     edx, edx
+005055d4        mov     eax, [ebp-4]
+005055d7        call    -$e14 ($5047c8)        ; FOGUnit.TFOG21.cbRUNClick
+005055d7
+005055dc 1148   mov     eax, [ebp-4]
+005055df        mov     eax, [eax+$3b0]
+005055e5        mov     edx, [eax]
+005055e7        call    dword ptr [edx+$dc]
+005055e7
+005055ed        push    eax
+005055ee        lea     edx, [ebp-$c]
+005055f1        mov     eax, [ebp-4]
+005055f4        mov     eax, [eax+$3f0]
+005055fa        call    -$421a7 ($4c3458)      ; Controls.TControl.GetText
+005055fa
+005055ff        mov     edx, [ebp-$c]
+00505602        mov     ecx, $50566c
+00505607        mov     eax, [ebp-4]
+0050560a        mov     eax, [eax+$4ac]
+00505610      > mov     ebx, [eax]
+00505612        call    dword ptr [ebx+$14]
+00505612
+00505615      loc_505615:
+00505615 1150   xor     eax, eax
+00505617        pop     edx
+00505618        pop     ecx
+00505619        pop     ecx
+0050561a        mov     fs:[eax], edx
+0050561d        push    $505632
+0050561a
+00505622      loc_505622:
+00505622        lea     eax, [ebp-$c]
+00505625        call    -$ff3c2 ($406268)      ; System.@UStrClr
+00505625
+0050562a        ret
+0050562a
+0050562a      ; ---------------------------------------------------------
+0050562a
+0050562b        jmp     -$100b54 ($404adc)     ; System.@HandleFinally
+0050562b
+00505630        jmp     loc_505622
+00505630
+00505630      ; ---------------------------------------------------------
+00505630
+00505632        pop     ebx
+00505633        mov     esp, ebp
+00505635        pop     ebp
+00505636        ret
+
+date/time          : 2022-11-15, 17:48:59, 421ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 2 hours 51 minutes
+program up time    : 59 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5931/12146 MB (free/total)
+free disk space    : (C:) 903,39 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,66 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $248a7655, $0ffbe59e, $0ffbe59e
+exception number   : 6
+exception class    : EAccessViolation
+exception message  : Access violation at address 00505610 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00505610 +0c0 FOG2021V2.exe FOGUnit   1148 +9 TFOG21.cbWDTClick
+004c511f +06f FOG2021V2.exe Controls          TControl.Click
+004a78a4 +00c FOG2021V2.exe StdCtrls          TCustomCheckBox.Click
+004a7928 +048 FOG2021V2.exe StdCtrls          TCustomCheckBox.SetState
+004a7888 +030 FOG2021V2.exe StdCtrls          TCustomCheckBox.Toggle
+004a7a7d +009 FOG2021V2.exe StdCtrls          TCustomCheckBox.CNCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c07 +00b FOG2021V2.exe Controls          TWinControl.WMCommand
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c553c +010 FOG2021V2.exe Controls          TControl.WMLButtonUp
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004a67ac +06c FOG2021V2.exe StdCtrls          TButtonControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207bf80
+ecx = 0050566c
+edx = 020f51dc
+esi = 004a7898
+edi = 0019f598
+eip = 00505610
+esp = 0019f3cc
+ebp = 0019f3ec
+
+stack dump:
+0019f3cc  00 bf 07 02 3c f7 19 00 - 5c 4b 40 00 ec f3 19 00  ....<...\K@.....
+0019f3dc  80 bf 07 02 00 00 00 00 - 80 bf 07 02 20 63 ff 01  ............ c..
+0019f3ec  3c f5 19 00 25 51 4c 00 - 80 bf 07 02 a9 78 4a 00  <...%QL......xJ.
+0019f3fc  80 bf 07 02 2d 79 4a 00 - 80 bf 07 02 98 f5 19 00  ....-yJ.........
+0019f40c  8d 78 4a 00 83 7a 4a 00 - b9 4b 4c 00 98 f5 19 00  .xJ..zJ..KL.....
+0019f41c  6c f7 19 00 80 bf 07 02 - 3a 83 30 76 30 55 4e 6d  l.......:.0v0UNm
+0019f42c  0e b1 05 23 04 f5 19 00 - 7f 85 30 76 7c 83 30 76  ...#......0v|.0v
+0019f43c  65 da 81 27 30 55 4e 6d - 50 c3 c1 00 e6 04 10 00  e..'0UNmP.......
+0019f44c  f3 00 00 00 00 00 00 00 - 00 00 00 00 e6 04 10 00  ................
+0019f45c  cd ab ba dc 30 55 4e 6d - f3 00 00 00 e6 04 10 00  ....0UNm........
+0019f46c  50 f5 19 00 3a 83 30 76 - d6 b6 05 23 e6 04 10 00  P...:.0v...#....
+0019f47c  50 f5 19 00 7f 85 30 76 - 24 00 00 00 01 00 00 00  P.....0v$.......
+0019f48c  00 00 00 00 00 00 00 00 - 70 00 00 00 ff ff ff ff  ........p.......
+0019f49c  ff ff ff ff 4e 81 30 76 - 7f 85 30 76 00 00 00 00  ....N.0v..0v....
+0019f4ac  00 00 00 00 c8 11 63 00 - 00 00 00 00 10 60 00 80  ......c......`..
+0019f4bc  00 00 00 00 00 00 00 00 - 48 13 63 00 00 00 00 00  ........H.c.....
+0019f4cc  00 00 00 00 00 00 00 00 - 30 55 4e 6d 00 00 00 00  ........0UNm....
+0019f4dc  01 00 00 00 00 00 00 00 - e6 04 10 00 10 60 00 80  .............`..
+0019f4ec  4e 81 30 76 7f 85 30 76 - 00 f7 19 00 20 33 31 76  N.0v..0v.... 31v
+0019f4fc  a9 87 ae 51 fe ff ff ff - 3c f5 19 00 07 7a 30 76  ...Q....<....z0v
+
+disassembling:
+00505550      public FOGUnit.TFOG21.cbWDTClick:  ; function entry point
+00505550 1139   push    ebp
+00505551        mov     ebp, esp
+00505553        add     esp, -$c
+00505556        push    ebx
+00505557        xor     ecx, ecx
+00505559        mov     [ebp-$c], ecx
+0050555c        mov     [ebp-8], edx
+0050555f        mov     [ebp-4], eax
+00505562        xor     eax, eax
+00505564        push    ebp
+00505565        push    $50562b                ; System.@HandleFinally
+0050556a        push    dword ptr fs:[eax]
+0050556d        mov     fs:[eax], esp
+00505570 1140   mov     eax, [ebp-4]
+00505573        cmp     byte ptr [eax+$40c], 0
+0050557a        jnz     loc_505615
+0050557a
+00505580 1142   mov     eax, [ebp-4]
+00505583        mov     eax, [eax+$3b0]
+00505589        mov     edx, [eax]
+0050558b        call    dword ptr [edx+$dc]
+0050558b
+00505591        test    al, al
+00505593        jz      loc_5055a9
+00505593
+00505595        mov     eax, [ebp-4]
+00505598        add     eax, $360cc
+0050559d        mov     edx, $505644
+005055a2        call    -$1000ab ($4054fc)     ; System.@LStrAsg
+005055a2
+005055a7        jmp     loc_5055bb
+005055a7
+005055a7      ; ---------------------------------------------------------
+005055a7
+005055a9      loc_5055a9:
+005055a9 1143   mov     eax, [ebp-4]
+005055ac        add     eax, $360cc
+005055b1        mov     edx, $505658
+005055b6        call    -$1000bf ($4054fc)     ; System.@LStrAsg
+005055b6
+005055bb      loc_5055bb:
+005055bb 1144   cmp     dword ptr [ebp-8], 0
+005055bf        jz      loc_505615
+005055bf
+005055c1 1145   mov     eax, [ebp-4]
+005055c4        mov     edx, [eax+$360cc]
+005055ca        mov     eax, [ebp-4]
+005055cd        call    +$ad6 ($5060a8)        ; FOGUnit.TFOG21.SendCMD
+005055cd
+005055d2 1147   xor     edx, edx
+005055d4        mov     eax, [ebp-4]
+005055d7        call    -$e14 ($5047c8)        ; FOGUnit.TFOG21.cbRUNClick
+005055d7
+005055dc 1148   mov     eax, [ebp-4]
+005055df        mov     eax, [eax+$3b0]
+005055e5        mov     edx, [eax]
+005055e7        call    dword ptr [edx+$dc]
+005055e7
+005055ed        push    eax
+005055ee        lea     edx, [ebp-$c]
+005055f1        mov     eax, [ebp-4]
+005055f4        mov     eax, [eax+$3f0]
+005055fa        call    -$421a7 ($4c3458)      ; Controls.TControl.GetText
+005055fa
+005055ff        mov     edx, [ebp-$c]
+00505602        mov     ecx, $50566c
+00505607        mov     eax, [ebp-4]
+0050560a        mov     eax, [eax+$4ac]
+00505610      > mov     ebx, [eax]
+00505612        call    dword ptr [ebx+$14]
+00505612
+00505615      loc_505615:
+00505615 1150   xor     eax, eax
+00505617        pop     edx
+00505618        pop     ecx
+00505619        pop     ecx
+0050561a        mov     fs:[eax], edx
+0050561d        push    $505632
+0050561a
+00505622      loc_505622:
+00505622        lea     eax, [ebp-$c]
+00505625        call    -$ff3c2 ($406268)      ; System.@UStrClr
+00505625
+0050562a        ret
+0050562a
+0050562a      ; ---------------------------------------------------------
+0050562a
+0050562b        jmp     -$100b54 ($404adc)     ; System.@HandleFinally
+0050562b
+00505630        jmp     loc_505622
+00505630
+00505630      ; ---------------------------------------------------------
+00505630
+00505632        pop     ebx
+00505633        mov     esp, ebp
+00505635        pop     ebp
+00505636        ret
+
+date/time          : 2022-11-15, 18:02:12, 451ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 3 hours 4 minutes
+program up time    : 14 minutes 12 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5496/12146 MB (free/total)
+free disk space    : (C:) 903,20 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,66 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $31f68bd8, $37fa915c, $37fa915c
+exception number   : 7
+exception class    : EAccessViolation
+exception message  : Access violation at address 00507960 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00507960 +0b4 FOG2021V2.exe FOGUnit   1869 +8 TFOG21.edt_fogExit
+004ca495 +015 FOG2021V2.exe Controls          TWinControl.DoExit
+004cb0b1 +005 FOG2021V2.exe Controls          TWinControl.CMExit
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+004d9ef8 +010 FOG2021V2.exe Forms             SendFocusMessage
+004df577 +183 FOG2021V2.exe Forms             TCustomForm.SetFocusedControl
+004c8d13 +16b FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+776c4fbb +04b ntdll.dll                       KiUserCallbackDispatcher
+004df6e9 +04d FOG2021V2.exe Forms             TCustomForm.SetWindowFocus
+004df30a +08a FOG2021V2.exe Forms             TCustomForm.SetActiveControl
+004b1b31 +049 FOG2021V2.exe ComCtrls          TPageControl.ChangeActivePage
+004b2072 +036 FOG2021V2.exe ComCtrls          TPageControl.SetActivePage
+004b2197 +027 FOG2021V2.exe ComCtrls          TPageControl.UpdateActivePage
+004b1ab2 +012 FOG2021V2.exe ComCtrls          TPageControl.Change
+004b119d +01d FOG2021V2.exe ComCtrls          TCustomTabControl.CNNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c29 +00d FOG2021V2.exe Controls          TWinControl.WMNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+6d4c8d46 +056 comctl32.dll                    #342
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c5219 +015 FOG2021V2.exe Controls          TControl.WMLButtonDown
+004b2635 +00d FOG2021V2.exe ComCtrls          TPageControl.WMLButtonDown
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004dd058 +594 FOG2021V2.exe Forms             TCustomForm.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207e440
+ecx = 005079ec
+edx = 00507a08
+esi = 004ca480
+edi = 0000b01b
+eip = 00507960
+esp = 0019ec44
+ebp = 0019ec78
+
+stack dump:
+0019ec44  14 7f 0d 02 fc ed 19 00 - 5c 4b 40 00 78 ec 19 00  ........\K@.x...
+0019ec54  1b b0 00 00 80 a4 4c 00 - 40 e4 07 02 00 00 00 00  ......L.@.......
+0019ec64  00 00 00 00 00 00 00 00 - 00 00 00 00 40 e4 07 02  ............@...
+0019ec74  20 63 ff 01 b4 ed 19 00 - 9b a4 4c 00 2c ee 19 00   c........L.,...
+0019ec84  b6 b0 4c 00 40 e4 07 02 - b9 4b 4c 00 1b b0 00 00  ..L.@....KL.....
+0019ec94  e4 0e 22 00 40 e4 07 02 - 00 00 00 00 00 00 00 00  ..".@...........
+0019eca4  70 00 00 00 ff ff ff ff - ff ff ff ff 4e 81 30 76  p...........N.0v
+0019ecb4  7f 85 30 76 00 00 00 00 - 00 00 00 00 c8 11 63 00  ..0v..........c.
+0019ecc4  00 00 00 00 10 60 00 80 - 00 00 00 00 00 00 00 00  .....`..........
+0019ecd4  48 13 63 00 00 00 00 00 - 00 00 00 00 00 00 00 00  H.c.............
+0019ece4  20 0c 16 02 00 00 00 00 - 01 00 00 00 00 00 00 00   ...............
+0019ecf4  38 0a 16 00 10 60 00 80 - 30 af 74 00 90 35 00 00  8....`..0.t..5..
+0019ed04  98 f1 19 00 20 33 31 76 - a9 87 ae 51 fe ff ff ff  .... 31v...Q....
+0019ed14  78 ed 19 00 09 77 30 76 - 20 0c 16 02 00 00 00 00  x....w0v .......
+0019ed24  81 02 00 00 01 00 00 00 - 0f 00 00 c0 00 e0 3b 00  ..............;.
+0019ed34  01 00 00 00 81 02 00 00 - 80 33 c3 00 01 00 00 00  .........3......
+0019ed44  a0 ed 19 00 d4 00 00 76 - 01 00 00 00 38 0a 16 00  .......v....8...
+0019ed54  60 4f c1 00 00 00 00 00 - 00 00 00 00 00 00 00 00  `O..............
+0019ed64  c5 c2 81 27 00 00 00 00 - 20 0c 16 02 00 00 00 40  ...'.... ......@
+0019ed74  88 03 00 c0 98 ed 19 00 - 4f 5d 30 76 80 33 c3 00  ........O]0v.3..
+
+disassembling:
+005078ac      public FOGUnit.TFOG21.edt_fogExit:  ; function entry point
+005078ac 1861   push    ebp
+005078ad        mov     ebp, esp
+005078af        xor     ecx, ecx
+005078b1        push    ecx
+005078b2        push    ecx
+005078b3        push    ecx
+005078b4        push    ecx
+005078b5        push    ecx
+005078b6        push    ecx
+005078b7        push    ebx
+005078b8        push    esi
+005078b9        push    edi
+005078ba        mov     [ebp-8], edx
+005078bd        mov     [ebp-4], eax
+005078c0        xor     eax, eax
+005078c2        push    ebp
+005078c3        push    $5079bc                ; System.@HandleFinally
+005078c8        push    dword ptr fs:[eax]
+005078cb        mov     fs:[eax], esp
+005078ce 1862   xor     eax, eax
+005078d0        push    ebp
+005078d1        push    $507908                ; System.@HandleAnyException
+005078d6        push    dword ptr fs:[eax]
+005078d9        mov     fs:[eax], esp
+005078dc 1863   lea     edx, [ebp-$c]
+005078df        mov     eax, [ebp-4]
+005078e2        mov     eax, [eax+$304]
+005078e8        call    -$44495 ($4c3458)      ; Controls.TControl.GetText
+005078e8
+005078ed        mov     eax, [ebp-$c]
+005078f0        call    -$9ae59 ($46ca9c)      ; SysUtils.StrToInt
+005078f0
+005078f5        mov     edx, [ebp-4]
+005078f8        mov     [edx+$4a0], eax
+005078fe        xor     eax, eax
+00507900        pop     edx
+00507901        pop     ecx
+00507902        pop     ecx
+00507903        mov     fs:[eax], edx
+00507906        jmp     loc_507932
+00507906
+00507906      ; ---------------------------------------------------------
+00507906
+00507908        jmp     -$1030e5 ($404828)     ; System.@HandleAnyException
+00507908
+0050790d 1865   mov     eax, [ebp-4]
+00507910        mov     dword ptr [eax+$4a0], $24
+0050791a 1866   mov     eax, [ebp-4]
+0050791d        mov     eax, [eax+$304]
+00507923        mov     edx, $5079d8
+00507928        call    -$4449d ($4c3490)      ; Controls.TControl.SetText
+00507928
+0050792d        call    -$102bee ($404d44)     ; System.@DoneExcept
+0050792d
+00507932      loc_507932:
+00507932 1868   cmp     dword ptr [ebp-8], 0
+00507936        jz      loc_5079a1
+00507936
+00507938 1869   lea     edx, [ebp-$10]
+0050793b        mov     eax, [ebp-4]
+0050793e        mov     eax, [eax+$304]
+00507944        call    -$444f1 ($4c3458)      ; Controls.TControl.GetText
+00507944
+00507949        mov     eax, [ebp-$10]
+0050794c        push    eax
+0050794d        mov     eax, [ebp-4]
+00507950        mov     eax, [eax+$4ac]
+00507956        mov     ecx, $5079ec
+0050795b        mov     edx, $507a08
+00507960      > mov     ebx, [eax]
+00507962        call    dword ptr [ebx+4]
+00507962
+00507965 1870   lea     edx, [ebp-$14]
+00507968        mov     eax, [ebp-4]
+0050796b        mov     eax, [eax+$304]
+00507971        call    -$4451e ($4c3458)      ; Controls.TControl.GetText
+00507971
+00507976        mov     eax, [ebp-$14]
+00507979        push    eax
+0050797a        lea     edx, [ebp-$18]
+0050797d        mov     eax, [ebp-4]
+00507980        mov     eax, [eax+$3f0]
+00507986        call    -$44533 ($4c3458)      ; Controls.TControl.GetText
+00507986
+0050798b        mov     edx, [ebp-$18]
+0050798e        mov     eax, [ebp-4]
+00507991        mov     eax, [eax+$4ac]
+00507997        mov     ecx, $5079ec
+0050799c        mov     ebx, [eax]
+0050799e        call    dword ptr [ebx+4]
+0050799e
+005079a1      loc_5079a1:
+005079a1 1871   xor     eax, eax
+005079a3        pop     edx
+005079a4        pop     ecx
+005079a5        pop     ecx
+005079a6        mov     fs:[eax], edx
+005079a9        push    $5079c3
+005079a6
+005079ae      loc_5079ae:
+005079ae        lea     eax, [ebp-$18]
+005079b1        mov     edx, 4
+005079b6        call    -$10174b ($406270)     ; System.@UStrArrayClr
+005079b6
+005079bb        ret
+005079bb
+005079bb      ; ---------------------------------------------------------
+005079bb
+005079bc        jmp     -$102ee5 ($404adc)     ; System.@HandleFinally
+005079bc
+005079c1        jmp     loc_5079ae
+005079c1
+005079c1      ; ---------------------------------------------------------
+005079c1
+005079c3        pop     edi
+005079c4        pop     esi
+005079c5        pop     ebx
+005079c6        mov     esp, ebp
+005079c8        pop     ebp
+005079c9        ret
+
+date/time          : 2022-11-15, 18:02:20, 257ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 3 hours 5 minutes
+program up time    : 14 minutes 20 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5594/12146 MB (free/total)
+free disk space    : (C:) 903,20 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,67 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $31f68bd8, $012cb0e3, $012cb0e3
+exception number   : 8
+exception class    : EAccessViolation
+exception message  : Access violation at address 00507960 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00507960 +0b4 FOG2021V2.exe FOGUnit   1869 +8 TFOG21.edt_fogExit
+004ca495 +015 FOG2021V2.exe Controls          TWinControl.DoExit
+004cb0b1 +005 FOG2021V2.exe Controls          TWinControl.CMExit
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+004d9ef8 +010 FOG2021V2.exe Forms             SendFocusMessage
+004df577 +183 FOG2021V2.exe Forms             TCustomForm.SetFocusedControl
+004c8d13 +16b FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+776c4fbb +04b ntdll.dll                       KiUserCallbackDispatcher
+004df6e9 +04d FOG2021V2.exe Forms             TCustomForm.SetWindowFocus
+004df30a +08a FOG2021V2.exe Forms             TCustomForm.SetActiveControl
+004b1b31 +049 FOG2021V2.exe ComCtrls          TPageControl.ChangeActivePage
+004b2072 +036 FOG2021V2.exe ComCtrls          TPageControl.SetActivePage
+004b2197 +027 FOG2021V2.exe ComCtrls          TPageControl.UpdateActivePage
+004b1ab2 +012 FOG2021V2.exe ComCtrls          TPageControl.Change
+004b119d +01d FOG2021V2.exe ComCtrls          TCustomTabControl.CNNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c29 +00d FOG2021V2.exe Controls          TWinControl.WMNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004dd058 +594 FOG2021V2.exe Forms             TCustomForm.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+6d4c8d46 +056 comctl32.dll                    #342
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c5219 +015 FOG2021V2.exe Controls          TControl.WMLButtonDown
+004b2635 +00d FOG2021V2.exe ComCtrls          TPageControl.WMLButtonDown
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004dd058 +594 FOG2021V2.exe Forms             TCustomForm.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207e440
+ecx = 005079ec
+edx = 00507a08
+esi = 004ca480
+edi = 0000b01b
+eip = 00507960
+esp = 0019ec1c
+ebp = 0019ec50
+
+stack dump:
+0019ec1c  9c 84 0d 02 d4 ed 19 00 - 5c 4b 40 00 50 ec 19 00  ........\K@.P...
+0019ec2c  1b b0 00 00 80 a4 4c 00 - 40 e4 07 02 00 00 00 00  ......L.@.......
+0019ec3c  00 00 00 00 00 00 00 00 - 00 00 00 00 40 e4 07 02  ............@...
+0019ec4c  20 63 ff 01 8c ed 19 00 - 9b a4 4c 00 04 ee 19 00   c........L.....
+0019ec5c  b6 b0 4c 00 40 e4 07 02 - b9 4b 4c 00 1b b0 00 00  ..L.@....KL.....
+0019ec6c  e4 0e 22 00 40 e4 07 02 - 00 00 00 00 00 00 00 00  ..".@...........
+0019ec7c  70 00 00 00 ff ff ff ff - ff ff ff ff 4e 81 30 76  p...........N.0v
+0019ec8c  7f 85 30 76 00 00 00 00 - 00 00 00 00 c8 11 63 00  ..0v..........c.
+0019ec9c  00 00 00 00 10 60 00 80 - 00 00 00 00 00 00 00 00  .....`..........
+0019ecac  48 13 63 00 00 00 00 00 - 00 00 00 00 00 00 00 00  H.c.............
+0019ecbc  de 0e 16 02 00 00 00 00 - 01 00 00 00 00 00 00 00  ................
+0019eccc  04 08 15 00 10 60 00 80 - 30 af 74 00 90 35 00 00  .....`..0.t..5..
+0019ecdc  70 f1 19 00 20 33 31 76 - a9 87 ae 51 fe ff ff ff  p... 31v...Q....
+0019ecec  50 ed 19 00 09 77 30 76 - de 0e 16 02 00 00 00 00  P....w0v........
+0019ecfc  81 02 00 00 01 00 00 00 - 0f 00 00 c0 00 e0 3b 00  ..............;.
+0019ed0c  01 00 00 00 81 02 00 00 - a0 a6 bf 00 01 00 00 00  ................
+0019ed1c  78 ed 19 00 d4 00 00 76 - 01 00 00 00 04 08 15 00  x......v........
+0019ed2c  60 4f c1 00 00 00 00 00 - 00 00 00 00 00 00 00 00  `O..............
+0019ed3c  1d c2 81 27 00 00 00 00 - de 0e 16 02 00 00 00 40  ...'...........@
+0019ed4c  88 03 00 c0 70 ed 19 00 - 4f 5d 30 76 a0 a6 bf 00  ....p...O]0v....
+
+disassembling:
+005078ac      public FOGUnit.TFOG21.edt_fogExit:  ; function entry point
+005078ac 1861   push    ebp
+005078ad        mov     ebp, esp
+005078af        xor     ecx, ecx
+005078b1        push    ecx
+005078b2        push    ecx
+005078b3        push    ecx
+005078b4        push    ecx
+005078b5        push    ecx
+005078b6        push    ecx
+005078b7        push    ebx
+005078b8        push    esi
+005078b9        push    edi
+005078ba        mov     [ebp-8], edx
+005078bd        mov     [ebp-4], eax
+005078c0        xor     eax, eax
+005078c2        push    ebp
+005078c3        push    $5079bc                ; System.@HandleFinally
+005078c8        push    dword ptr fs:[eax]
+005078cb        mov     fs:[eax], esp
+005078ce 1862   xor     eax, eax
+005078d0        push    ebp
+005078d1        push    $507908                ; System.@HandleAnyException
+005078d6        push    dword ptr fs:[eax]
+005078d9        mov     fs:[eax], esp
+005078dc 1863   lea     edx, [ebp-$c]
+005078df        mov     eax, [ebp-4]
+005078e2        mov     eax, [eax+$304]
+005078e8        call    -$44495 ($4c3458)      ; Controls.TControl.GetText
+005078e8
+005078ed        mov     eax, [ebp-$c]
+005078f0        call    -$9ae59 ($46ca9c)      ; SysUtils.StrToInt
+005078f0
+005078f5        mov     edx, [ebp-4]
+005078f8        mov     [edx+$4a0], eax
+005078fe        xor     eax, eax
+00507900        pop     edx
+00507901        pop     ecx
+00507902        pop     ecx
+00507903        mov     fs:[eax], edx
+00507906        jmp     loc_507932
+00507906
+00507906      ; ---------------------------------------------------------
+00507906
+00507908        jmp     -$1030e5 ($404828)     ; System.@HandleAnyException
+00507908
+0050790d 1865   mov     eax, [ebp-4]
+00507910        mov     dword ptr [eax+$4a0], $24
+0050791a 1866   mov     eax, [ebp-4]
+0050791d        mov     eax, [eax+$304]
+00507923        mov     edx, $5079d8
+00507928        call    -$4449d ($4c3490)      ; Controls.TControl.SetText
+00507928
+0050792d        call    -$102bee ($404d44)     ; System.@DoneExcept
+0050792d
+00507932      loc_507932:
+00507932 1868   cmp     dword ptr [ebp-8], 0
+00507936        jz      loc_5079a1
+00507936
+00507938 1869   lea     edx, [ebp-$10]
+0050793b        mov     eax, [ebp-4]
+0050793e        mov     eax, [eax+$304]
+00507944        call    -$444f1 ($4c3458)      ; Controls.TControl.GetText
+00507944
+00507949        mov     eax, [ebp-$10]
+0050794c        push    eax
+0050794d        mov     eax, [ebp-4]
+00507950        mov     eax, [eax+$4ac]
+00507956        mov     ecx, $5079ec
+0050795b        mov     edx, $507a08
+00507960      > mov     ebx, [eax]
+00507962        call    dword ptr [ebx+4]
+00507962
+00507965 1870   lea     edx, [ebp-$14]
+00507968        mov     eax, [ebp-4]
+0050796b        mov     eax, [eax+$304]
+00507971        call    -$4451e ($4c3458)      ; Controls.TControl.GetText
+00507971
+00507976        mov     eax, [ebp-$14]
+00507979        push    eax
+0050797a        lea     edx, [ebp-$18]
+0050797d        mov     eax, [ebp-4]
+00507980        mov     eax, [eax+$3f0]
+00507986        call    -$44533 ($4c3458)      ; Controls.TControl.GetText
+00507986
+0050798b        mov     edx, [ebp-$18]
+0050798e        mov     eax, [ebp-4]
+00507991        mov     eax, [eax+$4ac]
+00507997        mov     ecx, $5079ec
+0050799c        mov     ebx, [eax]
+0050799e        call    dword ptr [ebx+4]
+0050799e
+005079a1      loc_5079a1:
+005079a1 1871   xor     eax, eax
+005079a3        pop     edx
+005079a4        pop     ecx
+005079a5        pop     ecx
+005079a6        mov     fs:[eax], edx
+005079a9        push    $5079c3
+005079a6
+005079ae      loc_5079ae:
+005079ae        lea     eax, [ebp-$18]
+005079b1        mov     edx, 4
+005079b6        call    -$10174b ($406270)     ; System.@UStrArrayClr
+005079b6
+005079bb        ret
+005079bb
+005079bb      ; ---------------------------------------------------------
+005079bb
+005079bc        jmp     -$102ee5 ($404adc)     ; System.@HandleFinally
+005079bc
+005079c1        jmp     loc_5079ae
+005079c1
+005079c1      ; ---------------------------------------------------------
+005079c1
+005079c3        pop     edi
+005079c4        pop     esi
+005079c5        pop     ebx
+005079c6        mov     esp, ebp
+005079c8        pop     ebp
+005079c9        ret
+
+date/time          : 2022-11-15, 18:03:13, 65ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 3 hours 5 minutes
+program up time    : 15 minutes 13 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5588/12146 MB (free/total)
+free disk space    : (C:) 903,20 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,67 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $31f68bd8, $37fa915c, $37fa915c
+exception number   : 9
+exception class    : EAccessViolation
+exception message  : Access violation at address 00507960 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00507960 +0b4 FOG2021V2.exe FOGUnit   1869 +8 TFOG21.edt_fogExit
+004ca495 +015 FOG2021V2.exe Controls          TWinControl.DoExit
+004cb0b1 +005 FOG2021V2.exe Controls          TWinControl.CMExit
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+004d9ef8 +010 FOG2021V2.exe Forms             SendFocusMessage
+004df577 +183 FOG2021V2.exe Forms             TCustomForm.SetFocusedControl
+004c8d13 +16b FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+776c4fbb +04b ntdll.dll                       KiUserCallbackDispatcher
+004df6e9 +04d FOG2021V2.exe Forms             TCustomForm.SetWindowFocus
+004df30a +08a FOG2021V2.exe Forms             TCustomForm.SetActiveControl
+004b1b31 +049 FOG2021V2.exe ComCtrls          TPageControl.ChangeActivePage
+004b2072 +036 FOG2021V2.exe ComCtrls          TPageControl.SetActivePage
+004b2197 +027 FOG2021V2.exe ComCtrls          TPageControl.UpdateActivePage
+004b1ab2 +012 FOG2021V2.exe ComCtrls          TPageControl.Change
+004b119d +01d FOG2021V2.exe ComCtrls          TCustomTabControl.CNNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c29 +00d FOG2021V2.exe Controls          TWinControl.WMNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+6d4c8d46 +056 comctl32.dll                    #342
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c5219 +015 FOG2021V2.exe Controls          TControl.WMLButtonDown
+004b2635 +00d FOG2021V2.exe ComCtrls          TPageControl.WMLButtonDown
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004dd058 +594 FOG2021V2.exe Forms             TCustomForm.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207e440
+ecx = 005079ec
+edx = 00507a08
+esi = 004ca480
+edi = 0000b01b
+eip = 00507960
+esp = 0019ec44
+ebp = 0019ec78
+
+stack dump:
+0019ec44  14 7f 0d 02 fc ed 19 00 - 5c 4b 40 00 78 ec 19 00  ........\K@.x...
+0019ec54  1b b0 00 00 80 a4 4c 00 - 40 e4 07 02 00 00 00 00  ......L.@.......
+0019ec64  00 00 00 00 00 00 00 00 - 00 00 00 00 40 e4 07 02  ............@...
+0019ec74  20 63 ff 01 b4 ed 19 00 - 9b a4 4c 00 2c ee 19 00   c........L.,...
+0019ec84  b6 b0 4c 00 40 e4 07 02 - b9 4b 4c 00 1b b0 00 00  ..L.@....KL.....
+0019ec94  e4 0e 22 00 40 e4 07 02 - 00 00 00 00 00 00 00 00  ..".@...........
+0019eca4  70 00 00 00 ff ff ff ff - ff ff ff ff 4e 81 30 76  p...........N.0v
+0019ecb4  7f 85 30 76 00 00 00 00 - 00 00 00 00 c8 11 63 00  ..0v..........c.
+0019ecc4  00 00 00 00 10 60 00 80 - 00 00 00 00 00 00 00 00  .....`..........
+0019ecd4  48 13 63 00 00 00 00 00 - 00 00 00 00 00 00 00 00  H.c.............
+0019ece4  20 0c 16 02 00 00 00 00 - 01 00 00 00 00 00 00 00   ...............
+0019ecf4  38 0a 16 00 10 60 00 80 - 30 af 74 00 90 35 00 00  8....`..0.t..5..
+0019ed04  98 f1 19 00 20 33 31 76 - a9 87 ae 51 fe ff ff ff  .... 31v...Q....
+0019ed14  78 ed 19 00 09 77 30 76 - 20 0c 16 02 00 00 00 00  x....w0v .......
+0019ed24  81 02 00 00 01 00 00 00 - 0f 00 00 c0 00 e0 3b 00  ..............;.
+0019ed34  01 00 00 00 81 02 00 00 - 80 33 c3 00 01 00 00 00  .........3......
+0019ed44  a0 ed 19 00 d4 00 00 76 - 01 00 00 00 38 0a 16 00  .......v....8...
+0019ed54  60 4f c1 00 00 00 00 00 - 00 00 00 00 00 00 00 00  `O..............
+0019ed64  c5 c2 81 27 00 00 00 00 - 20 0c 16 02 00 00 00 40  ...'.... ......@
+0019ed74  88 03 00 c0 98 ed 19 00 - 4f 5d 30 76 80 33 c3 00  ........O]0v.3..
+
+disassembling:
+005078ac      public FOGUnit.TFOG21.edt_fogExit:  ; function entry point
+005078ac 1861   push    ebp
+005078ad        mov     ebp, esp
+005078af        xor     ecx, ecx
+005078b1        push    ecx
+005078b2        push    ecx
+005078b3        push    ecx
+005078b4        push    ecx
+005078b5        push    ecx
+005078b6        push    ecx
+005078b7        push    ebx
+005078b8        push    esi
+005078b9        push    edi
+005078ba        mov     [ebp-8], edx
+005078bd        mov     [ebp-4], eax
+005078c0        xor     eax, eax
+005078c2        push    ebp
+005078c3        push    $5079bc                ; System.@HandleFinally
+005078c8        push    dword ptr fs:[eax]
+005078cb        mov     fs:[eax], esp
+005078ce 1862   xor     eax, eax
+005078d0        push    ebp
+005078d1        push    $507908                ; System.@HandleAnyException
+005078d6        push    dword ptr fs:[eax]
+005078d9        mov     fs:[eax], esp
+005078dc 1863   lea     edx, [ebp-$c]
+005078df        mov     eax, [ebp-4]
+005078e2        mov     eax, [eax+$304]
+005078e8        call    -$44495 ($4c3458)      ; Controls.TControl.GetText
+005078e8
+005078ed        mov     eax, [ebp-$c]
+005078f0        call    -$9ae59 ($46ca9c)      ; SysUtils.StrToInt
+005078f0
+005078f5        mov     edx, [ebp-4]
+005078f8        mov     [edx+$4a0], eax
+005078fe        xor     eax, eax
+00507900        pop     edx
+00507901        pop     ecx
+00507902        pop     ecx
+00507903        mov     fs:[eax], edx
+00507906        jmp     loc_507932
+00507906
+00507906      ; ---------------------------------------------------------
+00507906
+00507908        jmp     -$1030e5 ($404828)     ; System.@HandleAnyException
+00507908
+0050790d 1865   mov     eax, [ebp-4]
+00507910        mov     dword ptr [eax+$4a0], $24
+0050791a 1866   mov     eax, [ebp-4]
+0050791d        mov     eax, [eax+$304]
+00507923        mov     edx, $5079d8
+00507928        call    -$4449d ($4c3490)      ; Controls.TControl.SetText
+00507928
+0050792d        call    -$102bee ($404d44)     ; System.@DoneExcept
+0050792d
+00507932      loc_507932:
+00507932 1868   cmp     dword ptr [ebp-8], 0
+00507936        jz      loc_5079a1
+00507936
+00507938 1869   lea     edx, [ebp-$10]
+0050793b        mov     eax, [ebp-4]
+0050793e        mov     eax, [eax+$304]
+00507944        call    -$444f1 ($4c3458)      ; Controls.TControl.GetText
+00507944
+00507949        mov     eax, [ebp-$10]
+0050794c        push    eax
+0050794d        mov     eax, [ebp-4]
+00507950        mov     eax, [eax+$4ac]
+00507956        mov     ecx, $5079ec
+0050795b        mov     edx, $507a08
+00507960      > mov     ebx, [eax]
+00507962        call    dword ptr [ebx+4]
+00507962
+00507965 1870   lea     edx, [ebp-$14]
+00507968        mov     eax, [ebp-4]
+0050796b        mov     eax, [eax+$304]
+00507971        call    -$4451e ($4c3458)      ; Controls.TControl.GetText
+00507971
+00507976        mov     eax, [ebp-$14]
+00507979        push    eax
+0050797a        lea     edx, [ebp-$18]
+0050797d        mov     eax, [ebp-4]
+00507980        mov     eax, [eax+$3f0]
+00507986        call    -$44533 ($4c3458)      ; Controls.TControl.GetText
+00507986
+0050798b        mov     edx, [ebp-$18]
+0050798e        mov     eax, [ebp-4]
+00507991        mov     eax, [eax+$4ac]
+00507997        mov     ecx, $5079ec
+0050799c        mov     ebx, [eax]
+0050799e        call    dword ptr [ebx+4]
+0050799e
+005079a1      loc_5079a1:
+005079a1 1871   xor     eax, eax
+005079a3        pop     edx
+005079a4        pop     ecx
+005079a5        pop     ecx
+005079a6        mov     fs:[eax], edx
+005079a9        push    $5079c3
+005079a6
+005079ae      loc_5079ae:
+005079ae        lea     eax, [ebp-$18]
+005079b1        mov     edx, 4
+005079b6        call    -$10174b ($406270)     ; System.@UStrArrayClr
+005079b6
+005079bb        ret
+005079bb
+005079bb      ; ---------------------------------------------------------
+005079bb
+005079bc        jmp     -$102ee5 ($404adc)     ; System.@HandleFinally
+005079bc
+005079c1        jmp     loc_5079ae
+005079c1
+005079c1      ; ---------------------------------------------------------
+005079c1
+005079c3        pop     edi
+005079c4        pop     esi
+005079c5        pop     ebx
+005079c6        mov     esp, ebp
+005079c8        pop     ebp
+005079c9        ret
+
+date/time          : 2022-11-15, 18:03:38, 745ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19044
+system language    : Hungarian
+system up time     : 3 hours 6 minutes
+program up time    : 15 minutes 39 seconds
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 5578/12146 MB (free/total)
+free disk space    : (C:) 903,20 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3144
+allocated memory   : 48,67 MB
+largest free block : 1,47 GB
+executable         : FOG2021V2.exe
+exec. date/time    : 2022-02-09 18:09
+compiled with      : Delphi 2009
+madExcept version  : 4.0.16
+callstack crc      : $31f68bd8, $012cb0e3, $012cb0e3
+exception number   : 10
+exception class    : EAccessViolation
+exception message  : Access violation at address 00507960 in module 'FOG2021V2.exe'. Read of address 00000000.
+
+main thread ($3590):
+00507960 +0b4 FOG2021V2.exe FOGUnit   1869 +8 TFOG21.edt_fogExit
+004ca495 +015 FOG2021V2.exe Controls          TWinControl.DoExit
+004cb0b1 +005 FOG2021V2.exe Controls          TWinControl.CMExit
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+004d9ef8 +010 FOG2021V2.exe Forms             SendFocusMessage
+004df577 +183 FOG2021V2.exe Forms             TCustomForm.SetFocusedControl
+004c8d13 +16b FOG2021V2.exe Controls          TWinControl.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+776c4fbb +04b ntdll.dll                       KiUserCallbackDispatcher
+004df6e9 +04d FOG2021V2.exe Forms             TCustomForm.SetWindowFocus
+004df30a +08a FOG2021V2.exe Forms             TCustomForm.SetActiveControl
+004b1b31 +049 FOG2021V2.exe ComCtrls          TPageControl.ChangeActivePage
+004b2072 +036 FOG2021V2.exe ComCtrls          TPageControl.SetActivePage
+004b2197 +027 FOG2021V2.exe ComCtrls          TPageControl.UpdateActivePage
+004b1ab2 +012 FOG2021V2.exe ComCtrls          TPageControl.Change
+004b119d +01d FOG2021V2.exe ComCtrls          TCustomTabControl.CNNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004c47dc +024 FOG2021V2.exe Controls          TControl.Perform
+004c920b +023 FOG2021V2.exe Controls          DoControlMsg
+004c9c29 +00d FOG2021V2.exe Controls          TWinControl.WMNotify
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004dd058 +594 FOG2021V2.exe Forms             TCustomForm.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305d4a +06a user32.dll                      SendMessageW
+6d4c8d46 +056 comctl32.dll                    #342
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+76305ba6 +016 user32.dll                      CallWindowProcW
+004c91b7 +0d7 FOG2021V2.exe Controls          TWinControl.DefaultHandler
+004c5219 +015 FOG2021V2.exe Controls          TControl.WMLButtonDown
+004b2635 +00d FOG2021V2.exe ComCtrls          TPageControl.WMLButtonDown
+004c4bb6 +2d2 FOG2021V2.exe Controls          TControl.WndProc
+004c90bb +513 FOG2021V2.exe Controls          TWinControl.WndProc
+004dd058 +594 FOG2021V2.exe Forms             TCustomForm.WndProc
+004c87d4 +02c FOG2021V2.exe Controls          TWinControl.MainWndProc
+004883b8 +014 FOG2021V2.exe Classes           StdWndProc
+76305e5b +00b user32.dll                      DispatchMessageW
+004e580d +11d FOG2021V2.exe Forms             TApplication.ProcessMessage
+004e583a +00a FOG2021V2.exe Forms             TApplication.HandleMessage
+004e5b65 +0c9 FOG2021V2.exe Forms             TApplication.Run
+00509b05 +049 FOG2021V2.exe FOG2021V2   16 +4 initialization
+7587fef7 +017 KERNEL32.DLL                    BaseThreadInitThunk
+
+thread $3b28:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2e94:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $904:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $1b10:
+7587fef7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+cpu registers:
+eax = 00000000
+ebx = 0207e440
+ecx = 005079ec
+edx = 00507a08
+esi = 004ca480
+edi = 0000b01b
+eip = 00507960
+esp = 0019ec1c
+ebp = 0019ec50
+
+stack dump:
+0019ec1c  e4 84 0d 02 d4 ed 19 00 - 5c 4b 40 00 50 ec 19 00  ........\K@.P...
+0019ec2c  1b b0 00 00 80 a4 4c 00 - 40 e4 07 02 00 00 00 00  ......L.@.......
+0019ec3c  00 00 00 00 00 00 00 00 - 00 00 00 00 40 e4 07 02  ............@...
+0019ec4c  20 63 ff 01 8c ed 19 00 - 9b a4 4c 00 04 ee 19 00   c........L.....
+0019ec5c  b6 b0 4c 00 40 e4 07 02 - b9 4b 4c 00 1b b0 00 00  ..L.@....KL.....
+0019ec6c  e4 0e 22 00 40 e4 07 02 - 00 00 00 00 00 00 00 00  ..".@...........
+0019ec7c  70 00 00 00 ff ff ff ff - ff ff ff ff 4e 81 30 76  p...........N.0v
+0019ec8c  7f 85 30 76 00 00 00 00 - 00 00 00 00 c8 11 63 00  ..0v..........c.
+0019ec9c  00 00 00 00 10 60 00 80 - 00 00 00 00 00 00 00 00  .....`..........
+0019ecac  48 13 63 00 00 00 00 00 - 00 00 00 00 00 00 00 00  H.c.............
+0019ecbc  de 0e 16 02 00 00 00 00 - 01 00 00 00 00 00 00 00  ................
+0019eccc  04 08 15 00 10 60 00 80 - 30 af 74 00 90 35 00 00  .....`..0.t..5..
+0019ecdc  70 f1 19 00 20 33 31 76 - a9 87 ae 51 fe ff ff ff  p... 31v...Q....
+0019ecec  50 ed 19 00 09 77 30 76 - de 0e 16 02 00 00 00 00  P....w0v........
+0019ecfc  81 02 00 00 01 00 00 00 - 0f 00 00 c0 00 e0 3b 00  ..............;.
+0019ed0c  01 00 00 00 81 02 00 00 - a0 a6 bf 00 01 00 00 00  ................
+0019ed1c  78 ed 19 00 d4 00 00 76 - 01 00 00 00 04 08 15 00  x......v........
+0019ed2c  60 4f c1 00 00 00 00 00 - 00 00 00 00 00 00 00 00  `O..............
+0019ed3c  1d c2 81 27 00 00 00 00 - de 0e 16 02 00 00 00 40  ...'...........@
+0019ed4c  88 03 00 c0 70 ed 19 00 - 4f 5d 30 76 a0 a6 bf 00  ....p...O]0v....
+
+disassembling:
+005078ac      public FOGUnit.TFOG21.edt_fogExit:  ; function entry point
+005078ac 1861   push    ebp
+005078ad        mov     ebp, esp
+005078af        xor     ecx, ecx
+005078b1        push    ecx
+005078b2        push    ecx
+005078b3        push    ecx
+005078b4        push    ecx
+005078b5        push    ecx
+005078b6        push    ecx
+005078b7        push    ebx
+005078b8        push    esi
+005078b9        push    edi
+005078ba        mov     [ebp-8], edx
+005078bd        mov     [ebp-4], eax
+005078c0        xor     eax, eax
+005078c2        push    ebp
+005078c3        push    $5079bc                ; System.@HandleFinally
+005078c8        push    dword ptr fs:[eax]
+005078cb        mov     fs:[eax], esp
+005078ce 1862   xor     eax, eax
+005078d0        push    ebp
+005078d1        push    $507908                ; System.@HandleAnyException
+005078d6        push    dword ptr fs:[eax]
+005078d9        mov     fs:[eax], esp
+005078dc 1863   lea     edx, [ebp-$c]
+005078df        mov     eax, [ebp-4]
+005078e2        mov     eax, [eax+$304]
+005078e8        call    -$44495 ($4c3458)      ; Controls.TControl.GetText
+005078e8
+005078ed        mov     eax, [ebp-$c]
+005078f0        call    -$9ae59 ($46ca9c)      ; SysUtils.StrToInt
+005078f0
+005078f5        mov     edx, [ebp-4]
+005078f8        mov     [edx+$4a0], eax
+005078fe        xor     eax, eax
+00507900        pop     edx
+00507901        pop     ecx
+00507902        pop     ecx
+00507903        mov     fs:[eax], edx
+00507906        jmp     loc_507932
+00507906
+00507906      ; ---------------------------------------------------------
+00507906
+00507908        jmp     -$1030e5 ($404828)     ; System.@HandleAnyException
+00507908
+0050790d 1865   mov     eax, [ebp-4]
+00507910        mov     dword ptr [eax+$4a0], $24
+0050791a 1866   mov     eax, [ebp-4]
+0050791d        mov     eax, [eax+$304]
+00507923        mov     edx, $5079d8
+00507928        call    -$4449d ($4c3490)      ; Controls.TControl.SetText
+00507928
+0050792d        call    -$102bee ($404d44)     ; System.@DoneExcept
+0050792d
+00507932      loc_507932:
+00507932 1868   cmp     dword ptr [ebp-8], 0
+00507936        jz      loc_5079a1
+00507936
+00507938 1869   lea     edx, [ebp-$10]
+0050793b        mov     eax, [ebp-4]
+0050793e        mov     eax, [eax+$304]
+00507944        call    -$444f1 ($4c3458)      ; Controls.TControl.GetText
+00507944
+00507949        mov     eax, [ebp-$10]
+0050794c        push    eax
+0050794d        mov     eax, [ebp-4]
+00507950        mov     eax, [eax+$4ac]
+00507956        mov     ecx, $5079ec
+0050795b        mov     edx, $507a08
+00507960      > mov     ebx, [eax]
+00507962        call    dword ptr [ebx+4]
+00507962
+00507965 1870   lea     edx, [ebp-$14]
+00507968        mov     eax, [ebp-4]
+0050796b        mov     eax, [eax+$304]
+00507971        call    -$4451e ($4c3458)      ; Controls.TControl.GetText
+00507971
+00507976        mov     eax, [ebp-$14]
+00507979        push    eax
+0050797a        lea     edx, [ebp-$18]
+0050797d        mov     eax, [ebp-4]
+00507980        mov     eax, [eax+$3f0]
+00507986        call    -$44533 ($4c3458)      ; Controls.TControl.GetText
+00507986
+0050798b        mov     edx, [ebp-$18]
+0050798e        mov     eax, [ebp-4]
+00507991        mov     eax, [eax+$4ac]
+00507997        mov     ecx, $5079ec
+0050799c        mov     ebx, [eax]
+0050799e        call    dword ptr [ebx+4]
+0050799e
+005079a1      loc_5079a1:
+005079a1 1871   xor     eax, eax
+005079a3        pop     edx
+005079a4        pop     ecx
+005079a5        pop     ecx
+005079a6        mov     fs:[eax], edx
+005079a9        push    $5079c3
+005079a6
+005079ae      loc_5079ae:
+005079ae        lea     eax, [ebp-$18]
+005079b1        mov     edx, 4
+005079b6        call    -$10174b ($406270)     ; System.@UStrArrayClr
+005079b6
+005079bb        ret
+005079bb
+005079bb      ; ---------------------------------------------------------
+005079bb
+005079bc        jmp     -$102ee5 ($404adc)     ; System.@HandleFinally
+005079bc
+005079c1        jmp     loc_5079ae
+005079c1
+005079c1      ; ---------------------------------------------------------
+005079c1
+005079c3        pop     edi
+005079c4        pop     esi
+005079c5        pop     ebx
+005079c6        mov     esp, ebp
+005079c8        pop     ebp
+005079c9        ret
+

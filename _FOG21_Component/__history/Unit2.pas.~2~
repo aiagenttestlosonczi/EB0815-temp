@@ -1,0 +1,62 @@
+unit Unit2;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, formMain,IniFiles;
+
+type
+  TForm2 = class(TForm)
+    FOG21_1: TFOG21;
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form2: TForm2;
+
+implementation
+
+{$R *.dfm}
+
+procedure TForm2.FormCreate(Sender: TObject);
+begin
+
+  DecimalSeparator:=',';
+
+  exePath := ExtractFilePath(application.ExeName);   //  ParamStr(0)
+  PrgIni:=TIniFile.Create(exePath+'PrgIni.ini');
+
+//  FOG21.DoubleBuffered := True;
+//  PageControl1.ActivePageIndex:=0;
+
+
+//  Comm1.BaudRate := br115200;
+//  COMPortsRefresh(nil);
+
+  FOG21_1.FormCreate(nil);
+
+  FOG21_1.LoadHWPar(nil);
+
+ // Fzero(nil);
+
+  //XPosChange(sender);
+  //btnInitPolarClick(nil);
+
+ // Polar2xy(0,1,FCnt,x,y);    //37
+ // PG.Canvas.MoveTo(x,y);
+
+  CiklusCnt:=PrgIni.ReadInteger('PRGPar','CiklusSzam',0);
+//  lblCpF.Caption:=IntToStr(CiklusCnt);
+
+
+
+  init:=false;
+
+end;
+
+end.

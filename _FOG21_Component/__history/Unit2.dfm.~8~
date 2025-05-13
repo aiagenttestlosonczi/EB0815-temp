@@ -1,0 +1,60 @@
+object Form2: TForm2
+  Left = 0
+  Top = 0
+  Caption = 'Form2'
+  ClientHeight = 688
+  ClientWidth = 1116
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  inline FOG21_1: TFOG21
+    Left = 0
+    Top = 0
+    Width = 1200
+    Height = 774
+    Color = clMoneyGreen
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ParentColor = False
+    ParentFont = False
+    TabOrder = 0
+    inherited PageControl1: TPageControl
+      inherited TabSheet1: TTabSheet
+        inherited pnT: TPanel
+          DesignSize = (
+            1192
+            727)
+        end
+      end
+    end
+    inherited Comm1: TVaComm
+      Left = 704
+      Top = 88
+    end
+  end
+  object VrTimer1X: TVrTimer
+    Enabled = False
+    Interval = 50
+    TimerType = ttSystem
+    Priority = tpTimeCritical
+    OnTimer = VrTimer1XTimer
+    Left = 680
+    Top = 184
+  end
+  object VrTimer1: TTimer
+    Interval = 50
+    OnTimer = VrTimer1XTimer
+    Left = 696
+    Top = 320
+  end
+end

@@ -1,0 +1,123 @@
+unit Unit2;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, formMain,IniFiles, VrControls, VrThreads, ComCtrls, ExtCtrls,Jpeg;
+
+type
+  TForm2 = class(TForm)
+    FOG21_1: TFOG21;
+    VrTimer1: TVrTimer;
+    procedure FormCreate(Sender: TObject);
+    procedure CompInit(Sender: TObject);
+    procedure FOG21_1VrTimer1Timer(Sender: TObject);
+    procedure FOG21_1SaveFormClick(Sender: TObject);
+    procedure VrTimer1Timer(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form2: TForm2;
+  init:boolean=true;
+implementation
+
+{$R *.dfm}
+
+procedure TForm2.FOG21_1SaveFormClick(Sender: TObject);
+var
+  bm: TBitmap;
+  JPEG:TJpegImage;
+  Name:string;
+begin
+//  FOG21_1.SaveFormClick(Sender);
+  bm := TBitmap.Create;
+  bm :=  GetFormImage;
+  Jpeg:=TJpegImage.Create;
+  JPEG.CompressionQuality:=50;
+  JPEG.Assign(bm);
+ //JPEG.Assign(PG.Picture.Bitmap);
+
+  Name:=FormatDateTime('yyyymmdd_hhmmss',now);
+  Jpeg.SaveToFile(name+'.jpg');
+
+   Jpeg.Free;
+   BM.Free;
+end;
+
+
+procedure TForm2.FOG21_1VrTimer1Timer(Sender: TObject);
+begin
+  FOG21_1.FOGProc(Sender);
+
+end;
+
+procedure TForm2.CompInit(Sender: TObject);
+begin
+  if not init then exit;
+  init:=false;
+
+  FOG21_1.FormCreate(nil);
+  FOG21_1.LoadHWPar(nil);
+end;
+
+procedure TForm2.FormCreate(Sender: TObject);
+begin
+
+  init:=true;
+  DecimalSeparator:=',';
+
+  exePath := ExtractFilePath(application.ExeName);   //  ParamStr(0)
+  PrgIni:=TIniFile.Create(exePath+'PrgIni.ini');
+
+//  FOG21.DoubleBuffered := True;
+//  PageControl1.ActivePageIndex:=0;
+
+
+//  Comm1.BaudRate := br115200;
+//  COMPortsRefresh(nil);
+
+//  FOG21_1.FormCreate(nil);
+
+//  FOG21_1.LoadHWPar(nil);
+
+ // Fzero(nil);
+
+  //XPosChange(sender);
+  //btnInitPolarClick(nil);
+
+ // Polar2xy(0,1,FCnt,x,y);    //37
+ // PG.Canvas.MoveTo(x,y);
+
+  CiklusCnt:=PrgIni.ReadInteger('PRGPar','CiklusSzam',0);
+//  lblCpF.Caption:=IntToStr(CiklusCnt);
+
+
+
+
+
+end;
+
+procedure TForm2.VrTimer1Timer(Sender: TObject);
+begin
+    if init then  CompInit(nil);
+
+    //if FOG1 active
+    begin
+    FOG21.FOGProc(nil);
+
+     if NextCntFoto<CiklusCnt then
+       begin
+
+            FOG21_1SaveFormClick(nil);
+            NextCntFoto:=(Round(CiklusCnt/1000)+1000)*1000;
+            //FOG21.label12.Caption:='next:'+IntToStr(NextCntFoto);
+       end;
+    end;
+end;
+
+end.

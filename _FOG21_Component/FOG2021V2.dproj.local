@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2021/09/22 09:41:43.195.pas,C:\Users\palyi\Documents\RAD Studio\Projects\Unit2.pas=C:\1_Linamar_D2009\_FOG21_Component\Unit2.pas</Transaction>
+    <Transaction>2021/09/22 09:41:43.195.dfm,C:\Users\palyi\Documents\RAD Studio\Projects\Unit2.dfm=C:\1_Linamar_D2009\_FOG21_Component\Unit2.dfm</Transaction>
+    <Transaction>2021/09/22 09:41:46.470.dproj,C:\Users\palyi\Documents\RAD Studio\Projects\Project3.dproj=C:\1_Linamar_D2009\_FOG21_Component\Project3.dproj</Transaction>
+    <Transaction>2021/09/22 12:29:17.608.dproj,C:\1_Linamar_D2009\_FOG21_Component\Project3.dproj=C:\1_Linamar_D2009\_FOG21_Component\FOG2021V2.dproj</Transaction>
+    <Transaction>2021/09/22 16:06:02.354.pas,C:\1_Linamar_D2009\_FOG21_Component\formMain.pas=C:\1_Linamar_D2009\_FOG21_Component\FOG.pas</Transaction>
+    <Transaction>2021/09/22 16:06:02.354.dfm,C:\1_Linamar_D2009\_FOG21_Component\formMain.dfm=C:\1_Linamar_D2009\_FOG21_Component\FOG.dfm</Transaction>
+  </Transactions>
+</BorlandProject>

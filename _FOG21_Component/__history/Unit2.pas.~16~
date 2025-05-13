@@ -1,0 +1,130 @@
+unit Unit2;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, IniFiles, VrControls, VrThreads, ComCtrls, ExtCtrls,Jpeg, StdCtrls, FOGUnit;
+
+type
+  TForm2 = class(TForm)
+    VrTimer1: TVrTimer;
+    FOG21_1: TFOG21;
+    PageControl1: TPageControl;
+    TabSheet1: TTabSheet;
+    TabSheet2: TTabSheet;
+    Panel1: TPanel;
+    lblLastMAx: TLabel;
+    btnFStart: TButton;
+    btnFStop: TButton;
+    procedure FormCreate(Sender: TObject);
+    procedure CompInit(Sender: TObject);
+    procedure FOG21_1SaveFormClick(Sender: TObject);
+    procedure VrTimer1Timer(Sender: TObject);
+    procedure btnFStartClick(Sender: TObject);
+    procedure btnFStopClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form2: TForm2;
+  init:boolean=true;
+implementation
+
+{$R *.dfm}
+
+procedure TForm2.FOG21_1SaveFormClick(Sender: TObject);
+var
+  bm: TBitmap;
+  JPEG:TJpegImage;
+  Name:string;
+begin
+  bm := TBitmap.Create;
+  bm :=  GetFormImage;
+  Jpeg:=TJpegImage.Create;
+  JPEG.CompressionQuality:=50;
+  JPEG.Assign(bm);
+
+  Name:=FormatDateTime('yyyymmdd_hhmmss',now);
+  Jpeg.SaveToFile(name+'.jpg');
+
+   Jpeg.Free;
+   BM.Free;
+end;
+
+
+
+
+
+
+procedure TForm2.FormCreate(Sender: TObject);
+begin
+
+  init:=true;
+  DecimalSeparator:=',';
+
+  exePath := ExtractFilePath(application.ExeName);   //  ParamStr(0)
+  PrgIni:=TIniFile.Create(exePath+'PrgIni.ini');
+
+  CiklusCnt:=PrgIni.ReadInteger('PRGPar','CiklusSzam',0);
+
+end;
+
+procedure TForm2.VrTimer1Timer(Sender: TObject);
+begin
+   try
+      VrTimer1.Enabled:=false;
+
+      if init then
+      begin
+       init:=false;
+       CompInit(nil);
+
+
+      end;
+
+
+      //if FOG1 active
+      begin
+      FOG21_1.FOGProc(nil);
+
+      lblLastMAx.Caption:=formatfloat('##0.000',FOG21_1.LastMax);
+
+      if NextCntFoto<CiklusCnt then
+         begin
+
+              FOG21_1SaveFormClick(nil);
+              NextCntFoto:=(Round(CiklusCnt/1000)+1000)*1000;
+         end;
+      end;
+   finally
+     VrTimer1.Enabled:=true;
+   end;
+
+
+end;
+
+
+
+
+
+procedure TForm2.btnFStartClick(Sender: TObject);
+begin
+FOG21_1.ModeGroupe.ItemIndex:=4;
+end;
+
+procedure TForm2.btnFStopClick(Sender: TObject);
+begin
+FOG21_1.ModeGroupe.ItemIndex:=0;
+end;
+
+procedure TForm2.CompInit(Sender: TObject);
+begin
+  FOG21_1.FormCreate(nil);
+  FOG21_1.LoadHWPar(nil);
+end;
+
+end.

@@ -1,0 +1,17 @@
+PLC output
+O1 Motor
+O2 Levegõ BE
+O3 FF kikapcs.
+O4 db Elõre
+O5 Csúcs ZÁR
+O6 Szenzor elhúzás
+O7 db Letolás
+O8 Lefújás
+O9
+O10
+O11
+O12
+O13
+O14
+O15
+O16

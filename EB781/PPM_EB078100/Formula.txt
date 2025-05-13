@@ -1,0 +1,16 @@
+FSH
+26 99
+1 2 S1+S2 átlaga
+1 4 max-min
+2 2 #(atlagS(1,1,100) + atlagS(2,1,100))*2 {D1}
+2 3 #(atlagS(1,1,100) + atlagS(2,1,100))*20 {D1}
+2 4 #maxS(1,1,100)-minS(1,1,100)
+3 3 S1 max
+3 4 S1 min
+3 5 S1 átlag
+3 6 S1 delta
+4 3 #maxS(1,1,100)
+4 4 #minS(1,1,100)   {pl. V (virtuális) szenzor minimum értéke}
+4 5 #atlagS(1,1,100) {AVG}
+4 6 #deltaS(1,1,100) {Max-Min}
+5 6 =d3-d4

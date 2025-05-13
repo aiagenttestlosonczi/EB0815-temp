@@ -1,0 +1,1877 @@
+date/time          : 2024-02-12, 16:01:41, 341ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19045
+system language    : Hungarian
+system up time     : 1 day 5 hours
+program up time    : 1 second
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 4227/12146 MB (free/total)
+free disk space    : (C:) 781,09 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3ba0
+allocated memory   : 56,03 MB
+largest free block : 1,27 GB
+executable         : METRIX_EB0749.exe
+exec. date/time    : 2024-02-12 16:01
+version            : 2024.2.12.4142
+compiled with      : Delphi 2009
+madExcept version  : 5.1.2
+callstack crc      : $7a2afd7c, $d16379ab, $d16379ab
+exception number   : 1
+exception class    : EInOutError
+exception message  : File not found.
+
+main thread ($20c0):
+00771cb5 +0b9 METRIX_EB0749.exe FTUnit        1533 +10 TFTForm.P_LoadSheetClick
+00772354 +01c METRIX_EB0749.exe FTUnit        1636 +16 TFTForm.FormCreate
+0050b719 +031 METRIX_EB0749.exe Forms                  TCustomForm.DoCreate
+0050b361 +011 METRIX_EB0749.exe Forms                  TCustomForm.AfterConstruction
+004053ed +01d METRIX_EB0749.exe System          37  +0 @AfterConstruction
+0050b337 +18f METRIX_EB0749.exe Forms                  TCustomForm.Create
+005151fe +076 METRIX_EB0749.exe Forms                  TApplication.CreateForm
+007b73ad +0d1 METRIX_EB0749.exe METRIX_EB0749   64 +26 initialization
+7780fcc7 +017 KERNEL32.DLL                             BaseThreadInitThunk
+
+thread $1e08:
+75ab4f2d +fd KERNELBASE.dll              WaitForMultipleObjectsEx
+0046a645 +0d METRIX_EB0749.exe madExcept CallThreadProcSafe
+0046a6af +37 METRIX_EB0749.exe madExcept ThreadExceptFrame
+7780fcc7 +17 KERNEL32.DLL                BaseThreadInitThunk
+>> created by main thread ($20c0) at:
+77550d21 +00 combase.dll
+
+thread $bb0:
+7780fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $bfc:
+7780fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $3e60:
+7780fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $30ec:
+7780fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+modules:
+00400000 METRIX_EB0749.exe      2024.2.12.4142      C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+58a80000 msado15.dll            6.2.19041.3636      C:\Program Files (x86)\Common Files\System\ado
+58cc0000 FaultRep.dll           6.2.19041.3636      C:\windows\SYSTEM32
+60e10000 dbghelp.dll            6.2.19041.3636      C:\windows\SYSTEM32
+68f80000 olepro32.dll           6.2.19041.3636      C:\windows\SYSTEM32
+69490000 twinapi.appcore.dll    6.2.19041.3758      C:\windows\system32
+69630000 dcomp.dll              6.2.19041.3693      C:\windows\system32
+697a0000 wintypes.dll           6.2.19041.3636      C:\windows\SYSTEM32
+6b120000 CoreUIComponents.dll   6.2.19041.3636      C:\windows\System32
+6b3a0000 CoreMessaging.dll      6.2.19041.3930      C:\windows\System32
+6b440000 textinputframework.dll 6.2.19041.3758      C:\windows\SYSTEM32
+6d0c0000 dataexchange.dll       6.2.19041.3636      C:\windows\system32
+6d150000 TextShaping.dll                            C:\windows\SYSTEM32
+6d270000 d3d11.dll              6.2.19041.3636      C:\windows\system32
+6dd10000 msls31.dll             3.10.349.0          C:\windows\SYSTEM32
+6ddc0000 dxgi.dll               6.2.19041.3636      C:\windows\system32
+6e150000 dbgcore.DLL            6.2.19041.3636      C:\windows\SYSTEM32
+70020000 DWMAPI.DLL             6.2.19041.3636      C:\windows\SYSTEM32
+70050000 uxtheme.dll            6.2.19041.3930      C:\windows\system32
+71290000 RICHED20.DLL           5.31.23.1231        C:\windows\SYSTEM32
+721e0000 propsys.dll            7.0.19041.3636      C:\windows\system32
+74600000 wsock32.dll            6.2.19041.1         C:\windows\SYSTEM32
+746b0000 Fwpuclnt.dll           6.2.19041.3636      C:\windows\SYSTEM32
+74950000 ntmarta.dll            6.2.19041.3636      C:\windows\SYSTEM32
+749a0000 Wldp.dll               6.2.19041.3636      C:\windows\SYSTEM32
+749d0000 windows.storage.dll    6.2.19041.3758      C:\windows\SYSTEM32
+74ff0000 USP10.dll              6.2.19041.3636      C:\windows\SYSTEM32
+75010000 msimg32.dll            6.2.19041.3636      C:\windows\SYSTEM32
+75020000 SspiCli.dll            6.2.19041.3636      C:\windows\SYSTEM32
+75060000 gdiplus.dll            6.2.19041.3636      C:\windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.19041.3636_none_d94ec9f9e106bba9
+751d0000 comctl32.DLL           6.10.19041.3636     C:\windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.3636_none_a863d714867441db
+75440000 NETUTILS.DLL           6.2.19041.3636      C:\windows\SYSTEM32
+75490000 winspool.drv           6.2.19041.3693      C:\windows\SYSTEM32
+75510000 comctl32.dll           5.82.19041.3636     C:\windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.19041.3636_none_c0df324c38bbc0ce
+755a0000 netapi32.dll           6.2.19041.3636      C:\windows\SYSTEM32
+75650000 version.dll            6.2.19041.3636      C:\windows\SYSTEM32
+756a0000 kernel.appcore.dll     6.2.19041.3758      C:\windows\SYSTEM32
+75990000 KERNELBASE.dll         6.2.19041.3930      C:\windows\System32
+75bd0000 user32.dll             6.2.19041.3930      C:\windows\System32
+75d70000 clbcatq.dll            2001.12.10941.16384 C:\windows\System32
+75df0000 shcore.dll             6.2.19041.3636      C:\windows\System32
+75e80000 IMAGEHLP.DLL           6.2.19041.3636      C:\windows\System32
+75ea0000 win32u.dll             6.2.19041.3930      C:\windows\System32
+75ec0000 comdlg32.dll           6.2.19041.3758      C:\windows\System32
+75f80000 bcryptPrimitives.dll   6.2.19041.3636      C:\windows\System32
+76040000 GDI32.dll              6.2.19041.3636      C:\windows\System32
+76070000 CFGMGR32.dll           6.2.19041.3636      C:\windows\System32
+760b0000 ucrtbase.dll           6.2.19041.3636      C:\windows\System32
+76710000 RPCRT4.dll             6.2.19041.3758      C:\windows\System32
+76940000 shell32.dll            6.2.19041.3930      C:\windows\System32
+76f00000 sechost.dll            6.2.19041.3930      C:\windows\System32
+76fe0000 WS2_32.dll             6.2.19041.3636      C:\windows\System32
+770f0000 gdi32full.dll          6.2.19041.3803      C:\windows\System32
+771e0000 ole32.dll              6.2.19041.3636      C:\windows\System32
+772d0000 msvcrt.dll             7.0.19041.3636      C:\windows\System32
+773e0000 MSCTF.dll              6.2.19041.3636      C:\windows\System32
+774c0000 combase.dll            6.2.19041.3636      C:\windows\System32
+777a0000 bcrypt.dll             6.2.19041.3636      C:\windows\System32
+777c0000 IMM32.DLL              6.2.19041.3636      C:\windows\System32
+777f0000 KERNEL32.DLL           6.2.19041.3636      C:\windows\System32
+778f0000 advapi32.dll           6.2.19041.3930      C:\windows\System32
+77970000 oleaut32.dll           6.2.19041.3636      C:\windows\System32
+77a10000 SHLWAPI.dll            6.2.19041.3636      C:\windows\System32
+77a60000 msvcp_win.dll          6.2.19041.3636      C:\windows\System32
+77af0000 ntdll.dll              6.2.19041.3693      C:\windows\SYSTEM32
+77cd0000 MSDART.DLL             6.2.19041.1         C:\windows\SYSTEM32
+7a9e0000 ebehmoni.dll           1.0.63.0            C:\Program Files\ESET\ESET Security\x86
+
+processes:
+0000 Idle                                0 0    0
+0004 System                              0 0    0
+005c Registry                            0 0    0
+01cc smss.exe                            0 0    0
+02ac csrss.exe                           0 0    0
+0318 wininit.exe                         0 0    0
+0324 csrss.exe                           1 0    0
+0354 services.exe                        0 0    0
+035c lsass.exe                           0 0    0
+03ec winlogon.exe                        1 0    0
+0008 svchost.exe                         0 0    0
+01e8 fontdrvhost.exe                     1 0    0
+01ec fontdrvhost.exe                     0 0    0
+03cc WUDFHost.exe                        0 0    0
+0434 WUDFHost.exe                        0 0    0
+047c svchost.exe                         0 0    0
+04b0 svchost.exe                         0 0    0
+050c dwm.exe                             1 0    0
+056c svchost.exe                         0 0    0
+0574 svchost.exe                         0 0    0
+0594 svchost.exe                         0 0    0
+0608 svchost.exe                         0 0    0
+0630 svchost.exe                         0 0    0
+063c svchost.exe                         0 0    0
+06a0 svchost.exe                         0 0    0
+06b0 svchost.exe                         0 0    0
+06d4 svchost.exe                         0 0    0
+06f0 IntelCpHDCPSvc.exe                  0 0    0
+0708 svchost.exe                         0 0    0
+0720 svchost.exe                         0 0    0
+079c svchost.exe                         0 0    0
+07f0 svchost.exe                         0 0    0
+03c0 svchost.exe                         0 0    0
+04dc IntelCpHeciSvc.exe                  0 0    0
+080c svchost.exe                         0 0    0
+0820 svchost.exe                         0 0    0
+08d0 svchost.exe                         0 0    0
+08f4 svchost.exe                         0 0    0
+0938 WUDFHost.exe                        0 0    0
+09c0 svchost.exe                         0 0    0
+09d4 ekrn.exe                            0 0    0
+0a78 svchost.exe                         0 0    0
+0aa0 NVDisplay.Container.exe             0 0    0
+0ad8 svchost.exe                         0 0    0
+0af0 svchost.exe                         0 0    0
+0b00 svchost.exe                         0 0    0
+0b5c Memory Compression                  0 0    0
+0b70 NVDisplay.Container.exe             1 0    0
+0b7c svchost.exe                         0 0    0
+0ba8 igfxCUIService.exe                  0 0    0
+0bd0 svchost.exe                         0 0    0
+0be0 svchost.exe                         0 0    0
+0c10 svchost.exe                         0 0    0
+0c30 svchost.exe                         0 0    0
+0d28 svchost.exe                         0 0    0
+0d68 svchost.exe                         0 0    0
+0ddc svchost.exe                         0 0    0
+0e30 svchost.exe                         0 0    0
+0e3c svchost.exe                         0 0    0
+0ec8 svchost.exe                         0 0    0
+0ee8 svchost.exe                         0 0    0
+0f10 svchost.exe                         0 0    0
+0f80 spoolsv.exe                         0 0    0
+0fb0 armsvc.exe                          0 0    0
+0cd8 BSQLServer.exe                      0 0    0
+0ce0 SyncService.exe                     0 0    0
+0cec ABService.exe                       0 0    0
+0950 officeclicktorun.exe                0 0    0
+0d80 AnyDesk.exe                         0 0    0
+0da4 CmWebAdmin.exe                      0 0    0
+107c OneApp.IGCC.WinService.exe          0 0    0
+1084 ibguard.exe                         0 0    0
+108c HuaweiHiSuiteService64.exe          0 0    0
+1120 sqlwriter.exe                       0 0    0
+1128 ibserver.exe                        0 0    0
+1130 cogss3_srv.exe                      0 0    0
+1138 svchost.exe                         0 0    0
+1148 tvnserver.exe                       0 0    0
+1150 SurSvc.exe                          0 0    0
+1158 ss_conn_service.exe                 0 0    0
+1160 TeamViewer_Service.exe              0 0    0
+1170 SystemWebServer.exe                 0 0    0
+1178 IpOverUsbSvc.exe                    0 0    0
+1180 DSAService.exe                      0 0    0
+1188 mc2.exe                             0 0    0
+1190 Agent.exe                           0 0    0
+1198 HPPrintScanDoctorService.exe        0 0    0
+11a0 CodeMeter.exe                       0 0    0
+11a8 ss_conn_service2.exe                0 0    0
+11b0 RepetierServer.exe                  0 0    0
+11b8 nimxs.exe                           0 0    0
+11c4 mysqld.exe                          0 0    0
+11cc efwd.exe                            0 0    0
+1228 svchost.exe                         0 0    0
+1238 svchost.exe                         0 0    0
+1240 svchost.exe                         0 0    0
+1248 svchost.exe                         0 0    0
+1250 svchost.exe                         0 0    0
+1258 svchost.exe                         0 0    0
+1390 svchost.exe                         0 0    0
+14ac svchost.exe                         0 0    0
+1574 dasHost.exe                         0 0    0
+1584 svchost.exe                         0 0    0
+163c svchost.exe                         0 0    0
+168c svchost.exe                         0 0    0
+16a0 svchost.exe                         0 0    0
+0b20 vds.exe                             0 0    0
+18b4 ApplicationWebServer.exe            0 0    0
+18bc TodoBackupService.exe               1 0    0
+18dc SearchIndexer.exe                   0 0    0
+1964 svchost.exe                         0 0    0
+1abc dasHost.exe                         0 0    0
+1bf8 WmiPrvSE.exe                        0 0    0
+1ea8 svchost.exe                         0 0    0
+1f90 svchost.exe                         0 0    0
+1c14 svchost.exe                         0 0    0
+1c1c DSAUpdateService.exe                0 0    0
+15dc svchost.exe                         0 0    0
+13a4 svchost.exe                         0 0    0
+1d44 psip_server.exe                     0 0    0
+194c ps_server.exe                       0 0    0
+0118 SgrmBroker.exe                      0 0    0
+1d18 svchost.exe                         0 0    0
+0928 uhssvc.exe                          0 0    0
+0818 svchost.exe                         0 0    0
+2048 svchost.exe                         0 0    0
+221c TeamViewer.exe                      1 443  264  normal       C:\Program Files (x86)\TeamViewer
+2220 DSATray.exe                         1 33   18   normal       C:\Program Files (x86)\Intel\Driver and Support Assistant
+1cac sihost.exe                          1 0    8    normal       C:\Windows\System32
+21f8 svchost.exe                         1 0    1    normal       C:\Windows\System32
+210c PresentationFontCache.exe           0 0    0
+2210 svchost.exe                         1 0    4    normal       C:\Windows\System32
+237c svchost.exe                         0 0    0
+23a4 taskhostw.exe                       1 8    6    normal       C:\Windows\System32
+22d4 svchost.exe                         0 0    0
+2190 ctfmon.exe                          1 0    0
+1b74 tv_w32.exe                          1 0    0
+0644 PowerToys.exe                       1 13   24   normal       C:\Program Files\PowerToys
+01f8 igfxEM.exe                          1 10   18   normal       C:\Windows\System32\DriverStore\FileRepository\cui_dch.inf_amd64_b8e01d9e8716d2a7
+21b4 tv_x64.exe                          1 0    0
+02bc explorer.exe                        1 1704 538  normal       C:\Windows
+24a8 StartMenuExperienceHost.exe         1 0    14   normal       C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy
+254c RuntimeBroker.exe                   1 36   1    normal       C:\Windows\System32
+26e0 RuntimeBroker.exe                   1 40   6    normal       C:\Windows\System32
+27f0 svchost.exe                         0 0    0
+2a04 TextInputHost.exe                   1 0    27   normal       C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+2b08 RuntimeBroker.exe                   1 0    2    normal       C:\Windows\System32
+052c ClassicStartMenu.exe                1 13   7    normal       C:\Program Files\Classic Shell
+0508 eguiProxy.exe                       1 308  111  normal       C:\Program Files\ESET\ESET Security
+28a0 RtkNGUI64.exe                       1 17   26   normal       C:\Program Files\Realtek\Audio\HDA
+2a88 thunderbird.exe                     1 139  102  normal       C:\Program Files (x86)\Mozilla Thunderbird
+2acc mc2.exe                             1 15   15   normal       C:\Program Files (x86)\Eaton\UPSCompanion
+2934 thunderbird.exe                     1 2    21   normal       C:\Program Files (x86)\Mozilla Thunderbird
+2dec thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2eb8 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2fd8 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2c30 eOppFrame.exe                       1 8    11   normal       C:\Program Files\ESET\ESET Security
+2c88 SearchApp.exe                       1 12   51   normal       C:\Windows\SystemApps\Microsoft.Windows.Search_cw5n1h2txyewy
+2f20 PowerToys.AlwaysOnTop.exe           1 0    11   normal       C:\Program Files\PowerToys
+2f24 PowerToys.Awake.exe                 1 7    8    normal       C:\Program Files\PowerToys
+2f2c PowerToys.ColorPickerUI.exe         1 27   31   normal       C:\Program Files\PowerToys
+2f34 PowerToys.FancyZones.exe            1 1    18   normal       C:\Program Files\PowerToys
+2f00 PowerToys.KeyboardManagerEngine.exe 1 0    2    high         C:\Program Files\PowerToys\KeyboardManagerEngine
+1e94 PowerToys.Peek.UI.exe               1 49   33   normal       C:\Program Files\PowerToys\WinUI3Apps
+2850 PowerToys.PowerLauncher.exe         1 27   38   normal       C:\Program Files\PowerToys
+2ef4 PowerToys.PowerOCR.exe              1 0    5    normal       C:\Program Files\PowerToys
+2164 msedgewebview2.exe                  1 22   48   normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.106
+2b6c msedgewebview2.exe                  1 0    3    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.106
+2eb4 msedgewebview2.exe                  1 2    14   above normal C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.106
+2858 msedgewebview2.exe                  1 0    3    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.106
+2060 msedgewebview2.exe                  1 0    0    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.106
+0b1c msedgewebview2.exe                  1 0    0    idle         C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.106
+0eb0 svchost.exe                         1 0    1    normal       C:\Windows\System32
+1bdc SecurityHealthService.exe           0 0    0
+1dac svchost.exe                         0 0    0
+2e34 UserOOBEBroker.exe                  1 0    1    normal       C:\Windows\System32\oobe
+0a14 svchost.exe                         0 0    0
+2654 svchost.exe                         0 0    0
+0f28 ApplicationFrameHost.exe            1 36   37   normal       C:\Windows\System32
+26f0 SystemSettings.exe                  1 11   31   normal       C:\Windows\ImmersiveControlPanel
+190c chrome.exe                          1 91   107  normal       C:\Program Files (x86)\Google\Chrome\Application
+10d4 chrome.exe                          1 0    4    normal       C:\Program Files (x86)\Google\Chrome\Application
+12c0 chrome.exe                          1 10   13   above normal C:\Program Files (x86)\Google\Chrome\Application
+2890 chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+24b4 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+0978 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+18f4 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+20ec chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+0cac cmd.exe                             1 0    0    normal       C:\Windows\System32
+0f04 conhost.exe                         1 16   11   normal       C:\Windows\System32
+23c4 BrowserPrivacyAndSecurity.exe       1 0    0    normal       C:\Program Files\ESET\ESET Security
+2820 GameBar.exe                         1 0    8    normal       C:\Program Files\WindowsApps\Microsoft.XboxGamingOverlay_5.420.11102.0_x64__8wekyb3d8bbwe
+2d44 Video.UI.exe                        1 0    9    normal       C:\Program Files\WindowsApps\Microsoft.ZuneVideo_10.20112.10111.0_x64__8wekyb3d8bbwe
+32ac GameBarFTServer.exe                 1 0    4    normal       C:\Program Files\WindowsApps\Microsoft.XboxGamingOverlay_5.420.11102.0_x64__8wekyb3d8bbwe
+3350 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+3388 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+30d0 svchost.exe                         0 0    0
+2154 svchost.exe                         1 0    1    normal       C:\Windows\System32
+304c svchost.exe                         0 0    0
+16cc Microsoft.Photos.exe                1 0    8    normal       C:\Program Files\WindowsApps\Microsoft.Windows.Photos_2020.20110.11001.0_x64__8wekyb3d8bbwe
+35c8 svchost.exe                         0 0    0
+3764 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+34e4 Calculator.exe                      1 6    27   normal       C:\Program Files\WindowsApps\Microsoft.WindowsCalculator_10.2012.21.0_x64__8wekyb3d8bbwe
+2798 RuntimeBroker.exe                   1 0    5    normal       C:\Windows\System32
+0a70 conhost.exe                         0 0    0
+20f8 esrv.exe                            1 15   28   high         C:\Program Files\Intel\SUR\QUEENCREEK\x64
+109c esrv_svc.exe                        0 0    0
+2d90 Arduino IDE.exe                     1 17   38   normal       C:\Program Files\Arduino IDE
+3028 Arduino IDE.exe                     1 6    11   above normal C:\Program Files\Arduino IDE
+24e4 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+27e0 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+26a8 arduino-cli.exe                     1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+0b6c conhost.exe                         1 0    1    normal       C:\Windows\System32
+3564 Arduino IDE.exe                     1 0    1    idle         C:\Program Files\Arduino IDE
+3148 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+1528 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+38dc Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+390c arduino-language-server.exe         1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+3914 conhost.exe                         1 0    1    normal       C:\Windows\System32
+3a70 serial-discovery.exe                1 0    6    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\serial-discovery\1.4.0
+3a90 mdns-discovery.exe                  1 0    0    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\mdns-discovery\1.0.9
+3ab8 dfu-discovery.exe                   1 0    5    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\dfu-discovery\0.1.2
+3aec clangd.exe                          1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+3eb0 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+3fc0 chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+3b48 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2328 chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+3d48 audiodg.exe                         0 0    0
+3a10 CompPkgSrv.exe                      1 0    1    normal       C:\Windows\System32
+13ac ShellExperienceHost.exe             1 6    22   normal       C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy
+32d8 svchost.exe                         0 0    0
+3038 adb.exe                             1 0    5    normal       C:\Users\Public\Documents\Embarcadero\Studio\AndroidSDK\platform-tools
+37a0 bds.exe                             1 2960 1756 normal       C:\Program Files (x86)\CodeGear\RAD Studio\6.0\bin
+0148 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+28c4 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+256c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+1310 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+0f08 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2394 AcroRd32.exe                        1 10   17   normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader
+303c AcroRd32.exe                        1 253  111  normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader
+3d14 RdrCEF.exe                          1 0    23   normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+1a84 RdrCEF.exe                          1 1    3    above normal C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3bb0 RdrCEF.exe                          1 0    1    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3990 RdrCEF.exe                          1 0    1    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+32ec RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3548 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+128c RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3960 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+37f4 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+0ebc chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+320c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3980 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2460 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+1ae4 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2ed8 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+37c8 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+35a4 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3420 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+31b0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+16d8 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3c34 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+1320 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2578 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+0c0c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3880 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3528 svchost.exe                         0 0    0
+3ccc svchost.exe                         0 0    0
+3e78 svchost.exe                         0 0    0
+3840 SearchProtocolHost.exe              0 0    0
+2930 SearchFilterHost.exe                0 0    0
+33b0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2ad4 METRIX_EB0749.exe                   1 62   37   high         C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+3ba0 METRIX_EB0749.exe                   1 241  186  normal       C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+
+hardware:
++ {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+  - AnyDesk Printer
+  - CutePDF Writer
+  - Fax
+  - Gyökér szintű nyomtatási várólista
+  - Microsoft Print to PDF
+  - Microsoft XPS Document Writer
+  - OneNote for Windows 10
+  - sagemcom (HP LaserJet M203dw)
+  - Send To OneNote 2013
++ {36fc9e60-c465-11cf-8056-444553540000}
+  - ASMedia USB 3.1 eXtensible Host Controller - 1.10 (Microsoft)
+  - Genesys Logic USB2.0 Card Reader (driver 4.5.2.2)
+  - Intel(R) USB 3.0 eXtensible Host Controller - 1.0 (Microsoft)
+  - USB Bus Enumerator (driver 3.13.0.84)
+  - USB kompozit eszköz
+  - USB kompozit eszköz
+  - USB-gyökérhub (USB 3.0)
+  - USB-gyökérhub (USB 3.0)
+  - Általános SuperSpeed USB-hub
+  - Általános USB hub
+  - Általános USB hub
++ {4d36e966-e325-11ce-bfc1-08002be10318}
+  - ACPI x64-alapú PC
++ {4d36e967-e325-11ce-bfc1-08002be10318}
+  - ADATA SE760 SCSI Disk Device
+  - TOSHIBA HDWD130
++ {4d36e968-e325-11ce-bfc1-08002be10318}
+  - Intel(R) HD Graphics 510 (driver 27.20.100.8681)
+  - NVIDIA GeForce GT 710 (driver 26.21.14.3200)
+  - USB Mobile Monitor Virtual Display (driver 2.0.0.1)
+  - USB Mobile Monitor Virtual Display (driver 2.0.0.1)
++ {4d36e96a-e325-11ce-bfc1-08002be10318}
+  - Szabványos SATA AHCI-vezérlő
++ {4d36e96b-e325-11ce-bfc1-08002be10318}
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
++ {4d36e96c-e325-11ce-bfc1-08002be10318}
+  - Intel(R) megjelenítő hang (driver 10.26.0.9)
+  - NVIDIA High Definition Audio (driver 1.3.38.16)
+  - Realtek High Definition Audio (driver 6.0.1.8346)
++ {4d36e96e-e325-11ce-bfc1-08002be10318}
+  - Általános PnP képernyő
++ {4d36e96f-e325-11ce-bfc1-08002be10318}
+  - HID-kompatibilis egér
+  - HID-kompatibilis egér
++ {4d36e972-e325-11ce-bfc1-08002be10318}
+  - Microsoft Kernel Debug Network Adapter
+  - Realtek PCIe GbE Family Controller (driver 10.28.615.2018)
+  - WAN Miniport (IKEv2)
+  - WAN Miniport (IP)
+  - WAN Miniport (IPv6)
+  - WAN Miniport (L2TP)
+  - WAN Miniport (Network Monitor)
+  - WAN Miniport (PPPOE)
+  - WAN Miniport (PPTP)
+  - WAN Miniport (SSTP)
++ {4d36e979-e325-11ce-bfc1-08002be10318}
+  - HP LaserJet M203-M206 PCL-6 (V4) (driver 8.0.1329.6503)
++ {4d36e97b-e325-11ce-bfc1-08002be10318}
+  - Microsoft tárolóhely-vezérlő
+  - USB-csatlakozású SCSI- (UAS) háttértár
++ {4d36e97d-e325-11ce-bfc1-08002be10318}
+  - A rendszer CMOS vagy valós idejű órája
+  - ACPI processzorösszesítő
+  - ACPI-alvásgomb
+  - ACPI-bekapcsológomb
+  - ACPI-beépített lehetőség gombja
+  - ACPI-termikus zóna
+  - ACPI-termikus zóna
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - HHD Software Serial Monitoring Helper Driver (driver 8.42.0.9835)
+  - High Definition Audio hangvezérlő
+  - High Definition Audio hangvezérlő
+  - Intel(R) 100 Series/C230 Series Chipset Family LPC Controller (H110) - A143 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #5 - A114 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #8 - A117 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #9 - A118 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PMC - A121 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family SMBus - A123 (driver 10.1.1.40)
+  - Intel(R) energiaellátási beépülő modul
+  - Intel(R) Management Engine Interface  (driver 1815.12.0.2021)
+  - Intel(R) Watchdog Timer Driver (Intel(R) WDT) (driver 11.0.0.1013)
+  - Intel(R) Xeon(R) E3 - 1200/1500 v5/6th Gen Intel(R) Core(TM) Host Bridge/DRAM Registers - 190F (driver 10.1.1.40)
+  - Intel(R) Xeon(R) E3 - 1200/1500 v5/6th Gen Intel(R) Core(TM) PCIe Controller (x16) - 1901 (driver 10.1.1.40)
+  - IWD Bus Enumerator (driver 6.5.54.0)
+  - Kötetkezelő
+  - Microsoft ACPI szabványnak megfelelő rendszer
+  - Microsoft Hyper-V virtualizálási infrastruktúra illesztőprogramja
+  - Microsoft rendszerkezelő BIOS-illesztőprogram
+  - Microsoft UEFI-kompatibilis rendszer
+  - Microsoft virtuálismeghajtó-számbavevő
+  - Microsoft Windows ACPI kezelő felület
+  - Nagy pontosságú eseményidőzítő
+  - NDIS virtuális hálózati adapterek számbavevője
+  - Numerikus adatprocesszor
+  - PCI Express-gyökér komplex
+  - Plug and Play szoftveres eszközenumerátor
+  - Programozható megszakításvezérlő
+  - Remote Desktop USB Hub
+  - Rendszeridőzítő
+  - Távoli asztali eszközátirányító busz
+  - Távoli asztali kamerabusz
+  - Töltésválasztó illesztőprogram
+  - UMBus enumeráló
+  - UMBus enumeráló
+  - UMBus enumeráló
+  - UMBus gyökérbusz-enumeráló
+  - Általános leképezési Microsoft-illesztő
+  - Általános Microsoft-képernyőillesztő
+  - Örökölt eszköz
+  - Összetett busz-számbavételező
++ {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+  - Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+  - Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
++ {5175d334-c371-4806-b3ba-71fd53c9258d}
+  - Microsoft Visual Studio Location Simulator Sensor (driver 11.0.0.0)
++ {533c5b84-ec70-11d2-9505-00c04f79deaf}
+  - Általános kötet árnyékmásolata
+  - Általános kötet árnyékmásolata
++ {5c4c3332-344d-483c-8739-259e934c9cc8}
+  - Intel(R) Graphics Command Center (driver 27.20.100.8681)
+  - Intel(R) Graphics Control Panel (driver 27.20.100.8681)
++ {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+  - HP LaserJet M203dw (BECB30)
+  - Microsoft Device Association Root Enumerator
+  - Microsoft GS hullámtáblás szintetizátor
+  - Microsoft Radio Device Enumeration Bus
+  - Microsoft RRAS Root Enumerator
+  - sagemcom (HP LaserJet M203dw)
+  - sagemcom (HP LaserJet M203dw)
+  - sagemcom (HP LaserJet M203dw)
++ {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+  - HID-kompatibilis rendszervezérlő
+  - HID-kompatibilis rendszervezérlő
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-szabványnak megfelelő fogyasztói vezérlőeszköz
+  - HID-szabványnak megfelelő fogyasztói vezérlőeszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
++ {c166523c-fe0c-4a94-a586-f1a80cfbbf3e}
+  - Hangszórók (Realtek High Definition Audio)
+  - Mikrofon (Realtek High Definition Audio)
+  - Realtek Digital Output (Realtek High Definition Audio)
+  - T24E390 (NVIDIA High Definition Audio)
++ {c30ecea0-11ef-4ef9-b02e-6af81e6e65c0}
+  - sagemcom (HP LaserJet M203dw)
++ {c671678c-82c1-43f3-d700-0049433e9a4b}
+  - atmelwindrvr (driver 12.0.0.0)
+  - WinDriver (driver 11.5.0.0)
++ {eec5ad98-8080-425f-922a-dabf3de3f69a}
+  - ADATA SE760
++ {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+  - Rendszerszintű belső vezérlőprogram
+
+cpu registers:
+eax = 0689a9d0
+ebx = 00771cb5
+ecx = 00000000
+edx = 00d3e168
+esi = 00771cb5
+edi = 007b72dc
+eip = 00771cb5
+esp = 0019fb34
+ebp = 0019fe84
+
+stack dump:
+0019fb34  b5 1c 77 00 de fa ed 0e - 01 00 00 00 07 00 00 00  ..w.............
+0019fb44  48 fb 19 00 b5 1c 77 00 - d0 a9 89 06 b5 1c 77 00  H.....w.......w.
+0019fb54  b5 1c 77 00 dc 72 7b 00 - 84 fe 19 00 64 fb 19 00  ..w..r{.....d...
+0019fb64  00 00 00 00 08 33 40 00 - 40 ae 89 06 40 ae 89 06  .....3@.@...@...
+0019fb74  b5 1c 77 00 98 fe 19 00 - bc 58 40 00 84 fe 19 00  ..w......X@.....
+0019fb84  dc 72 7b 00 40 ae 89 06 - 40 ae 89 06 00 00 00 00  .r{.@...@.......
+0019fb94  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fba4  00 00 00 00 00 00 00 00 - b0 d7 01 00 80 00 00 00  ................
+0019fbb4  00 00 00 00 00 00 00 00 - f8 fd 19 00 5c 39 40 00  ............\9@.
+0019fbc4  b0 38 40 00 ec 38 40 00 - 3c 39 40 00 00 00 00 00  .8@..8@.<9@.....
+0019fbd4  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fbe4  00 00 00 00 00 00 00 00 - 00 00 00 00 30 00 30 00  ............0.0.
+0019fbf4  31 00 30 00 32 00 36 00 - 37 00 5f 00 46 00 6f 00  1.0.2.6.7._.F.o.
+0019fc04  72 00 6d 00 75 00 6c 00 - 61 00 2e 00 74 00 78 00  r.m.u.l.a...t.x.
+0019fc14  74 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  t...............
+0019fc24  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc34  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc44  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc54  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc64  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+
+disassembling:
+[...]
+00771c9a        lea     eax, [ebp-$2dc]
+00771ca0        call    -$36e199 ($403b0c)     ; System.@Assign
+00771ca5 1532   lea     eax, [ebp-$2dc]
+00771cab        call    -$36e418 ($403898)     ; System.@ResetText
+00771cb0        call    -$36e971 ($403344)     ; System.@_IOTest
+00771cb5 1533 > lea     edx, [ebp-8]
+00771cb8        lea     eax, [ebp-$2dc]
+00771cbe        call    -$369daf ($407f14)     ; System.@ReadUString
+00771cc3        lea     eax, [ebp-$2dc]
+00771cc9        call    -$36dca2 ($40402c)     ; System.@ReadLn
+00771cce        call    -$36e98f ($403344)     ; System.@_IOTest
+[...]
+
+date/time          : 2024-02-21, 09:33:24, 506ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19045
+system language    : Hungarian
+system up time     : 4 days 15 hours
+program up time    : 1 second
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 4793/12146 MB (free/total)
+free disk space    : (C:) 778,80 GB
+display mode       : 1920x1080, 32 bit
+process id         : $3ed8
+allocated memory   : 168,10 MB
+largest free block : 1,08 GB
+executable         : METRIX_EB0749.exe
+exec. date/time    : 2024-02-21 09:33
+version            : 2024.2.21.4155
+compiled with      : Delphi 2009
+madExcept version  : 5.1.2
+callstack crc      : $7a2afd7c, $d16379ab, $d16379ab
+exception number   : 1
+exception class    : EInOutError
+exception message  : File not found.
+
+main thread ($37c0):
+00771d25 +0b9 METRIX_EB0749.exe FTUnit        1533 +10 TFTForm.P_LoadSheetClick
+007723c4 +01c METRIX_EB0749.exe FTUnit        1636 +16 TFTForm.FormCreate
+0050b719 +031 METRIX_EB0749.exe Forms                  TCustomForm.DoCreate
+0050b361 +011 METRIX_EB0749.exe Forms                  TCustomForm.AfterConstruction
+004053ed +01d METRIX_EB0749.exe System          37  +0 @AfterConstruction
+0050b337 +18f METRIX_EB0749.exe Forms                  TCustomForm.Create
+005151fe +076 METRIX_EB0749.exe Forms                  TApplication.CreateForm
+007b73ad +0d1 METRIX_EB0749.exe METRIX_EB0749   64 +26 initialization
+7742fcc7 +017 KERNEL32.DLL                             BaseThreadInitThunk
+
+thread $728:
+767f4f2d +fd KERNELBASE.dll              WaitForMultipleObjectsEx
+0046a645 +0d METRIX_EB0749.exe madExcept CallThreadProcSafe
+0046a6af +37 METRIX_EB0749.exe madExcept ThreadExceptFrame
+7742fcc7 +17 KERNEL32.DLL                BaseThreadInitThunk
+>> created by main thread ($37c0) at:
+764e0d21 +00 combase.dll
+
+thread $4958:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $4c3c:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $4ca0:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $3da4:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+modules:
+00400000 METRIX_EB0749.exe      2024.2.21.4155      C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+53230000 msado15.dll            6.2.19041.4046      C:\Program Files (x86)\Common Files\System\ado
+58c40000 MSDART.DLL             6.2.19041.1         C:\windows\SYSTEM32
+58cc0000 FaultRep.dll           6.2.19041.3996      C:\windows\SYSTEM32
+664c0000 olepro32.dll           6.2.19041.3636      C:\windows\SYSTEM32
+66660000 dbghelp.dll            6.2.19041.3996      C:\windows\SYSTEM32
+66f20000 twinapi.appcore.dll    6.2.19041.3758      C:\windows\system32
+670c0000 dcomp.dll              6.2.19041.3693      C:\windows\system32
+67230000 dataexchange.dll       6.2.19041.3636      C:\windows\system32
+67270000 wintypes.dll           6.2.19041.3636      C:\windows\SYSTEM32
+67350000 CoreUIComponents.dll   6.2.19041.3636      C:\windows\System32
+675d0000 CoreMessaging.dll      6.2.19041.3930      C:\windows\System32
+67670000 textinputframework.dll 6.2.19041.3996      C:\windows\SYSTEM32
+67730000 TextShaping.dll                            C:\windows\SYSTEM32
+67b70000 RICHED20.DLL           5.31.23.1231        C:\windows\SYSTEM32
+67d80000 dxgi.dll               6.2.19041.3636      C:\windows\system32
+67e50000 d3d11.dll              6.2.19041.3636      C:\windows\system32
+6d060000 msls31.dll             3.10.349.0          C:\windows\SYSTEM32
+6d330000 dbgcore.DLL            6.2.19041.3636      C:\windows\SYSTEM32
+6fe70000 propsys.dll            7.0.19041.3636      C:\windows\system32
+70250000 DWMAPI.DLL             6.2.19041.3636      C:\windows\SYSTEM32
+70280000 uxtheme.dll            6.2.19041.3996      C:\windows\system32
+71c00000 ntmarta.dll            6.2.19041.3636      C:\windows\SYSTEM32
+71dc0000 wsock32.dll            6.2.19041.1         C:\windows\SYSTEM32
+71e20000 comctl32.dll           5.82.19041.3636     C:\windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.19041.3636_none_c0df324c38bbc0ce
+71f30000 Wldp.dll               6.2.19041.3996      C:\windows\SYSTEM32
+722d0000 winspool.drv           6.2.19041.3693      C:\windows\SYSTEM32
+72350000 USP10.dll              6.2.19041.3636      C:\windows\SYSTEM32
+72370000 msimg32.dll            6.2.19041.3636      C:\windows\SYSTEM32
+72390000 Fwpuclnt.dll           6.2.19041.3636      C:\windows\SYSTEM32
+72560000 windows.storage.dll    6.2.19041.3996      C:\windows\SYSTEM32
+72b80000 gdiplus.dll            6.2.19041.3996      C:\windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.19041.3996_none_d954cb49e10154a6
+72e10000 comctl32.DLL           6.10.19041.3636     C:\windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.3636_none_a863d714867441db
+74470000 NETUTILS.DLL           6.2.19041.3636      C:\windows\SYSTEM32
+744f0000 SspiCli.dll            6.2.19041.3636      C:\windows\SYSTEM32
+745d0000 netapi32.dll           6.2.19041.3636      C:\windows\SYSTEM32
+74ff0000 version.dll            6.2.19041.3636      C:\windows\SYSTEM32
+75000000 kernel.appcore.dll     6.2.19041.3758      C:\windows\SYSTEM32
+753b0000 oleaut32.dll           6.2.19041.3636      C:\windows\System32
+75450000 ucrtbase.dll           6.2.19041.3636      C:\windows\System32
+75570000 msvcrt.dll             7.0.19041.3636      C:\windows\System32
+75630000 IMM32.DLL              6.2.19041.3996      C:\windows\System32
+756b0000 ole32.dll              6.2.19041.3636      C:\windows\System32
+75970000 clbcatq.dll            2001.12.10941.16384 C:\windows\System32
+75a00000 MSCTF.dll              6.2.19041.3636      C:\windows\System32
+75b40000 comdlg32.dll           6.2.19041.3758      C:\windows\System32
+75bf0000 user32.dll             6.2.19041.4046      C:\windows\System32
+75e90000 gdi32full.dll          6.2.19041.4046      C:\windows\System32
+75f80000 IMAGEHLP.DLL           6.2.19041.3636      C:\windows\System32
+75fa0000 sechost.dll            6.2.19041.3930      C:\windows\System32
+76020000 bcryptPrimitives.dll   6.2.19041.3636      C:\windows\System32
+76090000 RPCRT4.dll             6.2.19041.3758      C:\windows\System32
+76150000 bcrypt.dll             6.2.19041.3636      C:\windows\System32
+76170000 GDI32.dll              6.2.19041.3996      C:\windows\System32
+761a0000 shcore.dll             6.2.19041.3636      C:\windows\System32
+76290000 CFGMGR32.dll           6.2.19041.3996      C:\windows\System32
+762d0000 msvcp_win.dll          6.2.19041.3636      C:\windows\System32
+763e0000 WS2_32.dll             6.2.19041.3636      C:\windows\System32
+76450000 combase.dll            6.2.19041.3636      C:\windows\System32
+766d0000 KERNELBASE.dll         6.2.19041.4046      C:\windows\System32
+76d50000 shell32.dll            6.2.19041.3996      C:\windows\System32
+77310000 advapi32.dll           6.2.19041.3930      C:\windows\System32
+77390000 SHLWAPI.dll            6.2.19041.3636      C:\windows\System32
+773f0000 win32u.dll             6.2.19041.3996      C:\windows\System32
+77410000 KERNEL32.DLL           6.2.19041.3636      C:\windows\System32
+77510000 ntdll.dll              6.2.19041.3996      C:\windows\SYSTEM32
+7b220000 ebehmoni.dll           1.0.64.0            C:\Program Files\ESET\ESET Security\x86
+
+processes:
+0000 Idle                                0 0    0
+0004 System                              0 0    0
+005c Registry                            0 0    0
+01c4 smss.exe                            0 0    0
+02c8 csrss.exe                           0 0    0
+0330 wininit.exe                         0 0    0
+0338 csrss.exe                           1 0    0
+036c services.exe                        0 0    0
+0374 lsass.exe                           0 0    0
+03b0 winlogon.exe                        1 0    0
+01fc svchost.exe                         0 0    0
+02c0 WUDFHost.exe                        0 0    0
+0328 fontdrvhost.exe                     1 0    0
+017c fontdrvhost.exe                     0 0    0
+0444 WUDFHost.exe                        0 0    0
+0480 svchost.exe                         0 0    0
+04bc svchost.exe                         0 0    0
+04fc dwm.exe                             1 0    0
+0540 svchost.exe                         0 0    0
+0548 svchost.exe                         0 0    0
+0564 svchost.exe                         0 0    0
+056c svchost.exe                         0 0    0
+05e4 IntelCpHDCPSvc.exe                  0 0    0
+05f0 svchost.exe                         0 0    0
+060c svchost.exe                         0 0    0
+0648 svchost.exe                         0 0    0
+06c4 IntelCpHeciSvc.exe                  0 0    0
+072c WUDFHost.exe                        0 0    0
+074c svchost.exe                         0 0    0
+0760 svchost.exe                         0 0    0
+079c ekrn.exe                            0 0    0
+07a8 svchost.exe                         0 0    0
+07f4 svchost.exe                         0 0    0
+04b8 svchost.exe                         0 0    0
+0678 svchost.exe                         0 0    0
+0824 svchost.exe                         0 0    0
+083c svchost.exe                         0 0    0
+0884 svchost.exe                         0 0    0
+0968 svchost.exe                         0 0    0
+0988 svchost.exe                         0 0    0
+09d4 NVDisplay.Container.exe             0 0    0
+09f8 svchost.exe                         0 0    0
+0a54 svchost.exe                         0 0    0
+0a5c svchost.exe                         0 0    0
+0a64 svchost.exe                         0 0    0
+0aa0 svchost.exe                         0 0    0
+0ab0 Memory Compression                  0 0    0
+0aec svchost.exe                         0 0    0
+0b0c svchost.exe                         0 0    0
+0b4c igfxCUIService.exe                  0 0    0
+0bd4 svchost.exe                         0 0    0
+0bdc svchost.exe                         0 0    0
+0934 svchost.exe                         0 0    0
+0c18 svchost.exe                         0 0    0
+0c4c svchost.exe                         0 0    0
+0c54 svchost.exe                         0 0    0
+0c7c svchost.exe                         0 0    0
+0d1c spoolsv.exe                         0 0    0
+0d34 svchost.exe                         0 0    0
+0e28 BSQLServer.exe                      0 0    0
+0e30 SyncService.exe                     0 0    0
+0e40 officeclicktorun.exe                0 0    0
+0e48 CmWebAdmin.exe                      0 0    0
+0e54 svchost.exe                         0 0    0
+0e64 svchost.exe                         0 0    0
+0e74 svchost.exe                         0 0    0
+0e84 svchost.exe                         0 0    0
+0e98 svchost.exe                         0 0    0
+0ed8 efwd.exe                            0 0    0
+0ee4 HuaweiHiSuiteService64.exe          0 0    0
+0eec HPPrintScanDoctorService.exe        0 0    0
+0ef4 ibguard.exe                         0 0    0
+0f04 OneApp.IGCC.WinService.exe          0 0    0
+0f10 svchost.exe                         0 0    0
+0f68 mysqld.exe                          0 0    0
+0f7c ABService.exe                       0 0    0
+0f84 svchost.exe                         0 0    0
+0f8c RepetierServer.exe                  0 0    0
+0f9c sqlwriter.exe                       0 0    0
+0fa4 SystemWebServer.exe                 0 0    0
+0fac nimxs.exe                           0 0    0
+0fb4 IpOverUsbSvc.exe                    0 0    0
+0fbc mc2.exe                             0 0    0
+0fc4 Agent.exe                           0 0    0
+0fcc DSAService.exe                      0 0    0
+0fd4 AnyDesk.exe                         0 0    0
+0fdc cogss3_srv.exe                      0 0    0
+0fe4 svchost.exe                         0 0    0
+0fec svchost.exe                         0 0    0
+0ff8 dasHost.exe                         0 0    0
+0c30 ss_conn_service.exe                 0 0    0
+0d54 ss_conn_service2.exe                0 0    0
+1028 svchost.exe                         0 0    0
+1034 svchost.exe                         0 0    0
+103c TeamViewer_Service.exe              0 0    0
+1044 tvnserver.exe                       0 0    0
+1058 svchost.exe                         0 0    0
+10e4 svchost.exe                         0 0    0
+1164 svchost.exe                         0 0    0
+117c svchost.exe                         0 0    0
+1184 CodeMeter.exe                       0 0    0
+12c4 svchost.exe                         0 0    0
+1384 ibserver.exe                        0 0    0
+1560 svchost.exe                         0 0    0
+1708 dasHost.exe                         0 0    0
+16f8 ApplicationWebServer.exe            0 0    0
+11ac svchost.exe                         0 0    0
+063c AggregatorHost.exe                  0 0    0
+069c svchost.exe                         0 0    0
+0e94 svchost.exe                         0 0    0
+1440 TodoBackupService.exe               1 0    0
+1650 svchost.exe                         0 0    0
+14f4 vds.exe                             0 0    0
+10b0 svchost.exe                         0 0    0
+19f8 DSAUpdateService.exe                0 0    0
+095c psip_server.exe                     0 0    0
+1e64 ps_server.exe                       0 0    0
+1e78 SgrmBroker.exe                      0 0    0
+1f58 NVDisplay.Container.exe             1 0    0
+12a8 svchost.exe                         0 0    0
+20bc svchost.exe                         0 0    0
+211c svchost.exe                         0 0    0
+2258 svchost.exe                         0 0    0
+2224 uhssvc.exe                          0 0    0
+22b4 svchost.exe                         0 0    0
+237c svchost.exe                         0 0    0
+21e8 svchost.exe                         0 0    0
+08dc SecurityHealthService.exe           0 0    0
+1018 svchost.exe                         0 0    0
+1e14 DSATray.exe                         1 19   14   normal       C:\Program Files (x86)\Intel\Driver and Support Assistant
+0be8 svchost.exe                         1 0    1    normal       C:\Windows\System32
+1558 sihost.exe                          1 36   15   normal       C:\Windows\System32
+0d78 svchost.exe                         1 0    4    normal       C:\Windows\System32
+1c98 taskhostw.exe                       1 8    6    normal       C:\Windows\System32
+15d4 PresentationFontCache.exe           0 0    0
+1ccc svchost.exe                         0 0    0
+0990 svchost.exe                         0 0    0
+2154 ctfmon.exe                          1 0    0
+20c8 PowerToys.exe                       1 16   31   normal       C:\Program Files\PowerToys
+1e60 TeamViewer.exe                      1 185  138  normal       C:\Program Files (x86)\TeamViewer
+0808 tv_w32.exe                          1 0    0
+089c igfxEM.exe                          1 10   18   normal       C:\Windows\System32\DriverStore\FileRepository\cui_dch.inf_amd64_b8e01d9e8716d2a7
+1f14 tv_x64.exe                          1 0    0
+2578 RuntimeBroker.exe                   1 40   3    normal       C:\Windows\System32
+2770 RuntimeBroker.exe                   1 41   6    normal       C:\Windows\System32
+0a78 svchost.exe                         0 0    0
+29e0 RuntimeBroker.exe                   1 0    2    normal       C:\Windows\System32
+2a24 ClassicStartMenu.exe                1 14   7    normal       C:\Program Files\Classic Shell
+2a94 eguiProxy.exe                       1 308  111  normal       C:\Program Files\ESET\ESET Security
+2ad0 RtkNGUI64.exe                       1 17   26   normal       C:\Program Files\Realtek\Audio\HDA
+2b54 thunderbird.exe                     1 248  150  normal       C:\Program Files (x86)\Mozilla Thunderbird
+2818 mc2.exe                             1 15   15   normal       C:\Program Files (x86)\Eaton\UPSCompanion
+2998 eOppFrame.exe                       1 0    2    normal       C:\Program Files\ESET\ESET Security
+2184 PowerToys.AlwaysOnTop.exe           1 0    11   normal       C:\Program Files\PowerToys
+0c9c PowerToys.Awake.exe                 1 7    8    normal       C:\Program Files\PowerToys
+2340 PowerToys.ColorPickerUI.exe         1 27   32   normal       C:\Program Files\PowerToys
+1ea4 PowerToys.FancyZones.exe            1 1    17   normal       C:\Program Files\PowerToys
+2b64 PowerToys.KeyboardManagerEngine.exe 1 0    2    high         C:\Program Files\PowerToys\KeyboardManagerEngine
+2910 PowerToys.Peek.UI.exe               1 29   33   normal       C:\Program Files\PowerToys\WinUI3Apps
+2bb0 WmiPrvSE.exe                        0 0    0
+2864 PowerToys.PowerLauncher.exe         1 27   39   normal       C:\Program Files\PowerToys
+2570 PowerToys.PowerOCR.exe              1 0    5    normal       C:\Program Files\PowerToys
+2c38 thunderbird.exe                     1 2    26   normal       C:\Program Files (x86)\Mozilla Thunderbird
+1b30 svchost.exe                         1 0    1    normal       C:\Windows\System32
+297c thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2b48 chrome.exe                          1 80   91   normal       C:\Program Files (x86)\Google\Chrome\Application
+2ac8 chrome.exe                          1 0    4    normal       C:\Program Files (x86)\Google\Chrome\Application
+28e4 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2a3c thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2e58 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+1a38 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2fa0 chrome.exe                          1 10   13   above normal C:\Program Files (x86)\Google\Chrome\Application
+31a8 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+31c4 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+31d4 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+31dc chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+32ac chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3154 cmd.exe                             1 0    0    normal       C:\Windows\System32
+2e34 conhost.exe                         1 16   11   normal       C:\Windows\System32
+30c4 BrowserPrivacyAndSecurity.exe       1 0    0    normal       C:\Program Files\ESET\ESET Security
+34f4 conhost.exe                         0 0    0
+3570 esrv.exe                            1 15   26   high         C:\Program Files\Intel\SUR\QUEENCREEK\x64
+3180 msedgewebview2.exe                  1 22   55   normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+2be4 msedgewebview2.exe                  1 0    3    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+33d8 msedgewebview2.exe                  1 2    13   above normal C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+3054 msedgewebview2.exe                  1 0    3    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+31f4 msedgewebview2.exe                  1 0    0    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+2b38 msedgewebview2.exe                  1 0    0    idle         C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+3620 chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+35c4 ApplicationFrameHost.exe            1 58   37   normal       C:\Windows\System32
+3804 svchost.exe                         0 0    0
+3b5c svchost.exe                         0 0    0
+0944 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+39e8 svchost.exe                         0 0    0
+30cc chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+37dc CompPkgSrv.exe                      1 0    1    normal       C:\Windows\System32
+38dc UserOOBEBroker.exe                  1 0    1    normal       C:\Windows\System32\oobe
+3d64 CompEdit.exe                        1 318  573  normal       C:\Program Files\DipTrace4
+3ffc Schematic.exe                       1 424  996  normal       C:\Program Files\DipTrace4
+36fc PattEdit.exe                        1 350  942  normal       C:\Program Files\DipTrace4
+0ce8 SearchIndexer.exe                   0 0    0
+34f0 armsvc.exe                          0 0    0
+3988 SystemSettings.exe                  1 11   32   normal       C:\Windows\ImmersiveControlPanel
+0770 Video.UI.exe                        1 0    8    normal       C:\Program Files\WindowsApps\Microsoft.ZuneVideo_10.20112.10111.0_x64__8wekyb3d8bbwe
+26b0 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+3cbc Microsoft.Photos.exe                1 9    26   normal       C:\Program Files\WindowsApps\Microsoft.Windows.Photos_2020.20110.11001.0_x64__8wekyb3d8bbwe
+26f4 RuntimeBroker.exe                   1 37   26   normal       C:\Windows\System32
+30f4 svchost.exe                         1 0    1    normal       C:\Windows\System32
+3d50 mspaint.exe                         1 744  93   normal       C:\Windows\System32
+3e44 svchost.exe                         0 0    0
+18c4 svchost.exe                         0 0    0
+2df8 svchost.exe                         0 0    0
+2788 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3e94 Pcb.exe                             1 613  1650 normal       C:\Program Files\DipTrace4
+2ee0 AVRProg.exe                         1 232  111  normal       C:\Program Files (x86)\eXtreme Burner - AVR
+0c28 bds.exe                             1 2854 1610 normal       C:\Program Files (x86)\CodeGear\RAD Studio\6.0\bin
+274c svchost.exe                         0 0    0
+1d24 svchost.exe                         0 0    0
+1d10 svchost.exe                         0 0    0
+3080 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3f1c Arduino IDE.exe                     1 19   39   normal       C:\Program Files\Arduino IDE
+4028 Arduino IDE.exe                     1 8    10   above normal C:\Program Files\Arduino IDE
+3e78 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+37f4 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+46e0 arduino-cli.exe                     1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+116c Arduino IDE.exe                     1 0    1    idle         C:\Program Files\Arduino IDE
+3618 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+46b4 conhost.exe                         1 0    1    normal       C:\Windows\System32
+1dc0 dfu-discovery.exe                   1 0    5    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\dfu-discovery\0.1.2
+4670 serial-discovery.exe                1 0    6    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\serial-discovery\1.4.0
+4368 mdns-discovery.exe                  1 0    0    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\mdns-discovery\1.0.9
+29d0 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+3958 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+2eb8 arduino-language-server.exe         1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+3edc conhost.exe                         1 0    1    normal       C:\Windows\System32
+3da0 clangd.exe                          1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+21ac chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4070 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+40a0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+287c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3cc0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4aac Pcb.exe                             1 602  1553 normal       C:\Program Files\DipTrace4
+3a70 AcroRd32.exe                        1 10   17   normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader
+4550 AcroRd32.exe                        1 311  110  normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader
+4950 RdrCEF.exe                          1 0    24   normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+4b40 RdrCEF.exe                          1 1    2    above normal C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3fd4 RdrCEF.exe                          1 0    1    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+2828 RdrCEF.exe                          1 0    1    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+4ad8 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3df4 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3b34 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3f60 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+360c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2aa0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+28c8 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+3f90 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4b18 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+34e4 Calculator.exe                      1 0    21   normal       C:\Program Files\WindowsApps\Microsoft.WindowsCalculator_10.2012.21.0_x64__8wekyb3d8bbwe
+1f54 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+4a68 Pcb.exe                             1 547  1308 normal       C:\Program Files\DipTrace4
+4d94 explorer.exe                        1 3628 1089 normal       C:\Windows
+35f0 StartMenuExperienceHost.exe         1 0    15   normal       C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy
+1af4 TextInputHost.exe                   1 0    26   normal       C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+4ff8 SearchApp.exe                       1 12   51   normal       C:\Windows\SystemApps\Microsoft.Windows.Search_cw5n1h2txyewy
+2068 excel.exe                           1 792  332  normal       C:\Program Files\Microsoft Office 15\root\office15
+2458 splwow64.exe                        1 0    2    normal       C:\Windows
+4c7c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4fd0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+48f8 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+20f0 taskhostw.exe                       1 0    0
+4d38 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+383c audiodg.exe                         0 0    0
+0cf4 svchost.exe                         0 0    0
+3c0c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+31a4 SearchProtocolHost.exe              0 0    0
+24f0 SearchFilterHost.exe                0 0    0
+3ed8 METRIX_EB0749.exe                   1 241  184  normal       C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+
+hardware:
++ {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+  - AnyDesk Printer
+  - CutePDF Writer
+  - Fax
+  - Gyökér szintű nyomtatási várólista
+  - Microsoft Print to PDF
+  - Microsoft XPS Document Writer
+  - OneNote for Windows 10
+  - sagemcom (HP LaserJet M203dw)
+  - Send To OneNote 2013
++ {36fc9e60-c465-11cf-8056-444553540000}
+  - ASMedia USB 3.1 eXtensible Host Controller - 1.10 (Microsoft)
+  - Genesys Logic USB2.0 Card Reader (driver 4.5.2.2)
+  - Intel(R) USB 3.0 eXtensible Host Controller - 1.0 (Microsoft)
+  - USB Bus Enumerator (driver 3.13.0.84)
+  - USB kompozit eszköz
+  - USB kompozit eszköz
+  - USB-gyökérhub (USB 3.0)
+  - USB-gyökérhub (USB 3.0)
+  - Általános SuperSpeed USB-hub
+  - Általános USB hub
+  - Általános USB hub
++ {4d36e966-e325-11ce-bfc1-08002be10318}
+  - ACPI x64-alapú PC
++ {4d36e967-e325-11ce-bfc1-08002be10318}
+  - ADATA SE760 SCSI Disk Device
+  - TOSHIBA HDWD130
++ {4d36e968-e325-11ce-bfc1-08002be10318}
+  - Intel(R) HD Graphics 510 (driver 27.20.100.8681)
+  - NVIDIA GeForce GT 710 (driver 26.21.14.3200)
+  - USB Mobile Monitor Virtual Display (driver 2.0.0.1)
+  - USB Mobile Monitor Virtual Display (driver 2.0.0.1)
++ {4d36e96a-e325-11ce-bfc1-08002be10318}
+  - Szabványos SATA AHCI-vezérlő
++ {4d36e96b-e325-11ce-bfc1-08002be10318}
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
++ {4d36e96c-e325-11ce-bfc1-08002be10318}
+  - Intel(R) megjelenítő hang (driver 10.26.0.9)
+  - NVIDIA High Definition Audio (driver 1.3.38.16)
+  - Realtek High Definition Audio (driver 6.0.1.8346)
++ {4d36e96e-e325-11ce-bfc1-08002be10318}
+  - Általános PnP képernyő
++ {4d36e96f-e325-11ce-bfc1-08002be10318}
+  - HID-kompatibilis egér
+  - HID-kompatibilis egér
++ {4d36e972-e325-11ce-bfc1-08002be10318}
+  - Microsoft Kernel Debug Network Adapter
+  - Realtek PCIe GbE Family Controller (driver 10.28.615.2018)
+  - WAN Miniport (IKEv2)
+  - WAN Miniport (IP)
+  - WAN Miniport (IPv6)
+  - WAN Miniport (L2TP)
+  - WAN Miniport (Network Monitor)
+  - WAN Miniport (PPPOE)
+  - WAN Miniport (PPTP)
+  - WAN Miniport (SSTP)
++ {4d36e979-e325-11ce-bfc1-08002be10318}
+  - HP LaserJet M203-M206 PCL-6 (V4) (driver 8.0.1329.6503)
++ {4d36e97b-e325-11ce-bfc1-08002be10318}
+  - Microsoft tárolóhely-vezérlő
+  - USB-csatlakozású SCSI- (UAS) háttértár
++ {4d36e97d-e325-11ce-bfc1-08002be10318}
+  - A rendszer CMOS vagy valós idejű órája
+  - ACPI processzorösszesítő
+  - ACPI-alvásgomb
+  - ACPI-bekapcsológomb
+  - ACPI-beépített lehetőség gombja
+  - ACPI-termikus zóna
+  - ACPI-termikus zóna
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - HHD Software Serial Monitoring Helper Driver (driver 8.42.0.9835)
+  - High Definition Audio hangvezérlő
+  - High Definition Audio hangvezérlő
+  - Intel(R) 100 Series/C230 Series Chipset Family LPC Controller (H110) - A143 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #5 - A114 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #8 - A117 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #9 - A118 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PMC - A121 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family SMBus - A123 (driver 10.1.1.40)
+  - Intel(R) energiaellátási beépülő modul
+  - Intel(R) Management Engine Interface  (driver 1815.12.0.2021)
+  - Intel(R) Watchdog Timer Driver (Intel(R) WDT) (driver 11.0.0.1013)
+  - Intel(R) Xeon(R) E3 - 1200/1500 v5/6th Gen Intel(R) Core(TM) Host Bridge/DRAM Registers - 190F (driver 10.1.1.40)
+  - Intel(R) Xeon(R) E3 - 1200/1500 v5/6th Gen Intel(R) Core(TM) PCIe Controller (x16) - 1901 (driver 10.1.1.40)
+  - IWD Bus Enumerator (driver 6.5.54.0)
+  - Kötetkezelő
+  - Microsoft ACPI szabványnak megfelelő rendszer
+  - Microsoft Hyper-V virtualizálási infrastruktúra illesztőprogramja
+  - Microsoft rendszerkezelő BIOS-illesztőprogram
+  - Microsoft UEFI-kompatibilis rendszer
+  - Microsoft virtuálismeghajtó-számbavevő
+  - Microsoft Windows ACPI kezelő felület
+  - Nagy pontosságú eseményidőzítő
+  - NDIS virtuális hálózati adapterek számbavevője
+  - Numerikus adatprocesszor
+  - PCI Express-gyökér komplex
+  - Plug and Play szoftveres eszközenumerátor
+  - Programozható megszakításvezérlő
+  - Remote Desktop USB Hub
+  - Rendszeridőzítő
+  - Távoli asztali eszközátirányító busz
+  - Távoli asztali kamerabusz
+  - Töltésválasztó illesztőprogram
+  - UMBus enumeráló
+  - UMBus enumeráló
+  - UMBus enumeráló
+  - UMBus gyökérbusz-enumeráló
+  - Általános leképezési Microsoft-illesztő
+  - Általános Microsoft-képernyőillesztő
+  - Örökölt eszköz
+  - Összetett busz-számbavételező
++ {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+  - Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+  - Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
++ {5175d334-c371-4806-b3ba-71fd53c9258d}
+  - Microsoft Visual Studio Location Simulator Sensor (driver 11.0.0.0)
++ {533c5b84-ec70-11d2-9505-00c04f79deaf}
+  - Általános kötet árnyékmásolata
++ {5c4c3332-344d-483c-8739-259e934c9cc8}
+  - Intel(R) Graphics Command Center (driver 27.20.100.8681)
+  - Intel(R) Graphics Control Panel (driver 27.20.100.8681)
++ {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+  - HP LaserJet M203dw (BECB30)
+  - Microsoft Device Association Root Enumerator
+  - Microsoft GS hullámtáblás szintetizátor
+  - Microsoft Radio Device Enumeration Bus
+  - Microsoft RRAS Root Enumerator
+  - sagemcom (HP LaserJet M203dw)
+  - sagemcom (HP LaserJet M203dw)
+  - sagemcom (HP LaserJet M203dw)
++ {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+  - HID-kompatibilis rendszervezérlő
+  - HID-kompatibilis rendszervezérlő
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-szabványnak megfelelő fogyasztói vezérlőeszköz
+  - HID-szabványnak megfelelő fogyasztói vezérlőeszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
++ {c166523c-fe0c-4a94-a586-f1a80cfbbf3e}
+  - Hangszórók (Realtek High Definition Audio)
+  - Mikrofon (Realtek High Definition Audio)
+  - Realtek Digital Output (Realtek High Definition Audio)
+  - T24E390 (NVIDIA High Definition Audio)
++ {c30ecea0-11ef-4ef9-b02e-6af81e6e65c0}
+  - sagemcom (HP LaserJet M203dw)
++ {c671678c-82c1-43f3-d700-0049433e9a4b}
+  - atmelwindrvr (driver 12.0.0.0)
+  - WinDriver (driver 11.5.0.0)
++ {eec5ad98-8080-425f-922a-dabf3de3f69a}
+  - ADATA SE760
++ {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+  - Rendszerszintű belső vezérlőprogram
+
+cpu registers:
+eax = 068b3b90
+ebx = 00771d25
+ecx = 00000000
+edx = 00d01bc0
+esi = 00771d25
+edi = 007b72dc
+eip = 00771d25
+esp = 0019fb34
+ebp = 0019fe84
+
+stack dump:
+0019fb34  25 1d 77 00 de fa ed 0e - 01 00 00 00 07 00 00 00  %.w.............
+0019fb44  48 fb 19 00 25 1d 77 00 - 90 3b 8b 06 25 1d 77 00  H...%.w..;..%.w.
+0019fb54  25 1d 77 00 dc 72 7b 00 - 84 fe 19 00 64 fb 19 00  %.w..r{.....d...
+0019fb64  00 00 00 00 08 33 40 00 - 90 9e 80 06 90 9e 80 06  .....3@.........
+0019fb74  25 1d 77 00 98 fe 19 00 - bc 58 40 00 84 fe 19 00  %.w......X@.....
+0019fb84  dc 72 7b 00 90 9e 80 06 - 90 9e 80 06 00 00 00 00  .r{.............
+0019fb94  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fba4  00 00 00 00 00 00 00 00 - b0 d7 01 00 80 00 00 00  ................
+0019fbb4  00 00 00 00 00 00 00 00 - f8 fd 19 00 5c 39 40 00  ............\9@.
+0019fbc4  b0 38 40 00 ec 38 40 00 - 3c 39 40 00 00 00 00 00  .8@..8@.<9@.....
+0019fbd4  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fbe4  00 00 00 00 00 00 00 00 - 00 00 00 00 30 00 30 00  ............0.0.
+0019fbf4  31 00 30 00 32 00 36 00 - 37 00 5f 00 46 00 6f 00  1.0.2.6.7._.F.o.
+0019fc04  72 00 6d 00 75 00 6c 00 - 61 00 2e 00 74 00 78 00  r.m.u.l.a...t.x.
+0019fc14  74 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  t...............
+0019fc24  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc34  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc44  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc54  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc64  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+
+disassembling:
+[...]
+00771d0a        lea     eax, [ebp-$2dc]
+00771d10        call    -$36e209 ($403b0c)     ; System.@Assign
+00771d15 1532   lea     eax, [ebp-$2dc]
+00771d1b        call    -$36e488 ($403898)     ; System.@ResetText
+00771d20        call    -$36e9e1 ($403344)     ; System.@_IOTest
+00771d25 1533 > lea     edx, [ebp-8]
+00771d28        lea     eax, [ebp-$2dc]
+00771d2e        call    -$369e1f ($407f14)     ; System.@ReadUString
+00771d33        lea     eax, [ebp-$2dc]
+00771d39        call    -$36dd12 ($40402c)     ; System.@ReadLn
+00771d3e        call    -$36e9ff ($403344)     ; System.@_IOTest
+[...]
+
+date/time          : 2024-02-21, 09:36:14, 330ms
+computer name      : MICROPAW10
+user name          : palyik
+registered owner   : Windows-felhasználó
+operating system   : Windows 10 x64 build 19045
+system language    : Hungarian
+system up time     : 4 days 15 hours
+program up time    : 1 second
+processors         : 2x Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+physical memory    : 4777/12146 MB (free/total)
+free disk space    : (C:) 778,80 GB
+display mode       : 1920x1080, 32 bit
+process id         : $4704
+allocated memory   : 168,11 MB
+largest free block : 1,08 GB
+executable         : METRIX_EB0749.exe
+exec. date/time    : 2024-02-21 09:36
+version            : 2024.2.21.4158
+compiled with      : Delphi 2009
+madExcept version  : 5.1.2
+callstack crc      : $7a2afd7c, $d16379ab, $d16379ab
+exception number   : 1
+exception class    : EInOutError
+exception message  : File not found.
+
+main thread ($1a34):
+00771d25 +0b9 METRIX_EB0749.exe FTUnit        1533 +10 TFTForm.P_LoadSheetClick
+007723c4 +01c METRIX_EB0749.exe FTUnit        1636 +16 TFTForm.FormCreate
+0050b719 +031 METRIX_EB0749.exe Forms                  TCustomForm.DoCreate
+0050b361 +011 METRIX_EB0749.exe Forms                  TCustomForm.AfterConstruction
+004053ed +01d METRIX_EB0749.exe System          37  +0 @AfterConstruction
+0050b337 +18f METRIX_EB0749.exe Forms                  TCustomForm.Create
+005151fe +076 METRIX_EB0749.exe Forms                  TApplication.CreateForm
+007b73ad +0d1 METRIX_EB0749.exe METRIX_EB0749   64 +26 initialization
+7742fcc7 +017 KERNEL32.DLL                             BaseThreadInitThunk
+
+thread $5d0:
+767f4f2d +fd KERNELBASE.dll              WaitForMultipleObjectsEx
+0046a645 +0d METRIX_EB0749.exe madExcept CallThreadProcSafe
+0046a6af +37 METRIX_EB0749.exe madExcept ThreadExceptFrame
+7742fcc7 +17 KERNEL32.DLL                BaseThreadInitThunk
+>> created by main thread ($1a34) at:
+764e0d21 +00 combase.dll
+
+thread $489c:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $2b5c:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $bf8:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+thread $351c:
+7742fcc7 +17 KERNEL32.DLL  BaseThreadInitThunk
+
+modules:
+00400000 METRIX_EB0749.exe      2024.2.21.4158      C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+53230000 msado15.dll            6.2.19041.4046      C:\Program Files (x86)\Common Files\System\ado
+58c40000 MSDART.DLL             6.2.19041.1         C:\windows\SYSTEM32
+58cc0000 FaultRep.dll           6.2.19041.3996      C:\windows\SYSTEM32
+664c0000 olepro32.dll           6.2.19041.3636      C:\windows\SYSTEM32
+66660000 dbghelp.dll            6.2.19041.3996      C:\windows\SYSTEM32
+66f20000 twinapi.appcore.dll    6.2.19041.3758      C:\windows\system32
+670c0000 dcomp.dll              6.2.19041.3693      C:\windows\system32
+67230000 dataexchange.dll       6.2.19041.3636      C:\windows\system32
+67270000 wintypes.dll           6.2.19041.3636      C:\windows\SYSTEM32
+67350000 CoreUIComponents.dll   6.2.19041.3636      C:\windows\System32
+675d0000 CoreMessaging.dll      6.2.19041.3930      C:\windows\System32
+67670000 textinputframework.dll 6.2.19041.3996      C:\windows\SYSTEM32
+67730000 TextShaping.dll                            C:\windows\SYSTEM32
+67b70000 RICHED20.DLL           5.31.23.1231        C:\windows\SYSTEM32
+67d80000 dxgi.dll               6.2.19041.3636      C:\windows\system32
+67e50000 d3d11.dll              6.2.19041.3636      C:\windows\system32
+6d060000 msls31.dll             3.10.349.0          C:\windows\SYSTEM32
+6d330000 dbgcore.DLL            6.2.19041.3636      C:\windows\SYSTEM32
+6fe70000 propsys.dll            7.0.19041.3636      C:\windows\system32
+70250000 DWMAPI.DLL             6.2.19041.3636      C:\windows\SYSTEM32
+70280000 uxtheme.dll            6.2.19041.3996      C:\windows\system32
+71c00000 ntmarta.dll            6.2.19041.3636      C:\windows\SYSTEM32
+71dc0000 wsock32.dll            6.2.19041.1         C:\windows\SYSTEM32
+71e20000 comctl32.dll           5.82.19041.3636     C:\windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.19041.3636_none_c0df324c38bbc0ce
+71f30000 Wldp.dll               6.2.19041.3996      C:\windows\SYSTEM32
+722d0000 winspool.drv           6.2.19041.3693      C:\windows\SYSTEM32
+72350000 USP10.dll              6.2.19041.3636      C:\windows\SYSTEM32
+72370000 msimg32.dll            6.2.19041.3636      C:\windows\SYSTEM32
+72390000 Fwpuclnt.dll           6.2.19041.3636      C:\windows\SYSTEM32
+72560000 windows.storage.dll    6.2.19041.3996      C:\windows\SYSTEM32
+72b80000 gdiplus.dll            6.2.19041.3996      C:\windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.19041.3996_none_d954cb49e10154a6
+72e10000 comctl32.DLL           6.10.19041.3636     C:\windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.3636_none_a863d714867441db
+74470000 NETUTILS.DLL           6.2.19041.3636      C:\windows\SYSTEM32
+744f0000 SspiCli.dll            6.2.19041.3636      C:\windows\SYSTEM32
+745d0000 netapi32.dll           6.2.19041.3636      C:\windows\SYSTEM32
+74ff0000 version.dll            6.2.19041.3636      C:\windows\SYSTEM32
+75000000 kernel.appcore.dll     6.2.19041.3758      C:\windows\SYSTEM32
+753b0000 oleaut32.dll           6.2.19041.3636      C:\windows\System32
+75450000 ucrtbase.dll           6.2.19041.3636      C:\windows\System32
+75570000 msvcrt.dll             7.0.19041.3636      C:\windows\System32
+75630000 IMM32.DLL              6.2.19041.3996      C:\windows\System32
+756b0000 ole32.dll              6.2.19041.3636      C:\windows\System32
+75970000 clbcatq.dll            2001.12.10941.16384 C:\windows\System32
+75a00000 MSCTF.dll              6.2.19041.3636      C:\windows\System32
+75b40000 comdlg32.dll           6.2.19041.3758      C:\windows\System32
+75bf0000 user32.dll             6.2.19041.4046      C:\windows\System32
+75e90000 gdi32full.dll          6.2.19041.4046      C:\windows\System32
+75f80000 IMAGEHLP.DLL           6.2.19041.3636      C:\windows\System32
+75fa0000 sechost.dll            6.2.19041.3930      C:\windows\System32
+76020000 bcryptPrimitives.dll   6.2.19041.3636      C:\windows\System32
+76090000 RPCRT4.dll             6.2.19041.3758      C:\windows\System32
+76150000 bcrypt.dll             6.2.19041.3636      C:\windows\System32
+76170000 GDI32.dll              6.2.19041.3996      C:\windows\System32
+761a0000 shcore.dll             6.2.19041.3636      C:\windows\System32
+76290000 CFGMGR32.dll           6.2.19041.3996      C:\windows\System32
+762d0000 msvcp_win.dll          6.2.19041.3636      C:\windows\System32
+763e0000 WS2_32.dll             6.2.19041.3636      C:\windows\System32
+76450000 combase.dll            6.2.19041.3636      C:\windows\System32
+766d0000 KERNELBASE.dll         6.2.19041.4046      C:\windows\System32
+76d50000 shell32.dll            6.2.19041.3996      C:\windows\System32
+77310000 advapi32.dll           6.2.19041.3930      C:\windows\System32
+77390000 SHLWAPI.dll            6.2.19041.3636      C:\windows\System32
+773f0000 win32u.dll             6.2.19041.3996      C:\windows\System32
+77410000 KERNEL32.DLL           6.2.19041.3636      C:\windows\System32
+77510000 ntdll.dll              6.2.19041.3996      C:\windows\SYSTEM32
+7b220000 ebehmoni.dll           1.0.64.0            C:\Program Files\ESET\ESET Security\x86
+
+processes:
+0000 Idle                                0 0    0
+0004 System                              0 0    0
+005c Registry                            0 0    0
+01c4 smss.exe                            0 0    0
+02c8 csrss.exe                           0 0    0
+0330 wininit.exe                         0 0    0
+0338 csrss.exe                           1 0    0
+036c services.exe                        0 0    0
+0374 lsass.exe                           0 0    0
+03b0 winlogon.exe                        1 0    0
+01fc svchost.exe                         0 0    0
+02c0 WUDFHost.exe                        0 0    0
+0328 fontdrvhost.exe                     1 0    0
+017c fontdrvhost.exe                     0 0    0
+0444 WUDFHost.exe                        0 0    0
+0480 svchost.exe                         0 0    0
+04bc svchost.exe                         0 0    0
+04fc dwm.exe                             1 0    0
+0540 svchost.exe                         0 0    0
+0548 svchost.exe                         0 0    0
+0564 svchost.exe                         0 0    0
+056c svchost.exe                         0 0    0
+05e4 IntelCpHDCPSvc.exe                  0 0    0
+05f0 svchost.exe                         0 0    0
+060c svchost.exe                         0 0    0
+0648 svchost.exe                         0 0    0
+06c4 IntelCpHeciSvc.exe                  0 0    0
+072c WUDFHost.exe                        0 0    0
+074c svchost.exe                         0 0    0
+0760 svchost.exe                         0 0    0
+079c ekrn.exe                            0 0    0
+07a8 svchost.exe                         0 0    0
+07f4 svchost.exe                         0 0    0
+04b8 svchost.exe                         0 0    0
+0678 svchost.exe                         0 0    0
+0824 svchost.exe                         0 0    0
+083c svchost.exe                         0 0    0
+0884 svchost.exe                         0 0    0
+0968 svchost.exe                         0 0    0
+0988 svchost.exe                         0 0    0
+09d4 NVDisplay.Container.exe             0 0    0
+09f8 svchost.exe                         0 0    0
+0a54 svchost.exe                         0 0    0
+0a5c svchost.exe                         0 0    0
+0a64 svchost.exe                         0 0    0
+0aa0 svchost.exe                         0 0    0
+0ab0 Memory Compression                  0 0    0
+0aec svchost.exe                         0 0    0
+0b0c svchost.exe                         0 0    0
+0b4c igfxCUIService.exe                  0 0    0
+0bd4 svchost.exe                         0 0    0
+0bdc svchost.exe                         0 0    0
+0934 svchost.exe                         0 0    0
+0c18 svchost.exe                         0 0    0
+0c4c svchost.exe                         0 0    0
+0c54 svchost.exe                         0 0    0
+0c7c svchost.exe                         0 0    0
+0d1c spoolsv.exe                         0 0    0
+0d34 svchost.exe                         0 0    0
+0e28 BSQLServer.exe                      0 0    0
+0e30 SyncService.exe                     0 0    0
+0e40 officeclicktorun.exe                0 0    0
+0e48 CmWebAdmin.exe                      0 0    0
+0e54 svchost.exe                         0 0    0
+0e64 svchost.exe                         0 0    0
+0e74 svchost.exe                         0 0    0
+0e84 svchost.exe                         0 0    0
+0e98 svchost.exe                         0 0    0
+0ed8 efwd.exe                            0 0    0
+0ee4 HuaweiHiSuiteService64.exe          0 0    0
+0eec HPPrintScanDoctorService.exe        0 0    0
+0ef4 ibguard.exe                         0 0    0
+0f04 OneApp.IGCC.WinService.exe          0 0    0
+0f10 svchost.exe                         0 0    0
+0f68 mysqld.exe                          0 0    0
+0f7c ABService.exe                       0 0    0
+0f84 svchost.exe                         0 0    0
+0f8c RepetierServer.exe                  0 0    0
+0f9c sqlwriter.exe                       0 0    0
+0fa4 SystemWebServer.exe                 0 0    0
+0fac nimxs.exe                           0 0    0
+0fb4 IpOverUsbSvc.exe                    0 0    0
+0fbc mc2.exe                             0 0    0
+0fc4 Agent.exe                           0 0    0
+0fcc DSAService.exe                      0 0    0
+0fd4 AnyDesk.exe                         0 0    0
+0fdc cogss3_srv.exe                      0 0    0
+0fe4 svchost.exe                         0 0    0
+0fec svchost.exe                         0 0    0
+0ff8 dasHost.exe                         0 0    0
+0c30 ss_conn_service.exe                 0 0    0
+0d54 ss_conn_service2.exe                0 0    0
+1028 svchost.exe                         0 0    0
+1034 svchost.exe                         0 0    0
+103c TeamViewer_Service.exe              0 0    0
+1044 tvnserver.exe                       0 0    0
+1058 svchost.exe                         0 0    0
+10e4 svchost.exe                         0 0    0
+1164 svchost.exe                         0 0    0
+117c svchost.exe                         0 0    0
+1184 CodeMeter.exe                       0 0    0
+12c4 svchost.exe                         0 0    0
+1384 ibserver.exe                        0 0    0
+1560 svchost.exe                         0 0    0
+1708 dasHost.exe                         0 0    0
+16f8 ApplicationWebServer.exe            0 0    0
+11ac svchost.exe                         0 0    0
+063c AggregatorHost.exe                  0 0    0
+069c svchost.exe                         0 0    0
+0e94 svchost.exe                         0 0    0
+1440 TodoBackupService.exe               1 0    0
+1650 svchost.exe                         0 0    0
+14f4 vds.exe                             0 0    0
+10b0 svchost.exe                         0 0    0
+19f8 DSAUpdateService.exe                0 0    0
+095c psip_server.exe                     0 0    0
+1e64 ps_server.exe                       0 0    0
+1e78 SgrmBroker.exe                      0 0    0
+1f58 NVDisplay.Container.exe             1 0    0
+12a8 svchost.exe                         0 0    0
+20bc svchost.exe                         0 0    0
+211c svchost.exe                         0 0    0
+2258 svchost.exe                         0 0    0
+2224 uhssvc.exe                          0 0    0
+22b4 svchost.exe                         0 0    0
+237c svchost.exe                         0 0    0
+21e8 svchost.exe                         0 0    0
+08dc SecurityHealthService.exe           0 0    0
+1018 svchost.exe                         0 0    0
+1e14 DSATray.exe                         1 19   14   normal       C:\Program Files (x86)\Intel\Driver and Support Assistant
+0be8 svchost.exe                         1 0    1    normal       C:\Windows\System32
+1558 sihost.exe                          1 36   15   normal       C:\Windows\System32
+0d78 svchost.exe                         1 0    4    normal       C:\Windows\System32
+1c98 taskhostw.exe                       1 8    6    normal       C:\Windows\System32
+15d4 PresentationFontCache.exe           0 0    0
+1ccc svchost.exe                         0 0    0
+0990 svchost.exe                         0 0    0
+2154 ctfmon.exe                          1 0    0
+20c8 PowerToys.exe                       1 16   31   normal       C:\Program Files\PowerToys
+1e60 TeamViewer.exe                      1 185  138  normal       C:\Program Files (x86)\TeamViewer
+0808 tv_w32.exe                          1 0    0
+089c igfxEM.exe                          1 10   18   normal       C:\Windows\System32\DriverStore\FileRepository\cui_dch.inf_amd64_b8e01d9e8716d2a7
+1f14 tv_x64.exe                          1 0    0
+2578 RuntimeBroker.exe                   1 40   2    normal       C:\Windows\System32
+2770 RuntimeBroker.exe                   1 41   6    normal       C:\Windows\System32
+0a78 svchost.exe                         0 0    0
+29e0 RuntimeBroker.exe                   1 0    2    normal       C:\Windows\System32
+2a24 ClassicStartMenu.exe                1 14   7    normal       C:\Program Files\Classic Shell
+2a94 eguiProxy.exe                       1 308  111  normal       C:\Program Files\ESET\ESET Security
+2ad0 RtkNGUI64.exe                       1 17   26   normal       C:\Program Files\Realtek\Audio\HDA
+2b54 thunderbird.exe                     1 248  152  normal       C:\Program Files (x86)\Mozilla Thunderbird
+2818 mc2.exe                             1 15   15   normal       C:\Program Files (x86)\Eaton\UPSCompanion
+2998 eOppFrame.exe                       1 0    2    normal       C:\Program Files\ESET\ESET Security
+2184 PowerToys.AlwaysOnTop.exe           1 0    11   normal       C:\Program Files\PowerToys
+0c9c PowerToys.Awake.exe                 1 7    8    normal       C:\Program Files\PowerToys
+2340 PowerToys.ColorPickerUI.exe         1 27   32   normal       C:\Program Files\PowerToys
+1ea4 PowerToys.FancyZones.exe            1 1    17   normal       C:\Program Files\PowerToys
+2b64 PowerToys.KeyboardManagerEngine.exe 1 0    2    high         C:\Program Files\PowerToys\KeyboardManagerEngine
+2910 PowerToys.Peek.UI.exe               1 29   33   normal       C:\Program Files\PowerToys\WinUI3Apps
+2bb0 WmiPrvSE.exe                        0 0    0
+2864 PowerToys.PowerLauncher.exe         1 27   39   normal       C:\Program Files\PowerToys
+2570 PowerToys.PowerOCR.exe              1 0    5    normal       C:\Program Files\PowerToys
+2c38 thunderbird.exe                     1 2    26   normal       C:\Program Files (x86)\Mozilla Thunderbird
+1b30 svchost.exe                         1 0    1    normal       C:\Windows\System32
+297c thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2b48 chrome.exe                          1 80   88   normal       C:\Program Files (x86)\Google\Chrome\Application
+2ac8 chrome.exe                          1 0    4    normal       C:\Program Files (x86)\Google\Chrome\Application
+28e4 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2a3c thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2e58 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+1a38 thunderbird.exe                     1 0    0    normal       C:\Program Files (x86)\Mozilla Thunderbird
+2fa0 chrome.exe                          1 10   13   above normal C:\Program Files (x86)\Google\Chrome\Application
+31a8 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+31c4 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+31d4 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+31dc chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+32ac chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3154 cmd.exe                             1 0    0    normal       C:\Windows\System32
+2e34 conhost.exe                         1 16   11   normal       C:\Windows\System32
+30c4 BrowserPrivacyAndSecurity.exe       1 0    0    normal       C:\Program Files\ESET\ESET Security
+34f4 conhost.exe                         0 0    0
+3570 esrv.exe                            1 15   26   high         C:\Program Files\Intel\SUR\QUEENCREEK\x64
+3180 msedgewebview2.exe                  1 22   55   normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+2be4 msedgewebview2.exe                  1 0    3    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+33d8 msedgewebview2.exe                  1 2    13   above normal C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+3054 msedgewebview2.exe                  1 0    3    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+31f4 msedgewebview2.exe                  1 0    0    normal       C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+2b38 msedgewebview2.exe                  1 0    0    idle         C:\Program Files (x86)\Microsoft\EdgeWebView\Application\121.0.2277.128
+3620 chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+35c4 ApplicationFrameHost.exe            1 58   37   normal       C:\Windows\System32
+3804 svchost.exe                         0 0    0
+3b5c svchost.exe                         0 0    0
+0944 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+39e8 svchost.exe                         0 0    0
+30cc chrome.exe                          1 0    1    normal       C:\Program Files (x86)\Google\Chrome\Application
+37dc CompPkgSrv.exe                      1 0    1    normal       C:\Windows\System32
+38dc UserOOBEBroker.exe                  1 0    1    normal       C:\Windows\System32\oobe
+3d64 CompEdit.exe                        1 318  573  normal       C:\Program Files\DipTrace4
+3ffc Schematic.exe                       1 424  996  normal       C:\Program Files\DipTrace4
+36fc PattEdit.exe                        1 350  942  normal       C:\Program Files\DipTrace4
+0ce8 SearchIndexer.exe                   0 0    0
+34f0 armsvc.exe                          0 0    0
+3988 SystemSettings.exe                  1 11   32   normal       C:\Windows\ImmersiveControlPanel
+0770 Video.UI.exe                        1 0    8    normal       C:\Program Files\WindowsApps\Microsoft.ZuneVideo_10.20112.10111.0_x64__8wekyb3d8bbwe
+26b0 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+3cbc Microsoft.Photos.exe                1 9    26   normal       C:\Program Files\WindowsApps\Microsoft.Windows.Photos_2020.20110.11001.0_x64__8wekyb3d8bbwe
+26f4 RuntimeBroker.exe                   1 37   26   normal       C:\Windows\System32
+30f4 svchost.exe                         1 0    1    normal       C:\Windows\System32
+3d50 mspaint.exe                         1 744  93   normal       C:\Windows\System32
+3e44 svchost.exe                         0 0    0
+18c4 svchost.exe                         0 0    0
+2df8 svchost.exe                         0 0    0
+2788 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3e94 Pcb.exe                             1 613  1650 normal       C:\Program Files\DipTrace4
+2ee0 AVRProg.exe                         1 232  111  normal       C:\Program Files (x86)\eXtreme Burner - AVR
+0c28 bds.exe                             1 2846 1610 normal       C:\Program Files (x86)\CodeGear\RAD Studio\6.0\bin
+274c svchost.exe                         0 0    0
+1d24 svchost.exe                         0 0    0
+1d10 svchost.exe                         0 0    0
+3080 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3f1c Arduino IDE.exe                     1 19   39   normal       C:\Program Files\Arduino IDE
+4028 Arduino IDE.exe                     1 8    10   above normal C:\Program Files\Arduino IDE
+3e78 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+37f4 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+46e0 arduino-cli.exe                     1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+116c Arduino IDE.exe                     1 0    1    idle         C:\Program Files\Arduino IDE
+3618 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+46b4 conhost.exe                         1 0    1    normal       C:\Windows\System32
+1dc0 dfu-discovery.exe                   1 0    5    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\dfu-discovery\0.1.2
+4670 serial-discovery.exe                1 0    6    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\serial-discovery\1.4.0
+4368 mdns-discovery.exe                  1 0    0    normal       C:\Users\palyi\AppData\Local\Arduino15\packages\builtin\tools\mdns-discovery\1.0.9
+29d0 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+3958 Arduino IDE.exe                     1 0    1    normal       C:\Program Files\Arduino IDE
+2eb8 arduino-language-server.exe         1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+3edc conhost.exe                         1 0    1    normal       C:\Windows\System32
+3da0 clangd.exe                          1 0    1    normal       C:\Program Files\Arduino IDE\resources\app\lib\backend\resources
+21ac chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4070 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+40a0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+287c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+3cc0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4aac Pcb.exe                             1 602  1553 normal       C:\Program Files\DipTrace4
+3a70 AcroRd32.exe                        1 10   17   normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader
+4550 AcroRd32.exe                        1 311  110  normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader
+4950 RdrCEF.exe                          1 0    24   normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+4b40 RdrCEF.exe                          1 1    2    above normal C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3fd4 RdrCEF.exe                          1 0    1    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+2828 RdrCEF.exe                          1 0    1    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+4ad8 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3df4 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3b34 RdrCEF.exe                          1 0    0    normal       C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\acrocef_2
+3f60 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+360c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+2aa0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+28c8 chrome.exe                          1 0    0    normal       C:\Program Files (x86)\Google\Chrome\Application
+3f90 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4b18 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+34e4 Calculator.exe                      1 0    21   normal       C:\Program Files\WindowsApps\Microsoft.WindowsCalculator_10.2012.21.0_x64__8wekyb3d8bbwe
+1f54 RuntimeBroker.exe                   1 0    1    normal       C:\Windows\System32
+4a68 Pcb.exe                             1 547  1308 normal       C:\Program Files\DipTrace4
+4d94 explorer.exe                        1 3629 1090 normal       C:\Windows
+35f0 StartMenuExperienceHost.exe         1 0    15   normal       C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy
+1af4 TextInputHost.exe                   1 0    26   normal       C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+4ff8 SearchApp.exe                       1 12   51   normal       C:\Windows\SystemApps\Microsoft.Windows.Search_cw5n1h2txyewy
+2068 excel.exe                           1 792  332  normal       C:\Program Files\Microsoft Office 15\root\office15
+2458 splwow64.exe                        1 0    2    normal       C:\Windows
+4c7c chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+4fd0 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+48f8 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+20f0 taskhostw.exe                       1 0    0
+4d38 chrome.exe                          1 0    0    idle         C:\Program Files (x86)\Google\Chrome\Application
+383c audiodg.exe                         0 0    0
+0cf4 svchost.exe                         0 0    0
+5018 svchost.exe                         0 0    0
+505c svchost.exe                         0 0    0
+4704 METRIX_EB0749.exe                   1 241  187  normal       C:\1_Linamar_D2009\Metrix_2023\EB0749\PPM_EB0749
+
+hardware:
++ {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+  - AnyDesk Printer
+  - CutePDF Writer
+  - Fax
+  - Gyökér szintű nyomtatási várólista
+  - Microsoft Print to PDF
+  - Microsoft XPS Document Writer
+  - OneNote for Windows 10
+  - sagemcom (HP LaserJet M203dw)
+  - Send To OneNote 2013
++ {36fc9e60-c465-11cf-8056-444553540000}
+  - ASMedia USB 3.1 eXtensible Host Controller - 1.10 (Microsoft)
+  - Genesys Logic USB2.0 Card Reader (driver 4.5.2.2)
+  - Intel(R) USB 3.0 eXtensible Host Controller - 1.0 (Microsoft)
+  - USB Bus Enumerator (driver 3.13.0.84)
+  - USB kompozit eszköz
+  - USB kompozit eszköz
+  - USB-gyökérhub (USB 3.0)
+  - USB-gyökérhub (USB 3.0)
+  - Általános SuperSpeed USB-hub
+  - Általános USB hub
+  - Általános USB hub
++ {4d36e966-e325-11ce-bfc1-08002be10318}
+  - ACPI x64-alapú PC
++ {4d36e967-e325-11ce-bfc1-08002be10318}
+  - ADATA SE760 SCSI Disk Device
+  - TOSHIBA HDWD130
++ {4d36e968-e325-11ce-bfc1-08002be10318}
+  - Intel(R) HD Graphics 510 (driver 27.20.100.8681)
+  - NVIDIA GeForce GT 710 (driver 26.21.14.3200)
+  - USB Mobile Monitor Virtual Display (driver 2.0.0.1)
+  - USB Mobile Monitor Virtual Display (driver 2.0.0.1)
++ {4d36e96a-e325-11ce-bfc1-08002be10318}
+  - Szabványos SATA AHCI-vezérlő
++ {4d36e96b-e325-11ce-bfc1-08002be10318}
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
+  - HID billentyűzet eszköz
++ {4d36e96c-e325-11ce-bfc1-08002be10318}
+  - Intel(R) megjelenítő hang (driver 10.26.0.9)
+  - NVIDIA High Definition Audio (driver 1.3.38.16)
+  - Realtek High Definition Audio (driver 6.0.1.8346)
++ {4d36e96e-e325-11ce-bfc1-08002be10318}
+  - Általános PnP képernyő
++ {4d36e96f-e325-11ce-bfc1-08002be10318}
+  - HID-kompatibilis egér
+  - HID-kompatibilis egér
++ {4d36e972-e325-11ce-bfc1-08002be10318}
+  - Microsoft Kernel Debug Network Adapter
+  - Realtek PCIe GbE Family Controller (driver 10.28.615.2018)
+  - WAN Miniport (IKEv2)
+  - WAN Miniport (IP)
+  - WAN Miniport (IPv6)
+  - WAN Miniport (L2TP)
+  - WAN Miniport (Network Monitor)
+  - WAN Miniport (PPPOE)
+  - WAN Miniport (PPTP)
+  - WAN Miniport (SSTP)
++ {4d36e979-e325-11ce-bfc1-08002be10318}
+  - HP LaserJet M203-M206 PCL-6 (V4) (driver 8.0.1329.6503)
++ {4d36e97b-e325-11ce-bfc1-08002be10318}
+  - Microsoft tárolóhely-vezérlő
+  - USB-csatlakozású SCSI- (UAS) háttértár
++ {4d36e97d-e325-11ce-bfc1-08002be10318}
+  - A rendszer CMOS vagy valós idejű órája
+  - ACPI processzorösszesítő
+  - ACPI-alvásgomb
+  - ACPI-bekapcsológomb
+  - ACPI-beépített lehetőség gombja
+  - ACPI-termikus zóna
+  - ACPI-termikus zóna
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - ACPI-ventilátor
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - Alaplap erőforrásai
+  - HHD Software Serial Monitoring Helper Driver (driver 8.42.0.9835)
+  - High Definition Audio hangvezérlő
+  - High Definition Audio hangvezérlő
+  - Intel(R) 100 Series/C230 Series Chipset Family LPC Controller (H110) - A143 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #5 - A114 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #8 - A117 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PCI Express Root Port #9 - A118 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family PMC - A121 (driver 10.1.1.40)
+  - Intel(R) 100 Series/C230 Series Chipset Family SMBus - A123 (driver 10.1.1.40)
+  - Intel(R) energiaellátási beépülő modul
+  - Intel(R) Management Engine Interface  (driver 1815.12.0.2021)
+  - Intel(R) Watchdog Timer Driver (Intel(R) WDT) (driver 11.0.0.1013)
+  - Intel(R) Xeon(R) E3 - 1200/1500 v5/6th Gen Intel(R) Core(TM) Host Bridge/DRAM Registers - 190F (driver 10.1.1.40)
+  - Intel(R) Xeon(R) E3 - 1200/1500 v5/6th Gen Intel(R) Core(TM) PCIe Controller (x16) - 1901 (driver 10.1.1.40)
+  - IWD Bus Enumerator (driver 6.5.54.0)
+  - Kötetkezelő
+  - Microsoft ACPI szabványnak megfelelő rendszer
+  - Microsoft Hyper-V virtualizálási infrastruktúra illesztőprogramja
+  - Microsoft rendszerkezelő BIOS-illesztőprogram
+  - Microsoft UEFI-kompatibilis rendszer
+  - Microsoft virtuálismeghajtó-számbavevő
+  - Microsoft Windows ACPI kezelő felület
+  - Nagy pontosságú eseményidőzítő
+  - NDIS virtuális hálózati adapterek számbavevője
+  - Numerikus adatprocesszor
+  - PCI Express-gyökér komplex
+  - Plug and Play szoftveres eszközenumerátor
+  - Programozható megszakításvezérlő
+  - Remote Desktop USB Hub
+  - Rendszeridőzítő
+  - Távoli asztali eszközátirányító busz
+  - Távoli asztali kamerabusz
+  - Töltésválasztó illesztőprogram
+  - UMBus enumeráló
+  - UMBus enumeráló
+  - UMBus enumeráló
+  - UMBus gyökérbusz-enumeráló
+  - Általános leképezési Microsoft-illesztő
+  - Általános Microsoft-képernyőillesztő
+  - Örökölt eszköz
+  - Összetett busz-számbavételező
++ {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+  - Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
+  - Intel(R) Pentium(R) CPU G4400 @ 3.30GHz
++ {5175d334-c371-4806-b3ba-71fd53c9258d}
+  - Microsoft Visual Studio Location Simulator Sensor (driver 11.0.0.0)
++ {533c5b84-ec70-11d2-9505-00c04f79deaf}
+  - Általános kötet árnyékmásolata
++ {5c4c3332-344d-483c-8739-259e934c9cc8}
+  - Intel(R) Graphics Command Center (driver 27.20.100.8681)
+  - Intel(R) Graphics Control Panel (driver 27.20.100.8681)
++ {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+  - HP LaserJet M203dw (BECB30)
+  - Microsoft Device Association Root Enumerator
+  - Microsoft GS hullámtáblás szintetizátor
+  - Microsoft Radio Device Enumeration Bus
+  - Microsoft RRAS Root Enumerator
+  - sagemcom (HP LaserJet M203dw)
+  - sagemcom (HP LaserJet M203dw)
+  - sagemcom (HP LaserJet M203dw)
++ {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+  - HID-kompatibilis rendszervezérlő
+  - HID-kompatibilis rendszervezérlő
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-kompatibilis, gyártó által definiált eszköz
+  - HID-szabványnak megfelelő fogyasztói vezérlőeszköz
+  - HID-szabványnak megfelelő fogyasztói vezérlőeszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
+  - USB beviteli eszköz
++ {c166523c-fe0c-4a94-a586-f1a80cfbbf3e}
+  - Hangszórók (Realtek High Definition Audio)
+  - Mikrofon (Realtek High Definition Audio)
+  - Realtek Digital Output (Realtek High Definition Audio)
+  - T24E390 (NVIDIA High Definition Audio)
++ {c30ecea0-11ef-4ef9-b02e-6af81e6e65c0}
+  - sagemcom (HP LaserJet M203dw)
++ {c671678c-82c1-43f3-d700-0049433e9a4b}
+  - atmelwindrvr (driver 12.0.0.0)
+  - WinDriver (driver 11.5.0.0)
++ {eec5ad98-8080-425f-922a-dabf3de3f69a}
+  - ADATA SE760
++ {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+  - Rendszerszintű belső vezérlőprogram
+
+cpu registers:
+eax = 068b3b90
+ebx = 00771d25
+ecx = 00000000
+edx = 00e52a00
+esi = 00771d25
+edi = 007b72dc
+eip = 00771d25
+esp = 0019fb34
+ebp = 0019fe84
+
+stack dump:
+0019fb34  25 1d 77 00 de fa ed 0e - 01 00 00 00 07 00 00 00  %.w.............
+0019fb44  48 fb 19 00 25 1d 77 00 - 90 3b 8b 06 25 1d 77 00  H...%.w..;..%.w.
+0019fb54  25 1d 77 00 dc 72 7b 00 - 84 fe 19 00 64 fb 19 00  %.w..r{.....d...
+0019fb64  00 00 00 00 08 33 40 00 - 90 9e 80 06 90 9e 80 06  .....3@.........
+0019fb74  25 1d 77 00 98 fe 19 00 - bc 58 40 00 84 fe 19 00  %.w......X@.....
+0019fb84  dc 72 7b 00 90 9e 80 06 - 90 9e 80 06 00 00 00 00  .r{.............
+0019fb94  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fba4  00 00 00 00 00 00 00 00 - b0 d7 01 00 80 00 00 00  ................
+0019fbb4  00 00 00 00 00 00 00 00 - f8 fd 19 00 5c 39 40 00  ............\9@.
+0019fbc4  b0 38 40 00 ec 38 40 00 - 3c 39 40 00 00 00 00 00  .8@..8@.<9@.....
+0019fbd4  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fbe4  00 00 00 00 00 00 00 00 - 00 00 00 00 30 00 30 00  ............0.0.
+0019fbf4  31 00 30 00 32 00 36 00 - 37 00 5f 00 46 00 6f 00  1.0.2.6.7._.F.o.
+0019fc04  72 00 6d 00 75 00 6c 00 - 61 00 2e 00 74 00 78 00  r.m.u.l.a...t.x.
+0019fc14  74 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  t...............
+0019fc24  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc34  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc44  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc54  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0019fc64  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+
+disassembling:
+[...]
+00771d0a        lea     eax, [ebp-$2dc]
+00771d10        call    -$36e209 ($403b0c)     ; System.@Assign
+00771d15 1532   lea     eax, [ebp-$2dc]
+00771d1b        call    -$36e488 ($403898)     ; System.@ResetText
+00771d20        call    -$36e9e1 ($403344)     ; System.@_IOTest
+00771d25 1533 > lea     edx, [ebp-8]
+00771d28        lea     eax, [ebp-$2dc]
+00771d2e        call    -$369e1f ($407f14)     ; System.@ReadUString
+00771d33        lea     eax, [ebp-$2dc]
+00771d39        call    -$36dd12 ($40402c)     ; System.@ReadLn
+00771d3e        call    -$36e9ff ($403344)     ; System.@_IOTest
+[...]
+

@@ -1,0 +1,68 @@
+unit UnitIoSettings;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, Grids, ExtCtrls, AdvPageControl, ComCtrls;
+
+type
+  TfromIoLayout = class(TForm)
+    pnlHdr: TPanel;
+    pnlLeft: TPanel;
+    pnlRight: TPanel;
+    pnlBtns: TPanel;
+    pnlStatus: TPanel;
+    lbl1: TLabel;
+    listPlcInVariables: TListBox;
+    lbl2: TLabel;
+    strngrd1: TStringGrid;
+    pnlDevPort: TPanel;
+    Label1: TLabel;
+    listDevPorts: TListBox;
+    btnInfo: TButton;
+    btnDeAssign: TButton;
+    lbllblSatus: TLabel;
+    btnWriteFile: TButton;
+    btnReadFromFile: TButton;
+    lblHdr: TLabel;
+    Button1: TButton;
+    memoVarInfo: TMemo;
+    memoPortInfo: TMemo;
+    cbPortGroups: TComboBox;
+    lbl3: TLabel;
+    Panel1: TPanel;
+
+    procedure setPortGroups();
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fromIoLayout: TfromIoLayout;
+  portGroups : Array[0..1] of String;
+
+
+implementation
+{$R *.dfm}
+
+procedure TfromIoLayout.FormCreate(Sender: TObject);
+begin
+  setPortGroups();
+end;
+
+procedure TfromIoLayout.setPortGroups;
+var
+  i:integer;
+begin
+  portGroups[0] := 'PLC Inputs';
+  portGroups[1] := 'PLC OutPuts';
+  for i := 0 to Length(portGroups) - 1 do  cbPortGroups.Items.Add(portGroups[i]);
+
+  c
+end;
+
+end.

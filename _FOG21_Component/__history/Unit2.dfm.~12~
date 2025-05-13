@@ -1,0 +1,126 @@
+object Form2: TForm2
+  Left = 0
+  Top = 0
+  Caption = 'Form2'
+  ClientHeight = 776
+  ClientWidth = 1252
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object PageControl1: TPageControl
+    Left = 0
+    Top = 0
+    Width = 1252
+    Height = 776
+    ActivePage = TabSheet2
+    Align = alClient
+    TabOrder = 0
+    ExplicitLeft = 488
+    ExplicitTop = 312
+    ExplicitWidth = 289
+    ExplicitHeight = 193
+    object TabSheet1: TTabSheet
+      Caption = 'Fogm'#233'r'#233's'
+      ExplicitWidth = 281
+      ExplicitHeight = 165
+      object Panel1: TPanel
+        Left = 0
+        Top = 0
+        Width = 1244
+        Height = 748
+        Align = alClient
+        Color = clMoneyGreen
+        ParentBackground = False
+        TabOrder = 0
+        ExplicitLeft = 624
+        ExplicitTop = 432
+        ExplicitWidth = 185
+        ExplicitHeight = 41
+        object lblLastMAx: TLabel
+          Left = 3
+          Top = 64
+          Width = 260
+          Height = 78
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '0000'
+          Color = clGray
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clYellow
+          Font.Height = -53
+          Font.Name = 'Siemens'
+          Font.Style = []
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+        end
+        object btnFStart: TButton
+          Left = 376
+          Top = 80
+          Width = 75
+          Height = 25
+          Caption = 'FogStart'
+          TabOrder = 0
+          OnClick = btnFStartClick
+        end
+        object btnFStop: TButton
+          Left = 481
+          Top = 80
+          Width = 75
+          Height = 25
+          Caption = 'FogStop'
+          TabOrder = 1
+          OnClick = btnFStopClick
+        end
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'Setup'
+      ImageIndex = 1
+      ExplicitWidth = 281
+      ExplicitHeight = 165
+      inline FOG21_1: TFOG21
+        Left = 0
+        Top = 0
+        Width = 1200
+        Height = 774
+        Color = clMoneyGreen
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentColor = False
+        ParentFont = False
+        TabOrder = 0
+        inherited PageControl1: TPageControl
+          ActivePage = FOG21_1.TabSheet2
+          inherited TabSheet2: TTabSheet
+            Caption = 'FogSzenzor Setup'
+            inherited pnS: TPanel
+              ExplicitLeft = 0
+              ExplicitTop = 0
+              ExplicitWidth = 1192
+              ExplicitHeight = 727
+            end
+          end
+        end
+      end
+    end
+  end
+  object VrTimer1: TVrTimer
+    Interval = 50
+    TimerType = ttSystem
+    Priority = tpTimeCritical
+    OnTimer = VrTimer1Timer
+    Left = 864
+    Top = 88
+  end
+end
