@@ -24,7 +24,9 @@ uses
   TWCam in 'TWCam.pas' {TWCamForm},
   formMain in 'formMain.pas' {frmMain},
   IniLang2 in 'IniLang2.pas',
-  UnitIoSettings in 'UnitIoSettings.pas' {fromIoLayout};
+  UnitIoSettings in 'UnitIoSettings.pas' {fromIoLayout},
+  commonTypes in 'commonTypes.pas',
+  tableHandler in 'tableHandler.pas';
 
 {$R *.RES}
 

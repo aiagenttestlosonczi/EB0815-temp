@@ -38,8 +38,8 @@ object fromIoLayout: TfromIoLayout
       Font.Style = []
       ParentFont = False
       WordWrap = True
-      ExplicitLeft = 190
-      ExplicitTop = -3
+      ExplicitWidth = 510
+      ExplicitHeight = 50
     end
     object Panel1: TPanel
       Left = 1
@@ -67,8 +67,6 @@ object fromIoLayout: TfromIoLayout
         ItemHeight = 13
         TabOrder = 0
         OnChange = cbPortGroupsChange
-        ExplicitLeft = -4
-        ExplicitTop = 30
       end
     end
   end
@@ -79,7 +77,6 @@ object fromIoLayout: TfromIoLayout
     Height = 41
     Align = alBottom
     TabOrder = 1
-    ExplicitTop = 376
     object btnInfoChange: TSpeedButton
       Left = 76
       Top = 1
@@ -131,7 +128,7 @@ object fromIoLayout: TfromIoLayout
       Align = alRight
       Caption = 'T'#225'rs'#237't'#225's t'#246'rl'#233'se'
       TabOrder = 3
-      ExplicitLeft = 332
+      OnClick = btnDeAssignClick
       ExplicitTop = -3
     end
   end
@@ -142,7 +139,6 @@ object fromIoLayout: TfromIoLayout
     Height = 20
     Align = alBottom
     TabOrder = 2
-    ExplicitTop = 417
     object lbllblSatus: TLabel
       Left = 1
       Top = 1
@@ -150,8 +146,8 @@ object fromIoLayout: TfromIoLayout
       Height = 18
       Align = alClient
       Caption = 'lbllblSatus'
-      ExplicitLeft = 0
-      ExplicitTop = 5
+      ExplicitWidth = 47
+      ExplicitHeight = 13
     end
   end
   object pnlDevPort: TPanel
@@ -161,7 +157,6 @@ object fromIoLayout: TfromIoLayout
     Height = 314
     Align = alLeft
     TabOrder = 3
-    ExplicitLeft = 185
     object Label1: TLabel
       Left = 1
       Top = 1
@@ -180,8 +175,6 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = -3
-      ExplicitTop = 8
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -193,8 +186,6 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
-      ExplicitLeft = -3
-      ExplicitTop = 220
     end
   end
   object pnlLeft: TPanel
@@ -204,7 +195,6 @@ object fromIoLayout: TfromIoLayout
     Height = 314
     Align = alLeft
     TabOrder = 4
-    ExplicitLeft = 0
     object lbl1: TLabel
       Left = 1
       Top = 1
@@ -223,8 +213,6 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = 5
-      ExplicitTop = 20
     end
     object memoVarInfo: TMemo
       Left = 1
@@ -236,8 +224,6 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
-      ExplicitLeft = 5
-      ExplicitTop = 220
     end
   end
   object pnlRight: TPanel
@@ -262,9 +248,9 @@ object fromIoLayout: TfromIoLayout
       Width = 390
       Height = 299
       Align = alClient
-      ColCount = 4
       FixedCols = 0
       RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSizing, goColSizing, goRowSelect]
       TabOrder = 0
       Alignment = taLeftJustify
       FixedFont.Charset = DEFAULT_CHARSET
@@ -275,5 +261,11 @@ object fromIoLayout: TfromIoLayout
       ExplicitLeft = 5
       ExplicitTop = 10
     end
+  end
+  object tmrUIControl: TTimer
+    Interval = 50
+    OnTimer = tmrUIControlTimer
+    Left = 376
+    Top = 224
   end
 end

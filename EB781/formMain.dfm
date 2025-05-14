@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 32
     Width = 1311
     Height = 865
-    ActivePage = Tabsensor
+    ActivePage = Tabservice
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -17753,7 +17753,7 @@ object frmMain: TfrmMain
           end
           object Button10: TButton
             Left = 16
-            Top = 106
+            Top = 108
             Width = 117
             Height = 25
             Caption = 'Open, save, ver'
@@ -19983,10 +19983,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 220
             Top = 193
@@ -20088,10 +20084,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 11
             Top = 21
@@ -21778,8 +21770,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -547
-          Width = 399
+          Top = -568
+          Width = 378
           Height = 191
           BorderColor = clCream
           Transparent = False
@@ -21798,8 +21790,6 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitTop = -442
-          ExplicitWidth = 487
           object EtalonDiagram: TImage
             Left = 13
             Top = 21
@@ -25125,10 +25115,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object MernokBox: TAdvGroupBox
                 Left = 3
                 Top = 3
@@ -25729,10 +25715,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Label11: TLabel
                 Left = 5
                 Top = 210
@@ -26828,7 +26810,7 @@ object frmMain: TfrmMain
         Top = 0
         Width = 1303
         Height = 825
-        ActivePage = OEMSetup
+        ActivePage = TabSheet1
         ActiveFont.Charset = DEFAULT_CHARSET
         ActiveFont.Color = clWhite
         ActiveFont.Height = -11
@@ -28946,8 +28928,8 @@ object frmMain: TfrmMain
               OnExit = _SaveRPar
             end
             object SJ210VanBox: TCheckBox
-              Left = 16
-              Top = 222
+              Left = 15
+              Top = 221
               Width = 236
               Height = 17
               Caption = 'Mitutoyo SJ-210 '#233'rdess'#233'gm'#233'r'#337' van'
@@ -29220,10 +29202,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 14
             Top = 6
@@ -30352,10 +30330,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 18
@@ -30827,7 +30801,7 @@ object frmMain: TfrmMain
       Visible = False
     end
     object NyomasPanel: TPanel
-      Left = 397
+      Left = 396
       Top = 10
       Width = 50
       Height = 22
@@ -30864,7 +30838,7 @@ object frmMain: TfrmMain
     end
     object FOGPanel: TPanel
       Left = 510
-      Top = 9
+      Top = 10
       Width = 50
       Height = 22
       BevelOuter = bvNone
@@ -31156,6 +31130,7 @@ object frmMain: TfrmMain
     ParentBackground = False
     TabOrder = 3
     OnMouseDown = pl_TopMouseDown
+    ExplicitTop = 8
     DesignSize = (
       1311
       32)
@@ -41816,7 +41791,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 109
       Top = 40
-      Width = 359
+      Width = 357
       Height = 99
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -42214,7 +42189,7 @@ object frmMain: TfrmMain
     FlowControl.XonXoffIn = False
     FlowControl.DsrSensitivity = False
     FlowControl.TxContinueOnXoff = False
-    DeviceName = 'COM2'
+    DeviceName = 'COM5'
     MonitorEvents = []
     Buffers.ReadTimeout = 10
     Buffers.WriteTimeout = 10
@@ -42232,7 +42207,7 @@ object frmMain: TfrmMain
     Left = 58
     Top = 667
     Bitmap = {
-      494C010104009400A80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400AC0A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

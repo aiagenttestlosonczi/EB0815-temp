@@ -1375,6 +1375,7 @@ type
     procedure cbExtMeasUsedClick(Sender: TObject);
     procedure edtExtMeasSenNrChange(Sender: TObject);
     procedure timerTestTimer(Sender: TObject);
+
 //
 
   private
@@ -3926,7 +3927,7 @@ begin
 
 
   ErdessegGroup.Visible := false;
-  SJ210VanBox.Visible := false;
+  SJ210VanBox.Visible := true;
   SJ210VanBox.Checked := false;
   GroupBoxMitutoyo.Visible := false;      //  GBoxMitutoyo
 
@@ -6240,6 +6241,8 @@ begin
 
   lblSJStatus.Caption := SJ210.ReadText; //ok
 end;
+
+
 
 procedure TfrmMain.SJ210Return(Sender: TObject);
 begin
@@ -11829,9 +11832,11 @@ end;
 procedure TfrmMain.OpenSJ210(Sender: TObject);
 var
   s: ansistring;
+
   x: boolean;
 begin
   try
+
     x := Tx_timer.Enabled;
     label23.Caption := 'open ??';
 
@@ -11860,21 +11865,31 @@ begin
     end;
 
     SJ210.WriteText('RDSJ 00'#$0D);
+//    SJ210.WriteStr('RDSJ 00'#$0D);
+//    SJ210.WriteText('RDSJ 00'#13);
+//    SJ210.WriteText('RDSJ 00'#13#10);
+//    SJ210.WriteText('RDSTU00'#$0D);
     sleep(50);
-    if SJ210.ReadBufUsed > 3 then
+//    ShowMessage(IntToStr(SJ210.ReadBufUsed));
+    if (SJ210.ReadBufUsed > 3) or true then
     begin
+
       label24.Caption := 'Modell: ';
       setlength(s, 100);
       SJ210.ReadBuf(s[1], 2);       //ok  nincs cr!!
       s := SJ210.ReadText;
+      ShowMessage(s);
       setlength(s, 3);
+
       label24.Caption := s;
+//       ShowMessage(s);
       if s = '000' then
         label24.Caption := label24.Caption + ' Standard'
       else if s = '001' then
         label24.Caption := label24.Caption + misc('M0167', M0167)      //#  ' Kereszttapintású'
       else if s = '002' then
         label24.Caption := label24.Caption + misc('M0168', M0168);     //#  ' Tapintó-visszahúzású'
+
 
       label23.Caption := misc('M0169', M0169);    //#   'open OK'
     end;

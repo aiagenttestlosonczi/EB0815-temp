@@ -2,7 +2,7 @@ unit tableHandler;
 
 interface
 
-  uses JvStringGrid, SysUtils, Dialogs, Graphics;
+  uses JvStringGrid, SysUtils, Dialogs, Graphics, commonTypes;
 
   procedure setHeader(table: TJvStringGrid; header: array of string);
   procedure fillUpWithExamples(table: TJvStringGrid; nrOfLines: integer);
@@ -12,8 +12,21 @@ interface
   procedure disableTable (table: TJvStringGrid);
   procedure enableTable (table: TJvStringGrid);
   procedure updateRow (table: TJvStringGrid; var selectedRow: integer; var content: array of string );
+  function getDataFromSelectedRow (table: TJvStringGrid) : TStringArray;
 
 implementation
+
+function getDataFromSelectedRow(table : TJvStringGrid): TStringArray;
+var
+  i : integer;
+  arr : TStringArray;
+begin
+  SetLength(arr, table.ColCount - table.FixedCols);
+
+  for i := table.FixedCols to table.ColCount - 1 do arr[i] := table.Cells[i,table.Row];
+
+  Result := arr;
+end;
 
 procedure updateRow (table: TJvStringGrid; var selectedRow: integer; var content: array of string );
 var

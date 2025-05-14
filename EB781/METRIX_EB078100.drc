@@ -8,103 +8,276 @@
   resources were bound to the produced executable.
 */
 
-#define formMain_M0201 64848
-#define formMain_M0161 64864
-#define formMain_M0163 64865
-#define formMain_M0164 64866
-#define formMain_M0165 64867
-#define formMain_M0166 64868
-#define formMain_M0167 64869
-#define formMain_M0168 64870
-#define formMain_M0169 64871
-#define formMain_M0174 64872
-#define formMain_M0177 64873
-#define formMain_M0178 64874
-#define formMain_M0179 64875
-#define formMain_M0180 64876
-#define formMain_M0183 64877
-#define formMain_M0184 64878
-#define formMain_M0187 64879
-#define formMain_M0118 64880
-#define formMain_M0119 64881
-#define formMain_M0130 64882
-#define formMain_M0131 64883
-#define formMain_M0132 64884
-#define formMain_M0133 64885
-#define formMain_M0137 64886
-#define formMain_M0138 64887
-#define formMain_M0139 64888
-#define formMain_M0144 64889
-#define formMain_M0149 64890
-#define formMain_M0150 64891
-#define formMain_M0151 64892
-#define formMain_M0156 64893
-#define formMain_M0157 64894
-#define formMain_M0158 64895
-#define formMain_M0069 64896
-#define formMain_M0096 64897
-#define formMain_M0098 64898
-#define formMain_M0099 64899
-#define formMain_M0100 64900
-#define formMain_M0101 64901
-#define formMain_M0104 64902
-#define formMain_M0105 64903
-#define formMain_M0106 64904
-#define formMain_M0107 64905
-#define formMain_M0110 64906
-#define formMain_M0111 64907
-#define formMain_M0112 64908
-#define formMain_M0115 64909
-#define formMain_M0116 64910
-#define formMain_M0117 64911
-#define formMain_M0052 64912
-#define formMain_M0053 64913
-#define formMain_M0054 64914
-#define formMain_M0055 64915
-#define formMain_M0056 64916
-#define formMain_M0057 64917
-#define formMain_M0058 64918
-#define formMain_M0059 64919
-#define formMain_M0060 64920
-#define formMain_M0061 64921
-#define formMain_M0062 64922
-#define formMain_M0063 64923
-#define formMain_M0064 64924
-#define formMain_M0065 64925
-#define formMain_M0066 64926
-#define formMain_M0067 64927
-#define formMain_M0022 64928
-#define formMain_M0023 64929
-#define formMain_M0024 64930
-#define formMain_M0025 64931
-#define formMain_M0026 64932
-#define formMain_M0030 64933
-#define formMain_M0031 64934
-#define formMain_M0041 64935
-#define formMain_M0043 64936
-#define formMain_M0044 64937
-#define formMain_M0045 64938
-#define formMain_M0046 64939
-#define formMain_M0047 64940
-#define formMain_M0049 64941
-#define formMain_M0050 64942
-#define formMain_M0051 64943
+#define formMain_M0165 64688
+#define formMain_M0166 64689
+#define formMain_M0167 64690
+#define formMain_M0168 64691
+#define formMain_M0169 64692
+#define formMain_M0174 64693
+#define formMain_M0177 64694
+#define formMain_M0178 64695
+#define formMain_M0179 64696
+#define formMain_M0180 64697
+#define formMain_M0183 64698
+#define formMain_M0184 64699
+#define formMain_M0187 64700
+#define formMain_M0201 64701
+#define formMain_M0131 64704
+#define formMain_M0132 64705
+#define formMain_M0133 64706
+#define formMain_M0137 64707
+#define formMain_M0138 64708
+#define formMain_M0139 64709
+#define formMain_M0144 64710
+#define formMain_M0149 64711
+#define formMain_M0150 64712
+#define formMain_M0151 64713
+#define formMain_M0156 64714
+#define formMain_M0157 64715
+#define formMain_M0158 64716
+#define formMain_M0161 64717
+#define formMain_M0163 64718
+#define formMain_M0164 64719
+#define formMain_M0099 64720
+#define formMain_M0100 64721
+#define formMain_M0101 64722
+#define formMain_M0104 64723
+#define formMain_M0105 64724
+#define formMain_M0106 64725
+#define formMain_M0107 64726
+#define formMain_M0110 64727
+#define formMain_M0111 64728
+#define formMain_M0112 64729
+#define formMain_M0115 64730
+#define formMain_M0116 64731
+#define formMain_M0117 64732
+#define formMain_M0118 64733
+#define formMain_M0119 64734
+#define formMain_M0130 64735
+#define formMain_M0055 64736
+#define formMain_M0056 64737
+#define formMain_M0057 64738
+#define formMain_M0058 64739
+#define formMain_M0059 64740
+#define formMain_M0060 64741
+#define formMain_M0061 64742
+#define formMain_M0062 64743
+#define formMain_M0063 64744
+#define formMain_M0064 64745
+#define formMain_M0065 64746
+#define formMain_M0066 64747
+#define formMain_M0067 64748
+#define formMain_M0069 64749
+#define formMain_M0096 64750
+#define formMain_M0098 64751
+#define formMain_M0025 64752
+#define formMain_M0026 64753
+#define formMain_M0030 64754
+#define formMain_M0031 64755
+#define formMain_M0041 64756
+#define formMain_M0043 64757
+#define formMain_M0044 64758
+#define formMain_M0045 64759
+#define formMain_M0046 64760
+#define formMain_M0047 64761
+#define formMain_M0049 64762
+#define formMain_M0050 64763
+#define formMain_M0051 64764
+#define formMain_M0052 64765
+#define formMain_M0053 64766
+#define formMain_M0054 64767
+#define JclResources_RsWin32Error 64768
+#define formMain_M0000 64769
+#define formMain_M0001 64770
+#define formMain_M0002 64771
+#define formMain_M0004 64772
+#define formMain_M0005 64773
+#define formMain_M0006 64774
+#define formMain_M0007 64775
+#define formMain_M0010 64776
+#define formMain_M0011 64777
+#define formMain_M0018 64778
+#define formMain_M0019 64779
+#define formMain_M0020 64780
+#define formMain_M0022 64781
+#define formMain_M0023 64782
+#define formMain_M0024 64783
+#define JclResources_RsIntelCacheDescr86 64784
+#define JclResources_RsIntelCacheDescr87 64785
+#define JclResources_RsIntelCacheDescrB0 64786
+#define JclResources_RsIntelCacheDescrB1 64787
+#define JclResources_RsIntelCacheDescrB2 64788
+#define JclResources_RsIntelCacheDescrB3 64789
+#define JclResources_RsIntelCacheDescrB4 64790
+#define JclResources_RsIntelCacheDescrBA 64791
+#define JclResources_RsIntelCacheDescrC0 64792
+#define JclResources_RsIntelCacheDescrCA 64793
+#define JclResources_RsIntelCacheDescrE4 64794
+#define JclResources_RsIntelCacheDescrF0 64795
+#define JclResources_RsIntelCacheDescrF1 64796
+#define JclResources_RsIntelCacheDescrFF 64797
+#define JclResources_RsInvalidMMFName 64798
+#define JclResources_RsInvalidMMFEmpty 64799
+#define JclResources_RsIntelCacheDescr70 64800
+#define JclResources_RsIntelCacheDescr71 64801
+#define JclResources_RsIntelCacheDescr72 64802
+#define JclResources_RsIntelCacheDescr73 64803
+#define JclResources_RsIntelCacheDescr78 64804
+#define JclResources_RsIntelCacheDescr79 64805
+#define JclResources_RsIntelCacheDescr7A 64806
+#define JclResources_RsIntelCacheDescr7B 64807
+#define JclResources_RsIntelCacheDescr7C 64808
+#define JclResources_RsIntelCacheDescr7D 64809
+#define JclResources_RsIntelCacheDescr7F 64810
+#define JclResources_RsIntelCacheDescr80 64811
+#define JclResources_RsIntelCacheDescr82 64812
+#define JclResources_RsIntelCacheDescr83 64813
+#define JclResources_RsIntelCacheDescr84 64814
+#define JclResources_RsIntelCacheDescr85 64815
+#define JclResources_RsIntelCacheDescr4F 64816
+#define JclResources_RsIntelCacheDescr50 64817
+#define JclResources_RsIntelCacheDescr51 64818
+#define JclResources_RsIntelCacheDescr52 64819
+#define JclResources_RsIntelCacheDescr55 64820
+#define JclResources_RsIntelCacheDescr56 64821
+#define JclResources_RsIntelCacheDescr57 64822
+#define JclResources_RsIntelCacheDescr59 64823
+#define JclResources_RsIntelCacheDescr5A 64824
+#define JclResources_RsIntelCacheDescr5B 64825
+#define JclResources_RsIntelCacheDescr5C 64826
+#define JclResources_RsIntelCacheDescr5D 64827
+#define JclResources_RsIntelCacheDescr60 64828
+#define JclResources_RsIntelCacheDescr66 64829
+#define JclResources_RsIntelCacheDescr67 64830
+#define JclResources_RsIntelCacheDescr68 64831
+#define JclResources_RsIntelCacheDescr3E 64832
+#define JclResources_RsIntelCacheDescr40 64833
+#define JclResources_RsIntelCacheDescr41 64834
+#define JclResources_RsIntelCacheDescr42 64835
+#define JclResources_RsIntelCacheDescr43 64836
+#define JclResources_RsIntelCacheDescr44 64837
+#define JclResources_RsIntelCacheDescr45 64838
+#define JclResources_RsIntelCacheDescr46 64839
+#define JclResources_RsIntelCacheDescr47 64840
+#define JclResources_RsIntelCacheDescr48 64841
+#define JclResources_RsIntelCacheDescr49 64842
+#define JclResources_RsIntelCacheDescr4A 64843
+#define JclResources_RsIntelCacheDescr4B 64844
+#define JclResources_RsIntelCacheDescr4C 64845
+#define JclResources_RsIntelCacheDescr4D 64846
+#define JclResources_RsIntelCacheDescr4E 64847
+#define JclResources_RsIntelCacheDescr0B 64848
+#define JclResources_RsIntelCacheDescr0C 64849
+#define JclResources_RsIntelCacheDescr0D 64850
+#define JclResources_RsIntelCacheDescr0E 64851
+#define JclResources_RsIntelCacheDescr21 64852
+#define JclResources_RsIntelCacheDescr22 64853
+#define JclResources_RsIntelCacheDescr23 64854
+#define JclResources_RsIntelCacheDescr25 64855
+#define JclResources_RsIntelCacheDescr29 64856
+#define JclResources_RsIntelCacheDescr2C 64857
+#define JclResources_RsIntelCacheDescr30 64858
+#define JclResources_RsIntelCacheDescr39 64859
+#define JclResources_RsIntelCacheDescr3A 64860
+#define JclResources_RsIntelCacheDescr3B 64861
+#define JclResources_RsIntelCacheDescr3C 64862
+#define JclResources_RsIntelCacheDescr3D 64863
+#define JvResources_RsGradientInactiveCaption 64864
+#define JvResources_RsHotLight 64865
+#define JvResources_RsMenuBar 64866
+#define JvResources_RsMenuHighlight 64867
+#define JclResources_RsEReplacementChar 64868
+#define JclResources_RsSynchCreateMutex 64869
+#define JclResources_RsIntelCacheDescr00 64870
+#define JclResources_RsIntelCacheDescr01 64871
+#define JclResources_RsIntelCacheDescr02 64872
+#define JclResources_RsIntelCacheDescr03 64873
+#define JclResources_RsIntelCacheDescr04 64874
+#define JclResources_RsIntelCacheDescr05 64875
+#define JclResources_RsIntelCacheDescr06 64876
+#define JclResources_RsIntelCacheDescr08 64877
+#define JclResources_RsIntelCacheDescr09 64878
+#define JclResources_RsIntelCacheDescr0A 64879
+#define JvResources_RsClActiveBorder 64880
+#define JvResources_RsClInactiveBorder 64881
+#define JvResources_RsClAppWorkSpace 64882
+#define JvResources_RsClHighlight 64883
+#define JvResources_RsClHighlightText 64884
+#define JvResources_RsClBtnFace 64885
+#define JvResources_RsClBtnShadow 64886
+#define JvResources_RsClGrayText 64887
+#define JvResources_RsClBtnText 64888
+#define JvResources_RsClInactiveCaptionText 64889
+#define JvResources_RsClBtnHighlight 64890
+#define JvResources_RsCl3DDkShadow 64891
+#define JvResources_RsCl3DLight 64892
+#define JvResources_RsClInfoText 64893
+#define JvResources_RsClInfoBk 64894
+#define JvResources_RsGradientActiveCaption 64895
+#define JvResources_RsClTan 64896
+#define JvResources_RsClLightYellow 64897
+#define JvResources_RsClLightGreen 64898
+#define JvResources_RsClLightTurquoise 64899
+#define JvResources_RsClPaleBlue 64900
+#define JvResources_RsClLavender 64901
+#define JvResources_RsClScrollBar 64902
+#define JvResources_RsClBackground 64903
+#define JvResources_RsClActiveCaption 64904
+#define JvResources_RsClInactiveCaption 64905
+#define JvResources_RsClMenu 64906
+#define JvResources_RsClWindow 64907
+#define JvResources_RsClWindowFrame 64908
+#define JvResources_RsClMenuText 64909
+#define JvResources_RsClWindowText 64910
+#define JvResources_RsClCaptionText 64911
+#define JvResources_RsClOrange 64912
+#define JvResources_RsClDarkYellow 64913
+#define JvResources_RsClBlueGray 64914
+#define JvResources_RsClGray50 64915
+#define JvResources_RsClLightOrange 64916
+#define JvResources_RsClSeaGreen 64917
+#define JvResources_RsClLightBlue 64918
+#define JvResources_RsClViolet 64919
+#define JvResources_RsClGray40 64920
+#define JvResources_RsClPink 64921
+#define JvResources_RsClGold 64922
+#define JvResources_RsClBrightGreen 64923
+#define JvResources_RsClTurquoise 64924
+#define JvResources_RsClPlum 64925
+#define JvResources_RsClGray25 64926
+#define JvResources_RsClRose 64927
+#define JvResources_RsClBlue 64928
+#define JvResources_RsClFuchsia 64929
+#define JvResources_RsClAqua 64930
+#define JvResources_RsClWhite 64931
+#define JvResources_RsClMoneyGreen 64932
+#define JvResources_RsClSkyBlue 64933
+#define JvResources_RsClCream 64934
+#define JvResources_RsClMedGray 64935
+#define JvResources_RsClBrown 64936
+#define JvResources_RsClOliveGreen 64937
+#define JvResources_RsClDarkGreen 64938
+#define JvResources_RsClDarkTeal 64939
+#define JvResources_RsClDarkBlue 64940
+#define JvResources_RsClIndigo 64941
+#define JvResources_RsClGray80 64942
+#define JvResources_RsClDarkRed 64943
 #define ZFDecConst_sFMT_UU 64944
 #define ZFDecConst_sFMT_XX 64945
 #define ZFDecConst_sInvalidKeySize 64946
 #define ZFDecConst_sNotInitialized 64947
-#define formMain_M0000 64948
-#define formMain_M0001 64949
-#define formMain_M0002 64950
-#define formMain_M0004 64951
-#define formMain_M0005 64952
-#define formMain_M0006 64953
-#define formMain_M0007 64954
-#define formMain_M0010 64955
-#define formMain_M0011 64956
-#define formMain_M0018 64957
-#define formMain_M0019 64958
-#define formMain_M0020 64959
+#define JvResources_RsClBlack 64948
+#define JvResources_RsClMaroon 64949
+#define JvResources_RsClGreen 64950
+#define JvResources_RsClOlive 64951
+#define JvResources_RsClNavy 64952
+#define JvResources_RsClPurple 64953
+#define JvResources_RsClTeal 64954
+#define JvResources_RsClGray 64955
+#define JvResources_RsClSilver 64956
+#define JvResources_RsClRed 64957
+#define JvResources_RsClLime 64958
+#define JvResources_RsClYellow 64959
 #define ZFConst_SPasswordPrompt 64960
 #define ZFConst_SOnRequestBlankDisk 64961
 #define ZFConst_SOnRequestFirstDisk 64962
@@ -683,10 +856,6 @@
 #define SysConst_SIntOverflow 65535
 STRINGTABLE
 BEGIN
-	formMain_M0201,	" A mérõállomás kalibrálva, validálva!!"
-	formMain_M0161,	"Kalibrálás"
-	formMain_M0163,	"Mentsem a dolgozó táblát?"
-	formMain_M0164,	"Törlés:"
 	formMain_M0165,	"open"
 	formMain_M0166,	"closed"
 	formMain_M0167,	"Kereszttapintású"
@@ -700,9 +869,7 @@ BEGIN
 	formMain_M0183,	"Hiba a kalibrációs napló mentésekor!!!"
 	formMain_M0184,	"Hiba az kalibrációs adatok betöltésében!!!"
 	formMain_M0187,	"LPMSys konfigurációs hiba!\\n  Kevés a méretek száma (Mxx) az LPMSys táblában!\\n  Növeld meg a méretmezõk számát legalább:"
-	formMain_M0118,	" Vedd ki a munkadarabot!!"
-	formMain_M0119,	"Kalib:"
-	formMain_M0130,	"Biztosan alapra állítható a szenzorfelügyelet értékei?"
+	formMain_M0201,	" A mérõállomás kalibrálva, validálva!!"
 	formMain_M0131,	"Átállítva, de nincs mentve. Ha menteni akarod, nyomj mentés gombot!"
 	formMain_M0132,	"Felhasználó"
 	formMain_M0133,	"Jelszó"
@@ -716,9 +883,9 @@ BEGIN
 	formMain_M0156,	"Hiba: Érvénytelen rajzszám"
 	formMain_M0157,	"Hiba: A %s  rajzszám már létezik!"
 	formMain_M0158,	"A %s  rajzszám létrehozva."
-	formMain_M0069,	" A készülék nincs alapon (db kint, csúcs nyitva, motorpozíció null). Nyomj STOP gombot!!"
-	formMain_M0096,	"    Munkadarab (NOk):"
-	formMain_M0098,	"    Munkadarab karanténbe: DMC hiba"
+	formMain_M0161,	"Kalibrálás"
+	formMain_M0163,	"Mentsem a dolgozó táblát?"
+	formMain_M0164,	"Törlés:"
 	formMain_M0099,	"    Munkadarab (Ok):"
 	formMain_M0100,	" Kalib., ell. OK"
 	formMain_M0101,	" Mérõállomás kalibrálva.\\n Validálás. Tedd be a %s alsó méret validáló darabot!!"
@@ -732,9 +899,9 @@ BEGIN
 	formMain_M0115,	" Várj!! Készülék alapraállítás!!"
 	formMain_M0116,	" Darab KI, motor null. pozícióba. "
 	formMain_M0117,	" Csúcs NYIT, darab letol"
-	formMain_M0052,	"Névleges"
-	formMain_M0053,	"Tûrés max."
-	formMain_M0054,	"Tûrés min."
+	formMain_M0118,	" Vedd ki a munkadarabot!!"
+	formMain_M0119,	"Kalib:"
+	formMain_M0130,	"Biztosan alapra állítható a szenzorfelügyelet értékei?"
 	formMain_M0055,	"Beav. max."
 	formMain_M0056,	"Beav. min."
 	formMain_M0057,	"Etalon"
@@ -748,9 +915,9 @@ BEGIN
 	formMain_M0065,	"Felsõ minta"
 	formMain_M0066,	"tûrés +/-"
 	formMain_M0067,	"  Fényfüggöny vagy vészstop megszakítás miatt a mérés leállítva!"
-	formMain_M0022,	"Robotüzem"
-	formMain_M0023,	"Operátorüzem"
-	formMain_M0024,	"Gép?"
+	formMain_M0069,	" A készülék nincs alapon (db kint, csúcs nyitva, motorpozíció null). Nyomj STOP gombot!!"
+	formMain_M0096,	"    Munkadarab (NOk):"
+	formMain_M0098,	"    Munkadarab karanténbe: DMC hiba"
 	formMain_M0025,	"Biztosan törölhetõ a selejt tábla?"
 	formMain_M0026,	"Selejt "
 	formMain_M0030,	"Az adatbázis nincs kapcsolva!"
@@ -764,10 +931,10 @@ BEGIN
 	formMain_M0049,	"Adatok"
 	formMain_M0050,	"Hiba az kalibrációs adatok betöltésében!!!"
 	formMain_M0051,	"Hiba a mérettábla betöltésében!!!"
-	ZFDecConst_sFMT_UU,	"UU Coding"
-	ZFDecConst_sFMT_XX,	"XX Coding"
-	ZFDecConst_sInvalidKeySize,	"Length from Encryptionkey is invalid.\r\nKeysize for %s must be to %d-%d bytes"
-	ZFDecConst_sNotInitialized,	"%s is not initialized call Init() or InitKey() before."
+	formMain_M0052,	"Névleges"
+	formMain_M0053,	"Tûrés max."
+	formMain_M0054,	"Tûrés min."
+	JclResources_RsWin32Error,	"Win32 error: %s (%u)%s%s"
 	formMain_M0000,	"???"
 	formMain_M0001,	"yyyy.mm.dd hh:mm:ss  "
 	formMain_M0002,	"yymmdd_hhmmss"
@@ -780,6 +947,185 @@ BEGIN
 	formMain_M0018,	"Lang:"
 	formMain_M0019,	"lines:"
 	formMain_M0020,	"Etalon +/-"
+	formMain_M0022,	"Robotüzem"
+	formMain_M0023,	"Operátorüzem"
+	formMain_M0024,	"Gép?"
+	JclResources_RsIntelCacheDescr86,	"2nd-level cache: 512 KByte, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr87,	"2nd-level cache: 1 MByte, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrB0,	"Instruction TLB: 4 KByte pages, 4-way set associative, 128 entries"
+	JclResources_RsIntelCacheDescrB1,	"Instruction TLB: 2 MByte pages, 4-way, 8 entries or 4 MByte pages, 4-way, 4 entries"
+	JclResources_RsIntelCacheDescrB2,	"Instruction TLB: 4 KByte pages, 4-way set associative, 64 entries"
+	JclResources_RsIntelCacheDescrB3,	"Data TLB: 4 KByte pages, 4-way set associative, 128 entries"
+	JclResources_RsIntelCacheDescrB4,	"Data TLB1: 4 KByte pages, 4-way set associative, 256 entries"
+	JclResources_RsIntelCacheDescrBA,	"Data TLB1: 4 KByte pages, 4-way set associative, 64 entries"
+	JclResources_RsIntelCacheDescrC0,	"Data TLB: 4 KByte and 4 MByte pages, 4-way set associative, 8 entries"
+	JclResources_RsIntelCacheDescrCA,	"Shared 2nd-Level TLB: 4 KByte pages, 4-way associative, 512 entries"
+	JclResources_RsIntelCacheDescrE4,	"3rd-level cache: 8 MByte, 16-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrF0,	"64-Byte Prefetching"
+	JclResources_RsIntelCacheDescrF1,	"128-Byte Prefetching"
+	JclResources_RsIntelCacheDescrFF,	"CPUID leaf 2 does not report cache descriptor information, use CPUID leaf 4 to query cache parameters"
+	JclResources_RsInvalidMMFName,	"Invalid MMF name \"%s\""
+	JclResources_RsInvalidMMFEmpty,	"The MMF named \"%s\" cannot be created empty"
+	JclResources_RsIntelCacheDescr70,	"Trace cache: 12 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr71,	"Trace cache: 16 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr72,	"Trace cache: 32 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr73,	"Trace cache: 64 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr78,	"2nd-level cache: 1 MBytes, 4-way set associative, 64 bytes line size"
+	JclResources_RsIntelCacheDescr79,	"2nd-level cache: 128 KBytes, 8-way set associative, 64 bytes line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr7A,	"2nd-level cache: 256 KBytes, 8-way set associative, 64 bytes line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr7B,	"2nd-level cache: 512 KBytes, 8-way set associative, 64 bytes line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr7C,	"2nd-level cache: 1 MBytes, 8-way set associative, 64 bytes line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr7D,	"2nd-level cache: 2 MBytes, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr7F,	"2nd-level cache: 512 KBytes, 2-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr80,	"2nd-level cache: 512 KBytes, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr82,	"2nd-level cache: 256 KBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr83,	"2nd-level cache: 512 KBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr84,	"2nd-level cache: 1 MBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr85,	"2nd-level cache: 2 MBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr4F,	"Instruction TLB: 4 KByte pages, 32 Entries"
+	JclResources_RsIntelCacheDescr50,	"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 64 Entries"
+	JclResources_RsIntelCacheDescr51,	"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 128 Entries"
+	JclResources_RsIntelCacheDescr52,	"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 256 Entries"
+	JclResources_RsIntelCacheDescr55,	"Instruction TLB: 2-MByte or 4-MByte pages, fully associative, 7 entries"
+	JclResources_RsIntelCacheDescr56,	"Data TLB0: 4 MByte pages, 4-way set associative, 16 entries"
+	JclResources_RsIntelCacheDescr57,	"Data TLB0: 4 KByte pages, 4-way associative, 16 entries"
+	JclResources_RsIntelCacheDescr59,	"Data TLB0: 4 KByte pages, fully associative, 16 entries"
+	JclResources_RsIntelCacheDescr5A,	"Data TLB0: 2 MByte or 4 MByte pages, 4-way set associative, 32 entries"
+	JclResources_RsIntelCacheDescr5B,	"Data TLB: 4 KByte and 4 MByte pages, 64 Entries"
+	JclResources_RsIntelCacheDescr5C,	"Data TLB: 4 KByte and 4 MByte pages, 128 Entries"
+	JclResources_RsIntelCacheDescr5D,	"Data TLB: 4 KByte and 4 MByte pages, 256 Entries"
+	JclResources_RsIntelCacheDescr60,	"1st-level data cache: 16 KByte, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr66,	"1st-level data cache: 8 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr67,	"1st-level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr68,	"1st-level data cache: 32 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr3E,	"2nd-level cache: 512 KBytes, 4-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr40,	"No 2nd-level cache or, if processor contains a valid 2nd-level cache, no 3rd-level cache"
+	JclResources_RsIntelCacheDescr41,	"2nd-level cache: 128 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr42,	"2nd-level cache: 256 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr43,	"2nd-level cache: 512 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr44,	"2nd-level cache: 1 MBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr45,	"2nd-level cache: 2 MBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr46,	"3rd-level cache: 4 MBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr47,	"3rd-level cache: 8 MBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr48,	"3rd-level cache: 8 MByte, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr49,	"2nd-level cache: 4 MBytes, 16-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4A,	"3rd-level cache: 6MByte, 12-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4B,	"3rd-level cache: 8MByte, 16-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4C,	"3rd-level cache: 12MByte, 12-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4D,	"3rd-level cache: 16MByte, 16-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4E,	"2nd-level cache: 6MByte, 24-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr0B,	"Instruction TLB: 4 MByte pages, 4-way set associative, 4 entries"
+	JclResources_RsIntelCacheDescr0C,	"1st level data cache: 16 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr0D,	"1st level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr0E,	"1st level data cache: 24 KBytes, 6-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr21,	"2nd level cache: 256 KBytes, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr22,	"3rd level cache: 512 KBytes, 4-way set associative, 64 byte line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr23,	"3rd level cache: 1 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr25,	"3rd level cache: 2 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr29,	"3rd level cache: 4 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector"
+	JclResources_RsIntelCacheDescr2C,	"1st level data cache: 32 KBytes, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr30,	"1st level instruction cache: 32 KBytes, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr39,	"2nd-level cache: 128 KBytes, 4-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr3A,	"2nd-level cache: 192 KBytes, 6-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr3B,	"2nd-level cache: 128 KBytes, 2-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr3C,	"2nd-level cache: 256 KBytes, 4-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr3D,	"2nd-level cache: 384 KBytes, 6-way set associative, sectored cache, 64-byte line size"
+	JvResources_RsGradientInactiveCaption,	"Gradient Inactive Caption"
+	JvResources_RsHotLight,	"Hot Light"
+	JvResources_RsMenuBar,	"Menu Bar"
+	JvResources_RsMenuHighlight,	"Menu Highlight"
+	JclResources_RsEReplacementChar,	"Failed to get ANSI replacement character"
+	JclResources_RsSynchCreateMutex,	"Failed to create mutex"
+	JclResources_RsIntelCacheDescr00,	"Null descriptor"
+	JclResources_RsIntelCacheDescr01,	"Instruction TLB: 4 KByte pages, 4-way set associative, 32 entries"
+	JclResources_RsIntelCacheDescr02,	"Instruction TLB: 4 MByte pages, 4-way set associative, 2 entries"
+	JclResources_RsIntelCacheDescr03,	"Data TLB: 4 KByte pages, 4-way set associative, 64 entries"
+	JclResources_RsIntelCacheDescr04,	"Data TLB: 4 MByte pages, 4-way set associative, 8 entries"
+	JclResources_RsIntelCacheDescr05,	"Data TLB1: 4 MByte pages, 4-way set associative, 32 entries"
+	JclResources_RsIntelCacheDescr06,	"1st level instruction cache: 8 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr08,	"1st level instruction cache: 16 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr09,	"1st level instruction cache: 32 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr0A,	"1st level data cache: 8 KBytes, 2-way set associative, 32 byte line size"
+	JvResources_RsClActiveBorder,	"Active window border"
+	JvResources_RsClInactiveBorder,	"Inactive window border"
+	JvResources_RsClAppWorkSpace,	"Application workspace"
+	JvResources_RsClHighlight,	"Selection background"
+	JvResources_RsClHighlightText,	"Selection text"
+	JvResources_RsClBtnFace,	"Button face"
+	JvResources_RsClBtnShadow,	"Button shadow"
+	JvResources_RsClGrayText,	"Dimmed text"
+	JvResources_RsClBtnText,	"Button text"
+	JvResources_RsClInactiveCaptionText,	"Inactive window title bar text"
+	JvResources_RsClBtnHighlight,	"Button highlight"
+	JvResources_RsCl3DDkShadow,	"Dark shadow 3D elements"
+	JvResources_RsCl3DLight,	"Highlight 3D elements"
+	JvResources_RsClInfoText,	"Tooltip text"
+	JvResources_RsClInfoBk,	"Tooltip background"
+	JvResources_RsGradientActiveCaption,	"Gradient Active Caption"
+	JvResources_RsClTan,	"Tan"
+	JvResources_RsClLightYellow,	"Light Yellow"
+	JvResources_RsClLightGreen,	"Light Green"
+	JvResources_RsClLightTurquoise,	"Light Turquoise"
+	JvResources_RsClPaleBlue,	"Pale Blue"
+	JvResources_RsClLavender,	"Lavender"
+	JvResources_RsClScrollBar,	"Scrollbar"
+	JvResources_RsClBackground,	"Desktop background"
+	JvResources_RsClActiveCaption,	"Active window title bar"
+	JvResources_RsClInactiveCaption,	"Inactive window title bar"
+	JvResources_RsClMenu,	"Menu background"
+	JvResources_RsClWindow,	"Window background"
+	JvResources_RsClWindowFrame,	"Window frame"
+	JvResources_RsClMenuText,	"Menu text"
+	JvResources_RsClWindowText,	"Window text"
+	JvResources_RsClCaptionText,	"Active window title bar text"
+	JvResources_RsClOrange,	"Orange"
+	JvResources_RsClDarkYellow,	"Dark Yellow"
+	JvResources_RsClBlueGray,	"Blue Gray"
+	JvResources_RsClGray50,	"Gray 50%"
+	JvResources_RsClLightOrange,	"Light Orange"
+	JvResources_RsClSeaGreen,	"Sea Green"
+	JvResources_RsClLightBlue,	"Light Blue"
+	JvResources_RsClViolet,	"Violet"
+	JvResources_RsClGray40,	"Gray 40%"
+	JvResources_RsClPink,	"Pink"
+	JvResources_RsClGold,	"Gold"
+	JvResources_RsClBrightGreen,	"Bright Green"
+	JvResources_RsClTurquoise,	"Turquoise"
+	JvResources_RsClPlum,	"Plum"
+	JvResources_RsClGray25,	"Gray 25%"
+	JvResources_RsClRose,	"Rose"
+	JvResources_RsClBlue,	"Blue"
+	JvResources_RsClFuchsia,	"Fuchsia"
+	JvResources_RsClAqua,	"Aqua"
+	JvResources_RsClWhite,	"White"
+	JvResources_RsClMoneyGreen,	"Money green"
+	JvResources_RsClSkyBlue,	"Sky blue"
+	JvResources_RsClCream,	"Cream"
+	JvResources_RsClMedGray,	"Medium gray"
+	JvResources_RsClBrown,	"Brown"
+	JvResources_RsClOliveGreen,	"Olive Green"
+	JvResources_RsClDarkGreen,	"Dark Green"
+	JvResources_RsClDarkTeal,	"Dark Teal"
+	JvResources_RsClDarkBlue,	"Dark Blue"
+	JvResources_RsClIndigo,	"Indigo"
+	JvResources_RsClGray80,	"Gray 80%"
+	JvResources_RsClDarkRed,	"Dark Red"
+	ZFDecConst_sFMT_UU,	"UU Coding"
+	ZFDecConst_sFMT_XX,	"XX Coding"
+	ZFDecConst_sInvalidKeySize,	"Length from Encryptionkey is invalid.\r\nKeysize for %s must be to %d-%d bytes"
+	ZFDecConst_sNotInitialized,	"%s is not initialized call Init() or InitKey() before."
+	JvResources_RsClBlack,	"Black"
+	JvResources_RsClMaroon,	"Maroon"
+	JvResources_RsClGreen,	"Green"
+	JvResources_RsClOlive,	"Olive green"
+	JvResources_RsClNavy,	"Navy blue"
+	JvResources_RsClPurple,	"Purple"
+	JvResources_RsClTeal,	"Teal"
+	JvResources_RsClGray,	"Gray"
+	JvResources_RsClSilver,	"Silver"
+	JvResources_RsClRed,	"Red"
+	JvResources_RsClLime,	"Lime"
+	JvResources_RsClYellow,	"Yellow"
 	ZFConst_SPasswordPrompt,	"Enter password: "
 	ZFConst_SOnRequestBlankDisk,	"Please insert a blank disk #%d"
 	ZFConst_SOnRequestFirstDisk,	"Please insert the first disk"
@@ -1361,14 +1707,14 @@ END
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\character.res */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\Controls.res */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\Buttons.res */
-/* C:\_Delphi2020\_TelepitettKomponensek\TMS_Component_Pack17\ASGSPIN.RES */
-/* C:\_Delphi2020\_TelepitettKomponensek\TMS_Component_Pack17\ADVGRID.RES */
-/* C:\_Delphi2020\_TelepitettKomponensek\TMS_Component_Pack17\ASGRES.RES */
+/* C:\Delphi telepiteshez\9_DelphiComps\C6_TMSComp17\ASGSPIN.RES */
+/* C:\Delphi telepiteshez\9_DelphiComps\C6_TMSComp17\ADVGRID.RES */
+/* C:\Delphi telepiteshez\9_DelphiComps\C6_TMSComp17\ASGRES.RES */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\DBPWDlg.dfm */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\DBLogDlg.dfm */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\DBCtrls.res */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\DBGrids.res */
-/* C:\_Delphi2020\_TelepitettKomponensek\TMS Instrumentation Workshop\VRCURSORS.D32 */
+/* c:\delphi telepiteshez\9_delphicomps\c7_tmsworkshop\VRCURSORS.D32 */
 /* C:\Program Files (x86)\Devart\MyDAC for RAD Studio 2009\Lib\DBAccess.res */
 /* C:\Program Files (x86)\Devart\MyDAC for RAD Studio 2009\Lib\CRGrid.res */
 /* ..\_FOG21_Component\FOGUnit.DFM */
@@ -1378,13 +1724,15 @@ END
 /* DCMIn.dfm */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\SDL\R6\SDL_rchart.res */
 /* FTUnit.dfm */
-/* C:\__PI\sourceCodes\METRIX_Universal\EB781\UnitIoSettings.dfm */
+/* C:\__PI\egyeb_komponens\JEDI\2009\complete\jcl\lib\d12\JclUnicode.res */
+/* C:\__PI\egyeb_komponens\JEDI\2009\complete\jvcl\Resources\JvConsts.res */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\UnitIoSettings.dfm */
 /* Unit5.dfm */
 /* WebHelp.dfm */
 /* Unit9.dfm */
-/* C:\__PI\sourceCodes\METRIX_Universal\EB781\formMain.DFM */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\formMain.DFM */
 /* Unit1.dfm */
 /* SPlashUnit.dfm */
-/* C:\__PI\sourceCodes\METRIX_Universal\EB781\FontResource.res */
-/* C:\__PI\sourceCodes\METRIX_Universal\EB781\METRIX_EB078100.RES */
-/* C:\__PI\sourceCodes\METRIX_Universal\EB781\METRIX_EB078100.drf */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\FontResource.res */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\METRIX_EB078100.RES */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\METRIX_EB078100.drf */

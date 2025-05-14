@@ -38,6 +38,7 @@ type
     Panel1: TPanel;
     btnInfoChange: TSpeedButton;
     strGrid: TJvStringGrid;
+    tmrUIControl: TTimer;
 
     procedure FormCreate(Sender: TObject);
     procedure cbPortGroupsChange(Sender: TObject);
@@ -48,7 +49,10 @@ type
     procedure btnAssignClick(Sender: TObject);
     procedure presetPlc();
     procedure presetUi();
-
+    procedure setAsUsage(group: string; portName: String; metrixVariableName : String; used: Boolean);
+    procedure btnDeAssignClick(Sender: TObject);
+    procedure removeFromGrid();
+    procedure tmrUIControlTimer(Sender: TObject);
 
     //procedure loadIniFile;
 
@@ -77,6 +81,52 @@ const
 implementation
 {$R *.dfm}
 
+procedure TfromIoLayout.removeFromGrid();
+var
+  values : TStringArray;
+  selectedRow : integer;
+begin
+  selectedRow := strGrid.Row;
+  values := tableHandler.getDataFromSelectedRow(strGrid);
+  tableHandler.deleteSelectedRow(strGrid, selectedRow);
+  setAsUsage(values[4],values[0], values[2], false); //ezt kell majd tesztelni ebvéd után
+  cbPortGroupsChange(nil);
+end;
+
+procedure TfromIoLayout.setAsUsage(group: string; portName: String; metrixVariableName : String; used: boolean);
+var
+  i:integer;
+  portsToCheck: packOfPorts;
+  varsToCheck: packOfVariables;
+
+begin
+  if group = PLC_INPORTS_NAME then
+    begin
+      portsToCheck := plc.inPorts;
+      varsToCheck := sysVars.inVars;
+    end
+  else if group = PLC_OUTPORTS_NAME then
+       begin
+         portsToCheck := plc.outPorts;
+         varsToCheck := sysVars.outVars;
+       end;
+
+
+  for i := 0 to portsToCheck.nrOfports - 1 do
+        if portsToCheck.ports[i].number = StrToInt(portName) then portsToCheck.ports[i].isUsed := used;
+  //----
+   //ShowMessage('itt');
+  for i := 0 to Length(varsToCheck)-1 do
+  begin
+     //ShowMessage('itt' + IntToStr(i));
+     if varsToCheck[i].name = metrixVariableName then varsToCheck[i].used := used;
+  end;
+
+
+
+end;
+
+
 procedure TfromIoLayout.setMetrixVars(arrIn : TStringArray; arrOut : TStringArray);
 var
   i : integer;
@@ -97,6 +147,19 @@ begin
         sysVars.OutVars[i].comment := 'n.a.';
         sysVars.OutVars[i].used := false;
     end;
+
+end;
+
+procedure TfromIoLayout.tmrUIControlTimer(Sender: TObject);
+begin
+  if  (listDevPorts.ItemIndex<0) or (listPlcVariables.ItemIndex<0) then
+    btnAssign.Enabled := false
+  else
+    btnAssign.Enabled := true;
+
+  if strGrid.Row<1 then btnDeAssign.Enabled := false
+  else btnDeAssign.Enabled:= true;
+
 
 end;
 
@@ -136,7 +199,7 @@ procedure TfromIoLayout.addToGrid;
 var
   i, lastRow : integer;
   isLastRowEmpty : boolean;
-  data : array [0..3] of String;
+  data : array [0..4] of String;
 
 
 begin
@@ -144,21 +207,29 @@ begin
   data [1] := memoPortInfo.Lines.ToString;
   data [2] := listPlcVariables.items[listPlcVariables.ItemIndex];
   data [3] := memoVarInfo.Lines.ToString;
+  data [4] := cbPortGroups.Text;
 
 
   lastRow := strGrid.RowCount-1;
   isLastRowEmpty := true;
-  for i := 0 to 3 do
+  for i := 0 to 4 do
     begin
       if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
-      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
-      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
-      if (Length(strGrid.Cells[i,lastRow])>0) and isLastRowEmpty then isLastRowEmpty := false;
     end;
-  if not isLastRowEmpty then tableHandler.addRowAfter(strGrid, lastRow);
+
+
+  if not isLastRowEmpty then
+  begin
+    tableHandler.addRowAfter(strGrid, lastRow);
+    lastRow := strGrid.RowCount-1;
+  end;
+  //------------
 
   tableHandler.updateRow(strGrid,lastRow,data);
 
+  setAsUsage(cbPortGroups.Text, data[0], data[2], true);
+
+  cbPortGroupsChange(nil);
 
 
 
@@ -167,12 +238,13 @@ end;
 
 procedure TfromIoLayout.setGrid();
 var
-  header : array[0..3] of String;
+  header : array[0..4] of String;
 begin
   header[0] := 'PLC Port';
   header[1] := 'Port komment';
   header[2] := 'Metrix változó';
   header[3] := 'Változó komment';
+  header[4] := 'Csoport';
 
   tableHandler.setHeader(strGrid, header);
 end;
@@ -181,6 +253,11 @@ end;
 procedure TfromIoLayout.btnAssignClick(Sender: TObject);
 begin
    addToGrid();
+end;
+
+procedure TfromIoLayout.btnDeAssignClick(Sender: TObject);
+begin
+  removeFromGrid();
 end;
 
 procedure TfromIoLayout.btnInfoChangeClick(Sender: TObject);
@@ -246,7 +323,7 @@ end;
 procedure TfromIoLayout.FormCreate(Sender: TObject);
 begin
 
-  //setPortGroups();
+
   setGrid();
   presetPlc();
   presetUI();
