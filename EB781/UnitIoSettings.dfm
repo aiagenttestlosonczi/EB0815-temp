@@ -87,8 +87,8 @@ object fromIoLayout: TfromIoLayout
       GroupIndex = 1
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
-      ExplicitLeft = 223
-      ExplicitTop = 5
+      ExplicitLeft = 82
+      ExplicitTop = -3
     end
     object btnAssign: TButton
       Left = 1
@@ -99,8 +99,6 @@ object fromIoLayout: TfromIoLayout
       Caption = 'T'#225'rs'#237't'#225's'
       TabOrder = 0
       OnClick = btnAssignClick
-      ExplicitLeft = -5
-      ExplicitTop = 5
     end
     object btnWriteFile: TButton
       Left = 620
@@ -129,7 +127,6 @@ object fromIoLayout: TfromIoLayout
       Caption = 'T'#225'rs'#237't'#225's t'#246'rl'#233'se'
       TabOrder = 3
       OnClick = btnDeAssignClick
-      ExplicitTop = -3
     end
   end
   object pnlStatus: TPanel
@@ -175,6 +172,8 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
+      ExplicitLeft = -3
+      ExplicitTop = 20
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -258,8 +257,6 @@ object fromIoLayout: TfromIoLayout
       FixedFont.Height = -11
       FixedFont.Name = 'Tahoma'
       FixedFont.Style = []
-      ExplicitLeft = 5
-      ExplicitTop = 10
     end
   end
   object tmrUIControl: TTimer

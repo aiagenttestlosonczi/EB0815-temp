@@ -1,4 +1,8 @@
-﻿{
+﻿{/////////////////////////////////////////
+Módosítási napló:
+https://docs.google.com/spreadsheets/d/1rKpNWaT2J9okkOLP5wvPKX0IrhBmRxCa66mGF0GWEAw/edit?gid=0#gid=0
+////////////////////////////////////////////}
+{
 2024.11.20. EB0749 >> EB078100 +Hökomp
 2024.01.27. EB0747 >> EB0749
 2023.12.05. EB0655 >>PPM EB0747
@@ -30,7 +34,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, // unit5,
+  ColorButton, FOGUnit, CommonTypes, // unit5,
   ZipForge,
   //CryptingIni,
   TWCam;
@@ -59,6 +63,9 @@ type
     Echo: array[0..3] of ansiCHAR;
     LVDT: array[1..100] of integer;
   end;
+
+//type
+//  TStringArray = array of string;
 
 type
   Robot_puffer = packed record
@@ -806,6 +813,11 @@ type
     edtTEMPGyak: TEdit;
     btnTEMPGyakClr: TButton;
     cbRszTabla: TCheckBox;
+    cbLpmsysAtServiceMeas: TCheckBox;
+    cbCheckTempSenPos: TCheckBox;
+    cbExtMeasUsed: TCheckBox;
+    edtExtMeasSenNr: TEdit;
+    timerTest: TTimer;    // PM-25-0003: Csak tesztre kellet, nincs használva. Ki lehet majd törölni de a vevőnél most így van a kód.
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1358,13 +1370,34 @@ type
     procedure btnTemp_BE(Sender: TObject);
     procedure btnTemp_KI(Sender: TObject);
     procedure TEMPGyakClr(Sender: TObject);
+    procedure btnTesztClick(Sender: TObject);
+    procedure cbCheckTempSenPosClick(Sender: TObject);
+    procedure cbExtMeasUsedClick(Sender: TObject);
+    procedure edtExtMeasSenNrChange(Sender: TObject);
+    procedure timerTestTimer(Sender: TObject);
+
 //
 
   private
 //    LineData: Ansistring;
+  plcInVarNames :TSTringArray;
+  plcOutVarNames : TSTringArray;
+  plcInPortCount: integer;
+  plcOutPortCount: integer;
+  procedure plcAddVarName(var arr: TStringArray; varName: String);
+  procedure setPlcVariables();
+
   public
-    { Public declarations }
-    procedure FormsInit;
+  { Public declarations }
+  procedure FormsInit;
+  procedure setPlcInVarNames();
+  procedure setPlcOutVarNames();
+  procedure setPlcInPortCount(i : integer);
+  procedure setPlcOutPortCount(i : integer);
+  function getPlcInVarNames(): TStringArray;
+  function getPlcOutVarNames(): TStringArray;
+  function getPlcInPortCount():integer;
+  function getPlcOutPortCount():integer;
 
   end;
 
@@ -1388,7 +1421,10 @@ function MSG_DLG(Msg, msgDef: string; DlgType: TMsgDlgType): TModalResult;
 
 function strToFloatP(s: string): Real;
 
+
+
 var
+
   archiver: TZipForge;
   Poz_meres: boolean = true;
   AktRow: integer;
@@ -1735,8 +1771,9 @@ var
   StopbtnBlink: boolean = false;
   NeedEmStopAck: Boolean = false;
   D18Cnt: integer;
-//  D18Merve:boolean=false;
+  D18Merve:boolean=false;
   D18Hexagon, D18: Real;
+  SHexagon: Integer; //PM-25-0002
   I6Cnt,I6Fifo: UInt8;
 
   PrgLicence:integer=0;
@@ -1775,7 +1812,7 @@ const
   // {$I PLC_IO.txt}
   LosProjekt = 'PPM MAGNA diff.ház mérőállomás [EB-0781-00] 2024 (C) Losonczi Kft.';     //#
   EBNr = 'EB078100';
-  SHexagon = 0;//21;  //D18, külső mérés S21-el
+  //SHexagon = 21;//21;  //D18, külső mérés S21-el    //PM-25-0002, kiszedve és létrehozva helyetzte integer változó
 
   O_Motor05 = 0;
   O_LedZ = 2;
@@ -2199,7 +2236,8 @@ var
 i:integer;
 begin
   if SHexagon <1 then exit;
-  {
+  //Innentől végig ki volt kommentelve amikor "ki volt véve a D18"
+
   i:=50;  //kb 4 sec előkésleltetés
   if D18Cnt <1 then
       begin
@@ -2235,7 +2273,7 @@ begin
   SetUzenet('D18 mérésre kész! Indíthatod a mérést.', clskyblue);
   D18Cnt:=0;
   KMeretTimer:=KMeretMax  * (1000 div TX_Timer.Interval);
-   }
+
 end;
 
 
@@ -2249,6 +2287,7 @@ var
   TestOkNok, Start, NewKseq: boolean;
   TempUz: integer;
   c: TColor;
+  tc:Real;
 begin
 
   try
@@ -2514,9 +2553,8 @@ begin
           Pathpanel.Visible := false;
           Assert(NDebug, '>>');
 
-          //2024.11.29. ha nyitva , akkor ugyis marad
-          if PLCInp(I_CsucsNYITVA) then Csucs_Nyit(nil);
 
+          Csucs_Nyit(nil); //2024.11.29.
           if PLCInp(I_StartG1) or PLCInp(I_StartG2) then  exit;  //elengedésre vár
 
           M_seq := 1;
@@ -2525,8 +2563,6 @@ begin
       1:
         begin
 
-          //2024.11.29. ha nyitva , akkor ugyis marad
-          if PLCInp(I_CsucsNYITVA) then Csucs_Nyit(nil);
 
           PLC_ReSet(O_LedG1);
           PLC_ReSet(O_LedG2);
@@ -2543,7 +2579,7 @@ begin
 
 
      // mérés, kalibrálás, validálás indítás
-        if (SHexagon>0) then
+        if (SHexagon>0) and (cbExtMeasUsed.Checked)then  //PM-25-0002
           begin
               if (Start and (not PLCInp(I_darabUlek))) or (D18Cnt > 0) then
               begin
@@ -2562,24 +2598,9 @@ begin
 
           if not Start then
           begin
-
-            if not PLCInp(I_darabUlek) {or not D18Merve.Visible} then     // (D18Cnt<100)
+            if not PLCInp(I_darabUlek) or not D18Merve.Visible then     // (D18Cnt<100)
             begin
-              {
-              case k_seq of         //nincs indítás
-                0:
-                  SetUzenet(' Munkadarab mérés következik. Mérj D18-at, majd tedd át a darabot a készülékbe!', clYellow);
-                1:
-                  SetUzenet(MSS('x', ' Kalibrálás következik /etalon: %s/. Mérj D18-at!, majd tedd át az %s etalont a készülékbe!', [EtalonID.Text]), clYellow);
-                2:
-                  SetUzenet(MSS('x', ' Validálás min. következik /%s/. Mérj D18-at!, majd tedd át az %s val. min. darabot a készülékbe!', [ValminID.Text]), clYellow);
-                3:
-                  SetUzenet(MSS('x', 'Validálás max. következik /%s/. Mérj D18-at!, majd tedd át az %s val. max. darabot a készülékbe!', [VAlmaxID.Text]), clYellow);
-              end;
-              Assert(NDebug, '>>');
-            end
-            else
-            begin }
+
               case k_seq of         //nincs indítás
                 0:
                   SetUzenet(' Munkadarab mérés következik.', clYellow);
@@ -2595,6 +2616,43 @@ begin
 
             exit;
           end;
+
+          {2024.11.29.
+          if cbTKomp.Checked and not TMPEnabled then
+            case k_seq of
+                0: begin
+                    try
+                      tc:=-1;
+                      tc:=(strToFloatP(edtDarabC.Text);
+                    except end;
+
+                    if (tc<10) then
+                        begin
+                          SetUzenet(' Add meg a munkadarab hőmérsékletét!!', clRed);
+                          exit;
+                       end;
+                    end;
+
+                1: begin
+                    try
+                      tc:=-1;
+                      tc:=(strToFloatP(edtEtalonC.Text);
+                    except end;
+
+                    if (tc<10) then
+                       begin
+                          SetUzenet(' Add meg az ETALON hőmérsékletét!!', clRed);
+                          exit;
+                       end;
+                    end;
+
+            end;
+           }
+
+
+
+
+
 
           Assert(NDebug, '>>');
           if not (PLCInp(I_darabKINT) and PLCInp(I_CsucsNYITVA) and PLCInp(I_MotorPOZ)) then
@@ -2672,13 +2730,13 @@ begin
 
           if (btnStart.Enabled) and Start then
               begin
-                {if not D18Merve.Visible then
+                if not D18Merve.Visible and cbExtMeasUsed.Checked then     //PM-25-0002
                   begin
                     MSG_DLG('x', ' Előbb mérj D18,0-at! ', mtWarning);
                     Assert(NDebug, '>>');
                     exit;
                   end;
-                  }
+
                 //if AktCNC=2 then
                 PLC_ReSet(O_LedG1);
                 PLC_ReSet(O_LedG2);
@@ -2693,6 +2751,8 @@ begin
                 DMC_OK := false;
                 SRCodeTimer:=0;
                 m_seq := 2;
+
+
 
                 {
                 if PLCInp(I_StartG2) then     //btn Start2 indítás
@@ -3458,11 +3518,13 @@ begin
               SetUzenet('Készülék alapon.', clBlack);
               m_seq := 0;
               Assert(NDebug, '>>');
+              PLC_Reset(O_LedSG);         //Stop nyomogomb elalszik   PM-25-0003
               exit;
             end;
 
         else      //stop first step
           begin
+            PLC_Set(O_LedSG);         //Stop nyomogomb vilagit   PM-25-0003
             HS := 1;                  //mérés Stop
             Levego_BE(nil);         //levegő be
             Elhuzas_BE(nil);        //elhúzás
@@ -3865,7 +3927,7 @@ begin
 
 
   ErdessegGroup.Visible := false;
-  SJ210VanBox.Visible := false;
+  SJ210VanBox.Visible := true;
   SJ210VanBox.Checked := false;
   GroupBoxMitutoyo.Visible := false;      //  GBoxMitutoyo
 
@@ -4995,15 +5057,18 @@ begin
 
   if init then exit;
 
+  RszKey := 'Par_' + label13.Caption;   //2024.12.02.
+
   DInifile.WriteString('SQL', 'Host', HostEdit.Text);
   DInifile.WriteString('SQL', 'User', UserEdit.Text);
   DInifile.WriteString('SQL', 'PW', PasswordEdit.Text);
   DInifile.WriteString('SQL', 'Database', databaseEdit.Text);
 
-  DInifile.WriteString('SQL', 'Table_OP1', NaploTablaedit_OP1.Text);
-  DInifile.WriteString('SQL', 'Table_OP2', NaploTablaedit_OP2.Text);
-  DInifile.WriteString('SQL', 'Table_OP3', NaploTablaedit_OP3.Text);
-  DInifile.WriteString('SQL', 'Table_OP4', NaploTablaedit_OP4.Text);
+  DInifile.WriteString(RszKey, 'Table_OP1', NaploTablaedit_OP1.Text);    //'SQL'>>RszKey     //2024.12.02.
+  DInifile.WriteString(RszKey, 'Table_OP2', NaploTablaedit_OP2.Text);    //'SQL'
+  DInifile.WriteString(RszKey, 'Table_OP3', NaploTablaedit_OP3.Text);    //'SQL'
+  DInifile.WriteString(RszKey, 'Table_OP4', NaploTablaedit_OP4.Text);    //'SQL'
+
 
   DInifile.WriteString('SQL', 'Table_LIMIT', NaploLIMIT.Text);        //17.04.16
 
@@ -5064,10 +5129,13 @@ begin
       DInifile.WriteString('SQL', 'PW', PasswordEdit.Text);
       DInifile.WriteString('SQL', 'Database', DatabaseEdit.Text);
 
-      DInifile.WriteString('SQL', 'Table_OP1', NaploTablaedit_OP1.Text);     //#
-      DInifile.WriteString('SQL', 'Table_OP2', NaploTablaedit_OP2.Text);     //#
-      DInifile.WriteString('SQL', 'Table_OP3', NaploTablaedit_OP3.Text);     //#
-      DInifile.WriteString('SQL', 'Table_OP4', NaploTablaedit_OP4.Text);     //#
+      DInifile.WriteString(RszKey, 'Table_OP1', NaploTablaedit_OP1.Text);    //'SQL'>>RszKey     //2024.12.02.
+      DInifile.WriteString(RszKey, 'Table_OP2', NaploTablaedit_OP2.Text);    //'SQL'
+      DInifile.WriteString(RszKey, 'Table_OP3', NaploTablaedit_OP3.Text);    //'SQL'
+      DInifile.WriteString(RszKey, 'Table_OP4', NaploTablaedit_OP4.Text);    //'SQL'
+
+
+
 
       DInifile.WriteString('SQL', 'Connect Time out', CTOut.Text);
     end;
@@ -5286,7 +5354,8 @@ begin
             M2020:=1;
             for m := 1 to sn do   //  etabla.RowCount - 1
 
-                  if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'')  then           //Csak látható sor
+                  if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'') and (etabla.cells[19,m]='N')  then    //Csak látható sor és ha a jellemző nincs karanténban, ezt tesztelni kell majd Dummy környezetben.
+                  //if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'')  then           //Csak látható sor
                    try
                           meret:=etabla.cells[15,m];
                           meret:=ReplaceStr(meret,',','.');
@@ -6173,6 +6242,8 @@ begin
   lblSJStatus.Caption := SJ210.ReadText; //ok
 end;
 
+
+
 procedure TfrmMain.SJ210Return(Sender: TObject);
 begin
   SJ210.WriteText('CTRTN'#$0D);
@@ -6709,7 +6780,13 @@ var
   ds: char;
   AChar: AnsiChar;
 begin
+  setPlcVariables();
+  MSG_Panel.Top:=  (ClientHeight div 2 )- (MSG_Panel.Height div 2);     //PM-25-0004
+  MSG_Panel.Left:=  (ClientWidth div 2 )- (MSG_Panel.Width div 2);      //PM-25-0004
 
+
+
+  DevelopBox.Top := 20;      //PM-25-0004
   init := true;
 
   NDebug := true;
@@ -6818,7 +6895,9 @@ begin
     KMeretMax:=DInifile.ReadInteger('Valtozok', 'KulsoMeretsec', 20);
     edtKMeretErvenyes.Text:=IntToStr(KMeretMax);
 
+    edtExtMeasSenNr.Text := DInifile.ReadString('Valtozok','KulsoEgssegTapintoja','0');
 
+    cbExtMeasUsed.Checked := DInifile.ReadBool('Valtozok','kulsoMeroEgysegVan',false);
 
     Kalibgyak.Text := DInifile.ReadString('Valtozok', 'Kalib_ervenyes', '100');
     OperatorKalibNull.checked := DInifile.Readbool('Valtozok', 'OperatorKalibNull', true);
@@ -6844,6 +6923,8 @@ begin
     Label91.Visible := true;
 
     cbFelfekves.checked := DInifile.Readbool('Valtozok', 'DarabFelfekvesEllenorzes', true);
+
+    cbCheckTempSenPos.checked := DInifile.Readbool('Valtozok', 'TempSensorPozicioEll', true);
 
     cbEtalonDiagram.Checked := DInifile.Readbool('Valtozok', 'EtalonDiagram', false);
     btnEtalonDig.Visible := cbEtalonDiagram.Checked;
@@ -7082,10 +7163,10 @@ begin
   PasswordEdit.Text := DInifile.readString('SQL', 'PW', 'Palyik159');
   DatabaseEdit.Text := DInifile.readString('SQL', 'Database', 'micropa');  //logisztika
 
-  NaploTablaedit_OP1.Text := DInifile.ReadString('SQL', 'Table_OP1', 't0210200');
-  NaploTablaedit_OP2.Text := DInifile.ReadString('SQL', 'Table_OP2', 't0210002');
-  NaploTablaedit_OP3.Text := DInifile.ReadString('SQL', 'Table_OP3', 't0210003');
-  NaploTablaedit_OP4.Text := DInifile.ReadString('SQL', 'Table_OP4', 't0210004');
+  NaploTablaedit_OP1.Text := DInifile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
+  NaploTablaedit_OP2.Text := DInifile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
+  NaploTablaedit_OP3.Text := DInifile.ReadString(RszKey, 'Table_OP3', 't0210003');  //'SQL'
+  NaploTablaedit_OP4.Text := DInifile.ReadString(RszKey, 'Table_OP4', 't0210004');  //'SQL'
 
   NaploLIMIT.Text := DInifile.ReadString('SQL', 'Table_LIMIT', 'LIMIT 1');        //17.04.16
   MQB2020.checked := DInifile.Readbool('SQL', 'MQB2020', false);
@@ -7121,6 +7202,10 @@ begin
   finally
   end;
 
+
+  ShowMessage('Indításhoz nyomjon OK-t!'); //PM-25-0003: Ez ide kellet, különben a 4-ből 3 gép program induláskor vezérlést adott a: főszelepre, a szenzor elhuzásra és a csúcs nyitásra.
+
+
   SetupStatusPanel;
   StatusPanel.visible := false;
 
@@ -7135,12 +7220,15 @@ begin
   init := false;
   Timer3.Interval := 2000;
   Timer3.Enabled := true;
+
+
 end;
 
 procedure TfrmMain.FormResize(Sender: TObject);
 begin
   StatusPanel.Left := St2Panel.Left - (StatusPanel.Width + 5);
-
+  MSG_Panel.Top:=  (ClientHeight div 2 )- (MSG_Panel.Height div 2); //PM-25-0004
+  MSG_Panel.Left:=  (ClientWidth div 2 )- (MSG_Panel.Width div 2);  //PM-25-0004
 end;
 
 procedure TfrmMain.S_tolt14(Sender: TObject);
@@ -7321,6 +7409,11 @@ begin
     InitStabla(nil);  //selejttábla
 
     CopyNomEtalon(nil);
+
+
+    //Load LPMSys table names
+
+
 
 
 
@@ -7764,8 +7857,8 @@ end;
 procedure TfrmMain.cbTKompClick(Sender: TObject);
 begin
   HKbox.Visible := cbTKomp.Checked;
-  Label87.Visible := cbTKomp.Checked;
-  Panel12.Visible := cbTKomp.Checked;
+  //Label87.Visible := cbTKomp.Checked;  hőmérséklet label mindig látható legyen!
+  //Panel12.Visible := cbTKomp.Checked;  hőmérséklet label mindig látható legyen!
 
   SetupStatusPanel;
 
@@ -7791,6 +7884,13 @@ begin
     exit;
   DInifile.Writebool('Valtozok', 'cbAutostartLathato', cbAutostart.checked);
 
+end;
+
+procedure TfrmMain.cbCheckTempSenPosClick(Sender: TObject);
+begin
+  if init then
+    exit;
+  DInifile.Writebool('Valtozok', 'TempSensorPozicioEll', cbCheckTempSenPos.checked);
 end;
 
 function TfrmMain.Median(sensor: integer; u: real): real;
@@ -9329,7 +9429,7 @@ begin
   formcloseQuery(Sender, x);
 end;
 }
-
+//Mért értékek mentése
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
   PFName,FName,FName1:string;
@@ -9413,7 +9513,7 @@ begin
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
 
-                          fileseek(fh,0,2);  //append
+                          fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
                           filewrite(fh,head[1],length(head));
                         end else
                         ShowMessage('Hiba!!  A '+ExtractFileDir(PFName)+' útvonal nem létezik!');
@@ -9427,8 +9527,8 @@ begin
 
 
 
-
-       if MySQL_Eng.Checked then
+       //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van. Tesztelni kell majd
+       if MySQL_Eng.Checked and ((not cbService.Checked) or cbLpmsysAtServiceMeas.Checked) then
           begin
                tempSt:= Uzenet.Caption;
                TemPColor:=Uzenet.Color;
@@ -10172,24 +10272,36 @@ end;
 
 procedure TfrmMain.Darab_BE(Sender: TObject);
 begin
-  if (Sender=btnDarabBE)
+  if not cbCheckTempSenPos.Checked or PLCInp(8) then
+    begin
+      if (Sender=btnDarabBE)
       and not PLCInp(I_MotorPOZ)
       and not  (mrYes =UtkozesKerdes) then exit;
 
-  PLC_Set(O_HSzenzorEl);
-  PLC_Set(O_MdarabBE);
-  PLC_ReSet(O_MdarabKI);
+      PLC_Set(O_HSzenzorEl);
+      PLC_Set(O_MdarabBE);
+      PLC_ReSet(O_MdarabKI);
+    end
+  else
+    ShowMessage('Munkadarab nem mozgatható, mert a hőmérő nincs alaphelyzetben.')
 end;
+
 
 procedure TfrmMain.Darab_KI(Sender: TObject);
 begin
-  if (Sender=btnDarabKI)
-      and not PLCInp(I_MotorPOZ)
-      and not  (mrYes =UtkozesKerdes) then exit;
+  if not cbCheckTempSenPos.Checked or PLCInp(8) then
+    begin
+       if (Sender=btnDarabKI)
+          and not PLCInp(I_MotorPOZ)
+          and not  (mrYes =UtkozesKerdes) then exit;
 
-  PLC_Set(O_MdarabKI);
-  PLC_ReSet(O_MdarabBE); //???
+      PLC_Set(O_MdarabKI);
+      PLC_ReSet(O_MdarabBE); //???
+    end
+  else
+    ShowMessage('Munkadarab nem mozgatható, mert a hőmérő nincs alaphelyzetben.')
 end;
+
 
 procedure TfrmMain.Csucs_Zar(Sender: TObject);
 begin
@@ -10282,6 +10394,13 @@ end;
 
 
 
+
+procedure TfrmMain.btnTesztClick(Sender: TObject);
+var
+  message: String;
+begin
+  MSG_DLG('x','dfsfsdf',mtConfirmation);
+end;
 
 procedure TfrmMain.Motor_BE(Sender: TObject);
 var
@@ -10797,6 +10916,11 @@ begin
   edtTEMPGyak.Text:=DInifile.ReadString(RszKey, 'TEMPGyakdb', '1') ;//def. minden darab
 
 
+  NaploTablaedit_OP1.Text := DInifile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
+  NaploTablaedit_OP2.Text := DInifile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
+  NaploTablaedit_OP3.Text := DInifile.ReadString(RszKey, 'Table_OP3', 't0210003');  //'SQL'
+  NaploTablaedit_OP4.Text := DInifile.ReadString(RszKey, 'Table_OP4', 't0210004');  //'SQL'
+
   init2 := false;
 
 end;
@@ -11296,12 +11420,21 @@ procedure TfrmMain.etalon_meres(Sender: TObject);
 var
   s: string;
 begin
-  if K_seq > 0 then
-    exit;
+  if K_seq > 0 then exit;
+
   K_seq := 1;
 
   lblKalib.caption := Misc('M0161', M0161);   //#  'Kalibrálás';
+
+  //2024.11.29.
+ // if not(lblKalib.Color =Piros) then
+      begin
+        edtEtalonC.Text:='  ,  ';
+        edtDarabC.Text:='  ,  ';
+      end;
+
   lblKalib.Color := Piros;
+
   kalibralni := 0;   //kalibralás következik;
 
   s := EtalonID.text;
@@ -11557,6 +11690,11 @@ begin
 
 end;
 
+procedure TfrmMain.timerTestTimer(Sender: TObject);
+begin
+  timerTest.Enabled := false;
+end;
+
 ////////// szenzor és robot
 procedure TfrmMain.OpenLVDT(Sender: TObject);
 var
@@ -11694,9 +11832,11 @@ end;
 procedure TfrmMain.OpenSJ210(Sender: TObject);
 var
   s: ansistring;
+
   x: boolean;
 begin
   try
+
     x := Tx_timer.Enabled;
     label23.Caption := 'open ??';
 
@@ -11706,8 +11846,10 @@ begin
 
     SJ210.close;
     SJ210.devicename := SJ210DevName.text;
-    SJ210.open;
 
+    SJ210.open;
+    SJ210.SetDTR(true);  //SJ220-hoy kell, 210-hey nem kellet.
+    SJ210.SetRTS(true);  //SJ220-hoy kell, 210-hey nem kellet.
     //SJ210Panel.Visible:=true;
     try
       SJ210.cts;       //port ellenőrzés
@@ -11725,21 +11867,31 @@ begin
     end;
 
     SJ210.WriteText('RDSJ 00'#$0D);
+//    SJ210.WriteStr('RDSJ 00'#$0D);
+//    SJ210.WriteText('RDSJ 00'#13);
+//    SJ210.WriteText('RDSJ 00'#13#10);
+//    SJ210.WriteText('RDSTU00'#$0D);
     sleep(50);
-    if SJ210.ReadBufUsed > 3 then
+//    ShowMessage(IntToStr(SJ210.ReadBufUsed));
+    if (SJ210.ReadBufUsed > 3) or true then
     begin
+
       label24.Caption := 'Modell: ';
       setlength(s, 100);
       SJ210.ReadBuf(s[1], 2);       //ok  nincs cr!!
       s := SJ210.ReadText;
+      ShowMessage(s);
       setlength(s, 3);
+
       label24.Caption := s;
+//       ShowMessage(s);
       if s = '000' then
         label24.Caption := label24.Caption + ' Standard'
       else if s = '001' then
         label24.Caption := label24.Caption + misc('M0167', M0167)      //#  ' Kereszttapintású'
       else if s = '002' then
         label24.Caption := label24.Caption + misc('M0168', M0168);     //#  ' Tapintó-visszahúzású'
+
 
       label23.Caption := misc('M0169', M0169);    //#   'open OK'
     end;
@@ -12797,6 +12949,15 @@ begin
   DInifile.Writebool('Valtozok', 'EtalonDiagram', cbEtalonDiagram.Checked);
 end;
 
+//PM-25-0002
+procedure TfrmMain.cbExtMeasUsedClick(Sender: TObject);
+begin
+  if init then
+    exit;
+  DInifile.Writebool('Valtozok', 'kulsoMeroEgysegVan', cbExtMeasUsed.checked);
+  edtExtMeasSenNr.Enabled := cbExtMeasUsed.Checked;
+end;
+
 procedure TfrmMain.cbKitolasClick(Sender: TObject);
 begin
   if init then
@@ -12939,7 +13100,8 @@ begin
     r_puff[Temp_Sensor, Mx] := Round(TMPCelsius * 1000);    //TMP hőmérő*10
 
     //hexacon 24.01.19.
-    // if (SHexagon>0) and  D18Merve.Visible then r_puff[SHexagon, Mx] := Round(D18Hexagon);   ///////
+    //Ez is ki volt kommentelve mikor "ki volt véve" a D18 mérés
+     if (SHexagon>0) and  D18Merve.Visible then r_puff[SHexagon, Mx] := Round(D18Hexagon);   ///////
 
     exit;
   end;
@@ -13816,6 +13978,30 @@ begin
 
 end;
 
+//PM-25-0002
+procedure TfrmMain.edtExtMeasSenNrChange(Sender: TObject);
+var
+  newValue: integer;
+begin
+  try
+    newValue := StrToInt(edtExtMeasSenNr.text);
+    if (newValue >= 0) and (newValue <= 100) then
+      begin
+        DInifile.WriteString('Valtozok', 'KulsoEgssegTapintoja', edtExtMeasSenNr.text);
+        SHexagon := newValue;
+      end
+    else
+      begin
+        ShowMessage('Rossz érték! Követelmény: 0 <= érték <=100');
+        edtExtMeasSenNr.text := DInifile.ReadString('Valtozok', 'KulsoEgssegTapintoja', '0');
+      end;
+  except
+    on E: EConvertError do
+      ShowMessage('A megadott érték nem értelmezhető számként: ' + edtExtMeasSenNr.text);
+  end;
+end;
+
+
 procedure TfrmMain.edtKodStartExit(Sender: TObject);
 var
   x: integer;
@@ -14050,6 +14236,114 @@ begin
   Kalibralva;
   k_seq := 0;
 end;
+
+procedure TfrmMain.setPlcVariables();
+begin
+  setPlcInVarNames();
+  setPlcOutVarNames();
+  setPlcInPortCount(24);
+  setPlcOutPortCount(24);
+
+end;
+
+
+///// ---------- Getters and setters-------------------------------------
+procedure TfrmMain.setPlcInVarNames();
+begin
+  plcAddVarName(plcInVarNames,'I_darabKINT');
+  plcAddVarName(plcInVarNames,'I_darabBENT');
+  plcAddVarName(plcInVarNames,'I_CsucsNYITVA');
+  plcAddVarName(plcInVarNames,'I_CsucsZARVA');
+  plcAddVarName(plcInVarNames,'I_MotorPOZ');
+  plcAddVarName(plcInVarNames,'I_MotorPOZ2');
+  plcAddVarName(plcInVarNames,'I_darabUlek');
+  plcAddVarName(plcInVarNames,'I_TempHatul');
+  plcAddVarName(plcInVarNames,'I_9');
+  plcAddVarName(plcInVarNames,'I_EmOK');
+  plcAddVarName(plcInVarNames,'I_StartG1');
+  plcAddVarName(plcInVarNames,'I_StartG2');
+  plcAddVarName(plcInVarNames,'I_StartG3');
+  plcAddVarName(plcInVarNames,'I_StartG4');
+  plcAddVarName(plcInVarNames,'I_StopG');
+  plcAddVarName(plcInVarNames,'I_FF_OK');
+  plcAddVarName(plcInVarNames,'I_18');
+  plcAddVarName(plcInVarNames,'I_19');
+  plcAddVarName(plcInVarNames,'I_20');
+  plcAddVarName(plcInVarNames,'I_21');
+  plcAddVarName(plcInVarNames,'I_22');
+  plcAddVarName(plcInVarNames,'I_23');
+  plcAddVarName(plcInVarNames,'I_24');
+  plcAddVarName(plcInVarNames,'I_AirSupply');
+  plcAddVarName(plcInVarNames,'I_Ulek2');
+  plcAddVarName(plcInVarNames,'I_Ulek3');
+end;
+
+procedure TfrmMain.setPlcOutVarNames();
+begin
+  plcAddVarName(plcOutVarNames,'O_Motor05');
+  plcAddVarName(plcOutVarNames,'O_LedZ');
+  plcAddVarName(plcOutVarNames,'O_TempBE');
+  plcAddVarName(plcOutVarNames,'O_FF');
+  plcAddVarName(plcOutVarNames,'O_LevegoBE');
+  plcAddVarName(plcOutVarNames,'O_CsucsZAR');
+  plcAddVarName(plcOutVarNames,'O_CsucsNYIT');
+  plcAddVarName(plcOutVarNames,'O_YSignal');
+  plcAddVarName(plcOutVarNames,'O_MdarabBE');
+  plcAddVarName(plcOutVarNames,'O_MdarabKI');
+  plcAddVarName(plcOutVarNames,'O_Vilagitas');
+  plcAddVarName(plcOutVarNames,'O_LefujasBE');
+  plcAddVarName(plcOutVarNames,'O_HSzenzorEl');
+  plcAddVarName(plcOutVarNames,'O_SzenzorLazit');
+  plcAddVarName(plcOutVarNames,'O_SzenzorRatol');
+  plcAddVarName(plcOutVarNames,'O_SzenzorEL');
+  plcAddVarName(plcOutVarNames,'O_M12');
+  plcAddVarName(plcOutVarNames,'O_LedG1');
+  plcAddVarName(plcOutVarNames,'O_LedG');
+  plcAddVarName(plcOutVarNames,'O_LedG3');
+  plcAddVarName(plcOutVarNames,'O_LedG4');
+  plcAddVarName(plcOutVarNames,'O_LedSG');
+  plcAddVarName(plcOutVarNames,'O_Motor2');
+end;
+
+procedure TFrmMain.plcAddVarName(var arr: TStringArray; varName: String);
+var
+  len: integer;
+begin
+  len := Length(arr);
+  setLength(arr, len+1);
+  arr[len] :=  varName;
+end;
+
+procedure TfrmMain.setPlcInPortCount(i : integer);
+begin
+  plcInPortCount := i;
+end;
+
+procedure TfrmMain.setPlcOutPortCount(i : integer);
+begin
+  plcOutPortCount := i;
+end;
+
+function TfrmMain.getPlcInVarNames():TSTringArray;
+begin
+  result := plcInVarNames;
+end;
+
+function TfrmMain.getPlcOutVarNames():TSTringArray;
+begin
+  result := plcOutVarNames;
+end;
+
+function TfrmMain.getPlcInPortCount():integer;
+begin
+  result := plcInPortCount;
+end;
+
+function TfrmMain.getPlcOutPortCount():integer;
+begin
+   result := plcOutPortCount;
+end;
+
 
 end.
 

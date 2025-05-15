@@ -160,6 +160,11 @@ begin
   if strGrid.Row<1 then btnDeAssign.Enabled := false
   else btnDeAssign.Enabled:= true;
 
+  if  (listDevPorts.ItemIndex<0) and (listPlcVariables.ItemIndex<0) then
+    btnInfoChange.Enabled := false
+  else
+    btnInfoChange.Enabled := true;
+
 
 end;
 
@@ -264,6 +269,7 @@ procedure TfromIoLayout.btnInfoChangeClick(Sender: TObject);
 var
   i : integer;
   memos : Array[0..1] of TMemo;
+  lists : Array[0..1] of TListBox;
   senderObj : TSpeedButton;
 
 begin
@@ -271,6 +277,8 @@ begin
 
   memos[0] := memoVarInfo;
   memos[1] := memoPortInfo;
+//  lists[0] := listdevpo
+
 
   for  i:= 0 to Length(memos) - 1 do
   begin

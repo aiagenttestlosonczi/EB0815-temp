@@ -11846,8 +11846,10 @@ begin
 
     SJ210.close;
     SJ210.devicename := SJ210DevName.text;
-    SJ210.open;
 
+    SJ210.open;
+    SJ210.SetDTR(true);  //SJ220-hoz kell, 210-hey nem kellet.
+    SJ210.SetRTS(true);  //SJ220-hoz kell, 210-hey nem kellet.
     //SJ210Panel.Visible:=true;
     try
       SJ210.cts;       //port ellenőrzés
