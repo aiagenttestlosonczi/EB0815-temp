@@ -53,7 +53,11 @@ type
     procedure btnDeAssignClick(Sender: TObject);
     procedure removeFromGrid();
     procedure tmrUIControlTimer(Sender: TObject);
-
+    procedure infoEditOff();
+    procedure updateInfoMemo(Sender : TObject);
+    function getComment(groupName : String; listName: String; itemName : String) : TStrings;
+    procedure setComment(groupName : String; listName: String; itemName : String; commentText : String);
+    //procedure readLayoutFromFile();
     //procedure loadIniFile;
 
   private
@@ -81,15 +85,87 @@ const
 implementation
 {$R *.dfm}
 
+procedure TFromIoLayout.setComment(groupName : String; listName: String; itemName : String; commentText : String);
+
+begin
+   //ljgh
+end;
+
+
+function TfromIoLayout.getComment(groupName : String; listName: String; itemName : String) : TStrings;
+var
+  i:integer;
+  portsToCheck: packOfPorts;
+  varsToCheck: packOfVariables;
+
+begin
+  if (groupName = PLC_INPORTS_NAME) and (listName = 'listDevPorts') then
+      for i := 0 to Plc.inPorts.nrOfports - 1 do
+        if Plc.inPorts.ports[i].number = StrToInt(itemName) then  result = Plc.inPorts.ports[i].comment
+
+  else if (groupName = PLC_INPORTS_NAME) and (listName = 'listPlcVariables') then
+      for i := 0 to Length(sysVars.inVars) do
+        if sysVars.inVars[i].name = itemName then  result = sysVars.inVars[i].comment
+
+  else if (groupName = PLC_OUTPORTS_NAME) and (listName = 'listDevPorts') then
+      for i := 0 to Plc.outPorts.nrOfports - 1 do
+        if Plc.outPorts.ports[i].number = StrToInt(itemName) then  result = Plc.outPorts.ports[i].comment
+
+  else if (groupName = PLC_OUTPORTS_NAME) and (listName = 'listPlcVariables') then
+      for i := 0 to Length(sysVars.outVars) do
+        if sysVars.outVars[i].name = itemName then  result = sysVars.outVars[i].comment;
+end;
+
+
+
+procedure TfromIoLayout.updateInfoMemo(Sender: TObject);
+var
+  senderName, groupName : string;
+  senderObj : TListBox;
+  memoToChange : TMemo;
+  i : integer;
+begin
+
+  try
+     senderObj := Sender as TListbox;
+     if senderObj.ItemIndex < 0 then exit;
+     senderName := senderObj.Name;
+     groupName := cbPortGroups.Text;
+
+     if senderName = 'listDevPorts' then memoToChange := memoPortInfo
+      else if senderName = 'listPlcVariables' then  memoToChange := memoVarInfo;
+
+     memoToChange.Lines := getComment(groupName, senderName, senderObj.Items[senderObj.ItemIndex]);
+
+
+
+  except
+    on E: Exception do
+      ShowMessage('Hiba történt: ' + E.Message);
+  end;
+
+
+end;
+
 procedure TfromIoLayout.removeFromGrid();
 var
   values : TStringArray;
-  selectedRow : integer;
+  i, selectedRow : integer;
+  emptyArray : array[0..4] of String;
 begin
   selectedRow := strGrid.Row;
   values := tableHandler.getDataFromSelectedRow(strGrid);
-  tableHandler.deleteSelectedRow(strGrid, selectedRow);
-  setAsUsage(values[4],values[0], values[2], false); //ezt kell majd tesztelni ebvéd után
+  case strGrid.RowCount of
+    1:  exit;
+    2:  begin
+          for i := 0 to Length(emptyArray) - 1 do emptyArray[i] := '';
+          tableHandler.updateRow(strGrid,selectedRow,emptyArray);
+        end;
+
+    else  tableHandler.deleteSelectedRow(strGrid, selectedRow);
+  end;
+
+  setAsUsage(values[4],values[0], values[2], false);
   cbPortGroupsChange(nil);
 end;
 
@@ -114,13 +190,11 @@ begin
 
   for i := 0 to portsToCheck.nrOfports - 1 do
         if portsToCheck.ports[i].number = StrToInt(portName) then portsToCheck.ports[i].isUsed := used;
-  //----
-   //ShowMessage('itt');
+
   for i := 0 to Length(varsToCheck)-1 do
-  begin
-     //ShowMessage('itt' + IntToStr(i));
-     if varsToCheck[i].name = metrixVariableName then varsToCheck[i].used := used;
-  end;
+    begin
+       if varsToCheck[i].name = metrixVariableName then varsToCheck[i].used := used;
+    end;
 
 
 
@@ -164,6 +238,7 @@ begin
     btnInfoChange.Enabled := false
   else
     btnInfoChange.Enabled := true;
+
 
 
 end;
@@ -258,11 +333,19 @@ end;
 procedure TfromIoLayout.btnAssignClick(Sender: TObject);
 begin
    addToGrid();
+   infoEditOff;
 end;
 
 procedure TfromIoLayout.btnDeAssignClick(Sender: TObject);
 begin
   removeFromGrid();
+  infoEditOff;
+end;
+
+procedure TfromIoLayout.infoEditOff();
+begin
+  btnInfoChange.Down := false;
+  btnInfoChangeClick(btnInfoChange);
 end;
 
 procedure TfromIoLayout.btnInfoChangeClick(Sender: TObject);
@@ -271,29 +354,35 @@ var
   memos : Array[0..1] of TMemo;
   lists : Array[0..1] of TListBox;
   senderObj : TSpeedButton;
+  isActive : boolean;
 
 begin
   senderObj:= Sender as TSpeedButton;
-
+  isActive := senderObj.Down;
   memos[0] := memoVarInfo;
   memos[1] := memoPortInfo;
-//  lists[0] := listdevpo
+  lists[0] := listPlcVariables;
+  lists[1] := listDevPorts;
 
+  btnAssign.Enabled := not isActive;
 
-  for  i:= 0 to Length(memos) - 1 do
-  begin
-    memos[i].ReadOnly :=  not senderObj.Down;
-    if senderObj.Down then
-      begin
-         memos[i].Color := clInfoBk;
-         memos[i].BorderStyle := bsSingle;
-      end
-    else
-      begin
-        memos[i].Color := clMenu;
-        memos[i].BorderStyle := bsNone;
-      end;
-  end;
+  for i := 0 to 1 do
+    begin
+      if lists[i].ItemIndex>0 then
+          begin
+            memos[i].ReadOnly := not isActive;
+            if isActive then
+                begin
+                   memos[i].Color := clInfoBk;
+                   memos[i].BorderStyle := bsSingle;
+                end
+              else
+                begin
+                  memos[i].Color := clMenu;
+                  memos[i].BorderStyle := bsNone;
+                end;
+          end;
+    end
 end;
 
 procedure TfromIoLayout.cbPortGroupsChange(Sender: TObject);

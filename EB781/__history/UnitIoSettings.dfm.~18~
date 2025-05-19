@@ -87,8 +87,8 @@ object fromIoLayout: TfromIoLayout
       GroupIndex = 1
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
-      ExplicitLeft = 223
-      ExplicitTop = 5
+      ExplicitLeft = 82
+      ExplicitTop = -3
     end
     object btnAssign: TButton
       Left = 1
@@ -245,7 +245,6 @@ object fromIoLayout: TfromIoLayout
       Width = 390
       Height = 299
       Align = alClient
-      ColCount = 4
       FixedCols = 0
       RowCount = 2
       Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSizing, goColSizing, goRowSelect]
@@ -261,7 +260,7 @@ object fromIoLayout: TfromIoLayout
   object tmrUIControl: TTimer
     Interval = 50
     OnTimer = tmrUIControlTimer
-    Left = 376
-    Top = 224
+    Left = 680
+    Top = 296
   end
 end

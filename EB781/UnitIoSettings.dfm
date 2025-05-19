@@ -88,7 +88,7 @@ object fromIoLayout: TfromIoLayout
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
       ExplicitLeft = 82
-      ExplicitTop = -3
+      ExplicitTop = 5
     end
     object btnAssign: TButton
       Left = 1
@@ -173,7 +173,7 @@ object fromIoLayout: TfromIoLayout
       ItemHeight = 13
       TabOrder = 0
       ExplicitLeft = -3
-      ExplicitTop = 20
+      ExplicitTop = 8
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -185,6 +185,8 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
+      ExplicitLeft = -3
+      ExplicitTop = 220
     end
   end
   object pnlLeft: TPanel
@@ -212,6 +214,8 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
+      ExplicitLeft = 5
+      ExplicitTop = 8
     end
     object memoVarInfo: TMemo
       Left = 1
@@ -223,6 +227,8 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
+      ExplicitLeft = -3
+      ExplicitTop = 220
     end
   end
   object pnlRight: TPanel
@@ -262,7 +268,7 @@ object fromIoLayout: TfromIoLayout
   object tmrUIControl: TTimer
     Interval = 50
     OnTimer = tmrUIControlTimer
-    Left = 376
-    Top = 224
+    Left = 680
+    Top = 296
   end
 end

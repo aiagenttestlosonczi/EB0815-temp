@@ -6783,17 +6783,18 @@ begin
   setPlcVariables();
   MSG_Panel.Top:=  (ClientHeight div 2 )- (MSG_Panel.Height div 2);     //PM-25-0004
   MSG_Panel.Left:=  (ClientWidth div 2 )- (MSG_Panel.Width div 2);      //PM-25-0004
-
+  //Form5.btnIoSettings.OnClick(nil);
 
 
   DevelopBox.Top := 20;      //PM-25-0004
   init := true;
 
+
   NDebug := true;
   assOrig := AssertErrorProc;
 
   try
-  //Jav 23.04.03. ???
+    //Jav 23.04.03. ???
     DecimalSeparator := ','; //ShowMessage(FloatToStr(1.23));
     ListSeparator := ';';   // ShowMessage(ListSeparator);
   except
@@ -11848,9 +11849,8 @@ begin
     SJ210.devicename := SJ210DevName.text;
 
     SJ210.open;
-    SJ210.SetDTR(true);  //SJ220-hoz kell, 210-hey nem kellet.
-    SJ210.SetRTS(true);  //SJ220-hoz kell, 210-hey nem kellet.
-    //SJ210Panel.Visible:=true;
+    SJ210.SetDTR(true);  //SJ220-hoz kell, 210-hez nem kellet.
+    SJ210.SetRTS(true);  //SJ220-hoz kell, 210-hez nem kellet.
     try
       SJ210.cts;       //port ellenőrzés
 
@@ -11867,13 +11867,9 @@ begin
     end;
 
     SJ210.WriteText('RDSJ 00'#$0D);
-//    SJ210.WriteStr('RDSJ 00'#$0D);
-//    SJ210.WriteText('RDSJ 00'#13);
-//    SJ210.WriteText('RDSJ 00'#13#10);
-//    SJ210.WriteText('RDSTU00'#$0D);
     sleep(50);
-//    ShowMessage(IntToStr(SJ210.ReadBufUsed));
-    if (SJ210.ReadBufUsed > 3) or true then
+
+    if (SJ210.ReadBufUsed > 3) then
     begin
 
       label24.Caption := 'Modell: ';
@@ -11884,7 +11880,6 @@ begin
       setlength(s, 3);
 
       label24.Caption := s;
-//       ShowMessage(s);
       if s = '000' then
         label24.Caption := label24.Caption + ' Standard'
       else if s = '001' then

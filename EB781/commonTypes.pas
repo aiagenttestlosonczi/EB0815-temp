@@ -2,12 +2,15 @@ unit CommonTypes;
 
 interface
 
+uses
+  classes;
+
 type
   TStringArray = array of string;
 
 type variable = packed record
   name : string;
-  comment : string;
+  comment : TStrings;
   used : boolean;
 end;
 
@@ -21,7 +24,7 @@ end;
 
 type singlePort = packed record
   number : integer;
-  comment : string;
+  comment : TStrings;
   isUsed : boolean;
 end;
 
