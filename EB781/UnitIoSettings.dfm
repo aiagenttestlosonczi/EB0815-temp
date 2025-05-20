@@ -172,8 +172,6 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = -3
-      ExplicitTop = 8
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -185,8 +183,6 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
-      ExplicitLeft = -3
-      ExplicitTop = 220
     end
   end
   object pnlLeft: TPanel
@@ -214,8 +210,6 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = 5
-      ExplicitTop = 8
     end
     object memoVarInfo: TMemo
       Left = 1
@@ -227,8 +221,6 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
-      ExplicitLeft = -3
-      ExplicitTop = 220
     end
   end
   object pnlRight: TPanel

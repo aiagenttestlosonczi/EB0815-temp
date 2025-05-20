@@ -7,23 +7,27 @@ uses
 
 type
   TStringArray = array of string;
-
+ {
 type variable = packed record
   name : string;
   comment : TStrings;
   used : boolean;
 end;
 
-type packOfVariables = array of variable;
+type packOfVariables = packed record
+  name : string;
+  nrOfports : integer;
+  ports : array of variable;
+end;
 
 type metrixVars = packed record
   inVars : packOfVariables;
   outVars : packOfVariables;
 end;
-
-
+}
+///---PLC portok-----------------------------------
 type singlePort = packed record
-  number : integer;
+  name : String;
   comment : TStrings;
   isUsed : boolean;
 end;
@@ -39,6 +43,7 @@ type device = packed record
   outPorts : packOfPorts;
   name : string;
 end;
+///---------------------------PLC portok-----------
 
 implementation
 

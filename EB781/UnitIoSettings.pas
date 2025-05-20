@@ -8,10 +8,6 @@ uses
   Buttons, tableHandler, JvExGrids, JvStringGrid, CommonTypes;
 
 
-
-//type
-//  TStringArray = array of string;
-
 type
   TfromIoLayout = class(TForm)
     pnlHdr: TPanel;
@@ -49,7 +45,7 @@ type
     procedure btnAssignClick(Sender: TObject);
     procedure presetPlc();
     procedure presetUi();
-    procedure setAsUsage(group: string; portName: String; metrixVariableName : String; used: Boolean);
+    procedure setUsageAs(group: string; portName: String; listName : String; used: Boolean);
     procedure btnDeAssignClick(Sender: TObject);
     procedure removeFromGrid();
     procedure tmrUIControlTimer(Sender: TObject);
@@ -57,23 +53,28 @@ type
     procedure updateInfoMemo(Sender : TObject);
     function getComment(groupName : String; listName: String; itemName : String) : TStrings;
     procedure setComment(groupName : String; listName: String; itemName : String; commentText : String);
+    function selectPorts(groupName : String; listName: String) : packOfPorts;
     //procedure readLayoutFromFile();
-    //procedure loadIniFile;
+    //procedure loadIniFile;7
+
 
   private
     { Private declarations }
     iniFile : TIniFile;
-
+    
 
   public
     { Public declarations }
     procedure setMetrixVars(arrIn : TStringArray; arrOut : TStringArray);
+
+
   end;
 
 var
   fromIoLayout: TfromIoLayout;
   Plc : device;
-  sysVars : metrixVars;
+  sysVars : device;
+
 
 
 const
@@ -84,6 +85,24 @@ const
 
 implementation
 {$R *.dfm}
+
+
+function TfromIoLayout.selectPorts(groupName : String; listName: String) : packOfPorts;
+var
+  portsToCheck: packOfPorts;
+  dev : device;
+
+begin
+  if listName = 'listPlcVariables' then  dev := sysVars
+    else if listName = 'listDevPorts' then dev := plc;
+
+  if groupName = PLC_INPORTS_NAME then  portsToCheck := dev.inPorts
+    else if groupName = PLC_OUTPORTS_NAME then portsToCheck := dev.outPorts;
+
+  Result := portsToCheck;
+end;
+
+
 
 procedure TFromIoLayout.setComment(groupName : String; listName: String; itemName : String; commentText : String);
 
@@ -96,24 +115,20 @@ function TfromIoLayout.getComment(groupName : String; listName: String; itemName
 var
   i:integer;
   portsToCheck: packOfPorts;
-  varsToCheck: packOfVariables;
+  port : singlePort;
 
 begin
-  if (groupName = PLC_INPORTS_NAME) and (listName = 'listDevPorts') then
-      for i := 0 to Plc.inPorts.nrOfports - 1 do
-        if Plc.inPorts.ports[i].number = StrToInt(itemName) then  result = Plc.inPorts.ports[i].comment
+  portsToCheck := selectPorts(groupName, listName);
 
-  else if (groupName = PLC_INPORTS_NAME) and (listName = 'listPlcVariables') then
-      for i := 0 to Length(sysVars.inVars) do
-        if sysVars.inVars[i].name = itemName then  result = sysVars.inVars[i].comment
+  for i := 0 to portsToCheck.nrOfports - 1 do
+    if portsToCheck.ports[i].name = itemName then
+    begin
+      port := portsToCheck.ports[i];
+      break;
+    end;
 
-  else if (groupName = PLC_OUTPORTS_NAME) and (listName = 'listDevPorts') then
-      for i := 0 to Plc.outPorts.nrOfports - 1 do
-        if Plc.outPorts.ports[i].number = StrToInt(itemName) then  result = Plc.outPorts.ports[i].comment
+  Result := port.comment;
 
-  else if (groupName = PLC_OUTPORTS_NAME) and (listName = 'listPlcVariables') then
-      for i := 0 to Length(sysVars.outVars) do
-        if sysVars.outVars[i].name = itemName then  result = sysVars.outVars[i].comment;
 end;
 
 
@@ -165,38 +180,21 @@ begin
     else  tableHandler.deleteSelectedRow(strGrid, selectedRow);
   end;
 
-  setAsUsage(values[4],values[0], values[2], false);
+  setUsageAs(values[4],values[0], 'listDevPorts', false);
+  setUsageAs(values[4],values[2], 'listPlcVariables', false);
   cbPortGroupsChange(nil);
 end;
 
-procedure TfromIoLayout.setAsUsage(group: string; portName: String; metrixVariableName : String; used: boolean);
+procedure TfromIoLayout.setUsageAs(group: string; portName: String; listName : String; used: boolean);
 var
   i:integer;
+  dev : device;
   portsToCheck: packOfPorts;
-  varsToCheck: packOfVariables;
 
 begin
-  if group = PLC_INPORTS_NAME then
-    begin
-      portsToCheck := plc.inPorts;
-      varsToCheck := sysVars.inVars;
-    end
-  else if group = PLC_OUTPORTS_NAME then
-       begin
-         portsToCheck := plc.outPorts;
-         varsToCheck := sysVars.outVars;
-       end;
-
-
+  portsToCheck:= selectPorts(group, listName);
   for i := 0 to portsToCheck.nrOfports - 1 do
-        if portsToCheck.ports[i].number = StrToInt(portName) then portsToCheck.ports[i].isUsed := used;
-
-  for i := 0 to Length(varsToCheck)-1 do
-    begin
-       if varsToCheck[i].name = metrixVariableName then varsToCheck[i].used := used;
-    end;
-
-
+        if portsToCheck.ports[i].name = portName then portsToCheck.ports[i].isUsed := used;
 
 end;
 
@@ -204,25 +202,54 @@ end;
 procedure TfromIoLayout.setMetrixVars(arrIn : TStringArray; arrOut : TStringArray);
 var
   i : integer;
+  emptyComment : TStrings;
 begin
-
-  SetLength(sysVars.inVars, Length(arrIn));
+  emptyComment := TStrings.Create;
+  emptyComment.Add('n.a.');
+  SetLength(sysVars.inPorts.ports, Length(arrIn));
   for i := 0 to Length(arrIn) - 1 do
     begin
-        sysVars.InVars[i].name := arrIn[i];
-        sysVars.InVars[i].comment := 'n.a.';
-        sysVars.InVars[i].used := false;
+        sysVars.inPorts.ports[i].name := arrIn[i];
+        sysVars.inPorts.ports[i].comment := emptyComment;
+        sysVars.inPorts.ports[i].isUsed := false;
     end;
 
-  SetLength(sysVars.outVars ,Length(arrOut));
+  SetLength(sysVars.outPorts.ports ,Length(arrOut));
   for i := 0 to Length(arrOut) - 1 do
     begin
-        sysVars.OutVars[i].name := arrOut[i];
-        sysVars.OutVars[i].comment := 'n.a.';
-        sysVars.OutVars[i].used := false;
+        sysVars.outPorts.ports[i].name := arrOut[i];
+        sysVars.outPorts.ports[i].comment := emptyComment;
+        sysVars.outPorts.ports[i].isUsed := false;
     end;
 
 end;
+//var
+//  i,j : integer;
+//  portsToSet : packOfPorts;
+//  portLists : array[0..1] of packofPorts;
+//  varNameLists : array[0..1] of TStringArray;
+//  port : singlePort;
+//begin
+//  portLists[0] := sysVars.inPorts;
+//  portLists[1] := sysVars.outPorts;
+//  varNameLists[0] := arrIn;
+//  varNameLists[1] := arrOut;
+//
+//  for i := 0 to 1 do
+//    begin
+//      SetLength(portLists[i].ports, Length(varNameLists[i]));
+//      for j := 0 to length(varNameLists[i]) - 1 do
+//        begin
+//          port := portLists[i].ports[j];
+//          port.name := varnameLists[i][j];
+////          port.name := 'sdf';
+////          port.comment := TStrings.Create;
+////          port.comment.Add('n.a.');
+//          port.isUsed := false;
+//        end;
+//    end;
+//
+//end;
 
 procedure TfromIoLayout.tmrUIControlTimer(Sender: TObject);
 begin
@@ -261,7 +288,7 @@ begin
    SetLength(Plc.inPorts.ports,PLC_INPUT_COUNT);
    for i := 0 to PLC_INPUT_COUNT-1 do
     begin
-      Plc.inPorts.ports[i].number := i+1;
+      Plc.inPorts.ports[i].name := IntToStr(i+1);
       Plc.inPorts.ports[i].isUsed := false;
     end;
 
@@ -269,7 +296,7 @@ begin
    SetLength(Plc.outPorts.ports,PLC_OUTPUT_COUNT);
    for i := 0 to PLC_OUTPUT_COUNT-1 do
      begin
-      Plc.outPorts.ports[i].number := i+1;
+      Plc.outPorts.ports[i].name := IntToStr(i+1);
       Plc.outPorts.ports[i].isUsed := false;
      end;
 
@@ -303,15 +330,13 @@ begin
     tableHandler.addRowAfter(strGrid, lastRow);
     lastRow := strGrid.RowCount-1;
   end;
-  //------------
 
   tableHandler.updateRow(strGrid,lastRow,data);
 
-  setAsUsage(cbPortGroups.Text, data[0], data[2], true);
+  setUsageAs(cbPortGroups.Text, data[0], 'listDevPorts', true);
+  setUsageAs(cbPortGroups.Text, data[2], 'listPlcVariables', true);
 
   cbPortGroupsChange(nil);
-
-
 
 end;
 
@@ -390,29 +415,29 @@ var
   i: integer;
   selected : String;
   portsToList : packOfPorts;
-  varsToList : packOfVariables;
+  varsToList : packOfPorts;
 begin
   selected := cbPortGroups.Text;
 
   if selected = PLC_INPORTS_NAME then
     begin
       portsToList := plc.inPorts;
-      varsToList := sysVars.inVars;
+      varsToList := sysVars.inPorts;
     end
   else if selected = PLC_OUTPORTS_NAME then
     begin
       portsToList := plc.outPorts;
-      varsToList := sysVars.OutVars;
+      varsToList := sysVars.outPorts;
     end;
 
   listDevPorts.Items.Clear();
   listPlcVariables.Items.Clear();
 
   for i := 0 to portsToList.nrOfports-1 do
-    if not portsToList.ports[i].isUsed then listDevPorts.Items.Add(IntToStr(portsToList.ports[i].number));
+    if not portsToList.ports[i].isUsed then listDevPorts.Items.Add(portsToList.ports[i].name);
 
-  for i := 0 to Length(varsToList) - 1 do
-    if not varsToList[i].used then listPlcVariables.Items.Add(varsTolist[i].name);
+  for i := 0 to Length(varsToList.ports) - 1 do
+    if not varsToList.ports[i].isUsed then listPlcVariables.Items.Add(varsTolist.ports[i].name);
 
 end;
 

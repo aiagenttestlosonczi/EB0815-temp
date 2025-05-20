@@ -262,7 +262,10 @@ begin
 //  fromIoLayout.setPlcVariableNames('OUT',frmMain.getPlcOutVarNames);
 //  fromIoLayout.setNrOfPortsOnPlc('IN',frmMain.getPlcInPortCount);
 //  fromIoLayout.setNrOfPortsOnPlc('OUT',frmMain.getPlcOutPortCount);
+//  fromIoLayout.Create();
+
   fromIoLayout.setMetrixVars(frmMain.getPlcInVarNames, frmMain.getPlcOutVarNames);
+
   fromIoLayout.Visible := True;
 end;
 
