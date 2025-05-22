@@ -88,7 +88,7 @@ object fromIoLayout: TfromIoLayout
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
       ExplicitLeft = 82
-      ExplicitTop = -3
+      ExplicitTop = 5
     end
     object btnAssign: TButton
       Left = 1
@@ -127,7 +127,6 @@ object fromIoLayout: TfromIoLayout
       Caption = 'T'#225'rs'#237't'#225's t'#246'rl'#233'se'
       TabOrder = 3
       OnClick = btnDeAssignClick
-      ExplicitTop = -3
     end
   end
   object pnlStatus: TPanel
@@ -256,8 +255,6 @@ object fromIoLayout: TfromIoLayout
       FixedFont.Height = -11
       FixedFont.Name = 'Tahoma'
       FixedFont.Style = []
-      ExplicitLeft = 5
-      ExplicitTop = 10
     end
   end
   object tmrUIControl: TTimer

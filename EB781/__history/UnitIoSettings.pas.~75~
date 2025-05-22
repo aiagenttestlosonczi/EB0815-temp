@@ -201,31 +201,55 @@ end;
 
 procedure TfromIoLayout.setMetrixVars(arrIn : TStringArray; arrOut : TStringArray);
 var
-  i,j : integer;
-  portsToSet : packOfPorts;
-  portLists : array[0..1] of packofPorts;
-  varNameLists : array[0..1] of TStringArray;
-  port : singlePort;
+  i : integer;
+  emptyComment : TStrings;
 begin
-  portLists[0] := sysVars.inPorts;
-  portLists[1] := sysVars.outPorts;
-  varNameLists[0] := arrIn;
-  varNameLists[1] := arrOut;
-
-  for i := 0 to 1 do
+  emptyComment := TStrings.Create;
+  emptyComment.Add('n.a.');
+  SetLength(sysVars.inPorts.ports, Length(arrIn));
+  for i := 0 to Length(arrIn) - 1 do
     begin
-      SetLength(portLists[i].ports, Length(varNameLists[i]));
-      for j := 0 to length(varNameLists[i]) - 1 do
-        begin
-          port := portLists[i].ports[j];
-          port.name := varnameLists[i][j];    
-          port.comment := TStrings.Create;
-          port.comment.Add('n.a.');
-          port.isUsed := false; 
-        end;
+        sysVars.inPorts.ports[i].name := arrIn[i];
+        sysVars.inPorts.ports[i].comment := emptyComment;
+        sysVars.inPorts.ports[i].isUsed := false;
+    end;
+
+  SetLength(sysVars.outPorts.ports ,Length(arrOut));
+  for i := 0 to Length(arrOut) - 1 do
+    begin
+        sysVars.outPorts.ports[i].name := arrOut[i];
+        sysVars.outPorts.ports[i].comment := emptyComment;
+        sysVars.outPorts.ports[i].isUsed := false;
     end;
 
 end;
+//var
+//  i,j : integer;
+//  portsToSet : packOfPorts;
+//  portLists : array[0..1] of packofPorts;
+//  varNameLists : array[0..1] of TStringArray;
+//  port : singlePort;
+//begin
+//  portLists[0] := sysVars.inPorts;
+//  portLists[1] := sysVars.outPorts;
+//  varNameLists[0] := arrIn;
+//  varNameLists[1] := arrOut;
+//
+//  for i := 0 to 1 do
+//    begin
+//      SetLength(portLists[i].ports, Length(varNameLists[i]));
+//      for j := 0 to length(varNameLists[i]) - 1 do
+//        begin
+//          port := portLists[i].ports[j];
+//          port.name := varnameLists[i][j];
+////          port.name := 'sdf';
+////          port.comment := TStrings.Create;
+////          port.comment.Add('n.a.');
+//          port.isUsed := false;
+//        end;
+//    end;
+//
+//end;
 
 procedure TfromIoLayout.tmrUIControlTimer(Sender: TObject);
 begin
@@ -426,7 +450,7 @@ begin
   presetPlc();
   presetUI();
   //loadIniFile();
-  ShowMessage(fromIoLayout.Owner);
+
 
   //if FileExists('VTM.ini') then ShowMessage('igen');
 

@@ -52,8 +52,11 @@ type
     procedure infoEditOff();
     procedure updateInfoMemo(Sender : TObject);
     function getComment(groupName : String; listName: String; itemName : String) : TStrings;
-    procedure setComment(groupName : String; listName: String; itemName : String; commentText : String);
+    procedure setComment();
     function selectPorts(groupName : String; listName: String) : packOfPorts;
+    function getPort(groupName, listName, portName: String) : singlePort;
+    procedure listPlcVariablesClick(Sender: TObject);
+
     //procedure readLayoutFromFile();
     //procedure loadIniFile;7
 
@@ -87,6 +90,7 @@ implementation
 {$R *.dfm}
 
 
+
 function TfromIoLayout.selectPorts(groupName : String; listName: String) : packOfPorts;
 var
   portsToCheck: packOfPorts;
@@ -102,12 +106,39 @@ begin
   Result := portsToCheck;
 end;
 
+function TfromIoLayout.getPort(groupName, listName, portName: String) : singlePort;
+var
+  i : integer;
+  portsToCheck : packOfPorts;
+begin
+  portsToCheck := selectPorts(groupName,listName);
+  for i := 0 to portsToCheck.nrOfports - 1 do
+    begin
+      if portsToCheck.ports[i].name = portName then
+        begin
+          Result := portsToCheck.ports[i];
+          exit;
+        end;
+    end;
+end;
 
 
-procedure TFromIoLayout.setComment(groupName : String; listName: String; itemName : String; commentText : String);
+procedure TFromIoLayout.setComment();
+var
+  i : integer;
+  ports : array[0..1] of singlePort;
+  comments: array [0..1] of TStrings;
 
 begin
-   //ljgh
+  ports[0] := getPort(cbPortGroups.Text, 'listDevPorts', listDevPorts.Items.Text);
+  ports[1] := getPort(cbPortGroups.Text, 'listPlcVariables', listPlcVariables.Items.Text);
+  comments[0] := memoPortInfo.Lines;
+  comments[1] := memoVarInfo.Lines;
+
+  for i := 0 to 1 do
+    begin
+      ports[i].comment := comments[i];
+    end;
 end;
 
 
@@ -120,13 +151,17 @@ var
 begin
   portsToCheck := selectPorts(groupName, listName);
 
-  for i := 0 to portsToCheck.nrOfports - 1 do
-    if portsToCheck.ports[i].name = itemName then
+  for i := 0 to Length(portsToCheck.ports) - 1 do
     begin
-      port := portsToCheck.ports[i];
-      break;
-    end;
 
+      ShowMessage('itt');
+      if portsToCheck.ports[i].name = itemName then
+        begin
+          ShowMessage('ott');
+          port := portsToCheck.ports[i];
+          exit;
+        end;
+    end;
   Result := port.comment;
 
 end;
@@ -205,12 +240,13 @@ var
   emptyComment : TStrings;
 begin
   emptyComment := TStrings.Create;
-  emptyComment.Add('n.a.');
+//  emptyComment.Add('n.a.');
   SetLength(sysVars.inPorts.ports, Length(arrIn));
+
   for i := 0 to Length(arrIn) - 1 do
     begin
         sysVars.inPorts.ports[i].name := arrIn[i];
-        sysVars.inPorts.ports[i].comment := emptyComment;
+//        sysVars.inPorts.ports[i].comment.Add('');
         sysVars.inPorts.ports[i].isUsed := false;
     end;
 
@@ -218,38 +254,12 @@ begin
   for i := 0 to Length(arrOut) - 1 do
     begin
         sysVars.outPorts.ports[i].name := arrOut[i];
-        sysVars.outPorts.ports[i].comment := emptyComment;
+//        sysVars.outPorts.ports[i].comment.Add('');
         sysVars.outPorts.ports[i].isUsed := false;
     end;
 
 end;
-//var
-//  i,j : integer;
-//  portsToSet : packOfPorts;
-//  portLists : array[0..1] of packofPorts;
-//  varNameLists : array[0..1] of TStringArray;
-//  port : singlePort;
-//begin
-//  portLists[0] := sysVars.inPorts;
-//  portLists[1] := sysVars.outPorts;
-//  varNameLists[0] := arrIn;
-//  varNameLists[1] := arrOut;
-//
-//  for i := 0 to 1 do
-//    begin
-//      SetLength(portLists[i].ports, Length(varNameLists[i]));
-//      for j := 0 to length(varNameLists[i]) - 1 do
-//        begin
-//          port := portLists[i].ports[j];
-//          port.name := varnameLists[i][j];
-////          port.name := 'sdf';
-////          port.comment := TStrings.Create;
-////          port.comment.Add('n.a.');
-//          port.isUsed := false;
-//        end;
-//    end;
-//
-//end;
+
 
 procedure TfromIoLayout.tmrUIControlTimer(Sender: TObject);
 begin
@@ -373,6 +383,11 @@ begin
   btnInfoChangeClick(btnInfoChange);
 end;
 
+procedure TfromIoLayout.listPlcVariablesClick(Sender: TObject);
+begin
+  memoVarInfo.Lines := getComment(cbPortGroups.Text,'listPlcVariables',listPlcVariables.Items.Text);
+end;
+
 procedure TfromIoLayout.btnInfoChangeClick(Sender: TObject);
 var
   i : integer;
@@ -407,7 +422,24 @@ begin
                   memos[i].BorderStyle := bsNone;
                 end;
           end;
-    end
+    end ;
+
+    if isActive then
+        begin
+          btnInfoChange.Caption := 'Info mentés';
+          listDevPorts.Enabled := false;
+          listPlcVariables.Enabled := false;
+        end
+      else
+        begin
+          setComment();
+          listDevPorts.Enabled := true;
+          listPlcVariables.Enabled := true;
+          btnInfoChange.Caption := 'Infó módosítás';
+        end;
+
+
+
 end;
 
 procedure TfromIoLayout.cbPortGroupsChange(Sender: TObject);
@@ -447,6 +479,7 @@ begin
 
 
   setGrid();
+
   presetPlc();
   presetUI();
   //loadIniFile();
