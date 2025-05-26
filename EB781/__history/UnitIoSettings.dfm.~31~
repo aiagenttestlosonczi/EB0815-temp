@@ -87,8 +87,7 @@ object fromIoLayout: TfromIoLayout
       GroupIndex = 1
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
-      ExplicitLeft = 82
-      ExplicitTop = 5
+      ExplicitTop = -3
     end
     object btnAssign: TButton
       Left = 1
@@ -172,8 +171,6 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = -3
-      ExplicitTop = 20
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -212,6 +209,7 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
+      OnClick = listPlcVariablesClick
     end
     object memoVarInfo: TMemo
       Left = 1

@@ -88,7 +88,7 @@ object fromIoLayout: TfromIoLayout
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
       ExplicitLeft = 82
-      ExplicitTop = 5
+      ExplicitTop = -3
     end
     object btnAssign: TButton
       Left = 1
@@ -108,7 +108,6 @@ object fromIoLayout: TfromIoLayout
       Align = alRight
       Caption = 'Ment'#233's'
       TabOrder = 1
-      ExplicitTop = 5
     end
     object btnReadFromFile: TButton
       Left = 479
@@ -128,7 +127,6 @@ object fromIoLayout: TfromIoLayout
       Caption = 'T'#225'rs'#237't'#225's t'#246'rl'#233'se'
       TabOrder = 3
       OnClick = btnDeAssignClick
-      ExplicitTop = -3
     end
   end
   object pnlStatus: TPanel
@@ -174,8 +172,7 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = -3
-      ExplicitTop = 20
+      OnClick = listDevPortsClick
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -187,8 +184,6 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
-      ExplicitLeft = -3
-      ExplicitTop = 220
     end
   end
   object pnlLeft: TPanel
@@ -216,6 +211,9 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
+      OnClick = listPlcVariablesClick
+      ExplicitLeft = 5
+      ExplicitTop = 8
     end
     object memoVarInfo: TMemo
       Left = 1
@@ -261,8 +259,6 @@ object fromIoLayout: TfromIoLayout
       FixedFont.Height = -11
       FixedFont.Name = 'Tahoma'
       FixedFont.Style = []
-      ExplicitLeft = 5
-      ExplicitTop = 10
     end
   end
   object tmrUIControl: TTimer

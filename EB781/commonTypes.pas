@@ -28,7 +28,7 @@ end;
 ///---PLC portok-----------------------------------
 type singlePort = packed record
   name : String;
-  comment : TStrings;
+  comment : TStringList;
   isUsed : boolean;
 end;
 
