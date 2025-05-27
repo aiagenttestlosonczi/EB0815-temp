@@ -4,17 +4,35 @@ interface
 
   uses JvStringGrid, SysUtils, Dialogs, Graphics, commonTypes;
 
-  procedure setHeader(table: TJvStringGrid; header: array of string);
+  procedure setHeader(table: TJvStringGrid; header: TStringArray);
   procedure fillUpWithExamples(table: TJvStringGrid; nrOfLines: integer);
   procedure addRowBefore(table: TJvStringGrid; var selectedRow: integer);
   procedure addRowAfter(table: TJvStringGrid; var selectedRow: integer);
   procedure deleteSelectedRow (table: TJvStringGrid; var selectedRow: integer);
   procedure disableTable (table: TJvStringGrid);
   procedure enableTable (table: TJvStringGrid);
-  procedure updateRow (table: TJvStringGrid; var selectedRow: integer; var content: array of string );
+  procedure updateRow(table: TJvStringGrid; var selectedRow: integer; var content: TStringArray);
   function getDataFromSelectedRow (table: TJvStringGrid) : TStringArray;
+  procedure emptyTable(table: TJvStringGrid);
 
 implementation
+
+procedure emptyTable(table: TJvStringGrid);
+var
+  i, j, colNr, fCol :integer;
+begin
+  colNr := table.ColCount;
+  fCol := table.FixedCols;
+  for i := table.RowCount downto 2 do
+    begin
+      if i>2 then deleteSelectedRow(table, i)
+        else
+          begin
+             for j := fCol to colNr do table.Cells[j,i] := '';
+          end;
+
+    end;
+end;
 
 function getDataFromSelectedRow(table : TJvStringGrid): TStringArray;
 var
@@ -28,7 +46,7 @@ begin
   Result := arr;
 end;
 
-procedure updateRow (table: TJvStringGrid; var selectedRow: integer; var content: array of string );
+procedure updateRow(table: TJvStringGrid; var selectedRow: integer; var content: TStringArray);
 var
   col: integer;
 begin

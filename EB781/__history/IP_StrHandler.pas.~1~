@@ -1,0 +1,12 @@
+unit IP_StrHandler;
+
+
+
+interface
+  function splitStr(strToSplit : String; delimeter: String);
+
+uses
+  Classes;
+implementation
+
+end.

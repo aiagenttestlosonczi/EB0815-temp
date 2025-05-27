@@ -511,9 +511,12 @@ var
   i,j,k : integer;
   varNames, sections, keys, groups, SL : TStringList;
   portNr, portCom, varName, varCom, group : String;
+  data : array[0..4] of String;
+  port : singlePort;
+  ports : array[0..1] of singlePort;
+  strList : TStrings;
 
 begin
-  //sdfydf
   if not FileExists(iniPath) then
     begin
       ShowMessage('Nincs betölthetõ fájl.');
@@ -524,6 +527,7 @@ begin
     sections := TStringList.Create;
     groups := TStringList.Create;
     iniFile.ReadSections(sections);
+    tableHandler.emptyTable(strGrid);          //Táblázat ürítése
     for i := 0 to sections.Count - 1 do
       begin
         iniFile.ReadSection(sections,varNames);
@@ -532,47 +536,34 @@ begin
         SL.DelimitedText := sections[i];
         group :=SL[0];
 
-        for j := 0 to sections.Count - 1 do
-        begin
-          varName:= varNames[j];
-          varCom:=  iniFile.ReadString('[PLC_Inputs-metrixKomment]',varName,'na');
-          portNr := iniFile.ReadString('[PLC_Inputs-ertek]',varName,'999');
-          portCom:=  iniFile.ReadString('[PLC_Inputs-portKomment]',portNr,'na');
+        for j := 0 to varNames.Count - 1 do
+          begin
+            //További adatok kiolvasása
+            varName:= varNames[j];
+            varCom:=  iniFile.ReadString(sections[i],varName,'na');
+            portNr := iniFile.ReadString(sections[i],varName,'999');
+            portCom:=  iniFile.ReadString(sections[i],portNr,'na');
 
-        end;
+            //Táblázat feltöltése
+            tableHandler.addRowAfter(strGrid,strGrid.RowCount-1);
+            data[0]:=portNr; data[1]:=portCom; data[2]:=varName; data[3]:=varCom; data[4]:=group;
+            tableHandler.updateRow(strGrid,strGrid.RowCount-1, data);
+
+            //Beolvasott adatok mentése
+            ports[0] := getPort(group, 'listDevPorts', portNr);
+            ports[1] := getPort(group, 'listPlcVariables', portNr);
+            for k := 0 to 1 do
+              begin
+                ports[k].isUsed := true;
+                strList = TStringList.Create;
+                strList.Add(portCom);
+                ports[k].comment := strList;
+              end;
+          end;
       end;
 
 
-    {
-[PLC_Inputs-ertek]
-I_CsucsNYITVA=2
-I_TempHatul=6
-I_darabUlek=8
-[PLC_Inputs-portKomment]
-2=
-6=
-8=
-[PLC_Inputs-metrixKomment]
-I_CsucsNYITVA=
-I_TempHatul=
-I_darabUlek=
-[-ertek]
-=
-[-portKomment]
-=
-[-metrixKomment]
-=
-    }
-
-//  sections := TStringList.Create;
-//  IniFile.ReadSections(sections);
-//  for i:=0 to sections.Count-1 do
-//    begin
-//      keys := TStringList.Create;
-//      iniFile.ReadSection(sections[i],keys);
-//
-//    end;
-
+  cbPortGroupsChange(nil);
 end;
 procedure TfromIoLayout.btnWriteFileClick(Sender: TObject);
 var

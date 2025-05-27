@@ -60,6 +60,7 @@ type
     procedure loadComment(port: singlePort; memo : TMemo);
     procedure listDevPortsClick(Sender: TObject);
     procedure btnWriteFileClick(Sender: TObject);
+    procedure btnReadFromFileClick(Sender: TObject);
 
 
 
@@ -408,12 +409,14 @@ procedure TfromIoLayout.btnAssignClick(Sender: TObject);
 begin
    addToGrid();
    infoEditOff;
+   btnWriteFile.Enabled := true;
 end;
 
 procedure TfromIoLayout.btnDeAssignClick(Sender: TObject);
 begin
   removeFromGrid();
   infoEditOff;
+  btnWriteFile.Enabled := true;
 end;
 
 procedure TfromIoLayout.infoEditOff();
@@ -503,12 +506,84 @@ begin
 
 end;
 
+procedure TfromIoLayout.btnReadFromFileClick(Sender: TObject);
+var
+  i,j,k : integer;
+  varNames, sections, keys, groups, SL : TStringList;
+  portNr, portCom, varName, varCom, group : String;
+
+begin
+  //sdfydf
+  if not FileExists(iniPath) then
+    begin
+      ShowMessage('Nincs betölthetõ fájl.');
+      btnReadFromFile.Enabled := false;
+      Exit;
+    end;
+
+    sections := TStringList.Create;
+    groups := TStringList.Create;
+    iniFile.ReadSections(sections);
+    for i := 0 to sections.Count - 1 do
+      begin
+        iniFile.ReadSection(sections,varNames);
+        SL.Delimiter := '-';
+        SL.StrictDelimiter := True;
+        SL.DelimitedText := sections[i];
+        group :=SL[0];
+
+        for j := 0 to sections.Count - 1 do
+        begin
+          varName:= varNames[j];
+          varCom:=  iniFile.ReadString('[PLC_Inputs-metrixKomment]',varName,'na');
+          portNr := iniFile.ReadString('[PLC_Inputs-ertek]',varName,'999');
+          portCom:=  iniFile.ReadString('[PLC_Inputs-portKomment]',portNr,'na');
+
+
+          //ide kell: értékek gridbe + olvasott adatok mentése
+        end;
+      end;
+
+
+    {
+[PLC_Inputs-ertek]
+I_CsucsNYITVA=2
+I_TempHatul=6
+I_darabUlek=8
+[PLC_Inputs-portKomment]
+2=
+6=
+8=
+[PLC_Inputs-metrixKomment]
+I_CsucsNYITVA=
+I_TempHatul=
+I_darabUlek=
+[-ertek]
+=
+[-portKomment]
+=
+[-metrixKomment]
+=
+    }
+
+//  sections := TStringList.Create;
+//  IniFile.ReadSections(sections);
+//  for i:=0 to sections.Count-1 do
+//    begin
+//      keys := TStringList.Create;
+//      iniFile.ReadSection(sections[i],keys);
+//
+//    end;
+
+end;
 procedure TfromIoLayout.btnWriteFileClick(Sender: TObject);
 var
   i : integer;
   portNr, portCom, varName, varCom, group : String;
+
 begin
-//sss
+  DeleteFile(iniPath);
+  iniFile := TIniFile.Create(iniPath);
   for i := 1 to strGrid.RowCount do
     begin
       portNr := strGrid.Cells[0,i];
@@ -521,9 +596,10 @@ begin
       iniFile.WriteString(group+'-portKomment',portNr,portCom);
       iniFile.WriteString(group+'-metrixKomment',varName,varCom);
 
-
     end;
 
+    ShowMessage('Adatmentés kész.'+ #13#13 + iniPath);
+    btnWriteFile.Enabled := false;
 end;
 
 procedure TfromIoLayout.cbPortGroupsChange(Sender: TObject);
@@ -560,9 +636,7 @@ end;
 
 procedure TfromIoLayout.FormCreate(Sender: TObject);
 begin
-  iniPath := ExtractFilePath(ParamStr(0)) + 'IoLayout.ini';
-  if not FileExists(iniPath) then  iniFile := TIniFile.Create(iniPath);
-
+  iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
   setGrid();
 
   presetPlc();

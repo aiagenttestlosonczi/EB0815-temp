@@ -70,7 +70,7 @@
 			</DelphiCompile>
 			<RcCompile Include="FontResource.rc">
 				<ContainerId>RC</ContainerId>
-				<Form>FontResource.res</Form>
+				<Form>&apos;FontResource.res&apos;</Form>
 			</RcCompile>
 			<DCCReference Include="Unit1.pas">
 				<Form>dialog</Form>
@@ -112,6 +112,7 @@
 			</DCCReference>
 			<DCCReference Include="commonTypes.pas"/>
 			<DCCReference Include="tableHandler.pas"/>
+			<DCCReference Include="IP_StrHandler.pas"/>
 			<None Include="formMain.txt"/>
 			<None Include="PPM_formMain.txt"/>
 			<BuildConfiguration Include="PPM_EB0749">
