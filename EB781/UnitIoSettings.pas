@@ -160,10 +160,8 @@ begin
     end
   else
     begin
-       ShowMessage('itt');
       emptyStrings := TStringList.Create;
-      ShowMessage('ott');
-//      port.comment := emptyStrings;
+
     end;
 
 end;
@@ -527,39 +525,47 @@ begin
       Exit;
     end;
 
+    ShowMessage('1');
     sections := TStringList.Create;
-//    groups := TStringList.Create;
+     ShowMessage('sss');
     iniFile.ReadSections(sections);
+       ShowMessage('rrr');
     tableHandler.emptyTable(strGrid);          //Táblázat ürítése
+
     for i := 0 to sections.Count - 1 do
       begin
+        ShowMessage('11');
+        varNames := TStringList.Create;
         iniFile.ReadSection(sections[i],varNames);  //Adott szekció változóinak olvasása
+        ShowMessage('11ww');
         group :=IP_StrHandler.splitStr(sections[i],'-')[0];
-        
+        ShowMessage('11sss');
         for j := 0 to varNames.Count - 1 do
           begin
+            ShowMessage('111');
             //További adatok kiolvasása
             varName:= varNames[j];
             varCom:=  iniFile.ReadString(sections[i],varName,'na');
             portNr := iniFile.ReadString(sections[i],varName,'999');
             portCom:=  iniFile.ReadString(sections[i],portNr,'na');
-
+            ShowMessage('222');
             //Táblázat feltöltése
             strGrid.RowCount := strGrid.RowCount + 1;
-            data[0]:=portNr;data[1]:=portCom;data[2]:=varName;data[3]:=varCom;data[4]:=group;
-            SetLength(data,5);
+//            data[0]:=portNr;data[1]:=portCom;data[2]:=varName;data[3]:=varCom;data[4]:=group;
+//            SetLength(data,5);
 //            tableHandler.updateRow(strGrid,(strGrid.RowCount-1), data);
-            strGrid.Cells[0,strGrid.RowCount] := portNr;
-            strGrid.Cells[1,strGrid.RowCount] := portCom;
-            strGrid.Cells[2,strGrid.RowCount] := varName;
-            strGrid.Cells[3,strGrid.RowCount] := varCom;
-            strGrid.Cells[4,strGrid.RowCount] := group;
-
+            strGrid.Cells[0,strGrid.RowCount-1] := portNr;
+            strGrid.Cells[1,strGrid.RowCount-1] := portCom;
+            strGrid.Cells[2,strGrid.RowCount-1] := varName;
+            strGrid.Cells[3,strGrid.RowCount-1] := varCom;
+            strGrid.Cells[4,strGrid.RowCount-1] := group;
+            ShowMessage('333');
             //Beolvasott adatok mentése
             ports[0] := getPort(group, 'listDevPorts', portNr);
             ports[1] := getPort(group, 'listPlcVariables', portNr);
             for k := 0 to 1 do
               begin
+                ShowMessage('4444');
                 ports[k].isUsed := true;
                 strList := TStringList.Create;
                 strList.Add(portCom);
@@ -633,9 +639,8 @@ procedure TfromIoLayout.FormCreate(Sender: TObject);
 begin
 
   iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
-  ShowMessage('ott');
+  iniFile := TIniFile.Create(iniPath);
   setGrid();
-  ShowMessage('itt');
   presetPlc();
   presetUI();
   //loadIniFile();

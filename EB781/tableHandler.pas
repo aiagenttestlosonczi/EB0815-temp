@@ -98,7 +98,7 @@ procedure deleteSelectedRow(table: TJvStringGrid; var selectedRow: integer);
     table.RowCount := table.RowCount-1;
   end;
 
-procedure setHeader(table: TJvStringGrid; header: array of string);
+procedure setHeader(table: TJvStringGrid; header: TStringArray);
    var
      i: integer;
    begin
