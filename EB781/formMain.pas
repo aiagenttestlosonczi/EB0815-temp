@@ -1813,7 +1813,7 @@ const
   LosProjekt = 'PPM MAGNA diff.ház mérőállomás [EB-0781-00] 2024 (C) Losonczi Kft.';     //#
   EBNr = 'EB078100';
   //SHexagon = 21;//21;  //D18, külső mérés S21-el    //PM-25-0002, kiszedve és létrehozva helyetzte integer változó
-
+//----Innen-----
   O_Motor05 = 0;
   O_LedZ = 2;
 
@@ -1947,8 +1947,9 @@ const
   RI_ValmaxSTART = 4;
   RI_Studer1 = 5;
   RI_Studer2 = 6;
-{$ENDIF}
 
+{$ENDIF}
+//-------eddig------
   Piros = $4C4CD4;
   Sarga = $69F6FF;
   Zold = $32A51F;

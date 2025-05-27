@@ -228,46 +228,46 @@ Detailed map of segments
  0001:002C0D1C 00000607 C=CODE     S=.text    G=(none)   M=SDL_math2 ACBP=A9
  0001:002C1324 00011F4C C=CODE     S=.text    G=(none)   M=SDL_rchart ACBP=A9
  0001:002D3270 00007F6C C=CODE     S=.text    G=(none)   M=FTUnit   ACBP=A9
- 0001:002DB1DC 00000033 C=CODE     S=.text    G=(none)   M=JVCLVer  ACBP=A9
- 0001:002DB210 00000280 C=CODE     S=.text    G=(none)   M=JvResources ACBP=A9
- 0001:002DB490 0000110C C=CODE     S=.text    G=(none)   M=JvTypes  ACBP=A9
- 0001:002DC59C 000004F8 C=CODE     S=.text    G=(none)   M=JvExControls ACBP=A9
- 0001:002DCA94 00001A64 C=CODE     S=.text    G=(none)   M=JvExGrids ACBP=A9
- 0001:002DE4F8 000004F6 C=CODE     S=.text    G=(none)   M=JclResources ACBP=A9
- 0001:002DE9F0 0000039A C=CODE     S=.text    G=(none)   M=JclWin32 ACBP=A9
- 0001:002DED8C 00000222 C=CODE     S=.text    G=(none)   M=JclStringConversions ACBP=A9
- 0001:002DEFB0 0000020A C=CODE     S=.text    G=(none)   M=JclLogic ACBP=A9
- 0001:002DF1BC 0000020A C=CODE     S=.text    G=(none)   M=Jcl8087  ACBP=A9
- 0001:002DF3C8 0000025A C=CODE     S=.text    G=(none)   M=JclMath  ACBP=A9
- 0001:002DF624 00000212 C=CODE     S=.text    G=(none)   M=JclDateTime ACBP=A9
- 0001:002DF838 000005AB C=CODE     S=.text    G=(none)   M=JclRegistry ACBP=A9
- 0001:002DFDE4 00000216 C=CODE     S=.text    G=(none)   M=JclSecurity ACBP=A9
- 0001:002DFFFC 0000021C C=CODE     S=.text    G=(none)   M=JclShell ACBP=A9
- 0001:002E0218 00000503 C=CODE     S=.text    G=(none)   M=JclFileUtils ACBP=A9
- 0001:002E071C 00000216 C=CODE     S=.text    G=(none)   M=JclConsole ACBP=A9
- 0001:002E0934 000007FF C=CODE     S=.text    G=(none)   M=JclSysUtils ACBP=A9
- 0001:002E1134 0000294B C=CODE     S=.text    G=(none)   M=JclCharsets ACBP=A9
- 0001:002E3A80 0000020E C=CODE     S=.text    G=(none)   M=JclStreams ACBP=A9
- 0001:002E3C90 000002EE C=CODE     S=.text    G=(none)   M=JclAnsiStrings ACBP=A9
- 0001:002E3F80 00000212 C=CODE     S=.text    G=(none)   M=JclIniFiles ACBP=A9
- 0001:002E4194 00000B3B C=CODE     S=.text    G=(none)   M=JclSysInfo ACBP=A9
- 0001:002E4CD0 00002869 C=CODE     S=.text    G=(none)   M=JclUnicode ACBP=A9
- 0001:002E753C 00000216 C=CODE     S=.text    G=(none)   M=JclWideStrings ACBP=A9
- 0001:002E7754 0000033B C=CODE     S=.text    G=(none)   M=JclStrings ACBP=A9
- 0001:002E7A90 0000056A C=CODE     S=.text    G=(none)   M=JclSynch ACBP=A9
- 0001:002E7FFC 00000989 C=CODE     S=.text    G=(none)   M=JclUnitVersioning ACBP=A9
- 0001:002E8988 0000034A C=CODE     S=.text    G=(none)   M=JclBase  ACBP=A9
- 0001:002E8CD4 00000349 C=CODE     S=.text    G=(none)   M=JvJCLUtils ACBP=A9
- 0001:002E9020 0000003A C=CODE     S=.text    G=(none)   M=JvProgressUtils ACBP=A9
- 0001:002E905C 00000106 C=CODE     S=.text    G=(none)   M=JvStrings ACBP=A9
- 0001:002E9164 0000036D C=CODE     S=.text    G=(none)   M=JvPropertyStore ACBP=A9
- 0001:002E94D4 0000020A C=CODE     S=.text    G=(none)   M=JclMime  ACBP=A9
- 0001:002E96E0 00000381 C=CODE     S=.text    G=(none)   M=JclRTTI  ACBP=A9
- 0001:002E9A64 00000051 C=CODE     S=.text    G=(none)   M=JvAppStorage ACBP=A9
- 0001:002E9AB8 000003F8 C=CODE     S=.text    G=(none)   M=JvJVCLUtils ACBP=A9
- 0001:002E9EB0 000012A1 C=CODE     S=.text    G=(none)   M=JvStringGrid ACBP=A9
- 0001:002EB154 000004F2 C=CODE     S=.text    G=(none)   M=tableHandler ACBP=A9
- 0001:002EB648 0000006F C=CODE     S=.text    G=(none)   M=IP_StrHandler ACBP=A9
+ 0001:002DB1DC 0000006F C=CODE     S=.text    G=(none)   M=IP_StrHandler ACBP=A9
+ 0001:002DB24C 00000033 C=CODE     S=.text    G=(none)   M=JVCLVer  ACBP=A9
+ 0001:002DB280 00000280 C=CODE     S=.text    G=(none)   M=JvResources ACBP=A9
+ 0001:002DB500 0000110C C=CODE     S=.text    G=(none)   M=JvTypes  ACBP=A9
+ 0001:002DC60C 000004F8 C=CODE     S=.text    G=(none)   M=JvExControls ACBP=A9
+ 0001:002DCB04 00001A64 C=CODE     S=.text    G=(none)   M=JvExGrids ACBP=A9
+ 0001:002DE568 000004F6 C=CODE     S=.text    G=(none)   M=JclResources ACBP=A9
+ 0001:002DEA60 0000039A C=CODE     S=.text    G=(none)   M=JclWin32 ACBP=A9
+ 0001:002DEDFC 00000222 C=CODE     S=.text    G=(none)   M=JclStringConversions ACBP=A9
+ 0001:002DF020 0000020A C=CODE     S=.text    G=(none)   M=JclLogic ACBP=A9
+ 0001:002DF22C 0000020A C=CODE     S=.text    G=(none)   M=Jcl8087  ACBP=A9
+ 0001:002DF438 0000025A C=CODE     S=.text    G=(none)   M=JclMath  ACBP=A9
+ 0001:002DF694 00000212 C=CODE     S=.text    G=(none)   M=JclDateTime ACBP=A9
+ 0001:002DF8A8 000005AB C=CODE     S=.text    G=(none)   M=JclRegistry ACBP=A9
+ 0001:002DFE54 00000216 C=CODE     S=.text    G=(none)   M=JclSecurity ACBP=A9
+ 0001:002E006C 0000021C C=CODE     S=.text    G=(none)   M=JclShell ACBP=A9
+ 0001:002E0288 00000503 C=CODE     S=.text    G=(none)   M=JclFileUtils ACBP=A9
+ 0001:002E078C 00000216 C=CODE     S=.text    G=(none)   M=JclConsole ACBP=A9
+ 0001:002E09A4 000007FF C=CODE     S=.text    G=(none)   M=JclSysUtils ACBP=A9
+ 0001:002E11A4 0000294B C=CODE     S=.text    G=(none)   M=JclCharsets ACBP=A9
+ 0001:002E3AF0 0000020E C=CODE     S=.text    G=(none)   M=JclStreams ACBP=A9
+ 0001:002E3D00 000002EE C=CODE     S=.text    G=(none)   M=JclAnsiStrings ACBP=A9
+ 0001:002E3FF0 00000212 C=CODE     S=.text    G=(none)   M=JclIniFiles ACBP=A9
+ 0001:002E4204 00000B3B C=CODE     S=.text    G=(none)   M=JclSysInfo ACBP=A9
+ 0001:002E4D40 00002869 C=CODE     S=.text    G=(none)   M=JclUnicode ACBP=A9
+ 0001:002E75AC 00000216 C=CODE     S=.text    G=(none)   M=JclWideStrings ACBP=A9
+ 0001:002E77C4 0000033B C=CODE     S=.text    G=(none)   M=JclStrings ACBP=A9
+ 0001:002E7B00 0000056A C=CODE     S=.text    G=(none)   M=JclSynch ACBP=A9
+ 0001:002E806C 00000989 C=CODE     S=.text    G=(none)   M=JclUnitVersioning ACBP=A9
+ 0001:002E89F8 0000034A C=CODE     S=.text    G=(none)   M=JclBase  ACBP=A9
+ 0001:002E8D44 00000349 C=CODE     S=.text    G=(none)   M=JvJCLUtils ACBP=A9
+ 0001:002E9090 0000003A C=CODE     S=.text    G=(none)   M=JvProgressUtils ACBP=A9
+ 0001:002E90CC 00000106 C=CODE     S=.text    G=(none)   M=JvStrings ACBP=A9
+ 0001:002E91D4 0000036D C=CODE     S=.text    G=(none)   M=JvPropertyStore ACBP=A9
+ 0001:002E9544 0000020A C=CODE     S=.text    G=(none)   M=JclMime  ACBP=A9
+ 0001:002E9750 00000381 C=CODE     S=.text    G=(none)   M=JclRTTI  ACBP=A9
+ 0001:002E9AD4 00000051 C=CODE     S=.text    G=(none)   M=JvAppStorage ACBP=A9
+ 0001:002E9B28 000003F8 C=CODE     S=.text    G=(none)   M=JvJVCLUtils ACBP=A9
+ 0001:002E9F20 000012A1 C=CODE     S=.text    G=(none)   M=JvStringGrid ACBP=A9
+ 0001:002EB1C4 000004F2 C=CODE     S=.text    G=(none)   M=tableHandler ACBP=A9
  0001:002EB6B8 00002462 C=CODE     S=.text    G=(none)   M=UnitIoSettings ACBP=A9
  0001:002EDB1C 00002892 C=CODE     S=.text    G=(none)   M=Unit5    ACBP=A9
  0001:002F03B0 000008E2 C=CODE     S=.text    G=(none)   M=OleServer ACBP=A9
@@ -12973,137 +12973,137 @@ Detailed map of segments
  0001:0027583C       IniLang2.misc
  0001:00275A5C       IniLang2.searchStr
  0001:00276200       IniLang2.setProp
- 0001:002EB648       IP_StrHandler.splitStr
+ 0001:002DB1DC       IP_StrHandler.splitStr
  0004:000B95DC       Jcl8087..1
- 0001:002DF37C       Jcl8087.Finalization
+ 0001:002DF3EC       Jcl8087.Finalization
  0002:00003F80       Jcl8087.Jcl8087
  0003:00010390       Jcl8087.UnitVersioning
  0004:000B9B0C       JclAnsiStrings..5
  0004:000B960C       JclAnsiStrings.AnsiCaseMap
  0003:00010F00       JclAnsiStrings.AnsiCaseMapReady
  0004:000B990C       JclAnsiStrings.AnsiCharTypes
- 0001:002E3F14       JclAnsiStrings.CharIsLower
- 0001:002E3F24       JclAnsiStrings.CharIsUpper
- 0001:002E3F34       JclAnsiStrings.Finalization
+ 0001:002E3F84       JclAnsiStrings.CharIsLower
+ 0001:002E3F94       JclAnsiStrings.CharIsUpper
+ 0001:002E3FA4       JclAnsiStrings.Finalization
  0002:000040C0       JclAnsiStrings.JclAnsiStrings
- 0001:002E3E94       JclAnsiStrings.LoadCaseMap
- 0001:002E3E58       JclAnsiStrings.LoadCharTypes
+ 0001:002E3F04       JclAnsiStrings.LoadCaseMap
+ 0001:002E3EC8       JclAnsiStrings.LoadCharTypes
  0003:00010F04       JclAnsiStrings.UnitVersioning
  0004:0013AF54       JclBase..5
- 0001:002E8988       JclBase..EJclError
- 0001:002E89F4       JclBase..EJclInternalError
+ 0001:002E89F8       JclBase..EJclError
+ 0001:002E8A64       JclBase..EJclInternalError
  0004:0013AF50       JclBase.AnsiReplacementCharacter
- 0001:002E8C88       JclBase.Finalization
+ 0001:002E8CF8       JclBase.Finalization
  0002:000041E8       JclBase.JclBase
- 0001:002E8C4C       JclBase.LoadAnsiReplacementCharacter
+ 0001:002E8CBC       JclBase.LoadAnsiReplacementCharacter
  0003:00011E60       JclBase.UnitVersioning
  0004:000B9604       JclCharsets..3
- 0001:002E3A20       JclCharsets.Finalization
+ 0001:002E3A90       JclCharsets.Finalization
  0003:00010560       JclCharsets.JclCharsetInfos
  0002:00004088       JclCharsets.JclCharsets
  0003:00010ED0       JclCharsets.UnitVersioning
  0004:000B95F8       JclConsole..01
- 0001:002E08E8       JclConsole.Finalization
+ 0001:002E0958       JclConsole.Finalization
  0002:0000404C       JclConsole.JclConsole
  0003:0001051C       JclConsole.UnitVersioning
  0004:000B95E4       JclDateTime..2
- 0001:002DF7EC       JclDateTime.Finalization
+ 0001:002DF85C       JclDateTime.Finalization
  0002:00003FB8       JclDateTime.JclDateTime
  0003:000103C8       JclDateTime.UnitVersioning
  0004:000B95F4       JclFileUtils..02
- 0001:002E06BC       JclFileUtils.Finalization
- 0001:002E03DC       JclFileUtils.GetModulePath
+ 0001:002E072C       JclFileUtils.Finalization
+ 0001:002E044C       JclFileUtils.GetModulePath
  0002:00004030       JclFileUtils.JclFileUtils
  0003:000104D4       JclFileUtils.UnitVersioning
  0003:000104EC       JclFileUtils.VerKeyNames
- 0001:002E05F0       JclFileUtils.VersionFixedFileInfo
+ 0001:002E0660       JclFileUtils.VersionFixedFileInfo
  0004:000B9B10       JclIniFiles..1
- 0001:002E4148       JclIniFiles.Finalization
+ 0001:002E41B8       JclIniFiles.Finalization
  0002:000040E4       JclIniFiles.JclIniFiles
  0003:00010F1C       JclIniFiles.UnitVersioning
  0004:000B95D8       JclLogic..1
- 0001:002DF170       JclLogic.Finalization
+ 0001:002DF1E0       JclLogic.Finalization
  0002:00003F64       JclLogic.JclLogic
  0003:00010378       JclLogic.UnitVersioning
  0004:000B95E0       JclMath..7
- 0001:002DF5C4       JclMath.Finalization
+ 0001:002DF634       JclMath.Finalization
  0002:00003F9C       JclMath.JclMath
  0003:000103C4       JclMath.PolarComplexFormatStr
  0003:000103C0       JclMath.RectComplexFormatStr
  0003:000103A8       JclMath.UnitVersioning
  0004:0013AF68       JclMime..1
- 0001:002E9694       JclMime.Finalization
+ 0001:002E9704       JclMime.Finalization
  0002:00004228       JclMime.JclMime
  0003:00011F20       JclMime.UnitVersioning
  0004:000B95E8       JclRegistry..3
- 0001:002DFD84       JclRegistry.Finalization
+ 0001:002DFDF4       JclRegistry.Finalization
  0002:00003FD4       JclRegistry.JclRegistry
  0003:000103E0       JclRegistry.RootKeys
  0003:00010488       JclRegistry.UnitVersioning
  0004:000B95CC       JclResources..1
- 0001:002DE9A4       JclResources.Finalization
+ 0001:002DEA14       JclResources.Finalization
  0002:00003F10       JclResources.JclResources
  0003:00010330       JclResources.UnitVersioning
  0004:0013AF6C       JclRTTI..81
- 0001:002E9910       JclRTTI.ClearInfoList
- 0001:002E98EC       JclRTTI.DeleteType
- 0001:002E9A00       JclRTTI.Finalization
- 0001:002E989C       JclRTTI.FreeTypeData
+ 0001:002E9980       JclRTTI.ClearInfoList
+ 0001:002E995C       JclRTTI.DeleteType
+ 0001:002E9A70       JclRTTI.Finalization
+ 0001:002E990C       JclRTTI.FreeTypeData
  0002:00004244       JclRTTI.JclRTTI
- 0001:002E996C       JclRTTI.RemoveTypeInfo
+ 0001:002E99DC       JclRTTI.RemoveTypeInfo
  0004:0013AF70       JclRTTI.TypeList
  0003:00011F38       JclRTTI.UnitVersioning
  0004:000B95EC       JclSecurity..2
- 0001:002DFFB0       JclSecurity.Finalization
+ 0001:002E0020       JclSecurity.Finalization
  0002:00003FF8       JclSecurity.JclSecurity
  0003:000104A0       JclSecurity.UnitVersioning
  0004:000B95F0       JclShell..1
- 0001:002E01C4       JclShell.Finalization
+ 0001:002E0234       JclShell.Finalization
  0002:00004014       JclShell.JclShell
  0003:000104B8       JclShell.RtdlMsiLibHandle
  0003:000104BC       JclShell.UnitVersioning
  0004:000B9608       JclStreams..72
- 0001:002E3C44       JclStreams.Finalization
+ 0001:002E3CB4       JclStreams.Finalization
  0002:000040A4       JclStreams.JclStreams
  0003:00010EE8       JclStreams.UnitVersioning
  0004:000B95D4       JclStringConversions..3
- 0001:002DEF64       JclStringConversions.Finalization
+ 0001:002DEFD4       JclStringConversions.Finalization
  0002:00003F48       JclStringConversions.JclStringConversions
  0003:00010360       JclStringConversions.UnitVersioning
  0004:0013AF40       JclStrings..9
  0003:00011E18       JclStrings.BoolToStr
- 0001:002E79E0       JclStrings.CharIsLower
- 0001:002E79F0       JclStrings.CharIsUpper
- 0001:002E7A30       JclStrings.Finalization
+ 0001:002E7A50       JclStrings.CharIsLower
+ 0001:002E7A60       JclStrings.CharIsUpper
+ 0001:002E7AA0       JclStrings.Finalization
  0002:0000418C       JclStrings.JclStrings
- 0001:002E7958       JclStrings.LoadCaseMap
- 0001:002E7918       JclStrings.LoadCharTypes
+ 0001:002E79C8       JclStrings.LoadCaseMap
+ 0001:002E7988       JclStrings.LoadCharTypes
  0004:000BAF40       JclStrings.StrCaseMap
  0003:00011DFC       JclStrings.StrCaseMapReady
  0004:0011AF40       JclStrings.StrCharTypes
  0003:00011E00       JclStrings.UnitVersioning
  0004:0013AF44       JclSynch..91
- 0001:002E7BE4       JclSynch..EJclMutexError
- 0001:002E7B10       JclSynch..TJclCriticalSection
- 0001:002E7A90       JclSynch..TJclDispatcherObject
- 0001:002E7B80       JclSynch..TJclMutex
- 0001:002E7FB0       JclSynch.Finalization
+ 0001:002E7C54       JclSynch..EJclMutexError
+ 0001:002E7B80       JclSynch..TJclCriticalSection
+ 0001:002E7B00       JclSynch..TJclDispatcherObject
+ 0001:002E7BF0       JclSynch..TJclMutex
+ 0001:002E8020       JclSynch.Finalization
  0002:000041B0       JclSynch.JclSynch
- 0001:002E7E14       JclSynch.MapSignalResult
- 0001:002E7E90       JclSynch.TJclCriticalSection.Create
- 0001:002E7ED0       JclSynch.TJclCriticalSection.Destroy
- 0001:002E7E48       JclSynch.TJclDispatcherObject.Destroy
- 0001:002E7E78       JclSynch.TJclDispatcherObject.WaitFor
- 0001:002E7F00       JclSynch.TJclMutex.Create
- 0001:002E7F9C       JclSynch.TJclMutex.Release
+ 0001:002E7E84       JclSynch.MapSignalResult
+ 0001:002E7F00       JclSynch.TJclCriticalSection.Create
+ 0001:002E7F40       JclSynch.TJclCriticalSection.Destroy
+ 0001:002E7EB8       JclSynch.TJclDispatcherObject.Destroy
+ 0001:002E7EE8       JclSynch.TJclDispatcherObject.WaitFor
+ 0001:002E7F70       JclSynch.TJclMutex.Create
+ 0001:002E800C       JclSynch.TJclMutex.Release
  0003:00011E20       JclSynch.UnitVersioning
  0004:000B9B14       JclSysInfo..1
  0003:00011668       JclSysInfo.AllocGranularity
- 0001:002E4C80       JclSysInfo.Finalization
- 0001:002E4854       JclSysInfo.FinalizeSysInfo
- 0001:002E45A0       JclSysInfo.GetNativeSystemInfo
- 0001:002E4358       JclSysInfo.GetWindowsVersion
- 0001:002E464C       JclSysInfo.InitSysInfo
+ 0001:002E4CF0       JclSysInfo.Finalization
+ 0001:002E48C4       JclSysInfo.FinalizeSysInfo
+ 0001:002E4610       JclSysInfo.GetNativeSystemInfo
+ 0001:002E43C8       JclSysInfo.GetWindowsVersion
+ 0001:002E46BC       JclSysInfo.InitSysInfo
  0003:00010F84       JclSysInfo.IntelCacheDescription
  0003:00010F68       JclSysInfo.IsWin2003
  0003:00010F70       JclSysInfo.IsWin2003R2
@@ -13132,86 +13132,86 @@ Detailed map of segments
  0003:00011664       JclSysInfo.ProcessorCount
  0004:000B9B1C       JclSysInfo.ResmeterLibHandle
  0003:00011670       JclSysInfo.UnitVersioning
- 0001:002E4628       JclSysInfo.UnloadSystemResourcesMeterLib
+ 0001:002E4698       JclSysInfo.UnloadSystemResourcesMeterLib
  0004:000B9600       JclSysUtils..51
- 0001:002E0934       JclSysUtils..ESharedMemError
- 0001:002E09F0       JclSysUtils..TJclIntfCriticalSection
- 0001:002E10A0       JclSysUtils.Finalization
- 0001:002E0C5C       JclSysUtils.GetAccessToHandleList
+ 0001:002E09A4       JclSysUtils..ESharedMemError
+ 0001:002E0A60       JclSysUtils..TJclIntfCriticalSection
+ 0001:002E1110       JclSysUtils.Finalization
+ 0001:002E0CCC       JclSysUtils.GetAccessToHandleList
  0003:00010554       JclSysUtils.GlobalMMFHandleListCS
  0003:00010558       JclSysUtils.InfMantissa
  0002:00004068       JclSysUtils.JclSysUtils
  0003:00010550       JclSysUtils.MMFFinalized
  0003:0001054C       JclSysUtils.MMFHandleList
- 0001:002E0C24       JclSysUtils.ResetMemory
- 0001:002E0F90       JclSysUtils.SharedCloseMem
- 0001:002E0EC8       JclSysUtils.SharedFreeMem
- 0001:002E0CB4       JclSysUtils.SharedGetMem
+ 0001:002E0C94       JclSysUtils.ResetMemory
+ 0001:002E1000       JclSysUtils.SharedCloseMem
+ 0001:002E0F38       JclSysUtils.SharedFreeMem
+ 0001:002E0D24       JclSysUtils.SharedGetMem
  0004:000B95FC       JclSysUtils.SimpleLog
- 0001:002E0FDC       JclSysUtils.TJclIntfCriticalSection.Create
- 0001:002E1020       JclSysUtils.TJclIntfCriticalSection.Destroy
- 0001:002E1078       JclSysUtils.TJclIntfCriticalSection.QueryInterface
- 0001:002E1050       JclSysUtils.TJclIntfCriticalSection._AddRef
- 0001:002E1064       JclSysUtils.TJclIntfCriticalSection._Release
+ 0001:002E104C       JclSysUtils.TJclIntfCriticalSection.Create
+ 0001:002E1090       JclSysUtils.TJclIntfCriticalSection.Destroy
+ 0001:002E10E8       JclSysUtils.TJclIntfCriticalSection.QueryInterface
+ 0001:002E10C0       JclSysUtils.TJclIntfCriticalSection._AddRef
+ 0001:002E10D4       JclSysUtils.TJclIntfCriticalSection._Release
  0003:00010534       JclSysUtils.UnitVersioning
- 0001:002E0FC4       JclSysUtils.UnloadModule
+ 0001:002E1034       JclSysUtils.UnloadModule
  0004:000B9B28       JclUnicode..8
  0004:000BA330       JclUnicode.CanonicalDecompositions
  0004:000B9F30       JclUnicode.CaseMapping
  0004:000B9B30       JclUnicode.Categories
  0004:000BAB30       JclUnicode.CCCs
- 0001:002E71D4       JclUnicode.CodePageFromLocale
- 0001:002E7248       JclUnicode.CompareTextWin95
- 0001:002E739C       JclUnicode.CompareTextWinNT
+ 0001:002E7244       JclUnicode.CodePageFromLocale
+ 0001:002E72B8       JclUnicode.CompareTextWin95
+ 0001:002E740C       JclUnicode.CompareTextWinNT
  0004:000BA730       JclUnicode.CompatibleDecompositions
  0004:000BAF38       JclUnicode.Compositions
- 0001:002E7438       JclUnicode.Finalization
- 0001:002E7424       JclUnicode.FreeUnicodeData
+ 0001:002E74A8       JclUnicode.Finalization
+ 0001:002E7494       JclUnicode.FreeUnicodeData
  0002:00004128       JclUnicode.JclUnicode
  0004:000B9B2C       JclUnicode.LoadInProgress
  0004:000BAF30       JclUnicode.NumberCodes
  0004:000BAF34       JclUnicode.Numbers
- 0001:002E73F0       JclUnicode.PrepareUnicodeData
+ 0001:002E7460       JclUnicode.PrepareUnicodeData
  0003:00011688       JclUnicode.UnicodeBlockData
  0003:00011DCC       JclUnicode.UnitVersioning
  0004:000B9B24       JclUnicode.WideCompareText
  0004:0013AF48       JclUnitVersioning..5
- 0001:002E8044       JclUnitVersioning..TUnitVersion
- 0001:002E811C       JclUnitVersioning..TUnitVersioning
- 0001:002E80AC       JclUnitVersioning..TUnitVersioningModule
- 0001:002E8940       JclUnitVersioning.Finalization
- 0001:002E8678       JclUnitVersioning.FinalizeUnitVersioning
- 0001:002E842C       JclUnitVersioning.GetUnitVersioning
+ 0001:002E80B4       JclUnitVersioning..TUnitVersion
+ 0001:002E818C       JclUnitVersioning..TUnitVersioning
+ 0001:002E811C       JclUnitVersioning..TUnitVersioningModule
+ 0001:002E89B0       JclUnitVersioning.Finalization
+ 0001:002E86E8       JclUnitVersioning.FinalizeUnitVersioning
+ 0001:002E849C       JclUnitVersioning.GetUnitVersioning
  0003:00011E3C       JclUnitVersioning.GlobalUnitVersioning
  0002:000041CC       JclUnitVersioning.JclUnitVersioning
- 0001:002E8738       JclUnitVersioning.RegisterUnitVersion
- 0001:002E818C       JclUnitVersioning.TUnitVersion.Create
- 0001:002E833C       JclUnitVersioning.TUnitVersioning.Add
- 0001:002E82B0       JclUnitVersioning.TUnitVersioning.Create
- 0001:002E8304       JclUnitVersioning.TUnitVersioning.Destroy
- 0001:002E8418       JclUnitVersioning.TUnitVersioning.GetModules
- 0001:002E83BC       JclUnitVersioning.TUnitVersioning.UnregisterModule
- 0001:002E8258       JclUnitVersioning.TUnitVersioningModule.Add
- 0001:002E81C8       JclUnitVersioning.TUnitVersioningModule.Create
- 0001:002E8214       JclUnitVersioning.TUnitVersioningModule.Destroy
- 0001:002E8244       JclUnitVersioning.TUnitVersioningModule.GetItems
- 0001:002E827C       JclUnitVersioning.TUnitVersioningModule.IndexOfInfo
+ 0001:002E87A8       JclUnitVersioning.RegisterUnitVersion
+ 0001:002E81FC       JclUnitVersioning.TUnitVersion.Create
+ 0001:002E83AC       JclUnitVersioning.TUnitVersioning.Add
+ 0001:002E8320       JclUnitVersioning.TUnitVersioning.Create
+ 0001:002E8374       JclUnitVersioning.TUnitVersioning.Destroy
+ 0001:002E8488       JclUnitVersioning.TUnitVersioning.GetModules
+ 0001:002E842C       JclUnitVersioning.TUnitVersioning.UnregisterModule
+ 0001:002E82C8       JclUnitVersioning.TUnitVersioningModule.Add
+ 0001:002E8238       JclUnitVersioning.TUnitVersioningModule.Create
+ 0001:002E8284       JclUnitVersioning.TUnitVersioningModule.Destroy
+ 0001:002E82B4       JclUnitVersioning.TUnitVersioningModule.GetItems
+ 0001:002E82EC       JclUnitVersioning.TUnitVersioningModule.IndexOfInfo
  0003:00011E48       JclUnitVersioning.UnitVersioning
  0003:00011E44       JclUnitVersioning.UnitVersioningFinalized
  0004:0013AF4C       JclUnitVersioning.UnitVersioningMutex
  0003:00011E40       JclUnitVersioning.UnitVersioningNPA
  0003:00011E38       JclUnitVersioning.UnitVersioningOwner
- 0001:002E8754       JclUnitVersioning.UnregisterUnitVersion
+ 0001:002E87C4       JclUnitVersioning.UnregisterUnitVersion
  0004:000BAF3C       JclWideStrings..2
- 0001:002E7708       JclWideStrings.Finalization
+ 0001:002E7778       JclWideStrings.Finalization
  0002:00004170       JclWideStrings.JclWideStrings
  0003:00011DE4       JclWideStrings.UnitVersioning
  0004:000B95D0       JclWin32..2
- 0001:002DE9F0       JclWin32..EJclWin32Error
- 0001:002DED30       JclWin32.CreateMutex
- 0001:002DEC3C       JclWin32.EJclWin32Error.CreateRes
- 0001:002DED40       JclWin32.Finalization
- 0001:002DED38       JclWin32.GetVersionEx
+ 0001:002DEA60       JclWin32..EJclWin32Error
+ 0001:002DEDA0       JclWin32.CreateMutex
+ 0001:002DECAC       JclWin32.EJclWin32Error.CreateRes
+ 0001:002DEDB0       JclWin32.Finalization
+ 0001:002DEDA8       JclWin32.GetVersionEx
  0002:00003F2C       JclWin32.JclWin32
  0003:00010348       JclWin32.UnitVersioning
  0001:000E2CE8       jpeg...
@@ -13388,8 +13388,8 @@ Detailed map of segments
  0001:000E12F8       jpeg._memset
  0001:000E1360       jpeg.__ftol
  0004:0013AF74       JvAppStorage..01
- 0001:002E9A64       JvAppStorage.DestroyAppStoragePropertyEngineList
- 0001:002E9A80       JvAppStorage.Finalization
+ 0001:002E9AD4       JvAppStorage.DestroyAppStoragePropertyEngineList
+ 0001:002E9AF0       JvAppStorage.Finalization
  0004:0013AF78       JvAppStorage.GlobalRegisteredAppStoragePropertyEngineList
  0004:0013AF7C       JvAppStorage.GlobalRegisteredAppStoragePropertyEngineListDestroyed
  0002:00004270       JvAppStorage.JvAppStorage
@@ -13397,84 +13397,84 @@ Detailed map of segments
  0003:0000FEE8       JvConsts.crMultiDragAlt
  0003:0000FEE0       JvConsts.crMultiDragLink
  0003:0000FEEC       JvConsts.crMultiDragLinkAlt
- 0001:002DC59C       JvExControls..TStructPtrMessage
- 0001:002DCA18       JvExControls.DispatchIsDesignMsg
- 0001:002DC928       JvExControls.DlgCodesToDlgc
- 0001:002DC8D0       JvExControls.DlgcToDlgCodes
- 0001:002DC608       JvExControls.DrawDotNetControl
- 0001:002DC6A8       JvExControls.DrawDotNetControl
- 0001:002DC96C       JvExControls.GetHintColor
- 0001:002DC774       JvExControls.HandleDotNetHighlighting
+ 0001:002DC60C       JvExControls..TStructPtrMessage
+ 0001:002DCA88       JvExControls.DispatchIsDesignMsg
+ 0001:002DC998       JvExControls.DlgCodesToDlgc
+ 0001:002DC940       JvExControls.DlgcToDlgCodes
+ 0001:002DC678       JvExControls.DrawDotNetControl
+ 0001:002DC718       JvExControls.DrawDotNetControl
+ 0001:002DC9DC       JvExControls.GetHintColor
+ 0001:002DC7E4       JvExControls.HandleDotNetHighlighting
  0003:00010328       JvExControls.InternalFocusedColor
  0003:0001032C       JvExControls.InternalUnfocusedColor
- 0001:002DC8A4       JvExControls.ShiftStateToKeyData
- 0001:002DC850       JvExControls.TStructPtrMessage.Create
- 0001:002DCAEC       JvExGrids..TJvExInplaceEditList
- 0001:002DCD84       JvExGrids..TJvExPubInplaceEditList
- 0001:002DD0C4       JvExGrids..TJvExStringGrid
- 0001:002DD368       JvExGrids.TJvExInplaceEditList.BaseWndProc
- 0001:002DD3A0       JvExGrids.TJvExInplaceEditList.BaseWndProc
- 0001:002DD3E0       JvExGrids.TJvExInplaceEditList.BaseWndProcEx
- 0001:002DD614       JvExGrids.TJvExInplaceEditList.BoundsChanged
- 0001:002DD484       JvExGrids.TJvExInplaceEditList.ColorChanged
- 0001:002DD670       JvExGrids.TJvExInplaceEditList.ControlsListChanged
- 0001:002DD648       JvExGrids.TJvExInplaceEditList.ControlsListChanging
- 0001:002DD328       JvExGrids.TJvExInplaceEditList.Create
- 0001:002DD618       JvExGrids.TJvExInplaceEditList.CursorChanged
- 0001:002DD6BC       JvExGrids.TJvExInplaceEditList.DoEraseBackground
- 0001:002DD454       JvExGrids.TJvExInplaceEditList.EnabledChanged
- 0001:002DD604       JvExGrids.TJvExInplaceEditList.FocusChanged
- 0001:002DD6AC       JvExGrids.TJvExInplaceEditList.FocusKilled
- 0001:002DD69C       JvExGrids.TJvExInplaceEditList.FocusSet
- 0001:002DD474       JvExGrids.TJvExInplaceEditList.FontChanged
- 0001:002DD698       JvExGrids.TJvExInplaceEditList.GetDlgCode
- 0001:002DD55C       JvExGrids.TJvExInplaceEditList.HintShow
- 0001:002DD518       JvExGrids.TJvExInplaceEditList.HitTest
- 0001:002DD598       JvExGrids.TJvExInplaceEditList.MouseEnter
- 0001:002DD5D0       JvExGrids.TJvExInplaceEditList.MouseLeave
- 0001:002DD4A4       JvExGrids.TJvExInplaceEditList.ParentColorChanged
- 0001:002DD494       JvExGrids.TJvExInplaceEditList.ParentFontChanged
- 0001:002DD4D4       JvExGrids.TJvExInplaceEditList.ParentShowHintChanged
- 0001:002DD638       JvExGrids.TJvExInplaceEditList.ShowHintChanged
- 0001:002DD628       JvExGrids.TJvExInplaceEditList.ShowingChanged
- 0001:002DD464       JvExGrids.TJvExInplaceEditList.TextChanged
- 0001:002DD444       JvExGrids.TJvExInplaceEditList.VisibleChanged
- 0001:002DD4E4       JvExGrids.TJvExInplaceEditList.WantKey
- 0001:002DD6E4       JvExGrids.TJvExInplaceEditList.WndProc
- 0001:002DDC50       JvExGrids.TJvExStringGrid.BaseWndProc
- 0001:002DDC88       JvExGrids.TJvExStringGrid.BaseWndProc
- 0001:002DDCC8       JvExGrids.TJvExStringGrid.BaseWndProcEx
- 0001:002DDEFC       JvExGrids.TJvExStringGrid.BoundsChanged
- 0001:002DDD6C       JvExGrids.TJvExStringGrid.ColorChanged
- 0001:002DDF58       JvExGrids.TJvExStringGrid.ControlsListChanged
- 0001:002DDF30       JvExGrids.TJvExStringGrid.ControlsListChanging
- 0001:002DDC10       JvExGrids.TJvExStringGrid.Create
- 0001:002DDF00       JvExGrids.TJvExStringGrid.CursorChanged
- 0001:002DDFA4       JvExGrids.TJvExStringGrid.DoEraseBackground
- 0001:002DDD3C       JvExGrids.TJvExStringGrid.EnabledChanged
- 0001:002DDEEC       JvExGrids.TJvExStringGrid.FocusChanged
- 0001:002DDF94       JvExGrids.TJvExStringGrid.FocusKilled
- 0001:002DDF84       JvExGrids.TJvExStringGrid.FocusSet
- 0001:002DDD5C       JvExGrids.TJvExStringGrid.FontChanged
- 0001:002DDF80       JvExGrids.TJvExStringGrid.GetDlgCode
- 0001:002DDE44       JvExGrids.TJvExStringGrid.HintShow
- 0001:002DDE00       JvExGrids.TJvExStringGrid.HitTest
- 0001:002DDE80       JvExGrids.TJvExStringGrid.MouseEnter
- 0001:002DDEB8       JvExGrids.TJvExStringGrid.MouseLeave
- 0001:002DDD8C       JvExGrids.TJvExStringGrid.ParentColorChanged
- 0001:002DDD7C       JvExGrids.TJvExStringGrid.ParentFontChanged
- 0001:002DDDBC       JvExGrids.TJvExStringGrid.ParentShowHintChanged
- 0001:002DDF20       JvExGrids.TJvExStringGrid.ShowHintChanged
- 0001:002DDF10       JvExGrids.TJvExStringGrid.ShowingChanged
- 0001:002DDD4C       JvExGrids.TJvExStringGrid.TextChanged
- 0001:002DDD2C       JvExGrids.TJvExStringGrid.VisibleChanged
- 0001:002DDDCC       JvExGrids.TJvExStringGrid.WantKey
- 0001:002DDFCC       JvExGrids.TJvExStringGrid.WndProc
+ 0001:002DC914       JvExControls.ShiftStateToKeyData
+ 0001:002DC8C0       JvExControls.TStructPtrMessage.Create
+ 0001:002DCB5C       JvExGrids..TJvExInplaceEditList
+ 0001:002DCDF4       JvExGrids..TJvExPubInplaceEditList
+ 0001:002DD134       JvExGrids..TJvExStringGrid
+ 0001:002DD3D8       JvExGrids.TJvExInplaceEditList.BaseWndProc
+ 0001:002DD410       JvExGrids.TJvExInplaceEditList.BaseWndProc
+ 0001:002DD450       JvExGrids.TJvExInplaceEditList.BaseWndProcEx
+ 0001:002DD684       JvExGrids.TJvExInplaceEditList.BoundsChanged
+ 0001:002DD4F4       JvExGrids.TJvExInplaceEditList.ColorChanged
+ 0001:002DD6E0       JvExGrids.TJvExInplaceEditList.ControlsListChanged
+ 0001:002DD6B8       JvExGrids.TJvExInplaceEditList.ControlsListChanging
+ 0001:002DD398       JvExGrids.TJvExInplaceEditList.Create
+ 0001:002DD688       JvExGrids.TJvExInplaceEditList.CursorChanged
+ 0001:002DD72C       JvExGrids.TJvExInplaceEditList.DoEraseBackground
+ 0001:002DD4C4       JvExGrids.TJvExInplaceEditList.EnabledChanged
+ 0001:002DD674       JvExGrids.TJvExInplaceEditList.FocusChanged
+ 0001:002DD71C       JvExGrids.TJvExInplaceEditList.FocusKilled
+ 0001:002DD70C       JvExGrids.TJvExInplaceEditList.FocusSet
+ 0001:002DD4E4       JvExGrids.TJvExInplaceEditList.FontChanged
+ 0001:002DD708       JvExGrids.TJvExInplaceEditList.GetDlgCode
+ 0001:002DD5CC       JvExGrids.TJvExInplaceEditList.HintShow
+ 0001:002DD588       JvExGrids.TJvExInplaceEditList.HitTest
+ 0001:002DD608       JvExGrids.TJvExInplaceEditList.MouseEnter
+ 0001:002DD640       JvExGrids.TJvExInplaceEditList.MouseLeave
+ 0001:002DD514       JvExGrids.TJvExInplaceEditList.ParentColorChanged
+ 0001:002DD504       JvExGrids.TJvExInplaceEditList.ParentFontChanged
+ 0001:002DD544       JvExGrids.TJvExInplaceEditList.ParentShowHintChanged
+ 0001:002DD6A8       JvExGrids.TJvExInplaceEditList.ShowHintChanged
+ 0001:002DD698       JvExGrids.TJvExInplaceEditList.ShowingChanged
+ 0001:002DD4D4       JvExGrids.TJvExInplaceEditList.TextChanged
+ 0001:002DD4B4       JvExGrids.TJvExInplaceEditList.VisibleChanged
+ 0001:002DD554       JvExGrids.TJvExInplaceEditList.WantKey
+ 0001:002DD754       JvExGrids.TJvExInplaceEditList.WndProc
+ 0001:002DDCC0       JvExGrids.TJvExStringGrid.BaseWndProc
+ 0001:002DDCF8       JvExGrids.TJvExStringGrid.BaseWndProc
+ 0001:002DDD38       JvExGrids.TJvExStringGrid.BaseWndProcEx
+ 0001:002DDF6C       JvExGrids.TJvExStringGrid.BoundsChanged
+ 0001:002DDDDC       JvExGrids.TJvExStringGrid.ColorChanged
+ 0001:002DDFC8       JvExGrids.TJvExStringGrid.ControlsListChanged
+ 0001:002DDFA0       JvExGrids.TJvExStringGrid.ControlsListChanging
+ 0001:002DDC80       JvExGrids.TJvExStringGrid.Create
+ 0001:002DDF70       JvExGrids.TJvExStringGrid.CursorChanged
+ 0001:002DE014       JvExGrids.TJvExStringGrid.DoEraseBackground
+ 0001:002DDDAC       JvExGrids.TJvExStringGrid.EnabledChanged
+ 0001:002DDF5C       JvExGrids.TJvExStringGrid.FocusChanged
+ 0001:002DE004       JvExGrids.TJvExStringGrid.FocusKilled
+ 0001:002DDFF4       JvExGrids.TJvExStringGrid.FocusSet
+ 0001:002DDDCC       JvExGrids.TJvExStringGrid.FontChanged
+ 0001:002DDFF0       JvExGrids.TJvExStringGrid.GetDlgCode
+ 0001:002DDEB4       JvExGrids.TJvExStringGrid.HintShow
+ 0001:002DDE70       JvExGrids.TJvExStringGrid.HitTest
+ 0001:002DDEF0       JvExGrids.TJvExStringGrid.MouseEnter
+ 0001:002DDF28       JvExGrids.TJvExStringGrid.MouseLeave
+ 0001:002DDDFC       JvExGrids.TJvExStringGrid.ParentColorChanged
+ 0001:002DDDEC       JvExGrids.TJvExStringGrid.ParentFontChanged
+ 0001:002DDE2C       JvExGrids.TJvExStringGrid.ParentShowHintChanged
+ 0001:002DDF90       JvExGrids.TJvExStringGrid.ShowHintChanged
+ 0001:002DDF80       JvExGrids.TJvExStringGrid.ShowingChanged
+ 0001:002DDDBC       JvExGrids.TJvExStringGrid.TextChanged
+ 0001:002DDD9C       JvExGrids.TJvExStringGrid.VisibleChanged
+ 0001:002DDE3C       JvExGrids.TJvExStringGrid.WantKey
+ 0001:002DE03C       JvExGrids.TJvExStringGrid.WndProc
  0004:0013AF58       JvJCLUtils..3
- 0001:002E8F18       JvJCLUtils.CompareMem
+ 0001:002E8F88       JvJCLUtils.CompareMem
  0003:00011E80       JvJCLUtils.Day
- 0001:002E8F38       JvJCLUtils.DrawText
- 0001:002E8F70       JvJCLUtils.Finalization
+ 0001:002E8FA8       JvJCLUtils.DrawText
+ 0001:002E8FE0       JvJCLUtils.Finalization
  0002:00004208       JvJCLUtils.JvJCLUtils
  0003:00011E7C       JvJCLUtils.K
  0003:00011E8C       JvJCLUtils.Month
@@ -13484,65 +13484,65 @@ Detailed map of segments
  0003:00011E98       JvJCLUtils.Year
  0004:0013AF80       JvJVCLUtils..8
  0003:00011F58       JvJVCLUtils.ButtonNames
- 0001:002E9BDC       JvJVCLUtils.CanvasMaxTextHeight
+ 0001:002E9C4C       JvJVCLUtils.CanvasMaxTextHeight
  0003:00011F88       JvJVCLUtils.Conversions
  0003:00011F50       JvJVCLUtils.DefCompanyName
  0003:00011F54       JvJVCLUtils.DrawBitmap
- 0001:002E9E38       JvJVCLUtils.Finalization
+ 0001:002E9EA8       JvJVCLUtils.Finalization
  0003:00011FC0       JvJVCLUtils.GraphicSignatures
- 0001:002E9BF8       JvJVCLUtils.InitScreenCursors
+ 0001:002E9C68       JvJVCLUtils.InitScreenCursors
  0002:00004278       JvJVCLUtils.JvJVCLUtils
  0004:0013AF5C       JvProgressUtils..1
- 0001:002E9020       JvProgressUtils.Finalization
+ 0001:002E9090       JvProgressUtils.Finalization
  0002:00004210       JvProgressUtils.JvProgressUtils
  0003:00011EC8       JvProgressUtils.ProgressList
  0004:0013AF64       JvPropertyStore..4
- 0001:002E948C       JvPropertyStore.Finalization
+ 0001:002E94FC       JvPropertyStore.Finalization
  0003:00011ED8       JvPropertyStore.IgnorePropertyList
  0002:00004220       JvPropertyStore.JvPropertyStore
- 0001:002EA684       JvStringGrid..TExInplaceEditList
- 0001:002EA16C       JvStringGrid..TJvStringGrid
+ 0001:002EA6F4       JvStringGrid..TExInplaceEditList
+ 0001:002EA1DC       JvStringGrid..TJvStringGrid
  0003:00011FD0       JvStringGrid.Flags
  0003:00011FC4       JvStringGrid.Flags
- 0001:002EAAA4       JvStringGrid.TExInplaceEditList.CloseUp
- 0001:002EA870       JvStringGrid.TExInplaceEditList.Create
- 0001:002EA9DC       JvStringGrid.TExInplaceEditList.CreateParams
- 0001:002EAAC8       JvStringGrid.TExInplaceEditList.DoEditButtonClick
- 0001:002EAA08       JvStringGrid.TExInplaceEditList.FocusKilled
- 0001:002EAA78       JvStringGrid.TExInplaceEditList.FocusSet
- 0001:002EA8A8       JvStringGrid.TExInplaceEditList.UpdateContents
- 0001:002EABA0       JvStringGrid.TJvStringGrid.CanEditShow
- 0001:002EAC60       JvStringGrid.TJvStringGrid.CaptionClick
- 0001:002EABF4       JvStringGrid.TJvStringGrid.ColWidthsChanged
- 0001:002EAAE4       JvStringGrid.TJvStringGrid.Create
- 0001:002EAC80       JvStringGrid.TJvStringGrid.CreateEditor
- 0001:002EAC90       JvStringGrid.TJvStringGrid.DefaultDrawCell
- 0001:002EAB64       JvStringGrid.TJvStringGrid.Destroy
- 0001:002EB108       JvStringGrid.TJvStringGrid.DoFixedFontChange
- 0001:002EADD4       JvStringGrid.TJvStringGrid.DrawCell
- 0001:002EB134       JvStringGrid.TJvStringGrid.EditButtonClick
- 0001:002EAE8C       JvStringGrid.TJvStringGrid.ExitCell
- 0001:002EAEB4       JvStringGrid.TJvStringGrid.GetCellAlignment
- 0001:002EAD84       JvStringGrid.TJvStringGrid.GetEditStyle
- 0001:002EAEF4       JvStringGrid.TJvStringGrid.GMActivateCell
- 0001:002EB114       JvStringGrid.TJvStringGrid.ListBoxCloseUp
- 0001:002EAF28       JvStringGrid.TJvStringGrid.MouseDown
- 0001:002EAF98       JvStringGrid.TJvStringGrid.MouseUp
- 0001:002EB040       JvStringGrid.TJvStringGrid.SetAlignment
- 0001:002EB06C       JvStringGrid.TJvStringGrid.SetCanvasProperties
- 0001:002EB0F8       JvStringGrid.TJvStringGrid.SetFixedFont
- 0001:002EB0B0       JvStringGrid.TJvStringGrid.WMCommand
- 0001:002EAC18       JvStringGrid.TJvStringGrid.WMHScroll
- 0001:002EAC3C       JvStringGrid.TJvStringGrid.WMVScroll
+ 0001:002EAB14       JvStringGrid.TExInplaceEditList.CloseUp
+ 0001:002EA8E0       JvStringGrid.TExInplaceEditList.Create
+ 0001:002EAA4C       JvStringGrid.TExInplaceEditList.CreateParams
+ 0001:002EAB38       JvStringGrid.TExInplaceEditList.DoEditButtonClick
+ 0001:002EAA78       JvStringGrid.TExInplaceEditList.FocusKilled
+ 0001:002EAAE8       JvStringGrid.TExInplaceEditList.FocusSet
+ 0001:002EA918       JvStringGrid.TExInplaceEditList.UpdateContents
+ 0001:002EAC10       JvStringGrid.TJvStringGrid.CanEditShow
+ 0001:002EACD0       JvStringGrid.TJvStringGrid.CaptionClick
+ 0001:002EAC64       JvStringGrid.TJvStringGrid.ColWidthsChanged
+ 0001:002EAB54       JvStringGrid.TJvStringGrid.Create
+ 0001:002EACF0       JvStringGrid.TJvStringGrid.CreateEditor
+ 0001:002EAD00       JvStringGrid.TJvStringGrid.DefaultDrawCell
+ 0001:002EABD4       JvStringGrid.TJvStringGrid.Destroy
+ 0001:002EB178       JvStringGrid.TJvStringGrid.DoFixedFontChange
+ 0001:002EAE44       JvStringGrid.TJvStringGrid.DrawCell
+ 0001:002EB1A4       JvStringGrid.TJvStringGrid.EditButtonClick
+ 0001:002EAEFC       JvStringGrid.TJvStringGrid.ExitCell
+ 0001:002EAF24       JvStringGrid.TJvStringGrid.GetCellAlignment
+ 0001:002EADF4       JvStringGrid.TJvStringGrid.GetEditStyle
+ 0001:002EAF64       JvStringGrid.TJvStringGrid.GMActivateCell
+ 0001:002EB184       JvStringGrid.TJvStringGrid.ListBoxCloseUp
+ 0001:002EAF98       JvStringGrid.TJvStringGrid.MouseDown
+ 0001:002EB008       JvStringGrid.TJvStringGrid.MouseUp
+ 0001:002EB0B0       JvStringGrid.TJvStringGrid.SetAlignment
+ 0001:002EB0DC       JvStringGrid.TJvStringGrid.SetCanvasProperties
+ 0001:002EB168       JvStringGrid.TJvStringGrid.SetFixedFont
+ 0001:002EB120       JvStringGrid.TJvStringGrid.WMCommand
+ 0001:002EAC88       JvStringGrid.TJvStringGrid.WMHScroll
+ 0001:002EACAC       JvStringGrid.TJvStringGrid.WMVScroll
  0004:0013AF60       JvStrings..1
  0003:00011ECC       JvStrings.B64Table
- 0001:002E9114       JvStrings.Finalization
+ 0001:002E9184       JvStrings.Finalization
  0003:00011ED4       JvStrings.HexChars
  0002:00004218       JvStrings.JvStrings
  0003:00011ED0       JvStrings.ValidURLChars
  0004:000B95C8       JvTypes..7
  0003:0000FEF0       JvTypes.ColorValues
- 0001:002DC0F0       JvTypes.Finalization
+ 0001:002DC160       JvTypes.Finalization
  0002:00003EFC       JvTypes.JvTypes
  0003:0000FFE0       JvTypes.StandardColorValues
  0003:000101C0       JvTypes.SysColorValues
@@ -18152,12 +18152,12 @@ Detailed map of segments
  0003:0000096C       SysUtils.Win32MajorVersion
  0003:00000970       SysUtils.Win32MinorVersion
  0003:00000968       SysUtils.Win32Platform
- 0001:002EB558       tableHandler.addRowAfter
- 0001:002EB3E4       tableHandler.deleteSelectedRow
- 0001:002EB154       tableHandler.emptyTable
- 0001:002EB1C4       tableHandler.getDataFromSelectedRow
- 0001:002EB4D4       tableHandler.setHeader
- 0001:002EB280       tableHandler.updateRow
+ 0001:002EB5C8       tableHandler.addRowAfter
+ 0001:002EB454       tableHandler.deleteSelectedRow
+ 0001:002EB1C4       tableHandler.emptyTable
+ 0001:002EB234       tableHandler.getDataFromSelectedRow
+ 0001:002EB544       tableHandler.setHeader
+ 0001:002EB2F0       tableHandler.updateRow
  0004:0000519C       Themes..2
  0001:0009C930       Themes..TThemeServices
  0003:00005758       Themes.Copyright
@@ -36540,227 +36540,227 @@ Detailed map of segments
  0001:002DAE30       FTUnit.TFTForm.SheetDrawCell
  0001:002DB17C       FTUnit.TFTForm.SheetDblClick
  0001:002DB198       FTUnit.Finalization
- 0001:002DC0F0       JvTypes.Finalization
- 0001:002DC59C       JvExControls..TStructPtrMessage
- 0001:002DC608       JvExControls.DrawDotNetControl
- 0001:002DC6A8       JvExControls.DrawDotNetControl
- 0001:002DC774       JvExControls.HandleDotNetHighlighting
- 0001:002DC850       JvExControls.TStructPtrMessage.Create
- 0001:002DC8A4       JvExControls.ShiftStateToKeyData
- 0001:002DC8D0       JvExControls.DlgcToDlgCodes
- 0001:002DC928       JvExControls.DlgCodesToDlgc
- 0001:002DC96C       JvExControls.GetHintColor
- 0001:002DCA18       JvExControls.DispatchIsDesignMsg
- 0001:002DCAEC       JvExGrids..TJvExInplaceEditList
- 0001:002DCD84       JvExGrids..TJvExPubInplaceEditList
- 0001:002DD0C4       JvExGrids..TJvExStringGrid
- 0001:002DD328       JvExGrids.TJvExInplaceEditList.Create
- 0001:002DD368       JvExGrids.TJvExInplaceEditList.BaseWndProc
- 0001:002DD3A0       JvExGrids.TJvExInplaceEditList.BaseWndProc
- 0001:002DD3E0       JvExGrids.TJvExInplaceEditList.BaseWndProcEx
- 0001:002DD444       JvExGrids.TJvExInplaceEditList.VisibleChanged
- 0001:002DD454       JvExGrids.TJvExInplaceEditList.EnabledChanged
- 0001:002DD464       JvExGrids.TJvExInplaceEditList.TextChanged
- 0001:002DD474       JvExGrids.TJvExInplaceEditList.FontChanged
- 0001:002DD484       JvExGrids.TJvExInplaceEditList.ColorChanged
- 0001:002DD494       JvExGrids.TJvExInplaceEditList.ParentFontChanged
- 0001:002DD4A4       JvExGrids.TJvExInplaceEditList.ParentColorChanged
- 0001:002DD4D4       JvExGrids.TJvExInplaceEditList.ParentShowHintChanged
- 0001:002DD4E4       JvExGrids.TJvExInplaceEditList.WantKey
- 0001:002DD518       JvExGrids.TJvExInplaceEditList.HitTest
- 0001:002DD55C       JvExGrids.TJvExInplaceEditList.HintShow
- 0001:002DD598       JvExGrids.TJvExInplaceEditList.MouseEnter
- 0001:002DD5D0       JvExGrids.TJvExInplaceEditList.MouseLeave
- 0001:002DD604       JvExGrids.TJvExInplaceEditList.FocusChanged
- 0001:002DD614       JvExGrids.TJvExInplaceEditList.BoundsChanged
- 0001:002DD618       JvExGrids.TJvExInplaceEditList.CursorChanged
- 0001:002DD628       JvExGrids.TJvExInplaceEditList.ShowingChanged
- 0001:002DD638       JvExGrids.TJvExInplaceEditList.ShowHintChanged
- 0001:002DD648       JvExGrids.TJvExInplaceEditList.ControlsListChanging
- 0001:002DD670       JvExGrids.TJvExInplaceEditList.ControlsListChanged
- 0001:002DD698       JvExGrids.TJvExInplaceEditList.GetDlgCode
- 0001:002DD69C       JvExGrids.TJvExInplaceEditList.FocusSet
- 0001:002DD6AC       JvExGrids.TJvExInplaceEditList.FocusKilled
- 0001:002DD6BC       JvExGrids.TJvExInplaceEditList.DoEraseBackground
- 0001:002DD6E4       JvExGrids.TJvExInplaceEditList.WndProc
- 0001:002DDC10       JvExGrids.TJvExStringGrid.Create
- 0001:002DDC50       JvExGrids.TJvExStringGrid.BaseWndProc
- 0001:002DDC88       JvExGrids.TJvExStringGrid.BaseWndProc
- 0001:002DDCC8       JvExGrids.TJvExStringGrid.BaseWndProcEx
- 0001:002DDD2C       JvExGrids.TJvExStringGrid.VisibleChanged
- 0001:002DDD3C       JvExGrids.TJvExStringGrid.EnabledChanged
- 0001:002DDD4C       JvExGrids.TJvExStringGrid.TextChanged
- 0001:002DDD5C       JvExGrids.TJvExStringGrid.FontChanged
- 0001:002DDD6C       JvExGrids.TJvExStringGrid.ColorChanged
- 0001:002DDD7C       JvExGrids.TJvExStringGrid.ParentFontChanged
- 0001:002DDD8C       JvExGrids.TJvExStringGrid.ParentColorChanged
- 0001:002DDDBC       JvExGrids.TJvExStringGrid.ParentShowHintChanged
- 0001:002DDDCC       JvExGrids.TJvExStringGrid.WantKey
- 0001:002DDE00       JvExGrids.TJvExStringGrid.HitTest
- 0001:002DDE44       JvExGrids.TJvExStringGrid.HintShow
- 0001:002DDE80       JvExGrids.TJvExStringGrid.MouseEnter
- 0001:002DDEB8       JvExGrids.TJvExStringGrid.MouseLeave
- 0001:002DDEEC       JvExGrids.TJvExStringGrid.FocusChanged
- 0001:002DDEFC       JvExGrids.TJvExStringGrid.BoundsChanged
- 0001:002DDF00       JvExGrids.TJvExStringGrid.CursorChanged
- 0001:002DDF10       JvExGrids.TJvExStringGrid.ShowingChanged
- 0001:002DDF20       JvExGrids.TJvExStringGrid.ShowHintChanged
- 0001:002DDF30       JvExGrids.TJvExStringGrid.ControlsListChanging
- 0001:002DDF58       JvExGrids.TJvExStringGrid.ControlsListChanged
- 0001:002DDF80       JvExGrids.TJvExStringGrid.GetDlgCode
- 0001:002DDF84       JvExGrids.TJvExStringGrid.FocusSet
- 0001:002DDF94       JvExGrids.TJvExStringGrid.FocusKilled
- 0001:002DDFA4       JvExGrids.TJvExStringGrid.DoEraseBackground
- 0001:002DDFCC       JvExGrids.TJvExStringGrid.WndProc
- 0001:002DE9A4       JclResources.Finalization
- 0001:002DE9F0       JclWin32..EJclWin32Error
- 0001:002DEC3C       JclWin32.EJclWin32Error.CreateRes
- 0001:002DED30       JclWin32.CreateMutex
- 0001:002DED38       JclWin32.GetVersionEx
- 0001:002DED40       JclWin32.Finalization
- 0001:002DEF64       JclStringConversions.Finalization
- 0001:002DF170       JclLogic.Finalization
- 0001:002DF37C       Jcl8087.Finalization
- 0001:002DF5C4       JclMath.Finalization
- 0001:002DF7EC       JclDateTime.Finalization
- 0001:002DFD84       JclRegistry.Finalization
- 0001:002DFFB0       JclSecurity.Finalization
- 0001:002E01C4       JclShell.Finalization
- 0001:002E03DC       JclFileUtils.GetModulePath
- 0001:002E05F0       JclFileUtils.VersionFixedFileInfo
- 0001:002E06BC       JclFileUtils.Finalization
- 0001:002E08E8       JclConsole.Finalization
- 0001:002E0934       JclSysUtils..ESharedMemError
- 0001:002E09F0       JclSysUtils..TJclIntfCriticalSection
- 0001:002E0C24       JclSysUtils.ResetMemory
- 0001:002E0C5C       JclSysUtils.GetAccessToHandleList
- 0001:002E0CB4       JclSysUtils.SharedGetMem
- 0001:002E0EC8       JclSysUtils.SharedFreeMem
- 0001:002E0F90       JclSysUtils.SharedCloseMem
- 0001:002E0FC4       JclSysUtils.UnloadModule
- 0001:002E0FDC       JclSysUtils.TJclIntfCriticalSection.Create
- 0001:002E1020       JclSysUtils.TJclIntfCriticalSection.Destroy
- 0001:002E1050       JclSysUtils.TJclIntfCriticalSection._AddRef
- 0001:002E1064       JclSysUtils.TJclIntfCriticalSection._Release
- 0001:002E1078       JclSysUtils.TJclIntfCriticalSection.QueryInterface
- 0001:002E10A0       JclSysUtils.Finalization
- 0001:002E3A20       JclCharsets.Finalization
- 0001:002E3C44       JclStreams.Finalization
- 0001:002E3E58       JclAnsiStrings.LoadCharTypes
- 0001:002E3E94       JclAnsiStrings.LoadCaseMap
- 0001:002E3F14       JclAnsiStrings.CharIsLower
- 0001:002E3F24       JclAnsiStrings.CharIsUpper
- 0001:002E3F34       JclAnsiStrings.Finalization
- 0001:002E4148       JclIniFiles.Finalization
- 0001:002E4358       JclSysInfo.GetWindowsVersion
- 0001:002E45A0       JclSysInfo.GetNativeSystemInfo
- 0001:002E4628       JclSysInfo.UnloadSystemResourcesMeterLib
- 0001:002E464C       JclSysInfo.InitSysInfo
- 0001:002E4854       JclSysInfo.FinalizeSysInfo
- 0001:002E4C80       JclSysInfo.Finalization
- 0001:002E71D4       JclUnicode.CodePageFromLocale
- 0001:002E7248       JclUnicode.CompareTextWin95
- 0001:002E739C       JclUnicode.CompareTextWinNT
- 0001:002E73F0       JclUnicode.PrepareUnicodeData
- 0001:002E7424       JclUnicode.FreeUnicodeData
- 0001:002E7438       JclUnicode.Finalization
- 0001:002E7708       JclWideStrings.Finalization
- 0001:002E7918       JclStrings.LoadCharTypes
- 0001:002E7958       JclStrings.LoadCaseMap
- 0001:002E79E0       JclStrings.CharIsLower
- 0001:002E79F0       JclStrings.CharIsUpper
- 0001:002E7A30       JclStrings.Finalization
- 0001:002E7A90       JclSynch..TJclDispatcherObject
- 0001:002E7B10       JclSynch..TJclCriticalSection
- 0001:002E7B80       JclSynch..TJclMutex
- 0001:002E7BE4       JclSynch..EJclMutexError
- 0001:002E7E14       JclSynch.MapSignalResult
- 0001:002E7E48       JclSynch.TJclDispatcherObject.Destroy
- 0001:002E7E78       JclSynch.TJclDispatcherObject.WaitFor
- 0001:002E7E90       JclSynch.TJclCriticalSection.Create
- 0001:002E7ED0       JclSynch.TJclCriticalSection.Destroy
- 0001:002E7F00       JclSynch.TJclMutex.Create
- 0001:002E7F9C       JclSynch.TJclMutex.Release
- 0001:002E7FB0       JclSynch.Finalization
- 0001:002E8044       JclUnitVersioning..TUnitVersion
- 0001:002E80AC       JclUnitVersioning..TUnitVersioningModule
- 0001:002E811C       JclUnitVersioning..TUnitVersioning
- 0001:002E818C       JclUnitVersioning.TUnitVersion.Create
- 0001:002E81C8       JclUnitVersioning.TUnitVersioningModule.Create
- 0001:002E8214       JclUnitVersioning.TUnitVersioningModule.Destroy
- 0001:002E8244       JclUnitVersioning.TUnitVersioningModule.GetItems
- 0001:002E8258       JclUnitVersioning.TUnitVersioningModule.Add
- 0001:002E827C       JclUnitVersioning.TUnitVersioningModule.IndexOfInfo
- 0001:002E82B0       JclUnitVersioning.TUnitVersioning.Create
- 0001:002E8304       JclUnitVersioning.TUnitVersioning.Destroy
- 0001:002E833C       JclUnitVersioning.TUnitVersioning.Add
- 0001:002E83BC       JclUnitVersioning.TUnitVersioning.UnregisterModule
- 0001:002E8418       JclUnitVersioning.TUnitVersioning.GetModules
- 0001:002E842C       JclUnitVersioning.GetUnitVersioning
- 0001:002E8678       JclUnitVersioning.FinalizeUnitVersioning
- 0001:002E8738       JclUnitVersioning.RegisterUnitVersion
- 0001:002E8754       JclUnitVersioning.UnregisterUnitVersion
- 0001:002E8940       JclUnitVersioning.Finalization
- 0001:002E8988       JclBase..EJclError
- 0001:002E89F4       JclBase..EJclInternalError
- 0001:002E8C4C       JclBase.LoadAnsiReplacementCharacter
- 0001:002E8C88       JclBase.Finalization
- 0001:002E8F18       JvJCLUtils.CompareMem
- 0001:002E8F38       JvJCLUtils.DrawText
- 0001:002E8F70       JvJCLUtils.Finalization
- 0001:002E9020       JvProgressUtils.Finalization
- 0001:002E9114       JvStrings.Finalization
- 0001:002E948C       JvPropertyStore.Finalization
- 0001:002E9694       JclMime.Finalization
- 0001:002E989C       JclRTTI.FreeTypeData
- 0001:002E98EC       JclRTTI.DeleteType
- 0001:002E9910       JclRTTI.ClearInfoList
- 0001:002E996C       JclRTTI.RemoveTypeInfo
- 0001:002E9A00       JclRTTI.Finalization
- 0001:002E9A64       JvAppStorage.DestroyAppStoragePropertyEngineList
- 0001:002E9A80       JvAppStorage.Finalization
- 0001:002E9BDC       JvJVCLUtils.CanvasMaxTextHeight
- 0001:002E9BF8       JvJVCLUtils.InitScreenCursors
- 0001:002E9E38       JvJVCLUtils.Finalization
- 0001:002EA16C       JvStringGrid..TJvStringGrid
- 0001:002EA684       JvStringGrid..TExInplaceEditList
- 0001:002EA870       JvStringGrid.TExInplaceEditList.Create
- 0001:002EA8A8       JvStringGrid.TExInplaceEditList.UpdateContents
- 0001:002EA9DC       JvStringGrid.TExInplaceEditList.CreateParams
- 0001:002EAA08       JvStringGrid.TExInplaceEditList.FocusKilled
- 0001:002EAA78       JvStringGrid.TExInplaceEditList.FocusSet
- 0001:002EAAA4       JvStringGrid.TExInplaceEditList.CloseUp
- 0001:002EAAC8       JvStringGrid.TExInplaceEditList.DoEditButtonClick
- 0001:002EAAE4       JvStringGrid.TJvStringGrid.Create
- 0001:002EAB64       JvStringGrid.TJvStringGrid.Destroy
- 0001:002EABA0       JvStringGrid.TJvStringGrid.CanEditShow
- 0001:002EABF4       JvStringGrid.TJvStringGrid.ColWidthsChanged
- 0001:002EAC18       JvStringGrid.TJvStringGrid.WMHScroll
- 0001:002EAC3C       JvStringGrid.TJvStringGrid.WMVScroll
- 0001:002EAC60       JvStringGrid.TJvStringGrid.CaptionClick
- 0001:002EAC80       JvStringGrid.TJvStringGrid.CreateEditor
- 0001:002EAC90       JvStringGrid.TJvStringGrid.DefaultDrawCell
- 0001:002EAD84       JvStringGrid.TJvStringGrid.GetEditStyle
- 0001:002EADD4       JvStringGrid.TJvStringGrid.DrawCell
- 0001:002EAE8C       JvStringGrid.TJvStringGrid.ExitCell
- 0001:002EAEB4       JvStringGrid.TJvStringGrid.GetCellAlignment
- 0001:002EAEF4       JvStringGrid.TJvStringGrid.GMActivateCell
- 0001:002EAF28       JvStringGrid.TJvStringGrid.MouseDown
- 0001:002EAF98       JvStringGrid.TJvStringGrid.MouseUp
- 0001:002EB040       JvStringGrid.TJvStringGrid.SetAlignment
- 0001:002EB06C       JvStringGrid.TJvStringGrid.SetCanvasProperties
- 0001:002EB0B0       JvStringGrid.TJvStringGrid.WMCommand
- 0001:002EB0F8       JvStringGrid.TJvStringGrid.SetFixedFont
- 0001:002EB108       JvStringGrid.TJvStringGrid.DoFixedFontChange
- 0001:002EB114       JvStringGrid.TJvStringGrid.ListBoxCloseUp
- 0001:002EB134       JvStringGrid.TJvStringGrid.EditButtonClick
- 0001:002EB154       tableHandler.emptyTable
- 0001:002EB1C4       tableHandler.getDataFromSelectedRow
- 0001:002EB280       tableHandler.updateRow
- 0001:002EB3E4       tableHandler.deleteSelectedRow
- 0001:002EB4D4       tableHandler.setHeader
- 0001:002EB558       tableHandler.addRowAfter
- 0001:002EB648       IP_StrHandler.splitStr
+ 0001:002DB1DC       IP_StrHandler.splitStr
+ 0001:002DC160       JvTypes.Finalization
+ 0001:002DC60C       JvExControls..TStructPtrMessage
+ 0001:002DC678       JvExControls.DrawDotNetControl
+ 0001:002DC718       JvExControls.DrawDotNetControl
+ 0001:002DC7E4       JvExControls.HandleDotNetHighlighting
+ 0001:002DC8C0       JvExControls.TStructPtrMessage.Create
+ 0001:002DC914       JvExControls.ShiftStateToKeyData
+ 0001:002DC940       JvExControls.DlgcToDlgCodes
+ 0001:002DC998       JvExControls.DlgCodesToDlgc
+ 0001:002DC9DC       JvExControls.GetHintColor
+ 0001:002DCA88       JvExControls.DispatchIsDesignMsg
+ 0001:002DCB5C       JvExGrids..TJvExInplaceEditList
+ 0001:002DCDF4       JvExGrids..TJvExPubInplaceEditList
+ 0001:002DD134       JvExGrids..TJvExStringGrid
+ 0001:002DD398       JvExGrids.TJvExInplaceEditList.Create
+ 0001:002DD3D8       JvExGrids.TJvExInplaceEditList.BaseWndProc
+ 0001:002DD410       JvExGrids.TJvExInplaceEditList.BaseWndProc
+ 0001:002DD450       JvExGrids.TJvExInplaceEditList.BaseWndProcEx
+ 0001:002DD4B4       JvExGrids.TJvExInplaceEditList.VisibleChanged
+ 0001:002DD4C4       JvExGrids.TJvExInplaceEditList.EnabledChanged
+ 0001:002DD4D4       JvExGrids.TJvExInplaceEditList.TextChanged
+ 0001:002DD4E4       JvExGrids.TJvExInplaceEditList.FontChanged
+ 0001:002DD4F4       JvExGrids.TJvExInplaceEditList.ColorChanged
+ 0001:002DD504       JvExGrids.TJvExInplaceEditList.ParentFontChanged
+ 0001:002DD514       JvExGrids.TJvExInplaceEditList.ParentColorChanged
+ 0001:002DD544       JvExGrids.TJvExInplaceEditList.ParentShowHintChanged
+ 0001:002DD554       JvExGrids.TJvExInplaceEditList.WantKey
+ 0001:002DD588       JvExGrids.TJvExInplaceEditList.HitTest
+ 0001:002DD5CC       JvExGrids.TJvExInplaceEditList.HintShow
+ 0001:002DD608       JvExGrids.TJvExInplaceEditList.MouseEnter
+ 0001:002DD640       JvExGrids.TJvExInplaceEditList.MouseLeave
+ 0001:002DD674       JvExGrids.TJvExInplaceEditList.FocusChanged
+ 0001:002DD684       JvExGrids.TJvExInplaceEditList.BoundsChanged
+ 0001:002DD688       JvExGrids.TJvExInplaceEditList.CursorChanged
+ 0001:002DD698       JvExGrids.TJvExInplaceEditList.ShowingChanged
+ 0001:002DD6A8       JvExGrids.TJvExInplaceEditList.ShowHintChanged
+ 0001:002DD6B8       JvExGrids.TJvExInplaceEditList.ControlsListChanging
+ 0001:002DD6E0       JvExGrids.TJvExInplaceEditList.ControlsListChanged
+ 0001:002DD708       JvExGrids.TJvExInplaceEditList.GetDlgCode
+ 0001:002DD70C       JvExGrids.TJvExInplaceEditList.FocusSet
+ 0001:002DD71C       JvExGrids.TJvExInplaceEditList.FocusKilled
+ 0001:002DD72C       JvExGrids.TJvExInplaceEditList.DoEraseBackground
+ 0001:002DD754       JvExGrids.TJvExInplaceEditList.WndProc
+ 0001:002DDC80       JvExGrids.TJvExStringGrid.Create
+ 0001:002DDCC0       JvExGrids.TJvExStringGrid.BaseWndProc
+ 0001:002DDCF8       JvExGrids.TJvExStringGrid.BaseWndProc
+ 0001:002DDD38       JvExGrids.TJvExStringGrid.BaseWndProcEx
+ 0001:002DDD9C       JvExGrids.TJvExStringGrid.VisibleChanged
+ 0001:002DDDAC       JvExGrids.TJvExStringGrid.EnabledChanged
+ 0001:002DDDBC       JvExGrids.TJvExStringGrid.TextChanged
+ 0001:002DDDCC       JvExGrids.TJvExStringGrid.FontChanged
+ 0001:002DDDDC       JvExGrids.TJvExStringGrid.ColorChanged
+ 0001:002DDDEC       JvExGrids.TJvExStringGrid.ParentFontChanged
+ 0001:002DDDFC       JvExGrids.TJvExStringGrid.ParentColorChanged
+ 0001:002DDE2C       JvExGrids.TJvExStringGrid.ParentShowHintChanged
+ 0001:002DDE3C       JvExGrids.TJvExStringGrid.WantKey
+ 0001:002DDE70       JvExGrids.TJvExStringGrid.HitTest
+ 0001:002DDEB4       JvExGrids.TJvExStringGrid.HintShow
+ 0001:002DDEF0       JvExGrids.TJvExStringGrid.MouseEnter
+ 0001:002DDF28       JvExGrids.TJvExStringGrid.MouseLeave
+ 0001:002DDF5C       JvExGrids.TJvExStringGrid.FocusChanged
+ 0001:002DDF6C       JvExGrids.TJvExStringGrid.BoundsChanged
+ 0001:002DDF70       JvExGrids.TJvExStringGrid.CursorChanged
+ 0001:002DDF80       JvExGrids.TJvExStringGrid.ShowingChanged
+ 0001:002DDF90       JvExGrids.TJvExStringGrid.ShowHintChanged
+ 0001:002DDFA0       JvExGrids.TJvExStringGrid.ControlsListChanging
+ 0001:002DDFC8       JvExGrids.TJvExStringGrid.ControlsListChanged
+ 0001:002DDFF0       JvExGrids.TJvExStringGrid.GetDlgCode
+ 0001:002DDFF4       JvExGrids.TJvExStringGrid.FocusSet
+ 0001:002DE004       JvExGrids.TJvExStringGrid.FocusKilled
+ 0001:002DE014       JvExGrids.TJvExStringGrid.DoEraseBackground
+ 0001:002DE03C       JvExGrids.TJvExStringGrid.WndProc
+ 0001:002DEA14       JclResources.Finalization
+ 0001:002DEA60       JclWin32..EJclWin32Error
+ 0001:002DECAC       JclWin32.EJclWin32Error.CreateRes
+ 0001:002DEDA0       JclWin32.CreateMutex
+ 0001:002DEDA8       JclWin32.GetVersionEx
+ 0001:002DEDB0       JclWin32.Finalization
+ 0001:002DEFD4       JclStringConversions.Finalization
+ 0001:002DF1E0       JclLogic.Finalization
+ 0001:002DF3EC       Jcl8087.Finalization
+ 0001:002DF634       JclMath.Finalization
+ 0001:002DF85C       JclDateTime.Finalization
+ 0001:002DFDF4       JclRegistry.Finalization
+ 0001:002E0020       JclSecurity.Finalization
+ 0001:002E0234       JclShell.Finalization
+ 0001:002E044C       JclFileUtils.GetModulePath
+ 0001:002E0660       JclFileUtils.VersionFixedFileInfo
+ 0001:002E072C       JclFileUtils.Finalization
+ 0001:002E0958       JclConsole.Finalization
+ 0001:002E09A4       JclSysUtils..ESharedMemError
+ 0001:002E0A60       JclSysUtils..TJclIntfCriticalSection
+ 0001:002E0C94       JclSysUtils.ResetMemory
+ 0001:002E0CCC       JclSysUtils.GetAccessToHandleList
+ 0001:002E0D24       JclSysUtils.SharedGetMem
+ 0001:002E0F38       JclSysUtils.SharedFreeMem
+ 0001:002E1000       JclSysUtils.SharedCloseMem
+ 0001:002E1034       JclSysUtils.UnloadModule
+ 0001:002E104C       JclSysUtils.TJclIntfCriticalSection.Create
+ 0001:002E1090       JclSysUtils.TJclIntfCriticalSection.Destroy
+ 0001:002E10C0       JclSysUtils.TJclIntfCriticalSection._AddRef
+ 0001:002E10D4       JclSysUtils.TJclIntfCriticalSection._Release
+ 0001:002E10E8       JclSysUtils.TJclIntfCriticalSection.QueryInterface
+ 0001:002E1110       JclSysUtils.Finalization
+ 0001:002E3A90       JclCharsets.Finalization
+ 0001:002E3CB4       JclStreams.Finalization
+ 0001:002E3EC8       JclAnsiStrings.LoadCharTypes
+ 0001:002E3F04       JclAnsiStrings.LoadCaseMap
+ 0001:002E3F84       JclAnsiStrings.CharIsLower
+ 0001:002E3F94       JclAnsiStrings.CharIsUpper
+ 0001:002E3FA4       JclAnsiStrings.Finalization
+ 0001:002E41B8       JclIniFiles.Finalization
+ 0001:002E43C8       JclSysInfo.GetWindowsVersion
+ 0001:002E4610       JclSysInfo.GetNativeSystemInfo
+ 0001:002E4698       JclSysInfo.UnloadSystemResourcesMeterLib
+ 0001:002E46BC       JclSysInfo.InitSysInfo
+ 0001:002E48C4       JclSysInfo.FinalizeSysInfo
+ 0001:002E4CF0       JclSysInfo.Finalization
+ 0001:002E7244       JclUnicode.CodePageFromLocale
+ 0001:002E72B8       JclUnicode.CompareTextWin95
+ 0001:002E740C       JclUnicode.CompareTextWinNT
+ 0001:002E7460       JclUnicode.PrepareUnicodeData
+ 0001:002E7494       JclUnicode.FreeUnicodeData
+ 0001:002E74A8       JclUnicode.Finalization
+ 0001:002E7778       JclWideStrings.Finalization
+ 0001:002E7988       JclStrings.LoadCharTypes
+ 0001:002E79C8       JclStrings.LoadCaseMap
+ 0001:002E7A50       JclStrings.CharIsLower
+ 0001:002E7A60       JclStrings.CharIsUpper
+ 0001:002E7AA0       JclStrings.Finalization
+ 0001:002E7B00       JclSynch..TJclDispatcherObject
+ 0001:002E7B80       JclSynch..TJclCriticalSection
+ 0001:002E7BF0       JclSynch..TJclMutex
+ 0001:002E7C54       JclSynch..EJclMutexError
+ 0001:002E7E84       JclSynch.MapSignalResult
+ 0001:002E7EB8       JclSynch.TJclDispatcherObject.Destroy
+ 0001:002E7EE8       JclSynch.TJclDispatcherObject.WaitFor
+ 0001:002E7F00       JclSynch.TJclCriticalSection.Create
+ 0001:002E7F40       JclSynch.TJclCriticalSection.Destroy
+ 0001:002E7F70       JclSynch.TJclMutex.Create
+ 0001:002E800C       JclSynch.TJclMutex.Release
+ 0001:002E8020       JclSynch.Finalization
+ 0001:002E80B4       JclUnitVersioning..TUnitVersion
+ 0001:002E811C       JclUnitVersioning..TUnitVersioningModule
+ 0001:002E818C       JclUnitVersioning..TUnitVersioning
+ 0001:002E81FC       JclUnitVersioning.TUnitVersion.Create
+ 0001:002E8238       JclUnitVersioning.TUnitVersioningModule.Create
+ 0001:002E8284       JclUnitVersioning.TUnitVersioningModule.Destroy
+ 0001:002E82B4       JclUnitVersioning.TUnitVersioningModule.GetItems
+ 0001:002E82C8       JclUnitVersioning.TUnitVersioningModule.Add
+ 0001:002E82EC       JclUnitVersioning.TUnitVersioningModule.IndexOfInfo
+ 0001:002E8320       JclUnitVersioning.TUnitVersioning.Create
+ 0001:002E8374       JclUnitVersioning.TUnitVersioning.Destroy
+ 0001:002E83AC       JclUnitVersioning.TUnitVersioning.Add
+ 0001:002E842C       JclUnitVersioning.TUnitVersioning.UnregisterModule
+ 0001:002E8488       JclUnitVersioning.TUnitVersioning.GetModules
+ 0001:002E849C       JclUnitVersioning.GetUnitVersioning
+ 0001:002E86E8       JclUnitVersioning.FinalizeUnitVersioning
+ 0001:002E87A8       JclUnitVersioning.RegisterUnitVersion
+ 0001:002E87C4       JclUnitVersioning.UnregisterUnitVersion
+ 0001:002E89B0       JclUnitVersioning.Finalization
+ 0001:002E89F8       JclBase..EJclError
+ 0001:002E8A64       JclBase..EJclInternalError
+ 0001:002E8CBC       JclBase.LoadAnsiReplacementCharacter
+ 0001:002E8CF8       JclBase.Finalization
+ 0001:002E8F88       JvJCLUtils.CompareMem
+ 0001:002E8FA8       JvJCLUtils.DrawText
+ 0001:002E8FE0       JvJCLUtils.Finalization
+ 0001:002E9090       JvProgressUtils.Finalization
+ 0001:002E9184       JvStrings.Finalization
+ 0001:002E94FC       JvPropertyStore.Finalization
+ 0001:002E9704       JclMime.Finalization
+ 0001:002E990C       JclRTTI.FreeTypeData
+ 0001:002E995C       JclRTTI.DeleteType
+ 0001:002E9980       JclRTTI.ClearInfoList
+ 0001:002E99DC       JclRTTI.RemoveTypeInfo
+ 0001:002E9A70       JclRTTI.Finalization
+ 0001:002E9AD4       JvAppStorage.DestroyAppStoragePropertyEngineList
+ 0001:002E9AF0       JvAppStorage.Finalization
+ 0001:002E9C4C       JvJVCLUtils.CanvasMaxTextHeight
+ 0001:002E9C68       JvJVCLUtils.InitScreenCursors
+ 0001:002E9EA8       JvJVCLUtils.Finalization
+ 0001:002EA1DC       JvStringGrid..TJvStringGrid
+ 0001:002EA6F4       JvStringGrid..TExInplaceEditList
+ 0001:002EA8E0       JvStringGrid.TExInplaceEditList.Create
+ 0001:002EA918       JvStringGrid.TExInplaceEditList.UpdateContents
+ 0001:002EAA4C       JvStringGrid.TExInplaceEditList.CreateParams
+ 0001:002EAA78       JvStringGrid.TExInplaceEditList.FocusKilled
+ 0001:002EAAE8       JvStringGrid.TExInplaceEditList.FocusSet
+ 0001:002EAB14       JvStringGrid.TExInplaceEditList.CloseUp
+ 0001:002EAB38       JvStringGrid.TExInplaceEditList.DoEditButtonClick
+ 0001:002EAB54       JvStringGrid.TJvStringGrid.Create
+ 0001:002EABD4       JvStringGrid.TJvStringGrid.Destroy
+ 0001:002EAC10       JvStringGrid.TJvStringGrid.CanEditShow
+ 0001:002EAC64       JvStringGrid.TJvStringGrid.ColWidthsChanged
+ 0001:002EAC88       JvStringGrid.TJvStringGrid.WMHScroll
+ 0001:002EACAC       JvStringGrid.TJvStringGrid.WMVScroll
+ 0001:002EACD0       JvStringGrid.TJvStringGrid.CaptionClick
+ 0001:002EACF0       JvStringGrid.TJvStringGrid.CreateEditor
+ 0001:002EAD00       JvStringGrid.TJvStringGrid.DefaultDrawCell
+ 0001:002EADF4       JvStringGrid.TJvStringGrid.GetEditStyle
+ 0001:002EAE44       JvStringGrid.TJvStringGrid.DrawCell
+ 0001:002EAEFC       JvStringGrid.TJvStringGrid.ExitCell
+ 0001:002EAF24       JvStringGrid.TJvStringGrid.GetCellAlignment
+ 0001:002EAF64       JvStringGrid.TJvStringGrid.GMActivateCell
+ 0001:002EAF98       JvStringGrid.TJvStringGrid.MouseDown
+ 0001:002EB008       JvStringGrid.TJvStringGrid.MouseUp
+ 0001:002EB0B0       JvStringGrid.TJvStringGrid.SetAlignment
+ 0001:002EB0DC       JvStringGrid.TJvStringGrid.SetCanvasProperties
+ 0001:002EB120       JvStringGrid.TJvStringGrid.WMCommand
+ 0001:002EB168       JvStringGrid.TJvStringGrid.SetFixedFont
+ 0001:002EB178       JvStringGrid.TJvStringGrid.DoFixedFontChange
+ 0001:002EB184       JvStringGrid.TJvStringGrid.ListBoxCloseUp
+ 0001:002EB1A4       JvStringGrid.TJvStringGrid.EditButtonClick
+ 0001:002EB1C4       tableHandler.emptyTable
+ 0001:002EB234       tableHandler.getDataFromSelectedRow
+ 0001:002EB2F0       tableHandler.updateRow
+ 0001:002EB454       tableHandler.deleteSelectedRow
+ 0001:002EB544       tableHandler.setHeader
+ 0001:002EB5C8       tableHandler.addRowAfter
  0001:002EB6B8       UnitIoSettings..TfromIoLayout
  0001:002EBC5C       UnitIoSettings.TfromIoLayout.loadComment
  0001:002EBD0C       UnitIoSettings.TfromIoLayout.selectPorts
@@ -49952,27 +49952,27 @@ Line numbers for FTUnit(FTUnit.pas) segment .itext
 
   2152 0002:00003EF4
 
-Line numbers for tableHandler(tableHandler.pas) segment .text
-
-    23 0001:002EB154    24 0001:002EB15F    25 0001:002EB169    26 0001:002EB173
-    28 0001:002EB181    31 0001:002EB192    34 0001:002EB1B1    26 0001:002EB1B4
-    35 0001:002EB1BA    41 0001:002EB1C4    42 0001:002EB1E3    44 0001:002EB206
-    46 0001:002EB23D    47 0001:002EB24E    52 0001:002EB280    53 0001:002EB2A6
-    55 0001:002EB2BA    56 0001:002EB2F8    58 0001:002EB2FA    60 0001:002EB30B
-    61 0001:002EB32A    62 0001:002EB33B    58 0001:002EB33C    63 0001:002EB33F
-    82 0001:002EB3E4    83 0001:002EB402    85 0001:002EB407    86 0001:002EB41D
-    93 0001:002EB42B    95 0001:002EB44C    86 0001:002EB44D    95 0001:002EB450
-    85 0001:002EB453    96 0001:002EB45A    98 0001:002EB464    99 0001:002EB472
-   104 0001:002EB4D4   105 0001:002EB4F6   106 0001:002EB507   108 0001:002EB519
-   109 0001:002EB52B   106 0001:002EB52C   110 0001:002EB52F   151 0001:002EB558
-   152 0001:002EB57D   153 0001:002EB58F   154 0001:002EB5A7   155 0001:002EB5B8
-   158 0001:002EB5D8   159 0001:002EB5F2   161 0001:002EB613   154 0001:002EB614
-   161 0001:002EB617   153 0001:002EB618   162 0001:002EB61D   164 0001:002EB674
-
 Line numbers for IP_StrHandler(IP_StrHandler.pas) segment .text
 
-    15 0001:002EB648    16 0001:002EB669    17 0001:002EB677    18 0001:002EB680
-    19 0001:002EB689    22 0001:002EB693    25 0001:002EB6E5
+    15 0001:002DB1DC    16 0001:002DB1FD    17 0001:002DB20B    18 0001:002DB214
+    19 0001:002DB21D    22 0001:002DB227    25 0001:002DB279
+
+Line numbers for tableHandler(tableHandler.pas) segment .text
+
+    23 0001:002EB1C4    24 0001:002EB1CF    25 0001:002EB1D9    26 0001:002EB1E3
+    28 0001:002EB1F1    31 0001:002EB202    34 0001:002EB221    26 0001:002EB224
+    35 0001:002EB22A    41 0001:002EB234    42 0001:002EB253    44 0001:002EB276
+    46 0001:002EB2AD    47 0001:002EB2BE    52 0001:002EB2F0    53 0001:002EB316
+    55 0001:002EB32A    56 0001:002EB368    58 0001:002EB36A    60 0001:002EB37B
+    61 0001:002EB39A    62 0001:002EB3AB    58 0001:002EB3AC    63 0001:002EB3AF
+    82 0001:002EB454    83 0001:002EB472    85 0001:002EB477    86 0001:002EB48D
+    93 0001:002EB49B    95 0001:002EB4BC    86 0001:002EB4BD    95 0001:002EB4C0
+    85 0001:002EB4C3    96 0001:002EB4CA    98 0001:002EB4D4    99 0001:002EB4E2
+   104 0001:002EB544   105 0001:002EB566   106 0001:002EB577   108 0001:002EB589
+   109 0001:002EB59B   106 0001:002EB59C   110 0001:002EB59F   151 0001:002EB5C8
+   152 0001:002EB5ED   153 0001:002EB5FF   154 0001:002EB617   155 0001:002EB628
+   158 0001:002EB648   159 0001:002EB662   161 0001:002EB683   154 0001:002EB684
+   161 0001:002EB687   153 0001:002EB688   162 0001:002EB68D   164 0001:002EB6E4
 
 Line numbers for UnitIoSettings(UnitIoSettings.pas) segment .text
 
