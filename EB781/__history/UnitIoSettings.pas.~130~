@@ -5,7 +5,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Grids, ExtCtrls, AdvPageControl, ComCtrls, IniFiles,
-  Buttons, tableHandler, JvExGrids, JvStringGrid, CommonTypes;
+  Buttons, tableHandler, JvExGrids, JvStringGrid, CommonTypes, IP_StrHandler;
 
 
 type
@@ -160,10 +160,8 @@ begin
     end
   else
     begin
-       ShowMessage('itt');
       emptyStrings := TStringList.Create;
-      ShowMessage('ott');
-//      port.comment := emptyStrings;
+
     end;
 
 end;
@@ -237,14 +235,16 @@ procedure TfromIoLayout.removeFromGrid();
 var
   values : TStringArray;
   i, selectedRow : integer;
-  emptyArray : array[0..4] of String;
+  emptyArray : TStringArray;
 begin
   selectedRow := strGrid.Row;
   values := tableHandler.getDataFromSelectedRow(strGrid);
   case strGrid.RowCount of
     1:  exit;
     2:  begin
+          SetLength(emptyArray,5);
           for i := 0 to Length(emptyArray) - 1 do emptyArray[i] := '';
+          emptyArray[0]:='';emptyArray[1]:='';emptyArray[2]:='';emptyArray[3]:='';emptyArray[4]:='';
           tableHandler.updateRow(strGrid,selectedRow,emptyArray);
         end;
 
@@ -316,6 +316,8 @@ begin
   if listDevPorts.ItemIndex<0 then memoPortInfo.Lines.Clear;
   if listPlcVariables.ItemIndex<0 then memoVarInfo.Lines.Clear;
 
+  if (strGrid.RowCount=2) and (strGrid.Cells[0,1]) = '' then btnDeAssign.Enabled := false;
+
 end;
 
 procedure TfromIoLayout.presetUi;
@@ -356,10 +358,11 @@ procedure TfromIoLayout.addToGrid;
 var
   i, lastRow : integer;
   isLastRowEmpty : boolean;
-  data : array [0..4] of String;
+  data : TStringArray;
 
 
 begin
+  SetLength(data,5);
   data [0] := listDevPorts.items[listDevPorts.ItemIndex];
   data [1] := memoPortInfo.text;
   data [2] := listPlcVariables.items[listPlcVariables.ItemIndex];
@@ -393,8 +396,9 @@ end;
 
 procedure TfromIoLayout.setGrid();
 var
-  header : array[0..4] of String;
+  header : TStringArray;
 begin
+  SetLength(header,5);
   header[0] := 'PLC Port';
   header[1] := 'Port komment';
   header[2] := 'Metrix változó';
@@ -407,9 +411,13 @@ end;
 
 procedure TfromIoLayout.btnAssignClick(Sender: TObject);
 begin
+
    addToGrid();
+
    infoEditOff;
+
    btnWriteFile.Enabled := true;
+
 end;
 
 procedure TfromIoLayout.btnDeAssignClick(Sender: TObject);
@@ -511,10 +519,11 @@ var
   i,j,k : integer;
   varNames, sections, keys, groups, SL : TStringList;
   portNr, portCom, varName, varCom, group : String;
-  data : array[0..4] of String;
+  data : TStringArray;
   port : singlePort;
   ports : array[0..1] of singlePort;
-  strList : TStrings;
+  strList : TStringList;
+
 
 begin
   if not FileExists(iniPath) then
@@ -524,38 +533,49 @@ begin
       Exit;
     end;
 
+    ShowMessage('1');
     sections := TStringList.Create;
-    groups := TStringList.Create;
+     ShowMessage('sss');
     iniFile.ReadSections(sections);
+       ShowMessage('rrr');
     tableHandler.emptyTable(strGrid);          //Táblázat ürítése
+
     for i := 0 to sections.Count - 1 do
       begin
-        iniFile.ReadSection(sections,varNames);
-        SL.Delimiter := '-';
-        SL.StrictDelimiter := True;
-        SL.DelimitedText := sections[i];
-        group :=SL[0];
-
+        ShowMessage('11');
+        varNames := TStringList.Create;
+        iniFile.ReadSection(sections[i],varNames);  //Adott szekció változóinak olvasása
+        ShowMessage('11ww');
+        group :=IP_StrHandler.splitStr(sections[i],'-')[0];
+        ShowMessage('11sss');
         for j := 0 to varNames.Count - 1 do
           begin
+            ShowMessage('111');
             //További adatok kiolvasása
             varName:= varNames[j];
             varCom:=  iniFile.ReadString(sections[i],varName,'na');
             portNr := iniFile.ReadString(sections[i],varName,'999');
             portCom:=  iniFile.ReadString(sections[i],portNr,'na');
-
+            ShowMessage('222');
             //Táblázat feltöltése
-            tableHandler.addRowAfter(strGrid,strGrid.RowCount-1);
-            data[0]:=portNr; data[1]:=portCom; data[2]:=varName; data[3]:=varCom; data[4]:=group;
-            tableHandler.updateRow(strGrid,strGrid.RowCount-1, data);
-
+            strGrid.RowCount := strGrid.RowCount + 1;
+//            data[0]:=portNr;data[1]:=portCom;data[2]:=varName;data[3]:=varCom;data[4]:=group;
+//            SetLength(data,5);
+//            tableHandler.updateRow(strGrid,(strGrid.RowCount-1), data);
+            strGrid.Cells[0,strGrid.RowCount-1] := portNr;
+            strGrid.Cells[1,strGrid.RowCount-1] := portCom;
+            strGrid.Cells[2,strGrid.RowCount-1] := varName;
+            strGrid.Cells[3,strGrid.RowCount-1] := varCom;
+            strGrid.Cells[4,strGrid.RowCount-1] := group;
+            ShowMessage('333');
             //Beolvasott adatok mentése
             ports[0] := getPort(group, 'listDevPorts', portNr);
             ports[1] := getPort(group, 'listPlcVariables', portNr);
             for k := 0 to 1 do
               begin
+                ShowMessage('4444');
                 ports[k].isUsed := true;
-                strList = TStringList.Create;
+                strList := TStringList.Create;
                 strList.Add(portCom);
                 ports[k].comment := strList;
               end;
@@ -573,7 +593,7 @@ var
 begin
   DeleteFile(iniPath);
   iniFile := TIniFile.Create(iniPath);
-  for i := 1 to strGrid.RowCount do
+  for i := 1 to strGrid.RowCount-1 do
     begin
       portNr := strGrid.Cells[0,i];
       portCom := strGrid.Cells[1,i];
@@ -625,9 +645,10 @@ end;
 
 procedure TfromIoLayout.FormCreate(Sender: TObject);
 begin
-  iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
-  setGrid();
 
+  iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
+  iniFile := TIniFile.Create(iniPath);
+  setGrid();
   presetPlc();
   presetUI();
   //loadIniFile();

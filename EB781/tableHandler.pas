@@ -23,7 +23,7 @@ var
 begin
   colNr := table.ColCount;
   fCol := table.FixedCols;
-  for i := table.RowCount downto 2 do
+  for i := table.RowCount downto 1 do
     begin
       if i>2 then deleteSelectedRow(table, i)
         else
@@ -85,12 +85,12 @@ procedure deleteSelectedRow(table: TJvStringGrid; var selectedRow: integer);
         for row := selectedRow to table.RowCount-2 do
           for col := 0 to table.ColCount - 1 do
           begin
-            if col = 0 then table.Cells[col, row] := IntToStr(row)
-            else
-              begin
-                table.Cells[col, row] := table.Cells[col, row+1];
-              end;
-
+//            if col = 0 then table.Cells[col, row] := IntToStr(row)
+//            else
+//              begin
+//
+//              end;
+            table.Cells[col, row] := table.Cells[col, row+1];
           end
       end
     else ShowMessage('A fejléc nem törölhetõ!');
