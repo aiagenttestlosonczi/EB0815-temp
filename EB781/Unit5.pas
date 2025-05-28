@@ -5,10 +5,11 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Grids, ValEdit, StdCtrls, CheckLst, ExtCtrls, UnitIoSettings, formMain;
+  Dialogs, Grids, ValEdit, StdCtrls, CheckLst, ExtCtrls, UnitIoSettings, IniFiles, formMain;
 
 type
   TForm5 = class(TForm)
+
     PLCO: TStringGrid;
     Button1: TButton;
     Label3: TLabel;
@@ -63,6 +64,7 @@ type
     Panel3: TPanel;
     lblMotorCnt: TLabel;
     btnIoSettings: TButton;
+
     procedure PLCODrawCell(Sender: TObject; ACol, ARow: Integer; Rect: TRect;
       State: TGridDrawState);
     procedure Button1Click(Sender: TObject);
@@ -107,13 +109,14 @@ type
     procedure R2OUT_OFF(Sender: TObject);
     procedure lblMotorCntDblClick(Sender: TObject);
     procedure btnIoSettingsClick(Sender: TObject);
-
+    function readIoLayout():Boolean;
 
 
 
 
   private
     { Private declarations }
+    PLCOutputs, PLCInputs, RobotInputs, RobotOutputs : String;
   public
     { Public declarations }
    procedure  PLCIN32(PIN:Uint64);
@@ -144,6 +147,9 @@ type
     ClearMCnt:boolean;
 
     Pass:boolean;
+
+    iniPath : String;
+    iniFile : TIniFile;
   end;
 
 var
@@ -151,9 +157,7 @@ var
   ujkod:boolean=false;
     PLCInputV2:boolean=true;
 
-const
 
-   {$I PLC_IO.txt}
 (*
    PLCOutputs = '"PLC kimenetek def.",'+
                 '"O1 DarabBE",'+
@@ -179,35 +183,35 @@ const
 ////////////////////////////
 
 
-  PLCInputs =  '"PLC bemenetek HH",'+
-                '"I1 db KINT",'+
-                '"I2 db BENT",'+
-                '"I3 ",'+
-                '"I4 ",'+
-                '"I5 FelsõMfejFENT",'+
-                '"I6 FelsõMfejLENT",'+
-                '"I7 LeszoritoNyitva",'+
-                '"I8 LeszoritoZarva",'+
-                '"I9 DarabUlek",'+
-                '"I10 EM OK",'+
-                '"I11 START NyG1",'+
-                '"I12 MérésStop NyG",'+
-                '"I13 Motor pozíció",'+
-                '"I14 ",'+
-                '"I15 ",'+
-                '"I16 ",'+
-                '"I17 ",'+
-                '"I18",'+
-                '"I19",'+
-                '"I20","I21","I22","I23","I24",'+
-                '"I25 Pbe",'+
-                '"I26 P1",'+
-                '"I27 P2",'+
-                '"I28 P3",'+
-                '"I29 P5",'+
-                '"I30 P6",'+
-                '"I31 P7",'+
-                '"I32 P8"';
+//  PLCInputs =  '"PLC bemenetek HH",'+
+//                '"I1 db KINT",'+
+//                '"I2 db BENT",'+
+//                '"I3 ",'+
+//                '"I4 ",'+
+//                '"I5 FelsõMfejFENT",'+
+//                '"I6 FelsõMfejLENT",'+
+//                '"I7 LeszoritoNyitva",'+
+//                '"I8 LeszoritoZarva",'+
+//                '"I9 DarabUlek",'+
+//                '"I10 EM OK",'+
+//                '"I11 START NyG1",'+
+//                '"I12 MérésStop NyG",'+
+//                '"I13 Motor pozíció",'+
+//                '"I14 ",'+
+//                '"I15 ",'+
+//                '"I16 ",'+
+//                '"I17 ",'+
+//                '"I18",'+
+//                '"I19",'+
+//                '"I20","I21","I22","I23","I24",'+
+//                '"I25 Pbe",'+
+//                '"I26 P1",'+
+//                '"I27 P2",'+
+//                '"I28 P3",'+
+//                '"I29 P5",'+
+//                '"I30 P6",'+
+//                '"I31 P7",'+
+//                '"I32 P8"';
 
 
 
@@ -258,13 +262,7 @@ end;
 
 procedure TForm5.btnIoSettingsClick(Sender: TObject);
 begin
-//  fromIoLayout.setPlcVariableNames('IN',frmMain.getPlcInVarNames);
-//  fromIoLayout.setPlcVariableNames('OUT',frmMain.getPlcOutVarNames);
-//  fromIoLayout.setNrOfPortsOnPlc('IN',frmMain.getPlcInPortCount);
-//  fromIoLayout.setNrOfPortsOnPlc('OUT',frmMain.getPlcOutPortCount);
-//  fromIoLayout.Create();
-
-  fromIoLayout.setMetrixVars(frmMain.getPlcInVarNames, frmMain.getPlcOutVarNames);
+  fromIoLayout.setMetrixVars(frmMain.getMetrixInVarNames, frmMain.getMetrixOutVarNames);
 
   fromIoLayout.Visible := True;
 end;
@@ -281,7 +279,7 @@ end;
 
 procedure TForm5.CRelativeClick(Sender: TObject);
 begin
-  CRelClick:=true;//
+  CRelClick:=true;
 end;
 
 function  TForm5.GetUjKod:boolean;
@@ -325,15 +323,122 @@ begin
  Robot_Out_box.Enabled:=false;
 end;
 
+function TForm5.readIoLayout():boolean;
+var
+  i, nr: integer;
+  plcInNames, plcOutNames, robotInNames, robotOutNames: array of String;
+  keys: TStringList;
+  sectionName : String;
+
+begin
+  PLCOutputs := '';
+  PLCInputs := '';
+  RobotInputs := '';
+  RobotOutputs := '';
+  result := false;
+
+  SetLength(plcInNames,33);
+  plcInNames[0] := 'PLC Input Def';
+  for i := 1 to Length(plcInNames) - 1 do plcInNames[i] := 'I'+IntToStr(i)+' ';
+
+  SetLength(plcOutNames,17);
+  plcOutNames[0] := 'PLC Output Def';
+  for i := 1 to Length(plcOutNames) - 1 do plcOutNames[i] := 'O'+IntToStr(i)+' ';
+
+  SetLength(robotInNames,17);
+  robotInNames[0] := 'Robot IF Input Def';
+  for i := 1 to Length(robotInNames) - 1 do robotInNames[i] := 'I'+IntToStr(i)+' ';
+
+  SetLength(robotOutNames,17);
+  robotOutNames[0] := 'Robot IF Output Def';
+  for i := 01 to Length(robotOutNames) - 1 do robotOutNames[i] := 'O'+IntToStr(i)+' ';
+
+  try
+    iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
+    iniFile := TIniFile.Create(iniPath);
+
+    //[PLC_Inputs-ertek]---------------------------------------------
+    sectionName := 'PLC_Inputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        plcInNames[nr] := plcInNames[nr] + keys[i];
+      end;
+
+    PLC_Input_Box.Items.Clear;
+    for i := 0 to Length(plcInNames) - 1 do PLC_Input_Box.Items.Add(plcInNames[i]);
+    PLC_Input_Box.Header[0] := true;
+
+    //[PLC_Outputs-ertek]--------------------------------------
+    sectionName := 'PLC_Outputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        plcOutNames[nr] := plcOutNames[nr] + keys[i];
+      end;
+
+    PLC_Out_Box.Items.Clear;
+    PLCO.Cols[0].Clear;
+    for i := 0 to Length(plcOutNames) - 1 do
+      begin
+        PLC_Out_Box.Items.Add(plcOutNames[i]);
+        PLCO.Cols[0].Add(plcOutNames[i]);
+      end;
+    PLC_Out_Box.Header[0] := true;
+
+    //[ROBOT_Inputs-ertek]--------------------------------------
+    sectionName := 'ROBOT_Inputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        robotInNames[nr] := robotInNames[nr] + keys[i];
+      end;
+
+    Robot_Input_Box.Items.Clear;
+    for i := 0 to Length(robotInNames) - 1 do Robot_Input_Box.Items.Add(robotInNames[i]);
+    Robot_Input_Box.Header[0] := true;
+
+    //[ROBOT_Outputs-ertek]--------------------------------------
+    sectionName := 'ROBOT_Outputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        robotOutNames[nr] := robotOutNames[nr] + keys[i];
+      end;
+
+    Robot_Out_Box.Items.Clear;
+    for i := 0 to Length(robotOutNames) - 1 do Robot_Out_Box.Items.Add(robotOutNames[i]);
+    Robot_Out_Box.Header[0] := true;
+
+    result := true;
+  finally
+    iniFile.Free();
+
+  end;
+
+  if not result then ShowMessage('IO kiosztás olvasása sikertelen. /Form5/');
+end;
+
 procedure TForm5.FormCreate(Sender: TObject);
 begin
+  readIoLayout();
+
   PLC_Input_box.Header[0]:=true;
   PLC_Out_box.Header[0]:=true;
   PLCIN_ON.Header[0]:=true;
   PLCIN_OFF.Header[0]:=true;
   PLCOUT_OFF.Header[0]:=true;
   PLCOUT_ON.Header[0]:=true;
-
 
  // R2SimBox.Header[0]:=true;
   Robot_Input_box.Header[0]:=true;
@@ -343,8 +448,6 @@ begin
   RobotIN_OFF.Header[0]:=true;
   RobotOUT_ON.Header[0]:=true;
   RobotOUT_OFF.Header[0]:=true;
-
-
 
   AnalogIn.ColWidths[1]:=100;
   AnalogIn.Cells[0,0]:='ANA1';
@@ -361,34 +464,8 @@ begin
   MotorST.Cells[0,3]:='M2 st';
   MotorST.Cells[0,4]:='pos';
 
-  PLC_Out_Box.Items.Clear;
-  PLC_Out_Box.Items.CommaText:=PLCOutputs;
-  PLC_Out_box.Header[0]:=true;
   PLCOUT_ON.Header[0]:=true;
   PLCOUT_OFF.Header[0]:=true;
-
-
-
-  PLC_Input_Box.Items.Clear;
-  PLC_Input_Box.Items.CommaText:=PLCInputs;
-  PLC_Input_Box.Header[0]:=true;
-
-  PLCO.Cols[0].Clear;
-  PLCO.Cols[0].CommaText:=PLCOutputs;
-
-  Robot_Out_Box.Items.Clear;
-  Robot_Out_Box.Items.CommaText:=ROBOTOutputs;
-  Robot_Out_Box.Header[0]:=false;
-
-
-
-  Robot_Input_Box.Items.Clear;
-  Robot_Input_Box.Items.CommaText:=RobotInputs;
-  Robot_Input_Box.Header[0]:=true;
-
-
-
-  PLC_Input_Box.Items.CommaText:=PLCInputs;
 
   PLCIN_SON:=0; //OR mask
   PLCIN_SOFF:=$FFFFFFFF; //AND mask
@@ -401,8 +478,6 @@ begin
 
   ROBOTOUT_SON:=0; //OR mask
   ROBOTOUT_SOFF:=$FFFFFFFF; //AND mask
-
-
 
 end;
 

@@ -731,7 +731,7 @@ object Form5: TForm5
   object PLCO: TStringGrid
     Tag = 2
     Left = 8
-    Top = 30
+    Top = 27
     Width = 217
     Height = 369
     TabStop = False
@@ -752,6 +752,24 @@ object Form5: TForm5
     ColWidths = (
       150
       52)
+    RowHeights = (
+      20
+      20
+      20
+      20
+      20
+      21
+      20
+      20
+      20
+      20
+      20
+      20
+      20
+      20
+      20
+      20
+      20)
   end
   object Button1: TButton
     Left = 150
@@ -847,24 +865,6 @@ object Form5: TForm5
       Font.Style = []
       HeaderBackgroundColor = clSkyBlue
       ItemHeight = 13
-      Items.Strings = (
-        'Robot IF output def'
-        'O1 '#252'zemk'#233'sz'
-        'O2 J'#243' db (Ok)'
-        'O3 Selejt (NOk)'
-        'O4 M'#233'r'#233's folyamatban'
-        'O5 darab '#252'l'#233'k foglalt'
-        'O6 etelon '#252'l'#233'k foglalt'
-        'O7 Val_min '#252'l'#233'k foglalt'
-        'O8 Val_max '#252'l'#233'k foglalt'
-        'O9  Etalon k'#233'r'#233's'
-        'O10 Val_min darab k'#233'r'#233's'
-        'O11 Val_max darab k'#233'r'#233's'
-        'O12 Karant'#233'n db (Kar)'
-        'O13'
-        'O14'
-        'O15'
-        'O16')
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 1
@@ -884,24 +884,6 @@ object Form5: TForm5
       Font.Style = []
       HeaderBackgroundColor = clYellow
       ItemHeight = 13
-      Items.Strings = (
-        'Robot IF input def'
-        'I1 M'#233'r'#233's START'
-        'I2 Kalibr'#225'l'#225's START'
-        'I3 Val_min START'
-        'I4 Val_max START'
-        'I5 Studer 1'
-        'I6 Studer 2'
-        'I7'
-        'I8'
-        'I9'
-        'I10'
-        'I11'
-        'I12'
-        'I13'
-        'I14'
-        'I15'
-        'I16')
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 2
@@ -1134,7 +1116,7 @@ object Form5: TForm5
       OnClick = PLC_Direct_OutClick
     end
     object PLC_Out_Box: TCheckListBox
-      Left = 269
+      Left = 271
       Top = 38
       Width = 131
       Height = 249
@@ -1148,30 +1130,12 @@ object Form5: TForm5
       Font.Style = []
       HeaderBackgroundColor = clSkyBlue
       ItemHeight = 13
-      Items.Strings = (
-        'PLC output def.'
-        'O1 Motor05'
-        'O2 Motor2'
-        'O3 FF kikapcs.'
-        'O4 Leveg'#337' BE'
-        'O5 Cs'#250'cs Z'#193'R'
-        'O6 Cs'#250'cs NYIT'
-        'O7 Mdarab BE'
-        'O8 Mdarab LEtol'
-        'O9 Vil'#225'g'#237't'#225's'
-        'O10 Lef'#250'j'#225's'
-        'O11 Szenzor elh'#250'z'#225's'
-        'O12 M12'
-        'O13 LED G1'
-        'O14 LED G2'
-        'O15 LED Stop'
-        'O16 Motor 2A Lef'#250'j'#225's')
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 1
     end
     object PLC_Input_box: TCheckListBox
-      Left = 56
+      Left = 58
       Top = 37
       Width = 155
       Height = 437
@@ -1185,40 +1149,6 @@ object Form5: TForm5
       Font.Style = []
       HeaderBackgroundColor = clYellow
       ItemHeight = 13
-      Items.Strings = (
-        'PLC input def'
-        'I1 db KINT xx'
-        'I2 db BENT'
-        'I3 Cs'#250'cs NYITVA'
-        'I4 Cs'#250'cs Z'#193'RVA'
-        'I5 Motor poz'#237'ci'#243
-        'I6 Mintaker'#233'k NOk'
-        'I7 '
-        'I8 '
-        'I9 '
-        'I10 EM_OK'
-        'I11 START G1nyg'
-        'I12 START G2nyg'
-        'I13 STOP nyg'
-        'I14 Munkadb '#252'l'#233'k'
-        'I15 Etalon '#252'l'#233'k'
-        'I16 Val.min '#252'l'#233'k'
-        'I17 Val.max '#252'l'#233'k'
-        'I18 '
-        'I19 '
-        'I20'
-        'I21'
-        'I22'
-        'I23'
-        'I24'
-        'I25 PSen1'
-        'I26 '#220'l'#233'k 1'
-        'I27 '#220'l'#233'k 2'
-        'I28 '#220'l'#233'k 3'
-        'I29 PSen5'
-        'I30 PSen6'
-        'I31 PSen7'
-        'I32 PSen8')
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 2
@@ -1499,8 +1429,8 @@ object Form5: TForm5
     end
     object PLCIN_OFF: TCheckListBox
       Tag = -1
-      Left = 31
-      Top = 35
+      Left = 33
+      Top = 38
       Width = 19
       Height = 436
       OnClickCheck = PLCIN_OFFClick

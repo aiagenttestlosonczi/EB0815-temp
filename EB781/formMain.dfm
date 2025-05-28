@@ -19983,10 +19983,8 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
+          ExplicitLeft = 9
+          ExplicitTop = 19
           object DMC3: TLabel
             Left = 220
             Top = 193
@@ -20088,10 +20086,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 11
             Top = 21
@@ -21726,7 +21720,7 @@ object frmMain: TfrmMain
         SelectionTextColor = clHighlightText
         ShowSelection = False
         DesignSize = (
-          1119
+          1136
           666)
         ColWidths = (
           100
@@ -21778,8 +21772,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -673
-          Width = 290
+          Top = -715
+          Width = 282
           Height = 191
           BorderColor = clCream
           Transparent = False
@@ -21798,6 +21792,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
+          ExplicitWidth = 265
           object EtalonDiagram: TImage
             Left = 13
             Top = 21
@@ -41798,7 +41793,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 109
       Top = 40
-      Width = 347
+      Width = 343
       Height = 99
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -42214,7 +42209,7 @@ object frmMain: TfrmMain
     Left = 58
     Top = 667
     Bitmap = {
-      494C010104009400C00A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400C80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
