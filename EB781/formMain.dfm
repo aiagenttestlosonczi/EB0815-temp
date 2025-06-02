@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 32
     Width = 1311
     Height = 865
-    ActivePage = Tabsensor
+    ActivePage = TabAtall
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -16776,7 +16776,7 @@ object frmMain: TfrmMain
         end
         object edtPW: TEdit
           Left = 114
-          Top = 152
+          Top = 150
           Width = 283
           Height = 27
           BorderStyle = bsNone
@@ -16813,8 +16813,8 @@ object frmMain: TfrmMain
           OnKeyUp = Edit_KeyUp
         end
         object btnBelep: TColorButton
-          Left = 281
-          Top = 232
+          Left = 276
+          Top = 221
           Width = 143
           Height = 46
           Caption = 'BEL'#201'P'#201'S'
@@ -16839,8 +16839,8 @@ object frmMain: TfrmMain
           Color = 7361596
         end
         object BtnKilep: TColorButton
-          Left = 98
-          Top = 230
+          Left = 90
+          Top = 221
           Width = 143
           Height = 46
           Caption = 'KIL'#201'P'#201'S'
@@ -19983,8 +19983,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 9
-          ExplicitTop = 19
           object DMC3: TLabel
             Left = 220
             Top = 193
@@ -21772,8 +21770,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -715
-          Width = 282
+          Top = -757
+          Width = 274
           Height = 191
           BorderColor = clCream
           Transparent = False
@@ -21792,7 +21790,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 265
+          ExplicitWidth = 257
           object EtalonDiagram: TImage
             Left = 13
             Top = 21
@@ -27509,6 +27507,8 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = -2
+          ExplicitTop = 26
           object GroupBox2: TAdvGroupBox
             Left = 8
             Top = 3
@@ -27979,7 +27979,7 @@ object frmMain: TfrmMain
             end
             object NegyTizedes: TCheckBox
               Left = 290
-              Top = 171
+              Top = 122
               Width = 283
               Height = 17
               Caption = 'Eredm'#233'ny 4 tizedes'
@@ -27994,8 +27994,8 @@ object frmMain: TfrmMain
               OnEnter = DMCKellClick
             end
             object Svillog: TCheckBox
-              Left = 484
-              Top = 417
+              Left = 548
+              Top = 423
               Width = 46
               Height = 17
               Caption = 'villog'
@@ -28043,7 +28043,7 @@ object frmMain: TfrmMain
             end
             object OperatorKalibNull: TCheckBox
               Left = 290
-              Top = 194
+              Top = 145
               Width = 303
               Height = 17
               Caption = 'Kalibr'#225'l'#225's null.  oper'#225'tornak is l'#225'that'#243
@@ -28088,7 +28088,7 @@ object frmMain: TfrmMain
             end
             object cbEtalonDiagram: TCheckBox
               Left = 290
-              Top = 220
+              Top = 171
               Width = 238
               Height = 17
               Caption = 'Etalon diagram haszn'#225'lva'
@@ -28242,7 +28242,7 @@ object frmMain: TfrmMain
             end
             object cbTKomp: TCheckBox
               Left = 290
-              Top = 248
+              Top = 199
               Width = 315
               Height = 17
               Caption = 'H'#337'kompenz'#225'l'#225's                  ('#945' =               1/C'#176'): '
@@ -28256,8 +28256,8 @@ object frmMain: TfrmMain
               OnClick = cbTKompClick
             end
             object edtHKAlfa: TMaskEdit
-              Left = 504
-              Top = 243
+              Left = 512
+              Top = 194
               Width = 47
               Height = 24
               Alignment = taCenter
@@ -28291,8 +28291,8 @@ object frmMain: TfrmMain
               Text = 'k'#243'dminta, szelekt akt'#237'v k'#243'd!'
             end
             object TMPEnabled: TCheckBox
-              Left = 303
-              Top = 273
+              Left = 290
+              Top = 224
               Width = 302
               Height = 17
               Caption = 'TMP temperature meter / manual temp. meter'
@@ -28306,8 +28306,8 @@ object frmMain: TfrmMain
               OnClick = cbTKompClick
             end
             object TMPLogOnly: TCheckBox
-              Left = 303
-              Top = 296
+              Left = 290
+              Top = 247
               Width = 302
               Height = 17
               Caption = 'Auto Temp.Comp. OFF. Only temp. logging.'
@@ -28354,8 +28354,8 @@ object frmMain: TfrmMain
               OnExit = Matrix10sec
             end
             object cbTEMPGyak: TCheckBox
-              Left = 303
-              Top = 319
+              Left = 301
+              Top = 270
               Width = 125
               Height = 17
               Caption = 'M'#233'r'#233's gyakoris'#225'g:'
@@ -28369,8 +28369,8 @@ object frmMain: TfrmMain
               OnClick = _SaveRPar
             end
             object edtTEMPGyak: TEdit
-              Left = 428
-              Top = 319
+              Left = 436
+              Top = 270
               Width = 45
               Height = 21
               Alignment = taCenter
@@ -28386,8 +28386,8 @@ object frmMain: TfrmMain
               OnExit = _SaveRPar
             end
             object btnTEMPGyakClr: TButton
-              Left = 481
-              Top = 319
+              Left = 489
+              Top = 270
               Width = 34
               Height = 21
               Caption = '0'
@@ -28399,6 +28399,115 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 27
               OnClick = TEMPGyakClr
+            end
+            object tpLogOut: TAdvDateTimePicker
+              Left = 305
+              Top = 323
+              Width = 107
+              Height = 58
+              CalAlignment = dtaRight
+              Date = 45810.425745833330000000
+              Time = 45810.425745833330000000
+              Color = clInfoBk
+              DoubleBuffered = True
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clInfoBk
+              Font.Height = 50
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              Kind = dkTime
+              ParentDoubleBuffered = False
+              ParentFont = False
+              TabOrder = 28
+              OnChange = tpLogOutChange
+              BorderStyle = bsSingle
+              Ctl3D = True
+              DateTime = 45810.425745833330000000
+              Version = '1.0.0.3'
+            end
+            object cbAutoLogout: TCheckBox
+              Left = 290
+              Top = 300
+              Width = 238
+              Height = 17
+              Caption = 'Automatikus kijelentkez'#233's'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWhite
+              Font.Height = -13
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 31
+              OnClick = _SaveRPar
+            end
+            object lbLogOutTimes: TListBox
+              Left = 520
+              Top = 300
+              Width = 65
+              Height = 92
+              Color = clInfoBk
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clDefault
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ItemHeight = 13
+              ParentFont = False
+              TabOrder = 32
+            end
+            object btnAddLogOutTime: TColorButton
+              Left = 418
+              Top = 323
+              Width = 96
+              Height = 32
+              Caption = 'Hozz'#225'ad'
+              ElevationRequired = True
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clCream
+              Font.Height = -13
+              Font.Name = 'Open Sans Semibold'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 29
+              TabStop = False
+              OnClick = btnAddLogOutTimeClick
+              ClickColor = clSkyBlue
+              HoverColor = 11765862
+              ColorFace = 7361596
+              ColorHot = 11765862
+              ColorClick = clSkyBlue
+              EdgeWidth = 3
+              FramePen.Width = 2
+              EdgePen.Color = clMedGray
+              EdgePen.Style = psDot
+              Color = 7361596
+            end
+            object btnRemLogOutTime: TColorButton
+              Left = 418
+              Top = 356
+              Width = 96
+              Height = 35
+              Caption = 'T'#246'r'#246'l'
+              ElevationRequired = True
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clCream
+              Font.Height = -13
+              Font.Name = 'Open Sans Semibold'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 30
+              TabStop = False
+              OnClick = btnRemLogOutTimeClick
+              ClickColor = clSkyBlue
+              HoverColor = 11765862
+              ColorFace = 7361596
+              ColorHot = 11765862
+              ColorClick = clSkyBlue
+              EdgeWidth = 3
+              FramePen.Width = 2
+              EdgePen.Color = clMedGray
+              EdgePen.Style = psDot
+              Color = 7361596
             end
           end
           object SQLIdoGroup: TAdvGroupBox
@@ -29126,8 +29235,8 @@ object frmMain: TfrmMain
             end
             object cbKPerc: TCheckBox
               Left = 301
-              Top = 74
-              Width = 164
+              Top = 75
+              Width = 161
               Height = 17
               Caption = 'kalibr'#225'l'#225's gyakoris'#225'g (perc)'
               TabOrder = 14
@@ -29151,7 +29260,7 @@ object frmMain: TfrmMain
             object DMCKell: TCheckBox
               Left = 278
               Top = 14
-              Width = 187
+              Width = 184
               Height = 17
               Caption = 'DMC kell'
               Checked = True
@@ -29207,7 +29316,7 @@ object frmMain: TfrmMain
           TextColor = 12490615
           object AdvGroupBox1: TAdvGroupBox
             Left = 14
-            Top = 6
+            Top = 8
             Width = 1052
             Height = 555
             BorderColor = clBlack
@@ -29794,8 +29903,8 @@ object frmMain: TfrmMain
               OnClick = cbCheckTempSenPosClick
             end
             object cbExtMeasUsed: TCheckBox
-              Left = 306
-              Top = 354
+              Left = 305
+              Top = 356
               Width = 238
               Height = 17
               Caption = 'K'#252'ls'#337' m'#233'r'#233's van. Tapint'#243' sz'#225'ma:'
@@ -41793,7 +41902,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 109
       Top = 40
-      Width = 343
+      Width = 339
       Height = 99
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -42209,7 +42318,7 @@ object frmMain: TfrmMain
     Left = 58
     Top = 667
     Bitmap = {
-      494C010104009400C80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400D00A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

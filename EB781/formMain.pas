@@ -35,9 +35,9 @@ uses
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
   ColorButton, FOGUnit, CommonTypes, // unit5,
-  ZipForge,
+  ZipForge, DateUtils,
   //CryptingIni,
-  TWCam;
+  TWCam, AdvDateTimePicker;
 
   //,Registry
   //;  //FOcas miatt
@@ -817,7 +817,12 @@ type
     cbCheckTempSenPos: TCheckBox;
     cbExtMeasUsed: TCheckBox;
     edtExtMeasSenNr: TEdit;
-    timerTest: TTimer;    // PM-25-0003: Csak tesztre kellet, nincs használva. Ki lehet majd törölni de a vevőnél most így van a kód.
+    timerTest: TTimer;                 //PM-25-0021
+    cbAutoLogout: TCheckBox;           //PM-25-0021
+    tpLogOut: TAdvDateTimePicker;      //PM-25-0021
+    lbLogOutTimes: TListBox;           //PM-25-0021
+    btnAddLogOutTime: TColorButton;    //PM-25-0021
+    btnRemLogOutTime: TColorButton;    //PM-25-0021
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1376,6 +1381,14 @@ type
     procedure edtExtMeasSenNrChange(Sender: TObject);
     procedure timerTestTimer(Sender: TObject);
     function readIoLayout():boolean;
+    procedure setAutoLogoutParameters();                  //PM-25-0021
+    procedure tpLogOutChange(Sender: TObject);            //PM-25-0021
+    procedure btnAddLogOutTimeClick(Sender: TObject);     //PM-25-0021
+    procedure btnRemLogOutTimeClick(Sender: TObject);     //PM-25-0021
+    procedure AutoLogout();                               //PM-25-0021
+    procedure CheckAutoLogout(Sender: TObject);           //PM-25-0021
+    function SaveLogoutTimes():boolean;                   //PM-25-0021
+    function LoadLogoutTimes():boolean;                   //PM-25-0021
 //
 
   private
@@ -1446,6 +1459,7 @@ var
   archiver: TZipForge;
   Poz_meres: boolean = true;
   AktRow: integer;
+  LastCheckedHour: Integer = -1;                //PM-25-0021
 
  //  A5_Ok:boolean;
   FF_Timer: integer;
@@ -2011,6 +2025,74 @@ implementation
 uses
   Unit1, Unit2, DCMIn, FTUnit, unit5, WebHelp, Unit9;
 
+function TfrmMain.SaveLogoutTimes():boolean;     //PM-25-0021
+var
+  i : integer;
+  list : TStringList;
+begin
+  Result := false;
+  try
+    list := TStringList.Create();
+    for i := 0 to lbLogOutTimes.Items.Count - 1 do list.Add(lbLogOutTimes.Items[i]);
+    list.SaveToFile(extractfilepath(application.ExeName) + 'LogOutTimes.ini');
+    Result := true;
+  finally
+    list.Free;
+  end;
+
+end;
+
+function TfrmMain.LoadLogoutTimes():boolean;      //PM-25-0021
+var
+  i : integer;
+  SL: TStringList;
+begin
+  SL := TStringList.Create;
+
+  try
+    SL.LoadFromFile(extractfilepath(application.ExeName) + 'LogOutTimes.ini'); // egyszerű betöltés
+    for i := 0 to SL.Count - 1 do lbLogOutTimes.Items.Add(SL[i]);
+      Result := true;
+  except on E: Exception do Result := false;
+
+  end;
+  SL.Free;
+end;
+
+
+// Ez a procedúra hívódik meg, ha eljön egy előre beállított óra
+procedure TfrmMain.AutoLogout();             //PM-25-0021
+begin
+  BtnKilep.OnClick(btnKilep);
+  ShowMessage('Automatikus kijelentkeztetés.'+#13#13+lblDolgozo.Caption+' kiléptetve.');
+end;
+
+// Ez a Timer.OnTimer eseménykezelő
+procedure TfrmMain.CheckAutoLogout(Sender: TObject);    //PM-25-0021
+var
+  CurrentHour: Integer;
+  i: Integer;
+
+begin
+  CurrentHour := HourOf(Now); // Aktuális óra
+
+  // Csak akkor vizsgáljuk újra, ha óraváltás történt
+  if CurrentHour <> LastCheckedHour then
+  begin
+    LastCheckedHour := CurrentHour;
+
+    for i := 0 to lbLogoutTimes.Items.Count - 1 do
+    begin
+      if StrToIntDef(lbLogoutTimes.Items[i], -1) = CurrentHour then
+      begin
+        AutoLogout;
+        Break; // csak egyszer hívjuk meg óránként
+      end;
+    end;
+  end;
+end;
+
+
 procedure TfrmMain.SetOEM(OEM: Boolean);
 begin
   CheckBox5.Visible := OEM;
@@ -2028,6 +2110,22 @@ begin
   //HNSGep2.Visible := false;
   HNSGep3.Visible := false;
   HNSGep4.Visible := false;
+
+end;
+
+procedure TfrmMain.setAutoLogoutParameters();    //PM-25-0021
+var
+  i : integer;
+  date : TDateTime;
+  n : Word;
+
+begin
+  LoadLogoutTimes();
+  n := 0;
+  date := Now;
+  date := EncodeDate(2000,01,01) + EncodeTime(0, 0, 0, 0);
+  tpLogOut.Time:= date;
+  tpLogOut.Format := 'HH';
 
 end;
 
@@ -2657,42 +2755,6 @@ begin
             exit;
           end;
 
-          {2024.11.29.
-          if cbTKomp.Checked and not TMPEnabled then
-            case k_seq of
-                0: begin
-                    try
-                      tc:=-1;
-                      tc:=(strToFloatP(edtDarabC.Text);
-                    except end;
-
-                    if (tc<10) then
-                        begin
-                          SetUzenet(' Add meg a munkadarab hőmérsékletét!!', clRed);
-                          exit;
-                       end;
-                    end;
-
-                1: begin
-                    try
-                      tc:=-1;
-                      tc:=(strToFloatP(edtEtalonC.Text);
-                    except end;
-
-                    if (tc<10) then
-                       begin
-                          SetUzenet(' Add meg az ETALON hőmérsékletét!!', clRed);
-                          exit;
-                       end;
-                    end;
-
-            end;
-           }
-
-
-
-
-
 
           Assert(NDebug, '>>');
           if not (PLCInp(I_darabKINT) and PLCInp(I_CsucsNYITVA) and PLCInp(I_MotorPOZ)) then
@@ -2777,13 +2839,11 @@ begin
                     exit;
                   end;
 
-                //if AktCNC=2 then
                 PLC_ReSet(O_LedG1);
                 PLC_ReSet(O_LedG2);
-               // PLC_ReSet(O_LedG3);
+
                 case AktCNC of
                   2: PLC_Set(O_LedG2);
-                  //3: PLC_Set(O_LedG3);
                   else PLC_Set(O_LedG1);
                 end;
                 KeziElhuzasBE:=false;
@@ -2792,27 +2852,6 @@ begin
                 SRCodeTimer:=0;
                 m_seq := 2;
 
-
-
-                {
-                if PLCInp(I_StartG2) then     //btn Start2 indítás
-                  begin
-                    PLC_Set(O_LedG2);  // I_StartG2
-               //     if not (AktCNC = 2) then SelCNC(2);
-                    Assert(NDebug, '>>');
-                    exit;
-                  end;
-                (*
-                if PLCInp(I_StartG3) then     //btn Start3 indítás
-                  begin
-                    PLC_Set(O_LedG3);  // I_StartG3
-                    if not (AktCNC=3) then SelCNC(3);
-                    Assert(NDebug,'>>');
-                    exit;
-                  end;    *)
-
-                PLC_Set(O_LedG1);  // I_StartG1
-               // if not (AktCNC = 1) then SelCNC(1);     }
                 Assert(NDebug, '>>');
                 exit;
               end;
@@ -2822,6 +2861,7 @@ begin
     //  end;   //kézi mód
 
           Assert(NDebug, '>>');
+          CheckAutoLogout(nil);
         end; //1:
 
 //***************************************************
@@ -3679,65 +3719,10 @@ begin
       ;
     end;            //mérés kiértékelése
 
-        {
-
-        Read_DCM(SR600);                        //senderDCM beolvasás olvasóból
-
-        DMC_Replace(nil);
-
-        KeziDMC:=edtLTHSnr.text;                //22.07.13.
-        Assert(NDebug,'>>');
-
-
-        if (not DMC_OK or
-            //23.05.26.
-            (pos('NC',uppercase(DMC))>0) or
-            (pos('ERR',uppercase(DMC))>0)
-            )
-          and cbKeziKod.Checked and( K_seq<1)  then
-          begin
-              if length(KeziDMC)<3 then
-                begin
-                   repeat
-                   KeziDMC := InputBox('A DMC nem olvasható.', 'Írd be a DMC-t!', '');
-                   until Length(KeziDMC)>3;
-                end;
-
-              DMC:=KeziDMC;
-              DMC_OK:=True;
-              lblDMC.caption:=DMC;
-              Assert(NDebug,'>>');
-          end;
-
-            }
-          {
-
-        if not RobotMod then
-         begin
-            if  (pos('NC',uppercase(DMC))>0) or
-                (pos('ERR',uppercase(DMC))>0) or
-                (length(DMC)<4)
-              then DMC_OK:=false;
-
-            if (k_seq<1) and  DMCKell.Checked and (not DMC_OK)  then     //
-                 begin
-                    Assert(NDebug,'>>');
-                    SxSTabla(sender);     //selejt tároló
-                    SetUzenet(MSS('M0098',M0098),piros);
-                    MSG_DLG('M0098',M0098,mtError);
-                    //lblUzenet.Caption:=MSS('M0098',M0098);           //Munkadarab karanténbe: DMC hiba';   //#
-                    exit;
-                  end;
-         end;
-
-           }
-
-   //??   DMC_OK:=Length(DMC)>10;
-
     DatetimeToString(s, 'ss.z', now - ciklusIdo);
     Label9.Caption := 'Cykl: ' + s + 'sec';
 
-  end;    //teszt
+  end;
 
 
   case k_seq of
@@ -4139,6 +4124,23 @@ begin
     exit;                 //#    'Biztosan törölhető a selejt tábla?'
   MSG_DLG('M0025', M0025, mterror);
 end;
+
+procedure TfrmMain.btnAddLogOutTimeClick(Sender: TObject);   //PM-25-0021
+var
+  h, m, s, ms : Word;
+  time : TDateTime;
+  strH : String;
+begin
+  time := tpLogOut.Time;
+  DecodeTime(time, h, m, s, ms);
+  strH := IntToStr(h);
+  if lbLogOutTimes.Items.IndexOf(strH)<0 then
+    begin
+      lbLogOutTimes.Items.Add(strH);
+      SaveLogoutTimes();
+    end;
+end;
+
 
 procedure TfrmMain.btnBelepEnter(Sender: TObject);
 begin
@@ -6930,6 +6932,7 @@ var
   AChar: AnsiChar;
 begin
 
+  setAutoLogoutParameters();  //PM-25-0021
   setPlcVariables();
   readIoLayout();
   MSG_Panel.Top:=  (ClientHeight div 2 )- (MSG_Panel.Height div 2);     //PM-25-0004
@@ -9010,13 +9013,9 @@ begin
 
   chkLicence;
 
-
-
-
   FTForm.Dec4.Checked := Negytizedes.checked;
 
   //  HideComps;
-
 
   DevModeClick(nil);
 
@@ -10997,6 +10996,7 @@ begin
   DInifile.WriteString(RszKey, 'HK_Alfa1000', edtHKAlfa.Text);
   DInifile.Writebool(RszKey, 'TEMPGyakON', cbTEMPGyak.Checked);
   DInifile.WriteString(RszKey, 'TEMPGyakdb', edtTEMPGyak.Text);
+  DInifile.WriteBool(RszKey, 'AutoLogOut', cbAutoLogout.Checked);   //PM-25-0021
 
   TEMPGyakdb:=DInifile.Readinteger(RszKey, 'TEMPGyakdb', 1) ;//def. minden darab
   edtTEMPGyak.Text:= inttostr( TEMPGyakdb);
@@ -11066,7 +11066,7 @@ begin
   cbTEMPGyak.Checked:=DInifile.Readbool(RszKey, 'TEMPGyakON',false );
 
   edtTEMPGyak.Text:=DInifile.ReadString(RszKey, 'TEMPGyakdb', '1') ;//def. minden darab
-
+  cbAutoLogout.Checked:=DInifile.Readbool(RszKey, 'AutoLogOut',false );   //PM-25-0021
 
   NaploTablaedit_OP1.Text := DInifile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
   NaploTablaedit_OP2.Text := DInifile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
@@ -11201,6 +11201,19 @@ end;
 procedure TfrmMain.TouchKeyDrawKey(Sender: TObject; Key: TAdvTouchKeyItem; Canvas: TCanvas; Down: Boolean; Rect: TRect; var DefaultDraw: Boolean);
 begin
   Canvas.Brush.Color := clYellow;
+end;
+
+procedure TfrmMain.tpLogOutChange(Sender: TObject);   //PM-25-0021
+var
+  year, month, day, h, m, s, ms : Word;
+  date : TDateTime;
+
+begin
+//  date := Now;
+//  DecodeDate(date, year, month, day);
+//  DecodeTime(date, h, m, s, ms);
+//  tpLogOut.Time:= EncodeDate(2000, 1, 1) + EncodeTime(h,0,0,0);
+
 end;
 
 procedure TfrmMain.Label54Click(Sender: TObject);
@@ -14269,6 +14282,12 @@ end;
 procedure TfrmMain.btnRefMSSClick(Sender: TObject);
 begin
   RefressMSS(true);
+end;
+
+procedure TfrmMain.btnRemLogOutTimeClick(Sender: TObject); //PM-25-0021
+begin
+  lbLogOutTimes.Items.Delete(lbLogOutTimes.ItemIndex);
+  SaveLogoutTimes();
 end;
 
 procedure TfrmMain.btnRndMClick(Sender: TObject);
