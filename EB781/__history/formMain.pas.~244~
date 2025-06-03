@@ -34,10 +34,10 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, // unit5,
-  ZipForge,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
+  ZipForge, DateUtils,
   //CryptingIni,
-  TWCam;
+  TWCam, AdvDateTimePicker;
 
   //,Registry
   //;  //FOcas miatt
@@ -63,6 +63,9 @@ type
     Echo: array[0..3] of ansiCHAR;
     LVDT: array[1..100] of integer;
   end;
+
+//type
+//  TStringArray = array of string;
 
 type
   Robot_puffer = packed record
@@ -814,7 +817,13 @@ type
     cbCheckTempSenPos: TCheckBox;
     cbExtMeasUsed: TCheckBox;
     edtExtMeasSenNr: TEdit;
-    timerTest: TTimer;    // PM-25-0003: Csak tesztre kellet, nincs használva. Ki lehet majd törölni de a vevőnél most így van a kód.
+    timerTest: TTimer;                 //PM-25-0021
+    cbAutoLogout: TCheckBox;           //PM-25-0021
+    tpLogOut: TAdvDateTimePicker;      //PM-25-0021
+    lbLogOutTimes: TListBox;           //PM-25-0021
+    btnAddLogOutTime: TColorButton;    //PM-25-0021
+    btnRemLogOutTime: TColorButton;
+    btnTESZT: TButton;    //PM-25-0021
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1372,25 +1381,35 @@ type
     procedure cbExtMeasUsedClick(Sender: TObject);
     procedure edtExtMeasSenNrChange(Sender: TObject);
     procedure timerTestTimer(Sender: TObject);
+    function readIoLayout():boolean;
+    procedure setAutoLogoutParameters();                  //PM-25-0021
+    procedure tpLogOutChange(Sender: TObject);            //PM-25-0021
+    procedure btnAddLogOutTimeClick(Sender: TObject);     //PM-25-0021
+    procedure btnRemLogOutTimeClick(Sender: TObject);     //PM-25-0021
+    procedure AutoLogout();                               //PM-25-0021
+    procedure CheckAutoLogout(Sender: TObject);           //PM-25-0021
+    function SaveLogoutTimes():boolean;                   //PM-25-0021
+    function LoadLogoutTimes():boolean;                   //PM-25-0021
 //
 
   private
 //    LineData: Ansistring;
-  plcInVarNames : array of String;
-  plcOutVarNames : array of String;
+  metrixInVarNames :TSTringArray;
+  metrixOutVarNames : TSTringArray;
   plcInPortCount: integer;
   plcOutPortCount: integer;
-  procedure plcAddVarName(arr: array of string; varName: String);
+  procedure metrixAddVarName(var arr: TStringArray; varName: String);
+  procedure setPlcVariables();
 
   public
   { Public declarations }
   procedure FormsInit;
-  procedure setPlcInVarNames();
-  procedure setPlcOutVarNames();
+  procedure setMetrixInVarNames();
+  procedure setMetrixOutVarNames();
   procedure setPlcInPortCount(i : integer);
   procedure setPlcOutPortCount(i : integer);
-  function getPlcInVarNames():array of String;
-  function getPlcOutVarNames():array of String;
+  function getMetrixInVarNames(): TStringArray;
+  function getMetrixOutVarNames(): TStringArray;
   function getPlcInPortCount():integer;
   function getPlcOutPortCount():integer;
 
@@ -1416,13 +1435,32 @@ function MSG_DLG(Msg, msgDef: string; DlgType: TMsgDlgType): TModalResult;
 
 function strToFloatP(s: string): Real;
 
-procedure setPlcVariables();
+
 
 var
+
+
+  //------IO-k--------------------------PM-25-0017----------
+  O_Motor05, O_LedZ, O_TempBE, O_FF, O_LevegoBE, O_CsucsZAR, O_CsucsNYIT,
+  O_YSignal, O_MdarabBE, O_MdarabKI, O_Vilagitas, O_LefujasBE, O_HSzenzorEl,
+  O_SzenzorLazit, O_SzenzorRatol, O_SzenzorEL, O_M12, O_LedG1, O_LedG2,
+  O_LedG3, O_LedG4, O_LedSG, O_Motor2, I_darabKINT, I_darabBENT, I_CsucsNYITVA,
+  I_CsucsZARVA, I_MotorPOZ, I_MotorPOZ2, I_darabUlek, I_TempHatul, I_9, I_EmOK,
+  I_StartG1, I_StartG2, I_StartG3, I_StartG4, I_StopG, I_FF_OK, I_18, I_19,
+  I_20, I_21, I_22, I_23, I_24, I_AirSupply, RO_Ready, RO_Busy, RO_Meres_fut,
+  RO_Failer, RO_darabUlek, RO_PartPresent, RO_Jodb, RO_UnloadAuth,
+  RO_GripperOpen, RO_LoadAuth, RO_DMCError,   RI_RobotReady, RI_Start1,
+  RI_Start2, RI_Start3, RI_Start4 , RI_RobotOut, RI_LoadedPart, RI_UnloadedPArt,
+  RI_KalibSTART, RO_RobotMode, RO_Uzemkesz, RO_Selejt,   RO_EtalonUlek,
+  RO_ValminUlek, RO_ValmaxUlek, RO_EtalonKeres, RO_ValminKeres, RO_ValmaxKeres,
+  RO_Karanten, RI_MeresSTART, RI_ValminSTART, RI_ValmaxSTART, RI_Studer1,
+  RI_Studer2: integer;
+  //---------------------------------------IO-k-PM-25-0017------
 
   archiver: TZipForge;
   Poz_meres: boolean = true;
   AktRow: integer;
+  LastCheckedHour: Integer = -1;                //PM-25-0021
 
  //  A5_Ok:boolean;
   FF_Timer: integer;
@@ -1809,6 +1847,13 @@ const
   EBNr = 'EB078100';
   //SHexagon = 21;//21;  //D18, külső mérés S21-el    //PM-25-0002, kiszedve és létrehozva helyetzte integer változó
 
+  SenTest_N = '123456789012---';    // - = nincs teszt,   err= Sx > -100um
+  SenTest_P = '---------------';    // - = nincs teszt    err= Sx < +100um
+
+  RszBox = '"0010267"';
+
+//----Innen-------------------------------------------------------------------------------------------
+{
   O_Motor05 = 0;
   O_LedZ = 2;
 
@@ -1869,10 +1914,10 @@ const
 //  I_Ulek2       =26;
 //  I_Ulek3       =27;
 
-
+}
 
 {$define RobotIO_Ok}
-
+{
 //  Robot IF output def  (RO1-16)
   RO_RobotMode = 1; //Ready
   RO_Ready = 2; //Ready
@@ -1912,13 +1957,9 @@ const
  // RI_ValminSTART=3;
  // RI_ValmaxSTART=4;
 
-  SenTest_N = '123456789012---';    // - = nincs teszt,   err= Sx > -100um
-  SenTest_P = '---------------';    // - = nincs teszt    err= Sx < +100um
-
-  RszBox = '"0010267"';
-
+ }
   {$ifndef RobotIO_Ok}
-
+  {
   RO_RobotMode = 0;  //kompatibilitás miatt
 
 //  Robot IF output def  (RO1-16)
@@ -1942,7 +1983,10 @@ const
   RI_ValmaxSTART = 4;
   RI_Studer1 = 5;
   RI_Studer2 = 6;
+}
 {$ENDIF}
+
+//----EDDIG-------------------------------------------------------------------------------------------
 
   Piros = $4C4CD4;
   Sarga = $69F6FF;
@@ -1966,6 +2010,74 @@ implementation
 uses
   Unit1, Unit2, DCMIn, FTUnit, unit5, WebHelp, Unit9;
 
+function TfrmMain.SaveLogoutTimes():boolean;     //PM-25-0021
+var
+  i : integer;
+  list : TStringList;
+begin
+  Result := false;
+  try
+    list := TStringList.Create();
+    for i := 0 to lbLogOutTimes.Items.Count - 1 do list.Add(lbLogOutTimes.Items[i]);
+    list.SaveToFile(extractfilepath(application.ExeName) + 'LogOutTimes.ini');
+    Result := true;
+  finally
+    list.Free;
+  end;
+
+end;
+
+function TfrmMain.LoadLogoutTimes():boolean;      //PM-25-0021
+var
+  i : integer;
+  SL: TStringList;
+begin
+  SL := TStringList.Create;
+
+  try
+    SL.LoadFromFile(extractfilepath(application.ExeName) + 'LogOutTimes.ini'); // egyszerű betöltés
+    for i := 0 to SL.Count - 1 do lbLogOutTimes.Items.Add(SL[i]);
+      Result := true;
+  except on E: Exception do Result := false;
+
+  end;
+  SL.Free;
+end;
+
+
+// Ez a procedúra hívódik meg, ha eljön egy előre beállított óra
+procedure TfrmMain.AutoLogout();             //PM-25-0021
+begin
+  BtnKilep.OnClick(btnKilep);
+  ShowMessage('Automatikus kijelentkeztetés.'+#13#13+lblDolgozo.Caption+' kiléptetve.');
+end;
+
+// Ez a Timer.OnTimer eseménykezelő
+procedure TfrmMain.CheckAutoLogout(Sender: TObject);    //PM-25-0021
+var
+  CurrentHour: Integer;
+  i: Integer;
+
+begin
+  CurrentHour := HourOf(Now); // Aktuális óra
+
+  // Csak akkor vizsgáljuk újra, ha óraváltás történt
+  if CurrentHour <> LastCheckedHour then
+  begin
+    LastCheckedHour := CurrentHour;
+
+    for i := 0 to lbLogoutTimes.Items.Count - 1 do
+    begin
+      if StrToIntDef(lbLogoutTimes.Items[i], -1) = CurrentHour then
+      begin
+        AutoLogout;
+        Break; // csak egyszer hívjuk meg óránként
+      end;
+    end;
+  end;
+end;
+
+
 procedure TfrmMain.SetOEM(OEM: Boolean);
 begin
   CheckBox5.Visible := OEM;
@@ -1976,13 +2088,26 @@ begin
   Szerviz.TabVisible := OEM;
   cbCont1min.Visible := OEM;
   cbContMes.Visible := OEM;
-
-  //Label36.Visible := false;
   Label67.Visible := false;
   Label88.Visible := false;
-  //HNSGep2.Visible := false;
   HNSGep3.Visible := false;
   HNSGep4.Visible := false;
+
+end;
+
+procedure TfrmMain.setAutoLogoutParameters();    //PM-25-0021
+var
+  i : integer;
+  date : TDateTime;
+  n : Word;
+
+begin
+  LoadLogoutTimes();
+  n := 0;
+  date := Now;
+  date := EncodeDate(2000,01,01) + EncodeTime(0, 0, 0, 0);
+  tpLogOut.Time:= date;
+  tpLogOut.Format := 'HH';
 
 end;
 
@@ -2030,7 +2155,7 @@ begin
 
     end;  //visible
     exit;
-  end; //'>'
+  end;
 
   assOrig(Message, Filename, LineNumber, ErrorAddr);
 end;
@@ -2052,10 +2177,9 @@ end;
 
 procedure TfrmMain.StesztClick(Sender: TObject);
 begin
-//{$if define(LPD_MTowerPlus_0660)}
   ElhuzasTest;
   lblSenzorTest.Caption := EList;
-//{$ifend}
+
 end;
 
 function TfrmMain.ElhuzasTest: boolean;    //ok,Nok
@@ -2559,6 +2683,8 @@ begin
         begin
 
 
+          CheckAutoLogout(nil);     //PM-25-0021
+
           PLC_ReSet(O_LedG1);
           PLC_ReSet(O_LedG2);
           if not kezielhuzasbe then Elhuzas_BE(nil);
@@ -2611,42 +2737,6 @@ begin
 
             exit;
           end;
-
-          {2024.11.29.
-          if cbTKomp.Checked and not TMPEnabled then
-            case k_seq of
-                0: begin
-                    try
-                      tc:=-1;
-                      tc:=(strToFloatP(edtDarabC.Text);
-                    except end;
-
-                    if (tc<10) then
-                        begin
-                          SetUzenet(' Add meg a munkadarab hőmérsékletét!!', clRed);
-                          exit;
-                       end;
-                    end;
-
-                1: begin
-                    try
-                      tc:=-1;
-                      tc:=(strToFloatP(edtEtalonC.Text);
-                    except end;
-
-                    if (tc<10) then
-                       begin
-                          SetUzenet(' Add meg az ETALON hőmérsékletét!!', clRed);
-                          exit;
-                       end;
-                    end;
-
-            end;
-           }
-
-
-
-
 
 
           Assert(NDebug, '>>');
@@ -2732,13 +2822,11 @@ begin
                     exit;
                   end;
 
-                //if AktCNC=2 then
                 PLC_ReSet(O_LedG1);
                 PLC_ReSet(O_LedG2);
-               // PLC_ReSet(O_LedG3);
+
                 case AktCNC of
                   2: PLC_Set(O_LedG2);
-                  //3: PLC_Set(O_LedG3);
                   else PLC_Set(O_LedG1);
                 end;
                 KeziElhuzasBE:=false;
@@ -2747,27 +2835,6 @@ begin
                 SRCodeTimer:=0;
                 m_seq := 2;
 
-
-
-                {
-                if PLCInp(I_StartG2) then     //btn Start2 indítás
-                  begin
-                    PLC_Set(O_LedG2);  // I_StartG2
-               //     if not (AktCNC = 2) then SelCNC(2);
-                    Assert(NDebug, '>>');
-                    exit;
-                  end;
-                (*
-                if PLCInp(I_StartG3) then     //btn Start3 indítás
-                  begin
-                    PLC_Set(O_LedG3);  // I_StartG3
-                    if not (AktCNC=3) then SelCNC(3);
-                    Assert(NDebug,'>>');
-                    exit;
-                  end;    *)
-
-                PLC_Set(O_LedG1);  // I_StartG1
-               // if not (AktCNC = 1) then SelCNC(1);     }
                 Assert(NDebug, '>>');
                 exit;
               end;
@@ -2777,6 +2844,7 @@ begin
     //  end;   //kézi mód
 
           Assert(NDebug, '>>');
+
         end; //1:
 
 //***************************************************
@@ -3634,65 +3702,10 @@ begin
       ;
     end;            //mérés kiértékelése
 
-        {
-
-        Read_DCM(SR600);                        //senderDCM beolvasás olvasóból
-
-        DMC_Replace(nil);
-
-        KeziDMC:=edtLTHSnr.text;                //22.07.13.
-        Assert(NDebug,'>>');
-
-
-        if (not DMC_OK or
-            //23.05.26.
-            (pos('NC',uppercase(DMC))>0) or
-            (pos('ERR',uppercase(DMC))>0)
-            )
-          and cbKeziKod.Checked and( K_seq<1)  then
-          begin
-              if length(KeziDMC)<3 then
-                begin
-                   repeat
-                   KeziDMC := InputBox('A DMC nem olvasható.', 'Írd be a DMC-t!', '');
-                   until Length(KeziDMC)>3;
-                end;
-
-              DMC:=KeziDMC;
-              DMC_OK:=True;
-              lblDMC.caption:=DMC;
-              Assert(NDebug,'>>');
-          end;
-
-            }
-          {
-
-        if not RobotMod then
-         begin
-            if  (pos('NC',uppercase(DMC))>0) or
-                (pos('ERR',uppercase(DMC))>0) or
-                (length(DMC)<4)
-              then DMC_OK:=false;
-
-            if (k_seq<1) and  DMCKell.Checked and (not DMC_OK)  then     //
-                 begin
-                    Assert(NDebug,'>>');
-                    SxSTabla(sender);     //selejt tároló
-                    SetUzenet(MSS('M0098',M0098),piros);
-                    MSG_DLG('M0098',M0098,mtError);
-                    //lblUzenet.Caption:=MSS('M0098',M0098);           //Munkadarab karanténbe: DMC hiba';   //#
-                    exit;
-                  end;
-         end;
-
-           }
-
-   //??   DMC_OK:=Length(DMC)>10;
-
     DatetimeToString(s, 'ss.z', now - ciklusIdo);
     Label9.Caption := 'Cykl: ' + s + 'sec';
 
-  end;    //teszt
+  end;
 
 
   case k_seq of
@@ -3922,7 +3935,7 @@ begin
 
 
   ErdessegGroup.Visible := false;
-  SJ210VanBox.Visible := false;
+  SJ210VanBox.Visible := true;
   SJ210VanBox.Checked := false;
   GroupBoxMitutoyo.Visible := false;      //  GBoxMitutoyo
 
@@ -4094,6 +4107,23 @@ begin
     exit;                 //#    'Biztosan törölhető a selejt tábla?'
   MSG_DLG('M0025', M0025, mterror);
 end;
+
+procedure TfrmMain.btnAddLogOutTimeClick(Sender: TObject);   //PM-25-0021
+var
+  h, m, s, ms : Word;
+  time : TDateTime;
+  strH : String;
+begin
+  time := tpLogOut.Time;
+  DecodeTime(time, h, m, s, ms);
+  strH := IntToStr(h);
+  if lbLogOutTimes.Items.IndexOf(strH)<0 then
+    begin
+      lbLogOutTimes.Items.Add(strH);
+      SaveLogoutTimes();
+    end;
+end;
+
 
 procedure TfrmMain.btnBelepEnter(Sender: TObject);
 begin
@@ -6237,6 +6267,8 @@ begin
   lblSJStatus.Caption := SJ210.ReadText; //ok
 end;
 
+
+
 procedure TfrmMain.SJ210Return(Sender: TObject);
 begin
   SJ210.WriteText('CTRTN'#$0D);
@@ -6764,6 +6796,115 @@ begin
   ClickTimer := 3;
 end;
 
+function TfrmMain.readIoLayout(): boolean;
+var
+  i : integer;
+  iniPath : String;
+  iniFile : TIniFile;
+
+begin
+  Result := false;
+  try
+    iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
+    iniFile := TIniFile.Create(iniPath);
+
+    //----PLC_Outputs-------------------------------------------------------------------------------------
+    O_Motor05 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor05','999')));
+    O_LedZ := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedZ','999')));
+    O_TempBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_TempBE','999')));
+    O_FF := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_FF','999')));
+    O_LevegoBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LevegoBE','999')));
+    O_CsucsZAR := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_CsucsZAR','999')));
+    O_CsucsNYIT := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_CsucsNYIT','999')));
+    O_YSignal := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_YSignal','999')));
+    O_MdarabBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabBE','999')));
+    O_MdarabKI := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabKI','999')));
+    O_Vilagitas := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Vilagitas','999')));
+    O_LefujasBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LefujasBE','999')));
+    O_HSzenzorEl := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_HSzenzorEl','999')));
+    O_SzenzorLazit := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorLazit','999')));
+    O_SzenzorRatol := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorRatol','999')));
+    O_SzenzorEL := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorEL','999')));
+    O_M12 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_M12','999')));
+    O_LedG1 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG1','999')));
+    O_LedG2 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG2','999')));
+    O_LedG3 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG3','999')));
+    O_LedG4 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG4','999')));
+    O_LedSG := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedSG','999')));
+    O_Motor2 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor2','999')));
+
+    //----PLC_Inputs-------------------------------------------------------------------------------------
+    I_darabKINT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabKINT','999')));
+    I_darabBENT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabBENT','999')));
+    I_CsucsNYITVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_CsucsNYITVA','999')));
+    I_CsucsZARVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_CsucsZARVA','999')));
+    I_MotorPOZ := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_MotorPOZ','999')));
+    I_MotorPOZ2 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_MotorPOZ2','999')));
+    I_darabUlek := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabUlek','999')));
+    I_TempHatul := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_TempHatul','999')));
+    I_9 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_9','999')));
+    I_EmOK := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_EmOK','999')));
+    I_StartG1 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG1','999')));
+    I_StartG2 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG2','999')));
+    I_StartG3 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG3','999')));
+    I_StartG4 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG4','999')));
+    I_StopG := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StopG','999')));
+    I_FF_OK := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_FF_OK','999')));
+    I_18 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_18','999')));
+    I_19 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_19','999')));
+    I_20 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_20','999')));
+    I_21 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_21','999')));
+    I_22 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_22','999')));
+    I_23 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_23','999')));
+    I_24 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_24','999')));
+    I_AirSupply := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_AirSupply','999')));
+
+    //----ROBOT_Outputs-------------------------------------------------------------------------------------
+    RO_Ready := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Ready','999')));
+    RO_Busy := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Busy','999')));
+    RO_Meres_fut := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Meres_fut','999')));
+    RO_Failer := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Failer','999')));
+    RO_darabUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_darabUlek','999')));
+    RO_PartPresent := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_PartPresent','999')));
+    RO_Jodb := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Jodb','999')));
+    RO_UnloadAuth := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_UnloadAuth','999')));
+    RO_GripperOpen := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_GripperOpen','999')));
+    RO_LoadAuth := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_LoadAuth','999')));
+    RO_DMCError := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_DMCError','999')));
+    RO_RobotMode := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_RobotMode','999')));
+    RO_Uzemkesz := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Uzemkesz','999')));
+    RO_Selejt := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Selejt','999')));
+    RO_EtalonUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_EtalonUlek','999')));
+    RO_ValminUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValminUlek','999')));
+    RO_ValmaxUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValmaxUlek','999')));
+    RO_EtalonKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_EtalonKeres','999')));
+    RO_ValminKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValminKeres','999')));
+    RO_ValmaxKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','valtozoNev','999')));
+    RO_Karanten := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','valtozoNev','999')));
+
+    //----ROBOT_Inputs-------------------------------------------------------------------------------------
+    RI_RobotReady := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start3 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start4 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_RobotOut := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_LoadedPart := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_UnloadedPArt := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_KalibSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_MeresSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_ValminSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_ValmaxSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Studer1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Studer2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    Result := true;
+  finally
+    if not result then ShowMessage('I/O kiosztás olvasása fájlbl sikertelen!');
+
+  end;
+
+end;
+
 procedure TfrmMain.FormCreate(Sender: TObject);
 var
   i: Integer;
@@ -6773,24 +6914,24 @@ var
   ds: char;
   AChar: AnsiChar;
 begin
-  setPlcInVarNames();
-  setPlcOutVarNames();
-  setPlcInPortCount(24);
-  setPlcOutPortCount(24);
 
+  setAutoLogoutParameters();  //PM-25-0021
+  setPlcVariables();
+  readIoLayout();
   MSG_Panel.Top:=  (ClientHeight div 2 )- (MSG_Panel.Height div 2);     //PM-25-0004
   MSG_Panel.Left:=  (ClientWidth div 2 )- (MSG_Panel.Width div 2);      //PM-25-0004
-
+  //Form5.btnIoSettings.OnClick(nil);
 
 
   DevelopBox.Top := 20;      //PM-25-0004
   init := true;
 
+
   NDebug := true;
   assOrig := AssertErrorProc;
 
   try
-  //Jav 23.04.03. ???
+    //Jav 23.04.03. ???
     DecimalSeparator := ','; //ShowMessage(FloatToStr(1.23));
     ListSeparator := ';';   // ShowMessage(ListSeparator);
   except
@@ -8855,13 +8996,9 @@ begin
 
   chkLicence;
 
-
-
-
   FTForm.Dec4.Checked := Negytizedes.checked;
 
   //  HideComps;
-
 
   DevModeClick(nil);
 
@@ -10269,7 +10406,7 @@ end;
 
 procedure TfrmMain.Darab_BE(Sender: TObject);
 begin
-  if not cbCheckTempSenPos.Checked or PLCInp(8) then
+  if not cbCheckTempSenPos.Checked or PLCInp(I_TempHatul) then
     begin
       if (Sender=btnDarabBE)
       and not PLCInp(I_MotorPOZ)
@@ -10286,7 +10423,7 @@ end;
 
 procedure TfrmMain.Darab_KI(Sender: TObject);
 begin
-  if not cbCheckTempSenPos.Checked or PLCInp(8) then
+  if not cbCheckTempSenPos.Checked or PLCInp(I_TempHatul) then
     begin
        if (Sender=btnDarabKI)
           and not PLCInp(I_MotorPOZ)
@@ -10396,7 +10533,7 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  MSG_DLG('x','dfsfsdf',mtConfirmation);
+  LastCheckedHour:= -1;
 end;
 
 procedure TfrmMain.Motor_BE(Sender: TObject);
@@ -10842,6 +10979,7 @@ begin
   DInifile.WriteString(RszKey, 'HK_Alfa1000', edtHKAlfa.Text);
   DInifile.Writebool(RszKey, 'TEMPGyakON', cbTEMPGyak.Checked);
   DInifile.WriteString(RszKey, 'TEMPGyakdb', edtTEMPGyak.Text);
+  DInifile.WriteBool(RszKey, 'AutoLogOut', cbAutoLogout.Checked);   //PM-25-0021
 
   TEMPGyakdb:=DInifile.Readinteger(RszKey, 'TEMPGyakdb', 1) ;//def. minden darab
   edtTEMPGyak.Text:= inttostr( TEMPGyakdb);
@@ -10911,7 +11049,7 @@ begin
   cbTEMPGyak.Checked:=DInifile.Readbool(RszKey, 'TEMPGyakON',false );
 
   edtTEMPGyak.Text:=DInifile.ReadString(RszKey, 'TEMPGyakdb', '1') ;//def. minden darab
-
+  cbAutoLogout.Checked:=DInifile.Readbool(RszKey, 'AutoLogOut',false );   //PM-25-0021
 
   NaploTablaedit_OP1.Text := DInifile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
   NaploTablaedit_OP2.Text := DInifile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
@@ -11046,6 +11184,19 @@ end;
 procedure TfrmMain.TouchKeyDrawKey(Sender: TObject; Key: TAdvTouchKeyItem; Canvas: TCanvas; Down: Boolean; Rect: TRect; var DefaultDraw: Boolean);
 begin
   Canvas.Brush.Color := clYellow;
+end;
+
+procedure TfrmMain.tpLogOutChange(Sender: TObject);   //PM-25-0021
+var
+  year, month, day, h, m, s, ms : Word;
+  date : TDateTime;
+
+begin
+//  date := Now;
+//  DecodeDate(date, year, month, day);
+//  DecodeTime(date, h, m, s, ms);
+//  tpLogOut.Time:= EncodeDate(2000, 1, 1) + EncodeTime(h,0,0,0);
+
 end;
 
 procedure TfrmMain.Label54Click(Sender: TObject);
@@ -11829,9 +11980,11 @@ end;
 procedure TfrmMain.OpenSJ210(Sender: TObject);
 var
   s: ansistring;
+
   x: boolean;
 begin
   try
+
     x := Tx_timer.Enabled;
     label23.Caption := 'open ??';
 
@@ -11841,9 +11994,10 @@ begin
 
     SJ210.close;
     SJ210.devicename := SJ210DevName.text;
-    SJ210.open;
 
-    //SJ210Panel.Visible:=true;
+    SJ210.open;
+    SJ210.SetDTR(true);  //SJ220-hoz kell, 210-hez nem kellet.
+    SJ210.SetRTS(true);  //SJ220-hoz kell, 210-hez nem kellet.
     try
       SJ210.cts;       //port ellenőrzés
 
@@ -11861,13 +12015,17 @@ begin
 
     SJ210.WriteText('RDSJ 00'#$0D);
     sleep(50);
-    if SJ210.ReadBufUsed > 3 then
+
+    if (SJ210.ReadBufUsed > 3) then
     begin
+
       label24.Caption := 'Modell: ';
       setlength(s, 100);
       SJ210.ReadBuf(s[1], 2);       //ok  nincs cr!!
       s := SJ210.ReadText;
+      ShowMessage(s);
       setlength(s, 3);
+
       label24.Caption := s;
       if s = '000' then
         label24.Caption := label24.Caption + ' Standard'
@@ -11875,6 +12033,7 @@ begin
         label24.Caption := label24.Caption + misc('M0167', M0167)      //#  ' Kereszttapintású'
       else if s = '002' then
         label24.Caption := label24.Caption + misc('M0168', M0168);     //#  ' Tapintó-visszahúzású'
+
 
       label23.Caption := misc('M0169', M0169);    //#   'open OK'
     end;
@@ -12099,7 +12258,7 @@ begin
       else
         NyomasPanel.Color := Piros;
 
-      AirSupplyPanel.Visible := (BlinkCnt > 4) and not PLCInp(25) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
+      AirSupplyPanel.Visible := (BlinkCnt > 4) and not PLCInp(I_AirSupply) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
 
       if AirSupplyPanel.Visible and Robotmod then
       begin
@@ -12186,6 +12345,7 @@ begin
 
     if PLC_RxOk then
     try
+
       PLC_proc(Sender);
     except
       ;
@@ -14108,6 +14268,12 @@ begin
   RefressMSS(true);
 end;
 
+procedure TfrmMain.btnRemLogOutTimeClick(Sender: TObject); //PM-25-0021
+begin
+  lbLogOutTimes.Items.Delete(lbLogOutTimes.ItemIndex);
+  SaveLogoutTimes();
+end;
+
 procedure TfrmMain.btnRndMClick(Sender: TObject);
 begin
   Button9.Click;
@@ -14220,66 +14386,118 @@ begin
   k_seq := 0;
 end;
 
+procedure TfrmMain.setPlcVariables();
+begin
+  setMetrixInVarNames();
+  setMetrixOutVarNames();
+  setPlcInPortCount(24);
+  setPlcOutPortCount(24);
+//  setRobotInPortCount(24);
+//  setRobotOutPortCount(24);
+
+end;
+
 
 ///// ---------- Getters and setters-------------------------------------
-procedure TfrmMain.setPlcInVarNames();
+procedure TfrmMain.setMetrixInVarNames();
 begin
-  plcAddVarName(plcInVarNames,'I_darabKINT');
-  plcAddVarName(plcInVarNames,'I_darabBENT');
-  plcAddVarName(plcInVarNames,'I_CsucsNYITVA');
-  plcAddVarName(plcInVarNames,'I_CsucsZARVA');
-  plcAddVarName(plcInVarNames,'I_MotorPOZ');
-  plcAddVarName(plcInVarNames,'I_MotorPOZ2');
-  plcAddVarName(plcInVarNames,'I_darabUlek');
-  plcAddVarName(plcInVarNames,'I_TempHatul');
-  plcAddVarName(plcInVarNames,'I_9');
-  plcAddVarName(plcInVarNames,'I_EmOK');
-  plcAddVarName(plcInVarNames,'I_StartG1');
-  plcAddVarName(plcInVarNames,'I_StartG2');
-  plcAddVarName(plcInVarNames,'I_StartG3');
-  plcAddVarName(plcInVarNames,'I_StartG4');
-  plcAddVarName(plcInVarNames,'I_StopG');
-  plcAddVarName(plcInVarNames,'I_FF_OK');
-  plcAddVarName(plcInVarNames,'I_18');
-  plcAddVarName(plcInVarNames,'I_19');
-  plcAddVarName(plcInVarNames,'I_20');
-  plcAddVarName(plcInVarNames,'I_21');
-  plcAddVarName(plcInVarNames,'I_22');
-  plcAddVarName(plcInVarNames,'I_23');
-  plcAddVarName(plcInVarNames,'I_24');
-  plcAddVarName(plcInVarNames,'I_AirSupply');
-  plcAddVarName(plcInVarNames,'I_Ulek2');
-  plcAddVarName(plcInVarNames,'I_Ulek3');
+  //PLC
+  metrixAddVarName(metrixInVarNames,'I_darabKINT');
+  metrixAddVarName(metrixInVarNames,'I_darabBENT');
+  metrixAddVarName(metrixInVarNames,'I_CsucsNYITVA');
+  metrixAddVarName(metrixInVarNames,'I_CsucsZARVA');
+  metrixAddVarName(metrixInVarNames,'I_MotorPOZ');
+  metrixAddVarName(metrixInVarNames,'I_MotorPOZ2');
+  metrixAddVarName(metrixInVarNames,'I_darabUlek');
+  metrixAddVarName(metrixInVarNames,'I_TempHatul');
+  metrixAddVarName(metrixInVarNames,'I_9');
+  metrixAddVarName(metrixInVarNames,'I_EmOK');
+  metrixAddVarName(metrixInVarNames,'I_StartG1');
+  metrixAddVarName(metrixInVarNames,'I_StartG2');
+  metrixAddVarName(metrixInVarNames,'I_StartG3');
+  metrixAddVarName(metrixInVarNames,'I_StartG4');
+  metrixAddVarName(metrixInVarNames,'I_StopG');
+  metrixAddVarName(metrixInVarNames,'I_FF_OK');
+  metrixAddVarName(metrixInVarNames,'I_18');
+  metrixAddVarName(metrixInVarNames,'I_19');
+  metrixAddVarName(metrixInVarNames,'I_20');
+  metrixAddVarName(metrixInVarNames,'I_21');
+  metrixAddVarName(metrixInVarNames,'I_22');
+  metrixAddVarName(metrixInVarNames,'I_23');
+  metrixAddVarName(metrixInVarNames,'I_24');
+  metrixAddVarName(metrixInVarNames,'I_AirSupply');
+  metrixAddVarName(metrixInVarNames,'I_Ulek2');
+  metrixAddVarName(metrixInVarNames,'I_Ulek3');
+
+  //Robot
+  metrixAddVarName(metrixInVarNames,'RI_RobotReady');
+  metrixAddVarName(metrixInVarNames,'RI_Start1');
+  metrixAddVarName(metrixInVarNames,'RI_Start2');
+  metrixAddVarName(metrixInVarNames,'RI_Start3');
+  metrixAddVarName(metrixInVarNames,'RI_Start4');
+  metrixAddVarName(metrixInVarNames,'RI_RobotOut');
+  metrixAddVarName(metrixInVarNames,'RI_LoadedPart');
+  metrixAddVarName(metrixInVarNames,'RI_UnloadedPArt');
+  metrixAddVarName(metrixInVarNames,'RI_KalibSTART');
+  metrixAddVarName(metrixInVarNames,'RI_MeresSTART');
+  metrixAddVarName(metrixInVarNames,'RI_ValminSTART');
+  metrixAddVarName(metrixInVarNames,'RI_ValmaxSTART');
+  metrixAddVarName(metrixInVarNames,'RI_Studer1');
+  metrixAddVarName(metrixInVarNames,'RI_Studer2');
+
 end;
 
-procedure TfrmMain.setPlcOutVarNames();
+procedure TfrmMain.setMetrixOutVarNames();
 begin
-  plcAddVarName(plcOutVarNames,'O_Motor05');
-  plcAddVarName(plcOutVarNames,'O_LedZ');
-  plcAddVarName(plcOutVarNames,'O_TempBE');
-  plcAddVarName(plcOutVarNames,'O_FF');
-  plcAddVarName(plcOutVarNames,'O_LevegoBE');
-  plcAddVarName(plcOutVarNames,'O_CsucsZAR');
-  plcAddVarName(plcOutVarNames,'O_CsucsNYIT');
-  plcAddVarName(plcOutVarNames,'O_YSignal');
-  plcAddVarName(plcOutVarNames,'O_MdarabBE');
-  plcAddVarName(plcOutVarNames,'O_MdarabKI');
-  plcAddVarName(plcOutVarNames,'O_Vilagitas');
-  plcAddVarName(plcOutVarNames,'O_LefujasBE');
-  plcAddVarName(plcOutVarNames,'O_HSzenzorEl');
-  plcAddVarName(plcOutVarNames,'O_SzenzorLazit');
-  plcAddVarName(plcOutVarNames,'O_SzenzorRatol');
-  plcAddVarName(plcOutVarNames,'O_SzenzorEL');
-  plcAddVarName(plcOutVarNames,'O_M12');
-  plcAddVarName(plcOutVarNames,'O_LedG1');
-  plcAddVarName(plcOutVarNames,'O_LedG');
-  plcAddVarName(plcOutVarNames,'O_LedG3');
-  plcAddVarName(plcOutVarNames,'O_LedG4');
-  plcAddVarName(plcOutVarNames,'O_LedSG');
-  plcAddVarName(plcOutVarNames,'O_Motor2');
+  metrixAddVarName(metrixOutVarNames,'O_Motor05');
+  metrixAddVarName(metrixOutVarNames,'O_LedZ');
+  metrixAddVarName(metrixOutVarNames,'O_TempBE');
+  metrixAddVarName(metrixOutVarNames,'O_FF');
+  metrixAddVarName(metrixOutVarNames,'O_LevegoBE');
+  metrixAddVarName(metrixOutVarNames,'O_CsucsZAR');
+  metrixAddVarName(metrixOutVarNames,'O_CsucsNYIT');
+  metrixAddVarName(metrixOutVarNames,'O_YSignal');
+  metrixAddVarName(metrixOutVarNames,'O_MdarabBE');
+  metrixAddVarName(metrixOutVarNames,'O_MdarabKI');
+  metrixAddVarName(metrixOutVarNames,'O_Vilagitas');
+  metrixAddVarName(metrixOutVarNames,'O_LefujasBE');
+  metrixAddVarName(metrixOutVarNames,'O_HSzenzorEl');
+  metrixAddVarName(metrixOutVarNames,'O_SzenzorLazit');
+  metrixAddVarName(metrixOutVarNames,'O_SzenzorRatol');
+  metrixAddVarName(metrixOutVarNames,'O_SzenzorEL');
+  metrixAddVarName(metrixOutVarNames,'O_M12');
+  metrixAddVarName(metrixOutVarNames,'O_LedG1');
+  metrixAddVarName(metrixOutVarNames,'O_LedG');
+  metrixAddVarName(metrixOutVarNames,'O_LedG3');
+  metrixAddVarName(metrixOutVarNames,'O_LedG4');
+  metrixAddVarName(metrixOutVarNames,'O_LedSG');
+  metrixAddVarName(metrixOutVarNames,'O_Motor2');
+
+  //Robot
+  metrixAddVarName(metrixOutVarNames,'RO_Ready');
+  metrixAddVarName(metrixOutVarNames,'RO_Busy');
+  metrixAddVarName(metrixOutVarNames,'RO_Meres_fut');
+  metrixAddVarName(metrixOutVarNames,'RO_Failer');
+  metrixAddVarName(metrixOutVarNames,'RO_darabUlek');
+  metrixAddVarName(metrixOutVarNames,'RO_PartPresent');
+  metrixAddVarName(metrixOutVarNames,'RO_Jodb');
+  metrixAddVarName(metrixOutVarNames,'RO_UnloadAuth');
+  metrixAddVarName(metrixOutVarNames,'RO_GripperOpen');
+  metrixAddVarName(metrixOutVarNames,'RO_LoadAuth');
+  metrixAddVarName(metrixOutVarNames,'RO_DMCError');
+  metrixAddVarName(metrixOutVarNames,'RO_RobotMode');
+  metrixAddVarName(metrixOutVarNames,'RO_Uzemkesz');
+  metrixAddVarName(metrixOutVarNames,'RO_Selejt');
+  metrixAddVarName(metrixOutVarNames,'RO_EtalonUlek');
+  metrixAddVarName(metrixOutVarNames,'RO_ValminUlek');
+  metrixAddVarName(metrixOutVarNames,'RO_ValmaxUlek');
+  metrixAddVarName(metrixOutVarNames,'RO_EtalonKeres');
+  metrixAddVarName(metrixOutVarNames,'RO_ValminKeres');
+  metrixAddVarName(metrixOutVarNames,'RO_ValmaxKeres');
+  metrixAddVarName(metrixOutVarNames,'RO_Karanten');
 end;
 
-procedure TFrmMain.plcAddVarName(arr: array of string; varName: String);
+procedure TFrmMain.metrixAddVarName(var arr: TStringArray; varName: String);
 var
   len: integer;
 begin
@@ -14298,14 +14516,14 @@ begin
   plcOutPortCount := i;
 end;
 
-function TfrmMain.getPlcInVarNames():array of String;
+function TfrmMain.getMetrixInVarNames():TSTringArray;
 begin
-  result := plcInVarNames;
+  result := metrixInVarNames;
 end;
 
-function TfrmMain.getPlcOutVarNames():array of String;
+function TfrmMain.getMetrixOutVarNames():TSTringArray;
 begin
-  result := plcOutVarNames;
+  result := metrixOutVarNames;
 end;
 
 function TfrmMain.getPlcInPortCount():integer;

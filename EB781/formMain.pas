@@ -34,7 +34,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, CommonTypes, // unit5,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
   ZipForge, DateUtils,
   //CryptingIni,
   TWCam, AdvDateTimePicker;
@@ -2682,8 +2682,9 @@ begin
       1:
         begin
 
+          if cbAutoLogout.checked then  CheckAutoLogout(nil);     //PM-25-0021
 
-          CheckAutoLogout(nil);     //PM-25-0021
+
 
           PLC_ReSet(O_LedG1);
           PLC_ReSet(O_LedG2);
@@ -10533,8 +10534,7 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  ShowMessage('ott');
-  CheckAutoLogout(nil);
+  LastCheckedHour:= -1;
 end;
 
 procedure TfrmMain.Motor_BE(Sender: TObject);
@@ -12346,6 +12346,7 @@ begin
 
     if PLC_RxOk then
     try
+
       PLC_proc(Sender);
     except
       ;
