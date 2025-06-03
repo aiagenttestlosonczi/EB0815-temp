@@ -21718,7 +21718,7 @@ object frmMain: TfrmMain
         SelectionTextColor = clHighlightText
         ShowSelection = False
         DesignSize = (
-          1136
+          1119
           666)
         ColWidths = (
           100
@@ -21770,8 +21770,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -757
-          Width = 274
+          Top = -778
+          Width = 253
           Height = 191
           BorderColor = clCream
           Transparent = False
@@ -21790,7 +21790,6 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 257
           object EtalonDiagram: TImage
             Left = 13
             Top = 21
@@ -27507,8 +27506,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = -2
-          ExplicitTop = 26
           object GroupBox2: TAdvGroupBox
             Left = 8
             Top = 3
@@ -28406,8 +28403,8 @@ object frmMain: TfrmMain
               Width = 107
               Height = 58
               CalAlignment = dtaRight
-              Date = 45810.425745833330000000
-              Time = 45810.425745833330000000
+              Date = 45810.425740740740000000
+              Time = 45810.425740740740000000
               Color = clInfoBk
               DoubleBuffered = True
               Font.Charset = DEFAULT_CHARSET
@@ -28422,7 +28419,7 @@ object frmMain: TfrmMain
               OnChange = tpLogOutChange
               BorderStyle = bsSingle
               Ctl3D = True
-              DateTime = 45810.425745833330000000
+              DateTime = 45810.425740740740000000
               Version = '1.0.0.3'
             end
             object cbAutoLogout: TCheckBox
@@ -28508,6 +28505,15 @@ object frmMain: TfrmMain
               EdgePen.Color = clMedGray
               EdgePen.Style = psDot
               Color = 7361596
+            end
+            object btnTESZT: TButton
+              Left = 384
+              Top = 408
+              Width = 75
+              Height = 25
+              Caption = 'btnTESZT'
+              TabOrder = 33
+              OnClick = btnTESZTClick
             end
           end
           object SQLIdoGroup: TAdvGroupBox
@@ -41902,7 +41908,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 109
       Top = 40
-      Width = 339
+      Width = 337
       Height = 99
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -42318,7 +42324,7 @@ object frmMain: TfrmMain
     Left = 58
     Top = 667
     Bitmap = {
-      494C010104009400D00A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400D40A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

@@ -822,7 +822,8 @@ type
     tpLogOut: TAdvDateTimePicker;      //PM-25-0021
     lbLogOutTimes: TListBox;           //PM-25-0021
     btnAddLogOutTime: TColorButton;    //PM-25-0021
-    btnRemLogOutTime: TColorButton;    //PM-25-0021
+    btnRemLogOutTime: TColorButton;
+    btnTESZT: TButton;    //PM-25-0021
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1851,12 +1852,6 @@ const
 
   RszBox = '"0010267"';
 
-
-
-
-
-
-
 //----Innen-------------------------------------------------------------------------------------------
 {
   O_Motor05 = 0;
@@ -1993,16 +1988,6 @@ const
 
 //----EDDIG-------------------------------------------------------------------------------------------
 
-
-
-
-
-
-
-
-
-
-
   Piros = $4C4CD4;
   Sarga = $69F6FF;
   Zold = $32A51F;
@@ -2103,11 +2088,8 @@ begin
   Szerviz.TabVisible := OEM;
   cbCont1min.Visible := OEM;
   cbContMes.Visible := OEM;
-
-  //Label36.Visible := false;
   Label67.Visible := false;
   Label88.Visible := false;
-  //HNSGep2.Visible := false;
   HNSGep3.Visible := false;
   HNSGep4.Visible := false;
 
@@ -2173,7 +2155,7 @@ begin
 
     end;  //visible
     exit;
-  end; //'>'
+  end;
 
   assOrig(Message, Filename, LineNumber, ErrorAddr);
 end;
@@ -2195,10 +2177,9 @@ end;
 
 procedure TfrmMain.StesztClick(Sender: TObject);
 begin
-//{$if define(LPD_MTowerPlus_0660)}
   ElhuzasTest;
   lblSenzorTest.Caption := EList;
-//{$ifend}
+
 end;
 
 function TfrmMain.ElhuzasTest: boolean;    //ok,Nok
@@ -2702,6 +2683,8 @@ begin
         begin
 
 
+          CheckAutoLogout(nil);     //PM-25-0021
+
           PLC_ReSet(O_LedG1);
           PLC_ReSet(O_LedG2);
           if not kezielhuzasbe then Elhuzas_BE(nil);
@@ -2861,7 +2844,7 @@ begin
     //  end;   //kézi mód
 
           Assert(NDebug, '>>');
-          CheckAutoLogout(nil);
+
         end; //1:
 
 //***************************************************
@@ -10550,7 +10533,8 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  MSG_DLG('x','dfsfsdf',mtConfirmation);
+  ShowMessage('ott');
+  CheckAutoLogout(nil);
 end;
 
 procedure TfrmMain.Motor_BE(Sender: TObject);
