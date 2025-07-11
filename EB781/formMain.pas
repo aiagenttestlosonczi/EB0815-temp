@@ -5317,23 +5317,27 @@ begin
 
    M2020:=1;
    for m := 1 to sn do   //  etabla.RowCount - 1
-      if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'')   then           //Csak látható sor
-                   try
-                        if MQB2020.checked then
-                            begin
-                                LPMRec.Mx[M2020]:=ReplaceStr(etabla.cells[15,m],',','.'); //mért érték
+      if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'') and (etabla.cells[19,m]='N')   then    //PM-25-0029
+        begin
+          try
+            if MQB2020.checked then
+              begin
+              LPMRec.Mx[M2020]:=ReplaceStr(etabla.cells[15,m],',','.'); //mért érték
 
-                                inc(M2020); //M2  selejt
-                                try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;           //színkód
-                                if e<2 then e:=0 else e:=1;  //>1 selejt
-                                LPMRec.Mx[M2020]:= inttostr(e);// selejt
-                                inc(M2020);
-                            end
-                        else
-                          begin
-                                LPMRec.Mx[(m+M_utes)]:= ReplaceStr(etabla.cells[15,m],',','.'); //régi formátum
-                          end;
-                    except;end;
+              inc(M2020); //M2  selejt
+              try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;           //színkód
+              if e<2 then e:=0 else e:=1;  //>1 selejt
+              LPMRec.Mx[M2020]:= inttostr(e);// selejt
+              inc(M2020);
+              end
+            else
+              begin
+                LPMRec.Mx[(m+M_utes)]:= ReplaceStr(etabla.cells[15,m],',','.'); //régi formátum
+            end;
+          except;end;
+        end;
+
+
 
     LPMRec.EOR:='<<'+#$0d +#$0a;
 
@@ -5382,35 +5386,38 @@ begin
 
                   if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'') and (etabla.cells[19,m]='N')  then    //Csak látható sor és ha a jellemző nincs karanténban, ezt tesztelni kell majd Dummy környezetben.
                   //if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'')  then           //Csak látható sor
-                   try
-                          meret:=etabla.cells[15,m];
-                          meret:=ReplaceStr(meret,',','.');
+                    begin                 //PM-25-0029
+                      try
+                            meret:=etabla.cells[15,m];
+                            meret:=ReplaceStr(meret,',','.');
 
-                          if MQB2020.checked then begin          //MQB 2020 formátum  Mx Ms, Mx+1
+                            if MQB2020.checked then begin          //MQB 2020 formátum  Mx Ms, Mx+1
 
-                          //AudiLog1.FieldValues['M'+inttostr(M2020)]:= meret;//etabla.cells[15,m]; //mért érték
+                            //AudiLog1.FieldValues['M'+inttostr(M2020)]:= meret;//etabla.cells[15,m]; //mért érték
 
-                          //PPM 2024.02.16. mezőnévek csere
-                          AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)] ]:= meret;//etabla.cells[15,m]; //mért érték
+                            //PPM 2024.02.16. mezőnévek csere
+                            AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)] ]:= meret;//etabla.cells[15,m]; //mért érték
 
-                          inc(M2020); //M2  selejt
-                          try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;   //színkód
-                          if e<2 then e:=0 else e:=1;  //>1 selejt
+                            inc(M2020); //M2  selejt
+                            try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;   //színkód
+                            if e<2 then e:=0 else e:=1;  //>1 selejt
 
-                          //AudiLog1.FieldValues['M'+inttostr(M2020)]:= inttostr(e);// selejt
-                         //PPM 2024.02.16. mezőnévek csere
-                          AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)]]:= inttostr(e);// selejtmeret;//etabla.cells[15,m]; //mért érték
+                            //AudiLog1.FieldValues['M'+inttostr(M2020)]:= inttostr(e);// selejt
+                           //PPM 2024.02.16. mezőnévek csere
+                            AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)]]:= inttostr(e);// selejtmeret;//etabla.cells[15,m]; //mért érték
 
 
-                          inc(M2020);
-                        end
-                        else
-                        begin
-                          //AudiLog1.FieldValues['M'+inttostr(m+M_utes)]:= meret;//etabla.cells[15,m];  //régi formátum
-                          //PPM 2024.02.16. mezőnévek csere
-                          AudiLog1.FieldValues[MValue.Values['M'+inttostr(m+M_utes)]]:= meret; //etabla.cells[15,m];  //régi formátum
-                        end;
-                    except;end;
+                            inc(M2020);
+                          end
+                          else
+                          begin
+                            //AudiLog1.FieldValues['M'+inttostr(m+M_utes)]:= meret;//etabla.cells[15,m];  //régi formátum
+                            //PPM 2024.02.16. mezőnévek csere
+                            AudiLog1.FieldValues[MValue.Values['M'+inttostr(m+M_utes)]]:= meret; //etabla.cells[15,m];  //régi formátum
+                          end;
+                      except;end;
+                    end;
+
 
             AudiLog1.Post;
 
@@ -9592,12 +9599,17 @@ begin
         meret:='';
         for i:=1 to etabla.RowCount-1 do
            if etabla.RowHeights[i]>0 then
-            begin
-               meret:=meret+ etabla.Cells[15,i]+';';
-               try
-                 if strtoint(etabla.Cells[17,i])>1 then NotOk:=true;
-               except end;
-            end;
+            if (etabla.cells[19,i]='N') then          //PM-25-0029
+              begin
+                 meret:=meret+ etabla.Cells[15,i]+';';
+                 try
+                   if strtoint(etabla.Cells[17,i])>1 then NotOk:=true;
+                 except end;
+              end
+            else
+              begin
+                meret:=meret+ ';';                    //PM-25-0029
+              end;
 
         meret:= AnsiReplaceStr(meret,',','.');
 
