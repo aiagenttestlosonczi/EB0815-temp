@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = TabAtall
+    ActivePage = Tabsensor
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -772,10 +772,6 @@ object frmMain: TfrmMain
       TextColor = 12490615
       OnEnter = TabbelepShow
       OnShow = TabbelepShow
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       DesignSize = (
         1404
         892)
@@ -17183,10 +17179,6 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GroupBox10: TAdvGroupBox
         Left = -2
         Top = 3
@@ -17292,7 +17284,7 @@ object frmMain: TfrmMain
             Left = 19
             Top = 66
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -17405,7 +17397,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 82
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -17507,7 +17499,7 @@ object frmMain: TfrmMain
             Left = 16
             Top = 69
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -17575,7 +17567,7 @@ object frmMain: TfrmMain
           Font.Height = -15
           Font.Name = 'Tahoma'
           Font.Style = []
-          ItemHeight = 16
+          ItemHeight = 18
           ParentFont = False
           TabOrder = 3
         end
@@ -17620,7 +17612,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 76
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -17733,7 +17725,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 76
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -17837,7 +17829,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 76
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -17950,7 +17942,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 82
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -18035,7 +18027,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 82
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -18120,7 +18112,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 82
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -18206,7 +18198,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 82
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -18309,7 +18301,7 @@ object frmMain: TfrmMain
             Left = 17
             Top = 76
             Width = 126
-            Height = 21
+            Height = 22
             Color = clInfoBk
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -18395,10 +18387,6 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object Button37: TButton
         Left = 671
         Top = 325
@@ -18730,8 +18718,6 @@ object frmMain: TfrmMain
           SearchFooter.MatchCaseCaption = 'Match case'
           SelectionColor = clSkyBlue
           WordWrap = False
-          ExplicitTop = 20
-          ExplicitWidth = 419
           ColWidths = (
             97
             50
@@ -19330,10 +19316,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object GroupBox9: TAdvGroupBox
             Left = 0
             Top = 3
@@ -19953,10 +19935,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 237
             Top = 208
@@ -20045,7 +20023,7 @@ object frmMain: TfrmMain
             Left = 363
             Top = 76
             Width = 85
-            Height = 24
+            Height = 26
             MaxLength = 4
             TabOrder = 5
           end
@@ -20058,10 +20036,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 12
             Top = 23
@@ -20220,7 +20194,7 @@ object frmMain: TfrmMain
       end
       object AdvGroupBox2: TAdvGroupBox
         Left = 726
-        Top = 591
+        Top = 585
         Width = 106
         Height = 293
         BorderColor = clBlack
@@ -20669,7 +20643,7 @@ object frmMain: TfrmMain
           Left = 333
           Top = 71
           Width = 49
-          Height = 27
+          Height = 30
           Color = clInfoBk
           Font.Charset = ANSI_CHARSET
           Font.Color = clWindowText
@@ -20698,10 +20672,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnEnter = TabmeresEnter
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       DesignSize = (
         1404
         892)
@@ -21369,7 +21339,7 @@ object frmMain: TfrmMain
             Left = 112
             Top = 23
             Width = 74
-            Height = 24
+            Height = 26
             Alignment = taCenter
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -21389,7 +21359,7 @@ object frmMain: TfrmMain
             Left = 19
             Top = 23
             Width = 75
-            Height = 24
+            Height = 26
             TabStop = False
             Alignment = taCenter
             Font.Charset = DEFAULT_CHARSET
@@ -21486,7 +21456,7 @@ object frmMain: TfrmMain
             Left = 23
             Top = 36
             Width = 67
-            Height = 24
+            Height = 26
             Alignment = taCenter
             EditMask = '!00,00;1;_'
             Font.Charset = DEFAULT_CHARSET
@@ -21503,7 +21473,7 @@ object frmMain: TfrmMain
             Left = 126
             Top = 36
             Width = 66
-            Height = 24
+            Height = 26
             Alignment = taCenter
             EditMask = '!00,00;1;_'
             Font.Charset = DEFAULT_CHARSET
@@ -21535,7 +21505,7 @@ object frmMain: TfrmMain
             Left = 3
             Top = 18
             Width = 346
-            Height = 24
+            Height = 26
             Alignment = taCenter
             Color = clInfoBk
             Font.Charset = DEFAULT_CHARSET
@@ -21732,8 +21702,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -838
-          Width = 273
+          Top = -861
+          Width = 250
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21838,8 +21808,6 @@ object frmMain: TfrmMain
         StatusBar.Font.Height = -11
         StatusBar.Font.Name = 'Tahoma'
         StatusBar.Font.Style = []
-        ExplicitLeft = 1222
-        ExplicitHeight = 888
         DesignSize = (
           181
           892)
@@ -25078,10 +25046,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object MernokBox: TAdvGroupBox
                 Left = 3
                 Top = 3
@@ -25187,10 +25151,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel3: TPanel
                 Left = 0
                 Top = 0
@@ -25439,7 +25399,7 @@ object frmMain: TfrmMain
                   Font.Name = 'Tahoma'
                   Font.Pitch = fpFixed
                   Font.Style = []
-                  ItemHeight = 0
+                  ItemHeight = 19
                   ParentFont = False
                   TabOrder = 3
                   Text = '1 S1'
@@ -25524,7 +25484,7 @@ object frmMain: TfrmMain
                     Left = 6
                     Top = 4
                     Width = 28
-                    Height = 21
+                    Height = 22
                     Font.Charset = DEFAULT_CHARSET
                     Font.Color = clWindowText
                     Font.Height = -12
@@ -25539,7 +25499,7 @@ object frmMain: TfrmMain
                   Left = 109
                   Top = 253
                   Width = 44
-                  Height = 24
+                  Height = 26
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
                   Font.Height = -15
@@ -25686,10 +25646,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Label11: TLabel
                 Left = 5
                 Top = 226
@@ -25948,7 +25904,7 @@ object frmMain: TfrmMain
                 Left = 120
                 Top = 86
                 Width = 28
-                Height = 21
+                Height = 22
                 Color = clYellow
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
@@ -26499,7 +26455,7 @@ object frmMain: TfrmMain
           Left = 568
           Top = 44
           Width = 28
-          Height = 21
+          Height = 22
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -12
@@ -26531,7 +26487,7 @@ object frmMain: TfrmMain
           Left = 725
           Top = 44
           Width = 195
-          Height = 21
+          Height = 22
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -12
@@ -26597,14 +26553,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object SPanel: TPanel
         Left = 0
         Top = 0
-        Width = 1403
+        Width = 1404
         Height = 44
         Align = alTop
         Color = 7361596
@@ -26665,7 +26617,7 @@ object frmMain: TfrmMain
           Left = 351
           Top = 12
           Width = 102
-          Height = 24
+          Height = 26
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -15
@@ -26677,7 +26629,7 @@ object frmMain: TfrmMain
           Visible = False
         end
         object btnSelejtTorles: TPanel
-          Left = 1284
+          Left = 1285
           Top = 12
           Width = 102
           Height = 26
@@ -26697,7 +26649,6 @@ object frmMain: TfrmMain
           OnClick = DeleteTabla
           OnMouseEnter = btnMouseEnter
           OnMouseLeave = btnMouseLeave
-          ExplicitLeft = 1283
         end
       end
       object STabla: TAdvStringGrid
@@ -26824,10 +26775,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = TabSheet2Show
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           DesignSize = (
             1396
             863)
@@ -27006,7 +26953,7 @@ object frmMain: TfrmMain
               Left = 6
               Top = 58
               Width = 144
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27020,7 +26967,7 @@ object frmMain: TfrmMain
               Left = 5
               Top = 104
               Width = 144
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27034,7 +26981,7 @@ object frmMain: TfrmMain
               Left = 3
               Top = 150
               Width = 143
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27048,7 +26995,7 @@ object frmMain: TfrmMain
               Left = 3
               Top = 200
               Width = 143
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27078,7 +27025,7 @@ object frmMain: TfrmMain
               Left = 2
               Top = 248
               Width = 144
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27151,7 +27098,7 @@ object frmMain: TfrmMain
               Left = 3
               Top = 297
               Width = 143
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27165,7 +27112,7 @@ object frmMain: TfrmMain
               Left = 3
               Top = 351
               Width = 143
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27195,7 +27142,7 @@ object frmMain: TfrmMain
               Left = 3
               Top = 411
               Width = 143
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
               Font.Height = -12
@@ -27225,7 +27172,7 @@ object frmMain: TfrmMain
               Left = 3
               Top = 568
               Width = 143
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -12
@@ -27252,7 +27199,7 @@ object frmMain: TfrmMain
               Left = 4
               Top = 470
               Width = 144
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
               Font.Height = -12
@@ -27386,7 +27333,7 @@ object frmMain: TfrmMain
               Left = 346
               Top = 456
               Width = 212
-              Height = 21
+              Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
               Font.Height = -12
@@ -29307,10 +29254,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 15
             Top = 9
@@ -29606,7 +29549,7 @@ object frmMain: TfrmMain
               Left = 362
               Top = 225
               Width = 48
-              Height = 24
+              Height = 26
               Alignment = taCenter
               Color = clInfoBk
               Font.Charset = ANSI_CHARSET
@@ -29786,7 +29729,7 @@ object frmMain: TfrmMain
               Left = 361
               Top = 270
               Width = 48
-              Height = 24
+              Height = 26
               Alignment = taCenter
               Color = clInfoBk
               Font.Charset = ANSI_CHARSET
@@ -29818,7 +29761,7 @@ object frmMain: TfrmMain
               Left = 65
               Top = 314
               Width = 48
-              Height = 24
+              Height = 26
               Alignment = taCenter
               Color = clInfoBk
               Font.Charset = ANSI_CHARSET
@@ -29851,7 +29794,7 @@ object frmMain: TfrmMain
               Left = 60
               Top = 460
               Width = 49
-              Height = 24
+              Height = 26
               Alignment = taCenter
               Color = clInfoBk
               Font.Charset = ANSI_CHARSET
@@ -29870,7 +29813,7 @@ object frmMain: TfrmMain
               Left = 433
               Top = 224
               Width = 48
-              Height = 24
+              Height = 26
               Alignment = taCenter
               Color = clInfoBk
               Font.Charset = ANSI_CHARSET
@@ -29918,7 +29861,7 @@ object frmMain: TfrmMain
               Left = 566
               Top = 377
               Width = 49
-              Height = 24
+              Height = 26
               Alignment = taCenter
               Color = clInfoBk
               Enabled = False
@@ -29966,8 +29909,8 @@ object frmMain: TfrmMain
               Margins.Right = 0
               Margins.Bottom = 0
               TabWidth = 100
-              ExplicitWidth = 1395
-              ExplicitHeight = 838
+              ExplicitWidth = 1396
+              ExplicitHeight = 844
               inherited TabSheet1: TTabSheet
                 Margins.Left = 0
                 Margins.Top = 0
@@ -29976,16 +29919,16 @@ object frmMain: TfrmMain
                 Font.Height = -12
                 ExplicitLeft = 4
                 ExplicitTop = 24
-                ExplicitWidth = 1287
-                ExplicitHeight = 750
+                ExplicitWidth = 1388
+                ExplicitHeight = 816
                 inherited pnT: TPanel
                   Width = 1388
                   Height = 816
                   BevelEdges = []
                   BevelOuter = bvNone
                   Color = 7361596
-                  ExplicitWidth = 1386
-                  ExplicitHeight = 808
+                  ExplicitWidth = 1388
+                  ExplicitHeight = 816
                   DesignSize = (
                     1388
                     816)
@@ -30522,7 +30465,6 @@ object frmMain: TfrmMain
                       Top = 163
                       Width = 48
                       Font.Height = -12
-                      ItemHeight = 0
                       ExplicitLeft = 11
                       ExplicitTop = 163
                       ExplicitWidth = 48
@@ -30804,8 +30746,6 @@ object frmMain: TfrmMain
                 ExplicitWidth = 443
                 ExplicitHeight = 257
                 inherited pnS: TPanel
-                  Width = 477
-                  Height = 277
                   Margins.Left = 0
                   Margins.Top = 0
                   Margins.Right = 0
@@ -30814,8 +30754,6 @@ object frmMain: TfrmMain
                   BevelOuter = bvNone
                   Color = 7361596
                   ShowCaption = False
-                  ExplicitWidth = 477
-                  ExplicitHeight = 277
                   inherited lblKey: TLabel
                     Left = 72
                     Top = 9
@@ -30977,8 +30915,8 @@ object frmMain: TfrmMain
             inherited SBar: TStatusBar
               Top = 844
               Width = 1396
-              ExplicitTop = 838
-              ExplicitWidth = 1295
+              ExplicitTop = 844
+              ExplicitWidth = 1396
             end
           end
         end
@@ -31011,21 +30949,21 @@ object frmMain: TfrmMain
               Width = 1396
               Height = 844
               TabWidth = 100
-              ExplicitWidth = 1395
-              ExplicitHeight = 838
+              ExplicitWidth = 1396
+              ExplicitHeight = 844
               inherited TabSheet1: TTabSheet
                 Font.Height = -12
                 ExplicitLeft = 4
                 ExplicitTop = 24
-                ExplicitWidth = 1287
-                ExplicitHeight = 750
+                ExplicitWidth = 1388
+                ExplicitHeight = 816
                 inherited pnT: TPanel
                   Width = 1388
                   Height = 816
                   BevelOuter = bvNone
                   Color = 7361596
-                  ExplicitWidth = 1386
-                  ExplicitHeight = 808
+                  ExplicitWidth = 1388
+                  ExplicitHeight = 816
                   DesignSize = (
                     1388
                     816)
@@ -31559,7 +31497,6 @@ object frmMain: TfrmMain
                       Top = 163
                       Width = 48
                       Font.Height = -12
-                      ItemHeight = 0
                       ExplicitLeft = 11
                       ExplicitTop = 163
                       ExplicitWidth = 48
@@ -31837,12 +31774,8 @@ object frmMain: TfrmMain
                 ExplicitWidth = 443
                 ExplicitHeight = 257
                 inherited pnS: TPanel
-                  Width = 477
-                  Height = 277
                   BevelOuter = bvNone
                   Color = 7361596
-                  ExplicitWidth = 477
-                  ExplicitHeight = 277
                   inherited lblKey: TLabel
                     Left = 72
                     Top = 9
@@ -31998,8 +31931,8 @@ object frmMain: TfrmMain
             inherited SBar: TStatusBar
               Top = 844
               Width = 1396
-              ExplicitTop = 838
-              ExplicitWidth = 1295
+              ExplicitTop = 844
+              ExplicitWidth = 1396
             end
           end
         end
@@ -32020,10 +31953,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 19
@@ -32196,10 +32125,6 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object Label12: TLabel
         Left = 391
         Top = 417
@@ -43144,8 +43069,8 @@ object frmMain: TfrmMain
     object TouchKey: TAdvTouchKeyboard
       Left = 3
       Top = 74
-      Width = 173
-      Height = 216
+      Width = 160
+      Height = 200
       Margins.Left = 5
       Margins.Bottom = 5
       Font.Charset = DEFAULT_CHARSET
@@ -43483,7 +43408,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 361
+      Width = 359
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -43899,7 +43824,7 @@ object frmMain: TfrmMain
     Left = 58
     Top = 667
     Bitmap = {
-      494C010104009400D80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400DC0A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

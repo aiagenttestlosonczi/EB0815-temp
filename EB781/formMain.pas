@@ -1441,7 +1441,7 @@ var
 
 
   //------IO-k--------------------------PM-25-0017----------
-  O_Motor05, O_LedZ, O_TempBE, O_FF, O_LevegoBE, O_CsucsZAR, O_CsucsNYIT,
+  O_Motor05,O_MdarabLE, O_LedZ, O_TempBE, O_FF, O_LevegoBE, O_CsucsZAR, O_CsucsNYIT,
   O_YSignal, O_MdarabBE, O_MdarabKI, O_Vilagitas, O_LefujasBE, O_HSzenzorEl,
   O_SzenzorLazit, O_SzenzorRatol, O_SzenzorEL, O_M12, O_LedG1, O_LedG2,
   O_LedG3, O_LedG4, O_LedSG, O_Motor2, I_darabKINT, I_darabBENT, I_CsucsNYITVA,
@@ -6817,6 +6817,7 @@ begin
     iniFile := TIniFile.Create(iniPath);
 
     //----PLC_Outputs-------------------------------------------------------------------------------------
+    O_MdarabLE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabLE','999')));
     O_Motor05 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor05','999')));
     O_LedZ := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedZ','999')));
     O_TempBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_TempBE','999')));
