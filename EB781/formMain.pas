@@ -326,8 +326,6 @@ type
     Label18: TLabel;
     HNSGep1: TEdit;
     CsakAjtoZarva: TCheckBox;
-    btnSzenzorElhuzasBE: TButton;
-    btnSzenzorElhuzasKI: TButton;
     btnMotorBE_Jobb: TButton;
     btnMotorKI: TButton;
     lblIndexHiba: TLabel;
@@ -340,12 +338,12 @@ type
     GroupBoxMitutoyo: TAdvGroupBox;
     Label21: TLabel;
     Label23: TLabel;
-    SJ210DevName: TEdit;
+    SJ220DevName: TEdit;
     Button4: TButton;
     Button10: TButton;
     Label24: TLabel;
-    SJ210VanBox: TCheckBox;
-    btnSJ210Start: TButton;
+    SJ220VanBox: TCheckBox;
+    btnSJ220Start: TButton;
     lblRa: TLabel;
     lblRq: TLabel;
     lblRz: TLabel;
@@ -363,10 +361,6 @@ type
     VilagitasVan: TCheckBox;
     Vilagitas: TCheckBox;
     GroupBox8: TAdvGroupBox;
-    btnTempBE: TButton;
-    btnTempKI: TButton;
-    btnSzenzorLazitasBE: TButton;
-    btnSzenzorLazitasKI: TButton;
     Label48: TLabel;
     ValMinID: TEdit;
     Label51: TLabel;
@@ -460,7 +454,7 @@ type
     lblDMC: TLabel;
     PanelP7: TAdvPanel;
     Image3: TImage;
-    SJ210: TVaComm;
+    SJ220: TVaComm;
     edtUser: TEdit;
     edtPW: TEdit;
     StatusPanel: TPanel;
@@ -468,7 +462,7 @@ type
     LVDTPanel: TPanel;
     RobotPanel: TPanel;
     DMCPanel: TPanel;
-    SJ210Panel: TPanel;
+    SJ220Panel: TPanel;
     LPMPanel: TPanel;
     PathPanel: TPanel;
     St2Panel: TPanel;
@@ -823,7 +817,9 @@ type
     lbLogOutTimes: TListBox;           //PM-25-0021
     btnAddLogOutTime: TColorButton;    //PM-25-0021
     btnRemLogOutTime: TColorButton;
-    btnTESZT: TButton;    //PM-25-0021
+    btnTESZT: TButton;
+    Button16: TButton;
+    Button17: TButton;    //PM-25-0021
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1079,8 +1075,8 @@ type
     procedure ZoldGClick(Sender: TObject);
     procedure InditasCsak_dbvelClick(Sender: TObject);
     procedure CsakAjtoZarvaClick(Sender: TObject);
-    procedure Elhuzas_BE(Sender: TObject);
-    procedure Elhuzas_KI(Sender: TObject);
+//    procedure Elhuzas_BE(Sender: TObject);
+//    procedure Elhuzas_KI(Sender: TObject);
     procedure Motor_BE(Sender: TObject);
     procedure Motor_KI(Sender: TObject);
 
@@ -1096,12 +1092,12 @@ type
     procedure WatchDogClick(Sender: TObject);
     procedure E_Tablasortorles(Sender: TObject);
     procedure ShiftTend;
-    procedure OpenSJ210(Sender: TObject);
-//SJ210
-    procedure SJ210VanSetup(Sender: TObject);
-    procedure CloseSJ210(Sender: TObject);
-    procedure StartSJ210(Sender: TObject);
-    procedure SJ210_IN;
+    procedure OpenSJ220(Sender: TObject);
+//SJ220
+    procedure SJ220VanSetup(Sender: TObject);
+    procedure CloseSJ220(Sender: TObject);
+    procedure StartSJ220(Sender: TObject);
+    procedure SJ220_IN;
 //
 
 
@@ -1125,7 +1121,7 @@ type
     function AktErdesseg: boolean;
 
     procedure kalkov_OK(Sender: TObject);
-    procedure SJ210Return(Sender: TObject);
+    procedure SJ220Return(Sender: TObject);
 //    procedure SavePLCIO(Sender: TObject);
     procedure btnInsertRowClick(Sender: TObject);
     procedure StopSR600(Sender: TObject);
@@ -1389,7 +1385,9 @@ type
     procedure AutoLogout();                               //PM-25-0021
     procedure CheckAutoLogout(Sender: TObject);           //PM-25-0021
     function SaveLogoutTimes():boolean;                   //PM-25-0021
-    function LoadLogoutTimes():boolean;                   //PM-25-0021
+    function LoadLogoutTimes():boolean;
+    procedure Button16Click(Sender: TObject);
+    procedure Button17Click(Sender: TObject);                   //PM-25-0021
 //
 
   private
@@ -1412,6 +1410,17 @@ type
   function getMetrixOutVarNames(): TStringArray;
   function getPlcInPortCount():integer;
   function getPlcOutPortCount():integer;
+
+  procedure Vilagitas_BE();   //PM-25-0030
+  procedure Vilagitas_KI();   //PM-25-0030
+  procedure Tisztitas_BE();   //PM-25-0030
+  procedure	Tisztitas_KI();   //PM-25-0030
+  procedure LedStart_1_BE();  //PM-25-0030
+  procedure LedStart_1_KI();  //PM-25-0030
+  procedure LedStart_2_BE();  //PM-25-0030
+  procedure	LedStart_2_KI();  //PM-25-0030
+  procedure LedSTOP_BE();     //PM-25-0030
+  procedure LedSTOP_KI();     //PM-25-0030
 
   end;
 
@@ -2552,8 +2561,8 @@ begin
           RobotUzemKi(Sender);
           ResetR2(RO_RobotMode);  //Robot OFF, not Ready
           ResetR2(RO_Ready);      //robot Ready jel törlése
-          if SJ210VanBox.Checked then
-            SJ210Return(Sender);
+          if SJ220VanBox.Checked then
+            SJ220Return(Sender);
           m_seq := 105;
 
           Levego_KI(Sender);
@@ -2658,7 +2667,7 @@ begin
       //----------------
 
           Levego_Be(nil);
-          Elhuzas_BE(nil);
+//          Elhuzas_BE(nil);
 
           M_Timer := GetTickCount;
           M_Timer := M_Timer + 2000;
@@ -2688,7 +2697,7 @@ begin
 
           PLC_ReSet(O_LedG1);
           PLC_ReSet(O_LedG2);
-          if not kezielhuzasbe then Elhuzas_BE(nil);
+//          if not kezielhuzasbe then Elhuzas_BE(nil);
 
           Start :=Tabmeres.TabVisible and  Zoldclick or PLCInp(I_StartG1) or PLCInp(I_StartG2) or cbContMes.Checked ; // or
           ZoldClick := false;
@@ -2878,7 +2887,7 @@ begin
         150:
         begin         // Leállítás,  STOP elengedésre vár
           Levego_BE(nil);         //levegő be
-          Elhuzas_BE(Sender);
+//          Elhuzas_BE(Sender);
           SetUzenet(MSS('M0115', M0115), Sarga);  //#   ' Várj!! Készülék alapraállítás!!'
           Uzenet.height := 28;
           Uzenet.Color := Sarga;
@@ -2892,7 +2901,7 @@ begin
           if CheckTimer(1000) then
             exit;      //0.7 sec várakozás
           Mintakerek_FEL(Sender);
-          Elhuzas_BE(Sender);
+//          Elhuzas_BE(Sender);
           Darab_Ki(Sender);
           SetUzenet(MSS('M0116', M0116), clBlack); //;    //munkadarab Ki     //#    ' Darab KI, motor null. pozícióba. '
           M_Timer := GetTickCount;
@@ -3138,7 +3147,7 @@ begin
         if NewMSeq then
         begin
           Levego_BE(nil);
-          Elhuzas_BE(nil);
+//          Elhuzas_BE(nil);
           HosszElhuzas_BE(nil);
           SetUzenet('Szenzor ELHÚZÁS', clBlack);
           Assert(NDebug, '>>');
@@ -3271,7 +3280,7 @@ begin
           Assert(NDebug, '>>');
           exit;
         end;
-        Elhuzas_KI(nil);
+//        Elhuzas_KI(nil);
         HosszElhuzas_KI(nil);
         SetUzenet('22. Szenzor elhúzás KI', clBlack);   //
         M_Timer := GetTickCount + 1000; //2000msec várakozás
@@ -3346,7 +3355,7 @@ begin
         Assert(NDebug, '>>');
         Motor_BE(btnMotorBE_Bal);
         HosszElhuzas_BE(nil);
-        Elhuzas_BE(nil);
+//        Elhuzas_BE(nil);
         Darab_KI(nil);
         m_seq := 27;
         exit;
@@ -3393,11 +3402,11 @@ begin
               if wdog(5000) then  exit;    /// 5sec vár
               FHiba := 9;    //idő túllépés
               HosszElhuzas_KI(nil);
-              Elhuzas_KI(nil);              exit;
+//              Elhuzas_KI(nil);              exit;
             end;
 
           HosszElhuzas_KI(nil);
-          Elhuzas_KI(nil);
+//          Elhuzas_KI(nil);
           mxTemp := mx;
           SetUzenet('Mérés vége, kiértékelés.', clBlack);   //
           m_seq := 50; ///kiértékelés
@@ -3436,7 +3445,7 @@ begin
           1..2:
             begin
               Levego_BE(nil);         //levegő be
-              Elhuzas_BE(nil);
+//              Elhuzas_BE(nil);
               HosszElhuzas_BE(nil);
               btnTemp_KI(nil);
               SetUzenet('Várakozás: szenzor elhúzás, hőmérő hátra.', clBlack);
@@ -3476,7 +3485,7 @@ begin
                       //exit;
               end;
                 //db kint
-              Elhuzas_KI(nil);
+//              Elhuzas_KI(nil);
               HosszElhuzas_KI(nil);
               if (FHiba > 0) then
                 exit;
@@ -3591,7 +3600,7 @@ begin
             PLC_Set(O_LedSG);         //Stop nyomogomb vilagit   PM-25-0003
             HS := 1;                  //mérés Stop
             Levego_BE(nil);         //levegő be
-            Elhuzas_BE(nil);        //elhúzás
+//            Elhuzas_BE(nil);        //elhúzás
             M_Timer := GetTickCount + 1000;
             SetUzenet('Stop. Elhúzás', clBlack);
             Stop_seq := 2;
@@ -3936,8 +3945,8 @@ begin
 
 
   ErdessegGroup.Visible := false;
-  SJ210VanBox.Visible := true;
-  SJ210VanBox.Checked := false;
+  SJ220VanBox.Visible := true;
+  SJ220VanBox.Checked := false;
   GroupBoxMitutoyo.Visible := false;      //  GBoxMitutoyo
 
   grpFOG1COM.Visible := false;
@@ -4679,7 +4688,7 @@ begin
   SetStatusWidth(DMCPanel, w);
   SetStatusWidth(NyomasPanel, w);
 
-  SetStatusWidth(SJ210Panel, w);
+  SetStatusWidth(SJ220Panel, w);
   SetStatusWidth(LPMPanel, w);
   PathPanel.Left := w;
 
@@ -4742,7 +4751,7 @@ begin
   if NyomasPanel.Visible and (NyomasPanel.Color = Piros) then
     inc(result);
 
-  if SJ210Panel.Visible and (SJ210Panel.Color = Piros) then
+  if SJ220Panel.Visible and (SJ220Panel.Color = Piros) then
     inc(result);
   if LPMPanel.Visible and (LPMPanel.Color = Piros) then
     inc(result);
@@ -6260,7 +6269,7 @@ begin
  // if Sender=button61 then Button61.Caption:=dmc;
 end;
 
-procedure TfrmMain.StartSJ210(Sender: TObject);
+procedure TfrmMain.StartSJ220(Sender: TObject);
 begin
   RzReady := false;
 
@@ -6268,22 +6277,22 @@ begin
   lblRq.Caption := 'Rz:?';
   lblRz.Caption := 'RzMax:?';
 
-  SJ210.WriteText('CTSTA'#$0D);
+  SJ220.WriteText('CTSTA'#$0D);
   sleep(20);
   SJStatus := 1;
 
-  lblSJStatus.Caption := SJ210.ReadText; //ok
+  lblSJStatus.Caption := SJ220.ReadText; //ok
 end;
 
 
 
-procedure TfrmMain.SJ210Return(Sender: TObject);
+procedure TfrmMain.SJ220Return(Sender: TObject);
 begin
-  SJ210.WriteText('CTRTN'#$0D);
+  SJ220.WriteText('CTRTN'#$0D);
   sleep(20);
   SJStatus := 3;
 
-  lblSJStatus.Caption := SJ210.ReadText; //ok
+  lblSJStatus.Caption := SJ220.ReadText; //ok
 end;
 
 procedure TfrmMain.StartSR600(Sender: TObject);
@@ -6630,12 +6639,12 @@ begin
 
 end;
 
-procedure TfrmMain.SJ210_IN;
+procedure TfrmMain.SJ220_IN;
 var
   tempSt, par: ansistring;
 begin
   try
-    SJ210Panel.Caption := 'SJ210' + TikTak;
+    SJ220Panel.Caption := 'SJ220' + TikTak;
   except
     ;
   end;
@@ -6644,17 +6653,17 @@ begin
     1:
       begin //várakozás mérésre st= 001-re
         setlength(tempSt, 2);
-        SJ210.ReadBuf(tempSt[1], 2);     //ok
+        SJ220.ReadBuf(tempSt[1], 2);     //ok
 
         if tempSt = 'OK' then
         begin
-          tempSt := SJ210.ReadText;
+          tempSt := SJ220.ReadText;
           setlength(tempSt, length(tempSt) - 1);
           lblSJStatus.Caption := 'St:' + tempSt + TikTak;
         end;
 
-        SJ210.PurgeRead; //  puffer ürítés
-        SJ210.WriteText('RDSTU00'#$0D);
+        SJ220.PurgeRead; //  puffer ürítés
+        SJ220.WriteText('RDSTU00'#$0D);
         if tempSt = '001' then
           SJStatus := 2;
       end;
@@ -6662,23 +6671,23 @@ begin
     2:
       begin //várakozás mérésre  st= 000-ra
         setlength(tempSt, 2);
-        SJ210.ReadBuf(tempSt[1], 2);
+        SJ220.ReadBuf(tempSt[1], 2);
 
         if tempSt = 'OK' then
         begin
-          tempSt := SJ210.ReadText;
+          tempSt := SJ220.ReadText;
           setlength(tempSt, length(tempSt) - 1);
           lblSJStatus.Caption := 'St:' + tempSt + TikTak;
           if tempSt = '000' then
           begin
 
             par := 'RDRES00';     //RDRES02 vagy 00
-            SJ210.WriteText(par + ',01,00'#$0D);
+            SJ220.WriteText(par + ',01,00'#$0D);
             sleep(40);
 
             setlength(tempSt, 10);
-            SJ210.ReadBuf(tempSt[1], 2);
-            tempSt := SJ210.ReadText;
+            SJ220.ReadBuf(tempSt[1], 2);
+            tempSt := SJ220.ReadText;
             trim(tempSt);
             if pos('.', tempSt) > 0 then
               tempSt[pos('.', tempSt)] := ',';
@@ -6692,12 +6701,12 @@ begin
 
             lblRa.Caption := 'Ra:' + formatFloat('0.000', RaTemp);  //Ra
 
-            SJ210.WriteText(par + ',02,00'#$0D);
+            SJ220.WriteText(par + ',02,00'#$0D);
             sleep(40);
 
             setlength(tempSt, 10);
-            SJ210.ReadBuf(tempSt[1], 2);
-            tempSt := SJ210.ReadText;
+            SJ220.ReadBuf(tempSt[1], 2);
+            tempSt := SJ220.ReadText;
             trim(tempSt);
             if pos('.', tempSt) > 0 then
               tempSt[pos('.', tempSt)] := ',';
@@ -6711,12 +6720,12 @@ begin
 
             lblRq.Caption := 'Rz:' + formatFloat('0.000', RzTemp);
 
-            SJ210.WriteText(par + ',03,00'#$0D);
+            SJ220.WriteText(par + ',03,00'#$0D);
             sleep(40);
 
             setlength(tempSt, 10);
-            SJ210.ReadBuf(tempSt[1], 2);
-            tempSt := SJ210.ReadText;
+            SJ220.ReadBuf(tempSt[1], 2);
+            tempSt := SJ220.ReadText;
             trim(tempSt);
             if pos('.', tempSt) > 0 then
               tempSt[pos('.', tempSt)] := ',';
@@ -6733,25 +6742,25 @@ begin
           end;      //000
         end;         //ok
 
-        SJ210.PurgeRead; //  puffer ürítés
-        SJ210.WriteText('RDSTU00'#$0D);
+        SJ220.PurgeRead; //  puffer ürítés
+        SJ220.WriteText('RDSTU00'#$0D);
 
       end;      //2:
 
     3:
       begin //várakozás mérésre st= 000-re
         setlength(tempSt, 2);
-        SJ210.ReadBuf(tempSt[1], 2);     //ok
+        SJ220.ReadBuf(tempSt[1], 2);     //ok
 
         if tempSt = 'OK' then                //    nem kell!!!#
         begin
-          tempSt := SJ210.ReadText;
+          tempSt := SJ220.ReadText;
           setlength(tempSt, length(tempSt) - 1);
           lblSJStatus.Caption := 'St:' + tempSt + TikTak;
         end;
 
-        SJ210.PurgeRead; //  puffer ürítés
-        SJ210.WriteText('RDSTU00'#$0D);
+        SJ220.PurgeRead; //  puffer ürítés
+        SJ220.WriteText('RDSTU00'#$0D);
         if tempSt = '000' then
           SJStatus := 0;
       end;
@@ -7204,7 +7213,7 @@ begin
     RobotDevName.Text := DInifile.ReadString('Mentes', 'RobotPort', 'COM2');
     AirgageDevName.Text := DInifile.ReadString('Mentes', 'AirgageModulPort', 'COM7');
     DCMDevName.Text := DInifile.ReadString('Mentes', 'MatrixPort', 'COM4');
-    SJ210DevName.Text := DInifile.ReadString('Mentes', 'SJ210Port', 'COM5');
+    SJ220DevName.Text := DInifile.ReadString('Mentes', 'SJ220Port', 'COM5');
     PModulDevName.Text := DInifile.ReadString('Mentes', 'NyomasModulPort', 'COM6');
     FOG1DevName.text := DInifile.ReadString('Mentes', 'FOG1Port', 'COM8');
     FOG2DevName.text := DInifile.ReadString('Mentes', 'FOG2Port', 'COM9');
@@ -7221,7 +7230,7 @@ begin
 
     try
       MatrixVanBox.checked := DInifile.Readbool('Valtozok', 'MatrixVan', false);
-      SJ210VanBox.checked := DInifile.Readbool('Valtozok', 'SJ210Van', false);
+      SJ220VanBox.checked := DInifile.Readbool('Valtozok', 'SJ220Van', false);
     except
       ;
     end;
@@ -7265,7 +7274,7 @@ begin
 
 
     MatrixVanSetup(nil);
-    SJ210VanSetup(nil);
+    SJ220VanSetup(nil);
 
 
 
@@ -8244,7 +8253,7 @@ begin
         DInifile.WriteInteger('Valtozok', 'ValidMaxdbCnt', ValidMaxdbCnt);  //
       end;
 
-      if SJ210VanBox.Checked then
+      if SJ220VanBox.Checked then
         case AktCNC of
           1:
             if (ErdessegdbCnt1 >= 0) then
@@ -10496,21 +10505,21 @@ begin
   ;
 end;
 
-procedure TfrmMain.Elhuzas_BE(Sender: TObject);
-begin
-  PLC_Set(O_SzenzorEL);  //elhúzás nyomással
-  PLC_Reset(O_SzenzorLazit);   //dugattyú visszahúzás kikapcs
-  KeziElhuzasBE := false;   //
-end;
+//procedure TfrmMain.Elhuzas_BE(Sender: TObject);
+//begin
+//  PLC_Set(O_SzenzorEL);  //elhúzás nyomással
+//  PLC_Reset(O_SzenzorLazit);   //dugattyú visszahúzás kikapcs
+//  KeziElhuzasBE := false;   //
+//end;
 
-procedure TfrmMain.Elhuzas_KI(Sender: TObject);
-begin
-  PLC_Reset(O_SzenzorEL);  // elhúzás ki
-  PLC_set(O_SzenzorLazit);        // dugattyú visszahúzás 1sec
-  VakumTimer := GetTickCount + 1000;
-  if (sender=btnSzenzorElhuzasKI) then KeziElhuzasBE := true;
-  //StesztClick(nil);
-end;
+//procedure TfrmMain.Elhuzas_KI(Sender: TObject);
+//begin
+//  PLC_Reset(O_SzenzorEL);  // elhúzás ki
+//  PLC_set(O_SzenzorLazit);        // dugattyú visszahúzás 1sec
+//  VakumTimer := GetTickCount + 1000;
+//  if (sender=btnSzenzorElhuzasKI) then KeziElhuzasBE := true;
+//  //StesztClick(nil);
+//end;
 
 procedure TfrmMain.SzenzorLazitas_BE(Sender: TObject);
 begin
@@ -10804,9 +10813,9 @@ end;
 procedure TfrmMain.VilagitasVanClick(Sender: TObject);
 begin
   if VilagitasVan.checked then
-    PLC_Set(O_Vilagitas)
+    Vilagitas_BE()
   else
-    PLC_Reset(O_Vilagitas);
+    Vilagitas_KI();
   if (Sender = nil) or init then
     exit;
   DInifile.Writebool('Valtozok', 'VilagitasVan', VilagitasVan.checked);
@@ -10868,18 +10877,18 @@ begin
 
 end;
 
-procedure TfrmMain.SJ210VanSetup(Sender: TObject);
+procedure TfrmMain.SJ220VanSetup(Sender: TObject);
 begin
-  SJ210Panel.Visible := SJ210VanBox.checked;
-  MituParamPanel.visible := SJ210VanBox.checked;
-  GroupBoxMitutoyo.Visible := SJ210VanBox.checked;  //??
-  if SJ210vanbox.Checked then
-    openSJ210(Sender);
+  SJ220Panel.Visible := SJ220VanBox.checked;
+  MituParamPanel.visible := SJ220VanBox.checked;
+  GroupBoxMitutoyo.Visible := SJ220VanBox.checked;  //??
+  if SJ220VanBox.Checked then
+    OpenSJ220(Sender);
 
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'SJ210Van', SJ210VanBox.checked);
+  DInifile.Writebool('Valtozok', 'SJ220Van', SJ220VanBox.checked);
   SetupStatusPanel;    //Metrix
 
 end;
@@ -10981,8 +10990,8 @@ begin
   DInifile.Writebool(RszKey, 'ValidalasIsmetles', ValidalasIsmetles.checked);
   DInifile.WriteString(RszKey, 'ValidMinGyak', ValMinGyak.Text);
   DInifile.WriteString(RszKey, 'ValidMaxGyak', ValMaxGyak.Text);
-  SJ210VanSetup(Sender);
-  DInifile.Writebool(RszKey, 'SJ210Van', SJ210VanBox.checked);
+  SJ220VanSetup(Sender);
+  DInifile.Writebool(RszKey, 'SJ220Van', SJ220VanBox.checked);
 
   DInifile.WriteString(RszKey, 'ErdessegGyak1', ErdessegGyak1.Text);
   DInifile.WriteString(RszKey, 'ErdessegGyak2', ErdessegGyak2.Text);
@@ -11038,8 +11047,8 @@ begin
   x := DInifile.readInteger(RszKey, 'ValidMinGyak', 100);
   ValMinGyak.Text := inttostr(x);
 
-  SJ210VanBox.checked := DInifile.Readbool(RszKey, 'SJ210Van', false);
-  SJ210VanSetup(Sender);
+  SJ220VanBox.checked := DInifile.Readbool(RszKey, 'SJ220Van', false);
+  SJ220VanSetup(Sender);
 
   ErdessegdbCnt1 := DInifile.ReadInteger(RszKey, 'ErdessegGyak1', 100);
   ErdessegGyak1.Text := inttostr(ErdessegdbCnt1);
@@ -11991,7 +12000,7 @@ begin
 
 end;
 
-procedure TfrmMain.OpenSJ210(Sender: TObject);
+procedure TfrmMain.OpenSJ220(Sender: TObject);
 var
   s: ansistring;
 
@@ -12003,23 +12012,23 @@ begin
     label23.Caption := 'open ??';
 
     if Sender = Button10 then
-      DInifile.WriteString('Mentes', 'SJ210Port', SJ210DevName.text);
-    SJ210DevName.text := DInifile.readString('Mentes', 'SJ210Port', 'COM1');
+      DInifile.WriteString('Mentes', 'SJ220Port', SJ220DevName.text);
+    SJ220DevName.text := DInifile.readString('Mentes', 'SJ220Port', 'COM1');
 
-    SJ210.close;
-    SJ210.devicename := SJ210DevName.text;
+    SJ220.close;
+    SJ220.devicename := SJ220DevName.text;
 
-    SJ210.open;
-    SJ210.SetDTR(true);  //SJ220-hoz kell, 210-hez nem kellet.
-    SJ210.SetRTS(true);  //SJ220-hoz kell, 210-hez nem kellet.
+    SJ220.open;
+    SJ220.SetDTR(true);  //SJ220-hoz kell, 210-hez nem kellet.
+    SJ220.SetRTS(true);  //SJ220-hoz kell, 210-hez nem kellet.
     try
-      SJ210.cts;       //port ellenőrzés
+      SJ220.cts;       //port ellenőrzés
 
-      if SJ210.active and (GetLastError = 0) then
-        SJ210Panel.Color := Zold
+      if SJ220.active and (GetLastError = 0) then
+        SJ220Panel.Color := Zold
       else
       begin
-        SJ210Panel.Color := Piros;
+        SJ220Panel.Color := Piros;
         Tx_timer.Enabled := x;
         exit;
       end;
@@ -12027,16 +12036,16 @@ begin
       ;
     end;
 
-    SJ210.WriteText('RDSJ 00'#$0D);
+    SJ220.WriteText('RDSJ 00'#$0D);
     sleep(50);
 
-    if (SJ210.ReadBufUsed > 3) then
+    if (SJ220.ReadBufUsed > 3) then
     begin
 
       label24.Caption := 'Modell: ';
       setlength(s, 100);
-      SJ210.ReadBuf(s[1], 2);       //ok  nincs cr!!
-      s := SJ210.ReadText;
+      SJ220.ReadBuf(s[1], 2);       //ok  nincs cr!!
+      s := SJ220.ReadText;
       ShowMessage(s);
       setlength(s, 3);
 
@@ -12134,9 +12143,9 @@ begin
   label78.Caption := misc('M0166', M0166);   // 'closed';        // #
 end;
 
-procedure TfrmMain.CloseSJ210(Sender: TObject);
+procedure TfrmMain.CloseSJ220(Sender: TObject);
 begin
-  SJ210.Close;
+  SJ220.Close;
   label23.Caption := misc('M0166', M0166);     // 'closed';        // #
   label24.Caption := misc('M0174', M0174);     // 'Type:?';
 end;
@@ -12248,17 +12257,17 @@ begin
       ;
     end;
 
-/////////////Mitutoyo SJ210
-    if SJ210Panel.Visible then
+/////////////Mitutoyo SJ220
+    if SJ220Panel.Visible then
     try
-      SJ210.CTS;       //port ellenőrzés
-      if SJ210.active and (GetLastError = 0) then
+      SJ220.CTS;       //port ellenőrzés
+      if SJ220.active and (GetLastError = 0) then
       begin
-        SJ210Panel.Color := Zold;
-        SJ210_IN;
+        SJ220Panel.Color := Zold;
+        SJ220_IN;
       end
       else
-        SJ210Panel.Color := Piros;
+        SJ220Panel.Color := Piros;
     except
       ;
     end;
@@ -13616,7 +13625,7 @@ begin
   btnclErdesseg2.Caption := inttostr(ErdessegdbCnt2);
   btnclErdesseg3.Caption := inttostr(ErdessegdbCnt3);
 
-  if SJ210VanBox.Checked and (k_seq = 0) then
+  if SJ220VanBox.Checked and (k_seq = 0) then
     case AktCNC of
       1:
         begin
@@ -13834,6 +13843,16 @@ begin
   end;
   Result:= PrgLicence;
 
+end;
+
+procedure TfrmMain.Button16Click(Sender: TObject);
+begin
+  Tisztitas_BE();
+end;
+
+procedure TfrmMain.Button17Click(Sender: TObject);
+begin
+  Tisztitas_KI();
 end;
 
 procedure TfrmMain.Button23Click(Sender: TObject);
@@ -14415,100 +14434,76 @@ end;
 ///// ---------- Getters and setters-------------------------------------
 procedure TfrmMain.setMetrixInVarNames();
 begin
-  //PLC
+  //PLC       //PM-25-0030
   metrixAddVarName(metrixInVarNames,'I_darabKINT');
   metrixAddVarName(metrixInVarNames,'I_darabBENT');
   metrixAddVarName(metrixInVarNames,'I_CsucsNYITVA');
   metrixAddVarName(metrixInVarNames,'I_CsucsZARVA');
   metrixAddVarName(metrixInVarNames,'I_MotorPOZ');
-  metrixAddVarName(metrixInVarNames,'I_MotorPOZ2');
   metrixAddVarName(metrixInVarNames,'I_darabUlek');
-  metrixAddVarName(metrixInVarNames,'I_TempHatul');
-  metrixAddVarName(metrixInVarNames,'I_9');
   metrixAddVarName(metrixInVarNames,'I_EmOK');
   metrixAddVarName(metrixInVarNames,'I_StartG1');
   metrixAddVarName(metrixInVarNames,'I_StartG2');
-  metrixAddVarName(metrixInVarNames,'I_StartG3');
-  metrixAddVarName(metrixInVarNames,'I_StartG4');
   metrixAddVarName(metrixInVarNames,'I_StopG');
-  metrixAddVarName(metrixInVarNames,'I_FF_OK');
-  metrixAddVarName(metrixInVarNames,'I_18');
-  metrixAddVarName(metrixInVarNames,'I_19');
-  metrixAddVarName(metrixInVarNames,'I_20');
-  metrixAddVarName(metrixInVarNames,'I_21');
-  metrixAddVarName(metrixInVarNames,'I_22');
-  metrixAddVarName(metrixInVarNames,'I_23');
-  metrixAddVarName(metrixInVarNames,'I_24');
-  metrixAddVarName(metrixInVarNames,'I_AirSupply');
-  metrixAddVarName(metrixInVarNames,'I_Ulek2');
-  metrixAddVarName(metrixInVarNames,'I_Ulek3');
 
-  //Robot
-  metrixAddVarName(metrixInVarNames,'RI_RobotReady');
-  metrixAddVarName(metrixInVarNames,'RI_Start1');
-  metrixAddVarName(metrixInVarNames,'RI_Start2');
-  metrixAddVarName(metrixInVarNames,'RI_Start3');
-  metrixAddVarName(metrixInVarNames,'RI_Start4');
-  metrixAddVarName(metrixInVarNames,'RI_RobotOut');
-  metrixAddVarName(metrixInVarNames,'RI_LoadedPart');
-  metrixAddVarName(metrixInVarNames,'RI_UnloadedPArt');
-  metrixAddVarName(metrixInVarNames,'RI_KalibSTART');
-  metrixAddVarName(metrixInVarNames,'RI_MeresSTART');
-  metrixAddVarName(metrixInVarNames,'RI_ValminSTART');
-  metrixAddVarName(metrixInVarNames,'RI_ValmaxSTART');
-  metrixAddVarName(metrixInVarNames,'RI_Studer1');
-  metrixAddVarName(metrixInVarNames,'RI_Studer2');
+  //Robot  ????
+
+//  metrixAddVarName(metrixInVarNames,'RI_RobotReady');
+//  metrixAddVarName(metrixInVarNames,'RI_Start1');
+//  metrixAddVarName(metrixInVarNames,'RI_Start2');
+//  metrixAddVarName(metrixInVarNames,'RI_Start3');
+//  metrixAddVarName(metrixInVarNames,'RI_Start4');
+//  metrixAddVarName(metrixInVarNames,'RI_RobotOut');
+//  metrixAddVarName(metrixInVarNames,'RI_LoadedPart');
+//  metrixAddVarName(metrixInVarNames,'RI_UnloadedPArt');
+//  metrixAddVarName(metrixInVarNames,'RI_KalibSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_MeresSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_ValminSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_ValmaxSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_Studer1');
+//  metrixAddVarName(metrixInVarNames,'RI_Studer2');
 
 end;
 
 procedure TfrmMain.setMetrixOutVarNames();
 begin
-  metrixAddVarName(metrixOutVarNames,'O_Motor05');
-  metrixAddVarName(metrixOutVarNames,'O_LedZ');
-  metrixAddVarName(metrixOutVarNames,'O_TempBE');
+  //PLC       //PM-25-0030
   metrixAddVarName(metrixOutVarNames,'O_FF');
   metrixAddVarName(metrixOutVarNames,'O_LevegoBE');
   metrixAddVarName(metrixOutVarNames,'O_CsucsZAR');
   metrixAddVarName(metrixOutVarNames,'O_CsucsNYIT');
-  metrixAddVarName(metrixOutVarNames,'O_YSignal');
   metrixAddVarName(metrixOutVarNames,'O_MdarabBE');
   metrixAddVarName(metrixOutVarNames,'O_MdarabKI');
   metrixAddVarName(metrixOutVarNames,'O_Vilagitas');
-  metrixAddVarName(metrixOutVarNames,'O_LefujasBE');
-  metrixAddVarName(metrixOutVarNames,'O_HSzenzorEl');
   metrixAddVarName(metrixOutVarNames,'O_SzenzorLazit');
-  metrixAddVarName(metrixOutVarNames,'O_SzenzorRatol');
-  metrixAddVarName(metrixOutVarNames,'O_SzenzorEL');
-  metrixAddVarName(metrixOutVarNames,'O_M12');
+  metrixAddVarName(metrixOutVarNames,'O_MdarabLE');
+  metrixAddVarName(metrixOutVarNames,'O_LefujasBE');
   metrixAddVarName(metrixOutVarNames,'O_LedG1');
-  metrixAddVarName(metrixOutVarNames,'O_LedG');
-  metrixAddVarName(metrixOutVarNames,'O_LedG3');
-  metrixAddVarName(metrixOutVarNames,'O_LedG4');
+  metrixAddVarName(metrixOutVarNames,'O_LedG2');
   metrixAddVarName(metrixOutVarNames,'O_LedSG');
-  metrixAddVarName(metrixOutVarNames,'O_Motor2');
 
   //Robot
-  metrixAddVarName(metrixOutVarNames,'RO_Ready');
-  metrixAddVarName(metrixOutVarNames,'RO_Busy');
-  metrixAddVarName(metrixOutVarNames,'RO_Meres_fut');
-  metrixAddVarName(metrixOutVarNames,'RO_Failer');
-  metrixAddVarName(metrixOutVarNames,'RO_darabUlek');
-  metrixAddVarName(metrixOutVarNames,'RO_PartPresent');
-  metrixAddVarName(metrixOutVarNames,'RO_Jodb');
-  metrixAddVarName(metrixOutVarNames,'RO_UnloadAuth');
-  metrixAddVarName(metrixOutVarNames,'RO_GripperOpen');
-  metrixAddVarName(metrixOutVarNames,'RO_LoadAuth');
-  metrixAddVarName(metrixOutVarNames,'RO_DMCError');
-  metrixAddVarName(metrixOutVarNames,'RO_RobotMode');
-  metrixAddVarName(metrixOutVarNames,'RO_Uzemkesz');
-  metrixAddVarName(metrixOutVarNames,'RO_Selejt');
-  metrixAddVarName(metrixOutVarNames,'RO_EtalonUlek');
-  metrixAddVarName(metrixOutVarNames,'RO_ValminUlek');
-  metrixAddVarName(metrixOutVarNames,'RO_ValmaxUlek');
-  metrixAddVarName(metrixOutVarNames,'RO_EtalonKeres');
-  metrixAddVarName(metrixOutVarNames,'RO_ValminKeres');
-  metrixAddVarName(metrixOutVarNames,'RO_ValmaxKeres');
-  metrixAddVarName(metrixOutVarNames,'RO_Karanten');
+//  metrixAddVarName(metrixOutVarNames,'RO_Ready');
+//  metrixAddVarName(metrixOutVarNames,'RO_Busy');
+//  metrixAddVarName(metrixOutVarNames,'RO_Meres_fut');
+//  metrixAddVarName(metrixOutVarNames,'RO_Failer');
+//  metrixAddVarName(metrixOutVarNames,'RO_darabUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_PartPresent');
+//  metrixAddVarName(metrixOutVarNames,'RO_Jodb');
+//  metrixAddVarName(metrixOutVarNames,'RO_UnloadAuth');
+//  metrixAddVarName(metrixOutVarNames,'RO_GripperOpen');
+//  metrixAddVarName(metrixOutVarNames,'RO_LoadAuth');
+//  metrixAddVarName(metrixOutVarNames,'RO_DMCError');
+//  metrixAddVarName(metrixOutVarNames,'RO_RobotMode');
+//  metrixAddVarName(metrixOutVarNames,'RO_Uzemkesz');
+//  metrixAddVarName(metrixOutVarNames,'RO_Selejt');
+//  metrixAddVarName(metrixOutVarNames,'RO_EtalonUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValminUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValmaxUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_EtalonKeres');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValminKeres');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValmaxKeres');
+//  metrixAddVarName(metrixOutVarNames,'RO_Karanten');
 end;
 
 procedure TFrmMain.metrixAddVarName(var arr: TStringArray; varName: String);
@@ -14550,6 +14545,55 @@ begin
    result := plcOutPortCount;
 end;
 
+procedure TfrmMain.Vilagitas_BE();   //PM-25-0030
+begin
+  PLC_set(O_Vilagitas);
+end;
+
+procedure TfrmMain.Vilagitas_KI();   //PM-25-0030
+begin
+  PLC_reset(O_Vilagitas);
+end;
+
+procedure TfrmMain.Tisztitas_BE();   //PM-25-0030
+begin
+  PLC_set(O_LefujasBE);
+end;
+
+procedure	TfrmMain.Tisztitas_KI();   //PM-25-0030
+begin
+  PLC_Reset(O_LefujasBE);
+end;
+
+procedure TfrmMain.LedStart_1_BE();  //PM-25-0030
+begin
+  PLC_set(O_LedG1);
+end;
+
+procedure TfrmMain.LedStart_1_KI();  //PM-25-0030
+begin
+  PLC_Reset(O_LedG1);
+end;
+
+procedure TfrmMain.LedStart_2_BE();  //PM-25-0030
+begin
+  PLC_set(O_LedG2);
+end;
+
+procedure	TfrmMain.LedStart_2_KI();  //PM-25-0030
+begin
+  PLC_Reset(O_LedG2);
+end;
+
+procedure TfrmMain.LedSTOP_BE();     //PM-25-0030
+begin
+  PLC_set(O_LedSG);
+end;
+
+procedure TfrmMain.LedSTOP_KI();     //PM-25-0030
+begin
+  PLC_Reset(O_LedSG);
+end;
 
 end.
 

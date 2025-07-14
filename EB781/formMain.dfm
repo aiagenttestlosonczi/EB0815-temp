@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabsensor
+    ActivePage = TabAtall
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -17721,7 +17721,7 @@ object frmMain: TfrmMain
             Transparent = False
             WordWrap = True
           end
-          object SJ210DevName: TEdit
+          object SJ220DevName: TEdit
             Left = 17
             Top = 76
             Width = 126
@@ -17749,7 +17749,7 @@ object frmMain: TfrmMain
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            OnClick = CloseSJ210
+            OnClick = CloseSJ220
           end
           object Button10: TButton
             Left = 17
@@ -17764,7 +17764,7 @@ object frmMain: TfrmMain
             Font.Style = []
             ParentFont = False
             TabOrder = 2
-            OnClick = OpenSJ210
+            OnClick = OpenSJ220
           end
         end
         object NyomasGroup: TAdvGroupBox
@@ -19317,8 +19317,8 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           object GroupBox9: TAdvGroupBox
-            Left = 0
-            Top = 3
+            Left = 3
+            Top = 4
             Width = 797
             Height = 260
             BorderColor = clBlack
@@ -19519,11 +19519,11 @@ object frmMain: TfrmMain
               OnClick = Csucs_Nyit
             end
             object btnLetolasBE: TButton
-              Left = 424
-              Top = 96
-              Width = 113
+              Left = 3
+              Top = 84
+              Width = 125
               Height = 21
-              Caption = 'Darab LEtol'#225's >>'
+              Caption = 'Darab letol'#225's BE'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -15
@@ -19550,11 +19550,11 @@ object frmMain: TfrmMain
               OnClick = HosszElhuzas_BE
             end
             object btnLetolasKI: TButton
-              Left = 550
-              Top = 96
+              Left = 141
+              Top = 84
               Width = 56
               Height = 21
-              Caption = 'KI <<O'
+              Caption = 'KI'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -15
@@ -19627,36 +19627,6 @@ object frmMain: TfrmMain
               TabOrder = 12
               OnClick = FFKi
             end
-            object btnSzenzorElhuzasBE: TButton
-              Left = 3
-              Top = 88
-              Width = 125
-              Height = 22
-              Caption = 'Szenzor ELH'#250'z'#225's'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -15
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 13
-              OnClick = Elhuzas_BE
-            end
-            object btnSzenzorElhuzasKI: TButton
-              Left = 142
-              Top = 88
-              Width = 56
-              Height = 22
-              Caption = 'KI'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -15
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 14
-              OnClick = Elhuzas_KI
-            end
             object btnMotorBE_Jobb: TButton
               Left = 220
               Top = 124
@@ -19669,7 +19639,7 @@ object frmMain: TfrmMain
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-              TabOrder = 15
+              TabOrder = 13
               OnClick = Motor_BE
             end
             object btnMotorKI: TButton
@@ -19684,7 +19654,7 @@ object frmMain: TfrmMain
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-              TabOrder = 16
+              TabOrder = 14
               OnClick = Motor_KI
             end
             object Vilagitas: TCheckBox
@@ -19693,69 +19663,9 @@ object frmMain: TfrmMain
               Width = 104
               Height = 18
               Caption = 'Vil'#225'g'#237't'#225's'
-              TabOrder = 17
+              TabOrder = 15
               Visible = False
               OnClick = VilagitasClick
-            end
-            object btnTempBE: TButton
-              Left = 220
-              Top = 88
-              Width = 113
-              Height = 22
-              Caption = 'H'#337'm'#233'r'#337' El'#337're'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -15
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 18
-              OnClick = btnTemp_BE
-            end
-            object btnTempKI: TButton
-              Left = 346
-              Top = 88
-              Width = 56
-              Height = 22
-              Caption = 'H'#225'tra'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -15
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 19
-              OnClick = btnTemp_KI
-            end
-            object btnSzenzorLazitasBE: TButton
-              Left = 3
-              Top = 124
-              Width = 125
-              Height = 21
-              Caption = 'Szenzor R'#225'tol'#225's'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -15
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 20
-              OnClick = SzenzorLazitas_BE
-            end
-            object btnSzenzorLazitasKI: TButton
-              Left = 142
-              Top = 124
-              Width = 56
-              Height = 21
-              Caption = 'KI'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -15
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 21
-              OnClick = SzenzorLazitas_KI
             end
             object Button21: TButton
               Left = 237
@@ -19769,7 +19679,7 @@ object frmMain: TfrmMain
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-              TabOrder = 22
+              TabOrder = 16
               OnClick = StartSR600
             end
             object Button22: TButton
@@ -19784,7 +19694,7 @@ object frmMain: TfrmMain
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-              TabOrder = 23
+              TabOrder = 17
               OnClick = StopSR600
             end
             object ErdessegGroup: TAdvGroupBox
@@ -19801,7 +19711,7 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentCtl3D = True
               ParentFont = False
-              TabOrder = 24
+              TabOrder = 18
               object lblRa: TLabel
                 Left = 3
                 Top = 85
@@ -19870,12 +19780,12 @@ object frmMain: TfrmMain
                 ParentFont = False
                 Transparent = False
               end
-              object btnSJ210Start: TButton
+              object btnSJ220Start: TButton
                 Left = 3
                 Top = 136
                 Width = 100
                 Height = 21
-                Caption = 'Start SJ210'
+                Caption = 'Start SJ220'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -15
@@ -19883,14 +19793,14 @@ object frmMain: TfrmMain
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 0
-                OnClick = StartSJ210
+                OnClick = StartSJ220
               end
               object Button19: TButton
                 Left = 3
                 Top = 111
                 Width = 100
                 Height = 21
-                Caption = 'SJ210 alapra'
+                Caption = 'SJ220 alapra'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -15
@@ -19898,7 +19808,7 @@ object frmMain: TfrmMain
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 1
-                OnClick = SJ210Return
+                OnClick = SJ220Return
               end
             end
             object TOTMAN: TCheckBox
@@ -19907,7 +19817,7 @@ object frmMain: TfrmMain
               Width = 104
               Height = 18
               Caption = 'TOTMAN'
-              TabOrder = 25
+              TabOrder = 19
               Visible = False
             end
             object btnMotorBE_Bal: TButton
@@ -19922,8 +19832,40 @@ object frmMain: TfrmMain
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-              TabOrder = 26
+              TabOrder = 20
               OnClick = Motor_BE
+            end
+            object Button16: TButton
+              Left = 3
+              Top = 111
+              Width = 125
+              Height = 21
+              Caption = 'Tiszt'#237't'#225's BE'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 21
+              Visible = False
+              OnClick = Button16Click
+            end
+            object Button17: TButton
+              Left = 141
+              Top = 111
+              Width = 56
+              Height = 21
+              Caption = 'KI'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 22
+              Visible = False
+              OnClick = Button17Click
             end
           end
         end
@@ -21661,7 +21603,7 @@ object frmMain: TfrmMain
         SelectionTextColor = clHighlightText
         ShowSelection = False
         DesignSize = (
-          1205
+          1224
           717)
         ColWidths = (
           100
@@ -21703,7 +21645,7 @@ object frmMain: TfrmMain
         object EtalonPanel: TAdvGroupBox
           Left = 5
           Top = -861
-          Width = 250
+          Width = 269
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21722,6 +21664,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
+          ExplicitWidth = 250
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -26727,8 +26670,6 @@ object frmMain: TfrmMain
         SearchFooter.HintHighlight = 'Highlight occurences'
         SearchFooter.MatchCaseCaption = 'Match case'
         ShowSelection = False
-        ExplicitWidth = 1403
-        ExplicitHeight = 844
       end
     end
     object TabAtall: TAdvTabSheet
@@ -28350,6 +28291,7 @@ object frmMain: TfrmMain
               ParentDoubleBuffered = False
               ParentFont = False
               TabOrder = 28
+              Visible = False
               OnChange = tpLogOutChange
               BorderStyle = bsSingle
               Ctl3D = True
@@ -28369,6 +28311,7 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 31
+              Visible = False
               OnClick = _SaveRPar
             end
             object lbLogOutTimes: TListBox
@@ -28385,6 +28328,7 @@ object frmMain: TfrmMain
               ItemHeight = 14
               ParentFont = False
               TabOrder = 32
+              Visible = False
             end
             object btnAddLogOutTime: TColorButton
               Left = 450
@@ -28401,6 +28345,7 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 29
               TabStop = False
+              Visible = False
               OnClick = btnAddLogOutTimeClick
               ClickColor = clSkyBlue
               HoverColor = 11765862
@@ -28428,6 +28373,7 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 30
               TabStop = False
+              Visible = False
               OnClick = btnRemLogOutTimeClick
               ClickColor = clSkyBlue
               HoverColor = 11765862
@@ -28979,12 +28925,12 @@ object frmMain: TfrmMain
               Text = '50'
               OnExit = _SaveRPar
             end
-            object SJ210VanBox: TCheckBox
+            object SJ220VanBox: TCheckBox
               Left = 16
               Top = 238
               Width = 254
               Height = 18
-              Caption = 'Mitutoyo SJ-210 '#233'rdess'#233'gm'#233'r'#337' van'
+              Caption = 'Mitutoyo SJ-220 '#233'rdess'#233'gm'#233'r'#337' van'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -29644,7 +29590,7 @@ object frmMain: TfrmMain
                 TabOrder = 0
                 ColWidths = (
                   150
-                  52)
+                  68)
               end
               object btnSaveKey: TButton
                 Left = 256
@@ -32368,7 +32314,7 @@ object frmMain: TfrmMain
       TabOrder = 3
       OnClick = OpenDCM
     end
-    object SJ210Panel: TPanel
+    object SJ220Panel: TPanel
       Left = 246
       Top = 11
       Width = 53
@@ -32384,7 +32330,7 @@ object frmMain: TfrmMain
       ParentBackground = False
       ParentFont = False
       TabOrder = 4
-      OnClick = OpenSJ210
+      OnClick = OpenSJ220
     end
     object LPMPanel: TPanel
       Left = 306
@@ -43568,21 +43514,21 @@ object frmMain: TfrmMain
     DefaultExt = 'ETA'
     Filter = 'Etalon file (*.ETA)|*.ETA|excel file (*.xls)|*.xls'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoReadOnlyReturn, ofEnableSizing]
-    Left = 58
-    Top = 763
+    Left = 936
+    Top = 160
   end
   object Timer3: TTimer
     Enabled = False
     Interval = 1500
     OnTimer = Timer3Timer
-    Left = 106
-    Top = 763
+    Left = 1152
+    Top = 160
   end
   object SaveDialog1: TSaveDialog
     DefaultExt = 'txt'
     Filter = '*.txt'
-    Left = 10
-    Top = 763
+    Left = 1044
+    Top = 160
   end
   object IdIcmpClient1: TIdIcmpClient
     ReceiveTimeout = 500
@@ -43590,16 +43536,16 @@ object frmMain: TfrmMain
     ProtocolIPv6 = 58
     IPVersion = Id_IPv4
     PacketSize = 100
-    Left = 10
-    Top = 667
+    Left = 936
+    Top = 64
   end
   object VrTimer1: TVrTimer
     Enabled = False
     Interval = 5000
     TimerType = ttSystem
     OnTimer = PingLPMSys
-    Left = 154
-    Top = 859
+    Left = 1368
+    Top = 256
   end
   object ADOConn: TADOConnection
     CommandTimeout = 1
@@ -43609,8 +43555,8 @@ object frmMain: TfrmMain
     Provider = 'SQLOLEDB'
     AfterConnect = ADOConnAfterConnect
     AfterDisconnect = ADOConnAfterDisconnect
-    Left = 10
-    Top = 619
+    Left = 936
+    Top = 16
   end
   object Query: TADOQuery
     Connection = ADOConn
@@ -43628,13 +43574,13 @@ object frmMain: TfrmMain
     SQL.Strings = (
       'select GETDATE()'
       '')
-    Left = 58
-    Top = 619
+    Left = 1044
+    Top = 16
   end
   object DataSource: TDataSource
     DataSet = Query
-    Left = 202
-    Top = 619
+    Left = 1368
+    Top = 16
   end
   object SR600: TVaComm
     AutoOpen = True
@@ -43654,8 +43600,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 10
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 154
-    Top = 811
+    Left = 1044
+    Top = 256
   end
   object JogCombo: TColumnComboEditLink
     Tag = 0
@@ -43682,8 +43628,8 @@ object frmMain: TfrmMain
       '3.p.m'#233'rn'#246'k')
     LookupColumn = 0
     LookupIncr = False
-    Left = 106
-    Top = 619
+    Left = 1152
+    Top = 16
   end
   object TX_Timer: TVrTimer
     Enabled = False
@@ -43691,31 +43637,31 @@ object frmMain: TfrmMain
     TimerType = ttSystem
     Priority = tpTimeCritical
     OnTimer = TXStartM
-    Left = 106
-    Top = 859
+    Left = 1260
+    Top = 256
   end
   object OpenDialog3: TOpenDialog
     DefaultExt = 'dat'
     Filter = 'szenzor dat|*V20.dat'
     Options = [ofReadOnly, ofHideReadOnly, ofEnableSizing]
-    Left = 154
-    Top = 715
+    Left = 1260
+    Top = 112
   end
   object OpenDialog2: TOpenDialog
     DefaultExt = 'S20'
     Filter = 'Adat file (*.dat)|*.dat|'#246'sszes|*.*'
     Options = [ofReadOnly, ofFileMustExist, ofEnableSizing]
-    Left = 106
-    Top = 715
+    Left = 1136
+    Top = 112
   end
   object MyCommand1: TMyCommand
-    Left = 106
-    Top = 667
+    Left = 1152
+    Top = 64
   end
   object DSAudi1: TMyDataSource
     DataSet = AudiLog1
-    Left = 202
-    Top = 667
+    Left = 1368
+    Top = 64
   end
   object PLCComm: TVaComm
     Baudrate = br115200
@@ -43733,8 +43679,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 20
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 106
-    Top = 811
+    Left = 1152
+    Top = 208
   end
   object LVDTComm: TVaComm
     Baudrate = br115200
@@ -43753,8 +43699,8 @@ object frmMain: TfrmMain
     WritePriority = tpTimeCritical
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 202
-    Top = 811
+    Left = 1044
+    Top = 208
   end
   object AudiConnection: TMyConnection
     Database = 'Audi'
@@ -43764,8 +43710,8 @@ object frmMain: TfrmMain
     Username = 'root'
     Server = 'localhost'
     LoginPrompt = False
-    Left = 154
-    Top = 667
+    Left = 1260
+    Top = 64
   end
   object AudiLog1: TMyQuery
     Connection = AudiConnection
@@ -43774,8 +43720,8 @@ object frmMain: TfrmMain
     FetchRows = 200
     AutoCalcFields = False
     FetchAll = False
-    Left = 10
-    Top = 715
+    Left = 936
+    Top = 112
   end
   object RobotComm: TVaComm
     Baudrate = br115200
@@ -43793,10 +43739,10 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 40
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 58
-    Top = 859
+    Left = 1368
+    Top = 208
   end
-  object SJ210: TVaComm
+  object SJ220: TVaComm
     Baudrate = br38400
     FlowControl.OutCtsFlow = False
     FlowControl.OutDsrFlow = False
@@ -43813,16 +43759,16 @@ object frmMain: TfrmMain
     WritePriority = tpNormal
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 10
-    Top = 859
+    Left = 936
+    Top = 256
   end
   object RobotImages: TImageList
     Height = 50
     Masked = False
     ShareImages = True
     Width = 50
-    Left = 58
-    Top = 667
+    Left = 1044
+    Top = 64
     Bitmap = {
       494C010104009400DC0A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
@@ -46434,8 +46380,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 20
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 154
-    Top = 763
+    Left = 1260
+    Top = 208
   end
   object AirgageComm: TVaComm
     Baudrate = br115200
@@ -46453,8 +46399,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 20
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 202
-    Top = 763
+    Left = 1368
+    Top = 160
   end
   object LangCombo: TColumnComboEditLink
     Tag = 0
@@ -46484,8 +46430,8 @@ object frmMain: TfrmMain
       'Chinese')
     LookupColumn = 0
     LookupIncr = False
-    Left = 154
-    Top = 619
+    Left = 1260
+    Top = 16
   end
   object JRKComm: TVaComm
     Baudrate = br115200
@@ -46504,12 +46450,12 @@ object frmMain: TfrmMain
     WritePriority = tpTimeCritical
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 58
-    Top = 811
+    Left = 936
+    Top = 208
   end
   object PopupMenu1: TPopupMenu
-    Left = 202
-    Top = 715
+    Left = 1368
+    Top = 112
   end
   object TMPComm: TVaComm
     Baudrate = br115200
@@ -46528,8 +46474,8 @@ object frmMain: TfrmMain
     DirectWrite = True
     OnRxChar = TMPCommRxChar
     Version = '1.5.0.4'
-    Left = 10
-    Top = 811
+    Left = 1152
+    Top = 256
   end
   object Dimensions: TMyQuery
     SQLDelete.Strings = (
@@ -46540,12 +46486,12 @@ object frmMain: TfrmMain
     FetchRows = 200
     AutoCalcFields = False
     FetchAll = False
-    Left = 58
-    Top = 715
+    Left = 1044
+    Top = 112
   end
   object timerTest: TTimer
     OnTimer = timerTestTimer
-    Left = 640
-    Top = 432
+    Left = 1260
+    Top = 160
   end
 end
