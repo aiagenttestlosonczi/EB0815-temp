@@ -34,10 +34,10 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, CommonTypes, // unit5,
-  ZipForge,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
+  ZipForge, DateUtils,
   //CryptingIni,
-  TWCam;
+  TWCam, AdvDateTimePicker;
 
   //,Registry
   //;  //FOcas miatt
@@ -326,8 +326,6 @@ type
     Label18: TLabel;
     HNSGep1: TEdit;
     CsakAjtoZarva: TCheckBox;
-    btnSzenzorElhuzasBE: TButton;
-    btnSzenzorElhuzasKI: TButton;
     btnMotorBE_Jobb: TButton;
     btnMotorKI: TButton;
     lblIndexHiba: TLabel;
@@ -340,12 +338,12 @@ type
     GroupBoxMitutoyo: TAdvGroupBox;
     Label21: TLabel;
     Label23: TLabel;
-    SJ210DevName: TEdit;
+    SJ220DevName: TEdit;
     Button4: TButton;
     Button10: TButton;
     Label24: TLabel;
-    SJ210VanBox: TCheckBox;
-    btnSJ210Start: TButton;
+    SJ220VanBox: TCheckBox;
+    btnSJ220Start: TButton;
     lblRa: TLabel;
     lblRq: TLabel;
     lblRz: TLabel;
@@ -363,10 +361,6 @@ type
     VilagitasVan: TCheckBox;
     Vilagitas: TCheckBox;
     GroupBox8: TAdvGroupBox;
-    btnTempBE: TButton;
-    btnTempKI: TButton;
-    btnSzenzorLazitasBE: TButton;
-    btnSzenzorLazitasKI: TButton;
     Label48: TLabel;
     ValMinID: TEdit;
     Label51: TLabel;
@@ -460,7 +454,7 @@ type
     lblDMC: TLabel;
     PanelP7: TAdvPanel;
     Image3: TImage;
-    SJ210: TVaComm;
+    SJ220: TVaComm;
     edtUser: TEdit;
     edtPW: TEdit;
     StatusPanel: TPanel;
@@ -468,7 +462,7 @@ type
     LVDTPanel: TPanel;
     RobotPanel: TPanel;
     DMCPanel: TPanel;
-    SJ210Panel: TPanel;
+    SJ220Panel: TPanel;
     LPMPanel: TPanel;
     PathPanel: TPanel;
     St2Panel: TPanel;
@@ -817,7 +811,15 @@ type
     cbCheckTempSenPos: TCheckBox;
     cbExtMeasUsed: TCheckBox;
     edtExtMeasSenNr: TEdit;
-    timerTest: TTimer;    // PM-25-0003: Csak tesztre kellet, nincs használva. Ki lehet majd törölni de a vevőnél most így van a kód.
+    timerTest: TTimer;                 //PM-25-0021
+    cbAutoLogout: TCheckBox;           //PM-25-0021
+    tpLogOut: TAdvDateTimePicker;      //PM-25-0021
+    lbLogOutTimes: TListBox;           //PM-25-0021
+    btnAddLogOutTime: TColorButton;    //PM-25-0021
+    btnRemLogOutTime: TColorButton;
+    btnTESZT: TButton;
+    Button16: TButton;
+    Button17: TButton;    //PM-25-0021
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1073,8 +1075,8 @@ type
     procedure ZoldGClick(Sender: TObject);
     procedure InditasCsak_dbvelClick(Sender: TObject);
     procedure CsakAjtoZarvaClick(Sender: TObject);
-    procedure Elhuzas_BE(Sender: TObject);
-    procedure Elhuzas_KI(Sender: TObject);
+//    procedure Elhuzas_BE(Sender: TObject);
+//    procedure Elhuzas_KI(Sender: TObject);
     procedure Motor_BE(Sender: TObject);
     procedure Motor_KI(Sender: TObject);
 
@@ -1090,12 +1092,12 @@ type
     procedure WatchDogClick(Sender: TObject);
     procedure E_Tablasortorles(Sender: TObject);
     procedure ShiftTend;
-    procedure OpenSJ210(Sender: TObject);
-//SJ210
-    procedure SJ210VanSetup(Sender: TObject);
-    procedure CloseSJ210(Sender: TObject);
-    procedure StartSJ210(Sender: TObject);
-    procedure SJ210_IN;
+    procedure OpenSJ220(Sender: TObject);
+//SJ220
+    procedure SJ220VanSetup(Sender: TObject);
+    procedure CloseSJ220(Sender: TObject);
+    procedure StartSJ220(Sender: TObject);
+    procedure SJ220_IN;
 //
 
 
@@ -1119,7 +1121,7 @@ type
     function AktErdesseg: boolean;
 
     procedure kalkov_OK(Sender: TObject);
-    procedure SJ210Return(Sender: TObject);
+    procedure SJ220Return(Sender: TObject);
 //    procedure SavePLCIO(Sender: TObject);
     procedure btnInsertRowClick(Sender: TObject);
     procedure StopSR600(Sender: TObject);
@@ -1375,29 +1377,50 @@ type
     procedure cbExtMeasUsedClick(Sender: TObject);
     procedure edtExtMeasSenNrChange(Sender: TObject);
     procedure timerTestTimer(Sender: TObject);
-
+    function readIoLayout():boolean;
+    procedure setAutoLogoutParameters();                  //PM-25-0021
+    procedure tpLogOutChange(Sender: TObject);            //PM-25-0021
+    procedure btnAddLogOutTimeClick(Sender: TObject);     //PM-25-0021
+    procedure btnRemLogOutTimeClick(Sender: TObject);     //PM-25-0021
+    procedure AutoLogout();                               //PM-25-0021
+    procedure CheckAutoLogout(Sender: TObject);           //PM-25-0021
+    function SaveLogoutTimes():boolean;                   //PM-25-0021
+    function LoadLogoutTimes():boolean;
+    procedure Button16Click(Sender: TObject);
+    procedure Button17Click(Sender: TObject);                   //PM-25-0021
 //
 
   private
 //    LineData: Ansistring;
-  plcInVarNames :TSTringArray;
-  plcOutVarNames : TSTringArray;
+  metrixInVarNames :TSTringArray;
+  metrixOutVarNames : TSTringArray;
   plcInPortCount: integer;
   plcOutPortCount: integer;
-  procedure plcAddVarName(var arr: TStringArray; varName: String);
+  procedure metrixAddVarName(var arr: TStringArray; varName: String);
   procedure setPlcVariables();
 
   public
   { Public declarations }
   procedure FormsInit;
-  procedure setPlcInVarNames();
-  procedure setPlcOutVarNames();
+  procedure setMetrixInVarNames();
+  procedure setMetrixOutVarNames();
   procedure setPlcInPortCount(i : integer);
   procedure setPlcOutPortCount(i : integer);
-  function getPlcInVarNames(): TStringArray;
-  function getPlcOutVarNames(): TStringArray;
+  function getMetrixInVarNames(): TStringArray;
+  function getMetrixOutVarNames(): TStringArray;
   function getPlcInPortCount():integer;
   function getPlcOutPortCount():integer;
+
+  procedure Vilagitas_BE();   //PM-25-0030
+  procedure Vilagitas_KI();   //PM-25-0030
+  procedure Tisztitas_BE();   //PM-25-0030
+  procedure	Tisztitas_KI();   //PM-25-0030
+  procedure LedStart_1_BE();  //PM-25-0030
+  procedure LedStart_1_KI();  //PM-25-0030
+  procedure LedStart_2_BE();  //PM-25-0030
+  procedure	LedStart_2_KI();  //PM-25-0030
+  procedure LedSTOP_BE();     //PM-25-0030
+  procedure LedSTOP_KI();     //PM-25-0030
 
   end;
 
@@ -1425,9 +1448,28 @@ function strToFloatP(s: string): Real;
 
 var
 
+
+  //------IO-k--------------------------PM-25-0017----------
+  O_Motor05,O_MdarabLE, O_LedZ, O_TempBE, O_FF, O_LevegoBE, O_CsucsZAR, O_CsucsNYIT,
+  O_YSignal, O_MdarabBE, O_MdarabKI, O_Vilagitas, O_LefujasBE, O_HSzenzorEl,
+  O_SzenzorLazit, O_SzenzorRatol, O_SzenzorEL, O_M12, O_LedG1, O_LedG2,
+  O_LedG3, O_LedG4, O_LedSG, O_Motor2, I_darabKINT, I_darabBENT, I_CsucsNYITVA,
+  I_CsucsZARVA, I_MotorPOZ, I_MotorPOZ2, I_darabUlek, I_TempHatul, I_9, I_EmOK,
+  I_StartG1, I_StartG2, I_StartG3, I_StartG4, I_StopG, I_FF_OK, I_18, I_19,
+  I_20, I_21, I_22, I_23, I_24, I_AirSupply, RO_Ready, RO_Busy, RO_Meres_fut,
+  RO_Failer, RO_darabUlek, RO_PartPresent, RO_Jodb, RO_UnloadAuth,
+  RO_GripperOpen, RO_LoadAuth, RO_DMCError,   RI_RobotReady, RI_Start1,
+  RI_Start2, RI_Start3, RI_Start4 , RI_RobotOut, RI_LoadedPart, RI_UnloadedPArt,
+  RI_KalibSTART, RO_RobotMode, RO_Uzemkesz, RO_Selejt,   RO_EtalonUlek,
+  RO_ValminUlek, RO_ValmaxUlek, RO_EtalonKeres, RO_ValminKeres, RO_ValmaxKeres,
+  RO_Karanten, RI_MeresSTART, RI_ValminSTART, RI_ValmaxSTART, RI_Studer1,
+  RI_Studer2: integer;
+  //---------------------------------------IO-k-PM-25-0017------
+
   archiver: TZipForge;
   Poz_meres: boolean = true;
   AktRow: integer;
+  LastCheckedHour: Integer = -1;                //PM-25-0021
 
  //  A5_Ok:boolean;
   FF_Timer: integer;
@@ -1528,7 +1570,7 @@ var
   cx, cy: integer;
   k_seq, LastKseq: integer;
   uz0: integer = 0;
-  DInifile: Tinifile;
+  VTMFile: Tinifile;
   DefMess: Tinifile;
   D_menteni: boolean = false;
   dolg: integer;
@@ -1814,6 +1856,13 @@ const
   EBNr = 'EB078100';
   //SHexagon = 21;//21;  //D18, külső mérés S21-el    //PM-25-0002, kiszedve és létrehozva helyetzte integer változó
 
+  SenTest_N = '123456789012---';    // - = nincs teszt,   err= Sx > -100um
+  SenTest_P = '---------------';    // - = nincs teszt    err= Sx < +100um
+
+  RszBox = '"0010267"';
+
+//----Innen-------------------------------------------------------------------------------------------
+{
   O_Motor05 = 0;
   O_LedZ = 2;
 
@@ -1874,10 +1923,10 @@ const
 //  I_Ulek2       =26;
 //  I_Ulek3       =27;
 
-
+}
 
 {$define RobotIO_Ok}
-
+{
 //  Robot IF output def  (RO1-16)
   RO_RobotMode = 1; //Ready
   RO_Ready = 2; //Ready
@@ -1917,13 +1966,9 @@ const
  // RI_ValminSTART=3;
  // RI_ValmaxSTART=4;
 
-  SenTest_N = '123456789012---';    // - = nincs teszt,   err= Sx > -100um
-  SenTest_P = '---------------';    // - = nincs teszt    err= Sx < +100um
-
-  RszBox = '"0010267"';
-
+ }
   {$ifndef RobotIO_Ok}
-
+  {
   RO_RobotMode = 0;  //kompatibilitás miatt
 
 //  Robot IF output def  (RO1-16)
@@ -1947,7 +1992,10 @@ const
   RI_ValmaxSTART = 4;
   RI_Studer1 = 5;
   RI_Studer2 = 6;
+}
 {$ENDIF}
+
+//----EDDIG-------------------------------------------------------------------------------------------
 
   Piros = $4C4CD4;
   Sarga = $69F6FF;
@@ -1971,6 +2019,74 @@ implementation
 uses
   Unit1, Unit2, DCMIn, FTUnit, unit5, WebHelp, Unit9;
 
+function TfrmMain.SaveLogoutTimes():boolean;     //PM-25-0021
+var
+  i : integer;
+  list : TStringList;
+begin
+  Result := false;
+  try
+    list := TStringList.Create();
+    for i := 0 to lbLogOutTimes.Items.Count - 1 do list.Add(lbLogOutTimes.Items[i]);
+    list.SaveToFile(extractfilepath(application.ExeName) + 'LogOutTimes.ini');
+    Result := true;
+  finally
+    list.Free;
+  end;
+
+end;
+
+function TfrmMain.LoadLogoutTimes():boolean;      //PM-25-0021
+var
+  i : integer;
+  SL: TStringList;
+begin
+  SL := TStringList.Create;
+
+  try
+    SL.LoadFromFile(extractfilepath(application.ExeName) + 'LogOutTimes.ini'); // egyszerű betöltés
+    for i := 0 to SL.Count - 1 do lbLogOutTimes.Items.Add(SL[i]);
+      Result := true;
+  except on E: Exception do Result := false;
+
+  end;
+  SL.Free;
+end;
+
+
+// Ez a procedúra hívódik meg, ha eljön egy előre beállított óra
+procedure TfrmMain.AutoLogout();             //PM-25-0021
+begin
+  BtnKilep.OnClick(btnKilep);
+  ShowMessage('Automatikus kijelentkeztetés.'+#13#13+lblDolgozo.Caption+' kiléptetve.');
+end;
+
+// Ez a Timer.OnTimer eseménykezelő
+procedure TfrmMain.CheckAutoLogout(Sender: TObject);    //PM-25-0021
+var
+  CurrentHour: Integer;
+  i: Integer;
+
+begin
+  CurrentHour := HourOf(Now); // Aktuális óra
+
+  // Csak akkor vizsgáljuk újra, ha óraváltás történt
+  if CurrentHour <> LastCheckedHour then
+  begin
+    LastCheckedHour := CurrentHour;
+
+    for i := 0 to lbLogoutTimes.Items.Count - 1 do
+    begin
+      if StrToIntDef(lbLogoutTimes.Items[i], -1) = CurrentHour then
+      begin
+        AutoLogout;
+        Break; // csak egyszer hívjuk meg óránként
+      end;
+    end;
+  end;
+end;
+
+
 procedure TfrmMain.SetOEM(OEM: Boolean);
 begin
   CheckBox5.Visible := OEM;
@@ -1981,13 +2097,26 @@ begin
   Szerviz.TabVisible := OEM;
   cbCont1min.Visible := OEM;
   cbContMes.Visible := OEM;
-
-  //Label36.Visible := false;
   Label67.Visible := false;
   Label88.Visible := false;
-  //HNSGep2.Visible := false;
   HNSGep3.Visible := false;
   HNSGep4.Visible := false;
+
+end;
+
+procedure TfrmMain.setAutoLogoutParameters();    //PM-25-0021
+var
+  i : integer;
+  date : TDateTime;
+  n : Word;
+
+begin
+  LoadLogoutTimes();
+  n := 0;
+  date := Now;
+  date := EncodeDate(2000,01,01) + EncodeTime(0, 0, 0, 0);
+  tpLogOut.Time:= date;
+  tpLogOut.Format := 'HH';
 
 end;
 
@@ -2035,7 +2164,7 @@ begin
 
     end;  //visible
     exit;
-  end; //'>'
+  end;
 
   assOrig(Message, Filename, LineNumber, ErrorAddr);
 end;
@@ -2057,10 +2186,9 @@ end;
 
 procedure TfrmMain.StesztClick(Sender: TObject);
 begin
-//{$if define(LPD_MTowerPlus_0660)}
   ElhuzasTest;
   lblSenzorTest.Caption := EList;
-//{$ifend}
+
 end;
 
 function TfrmMain.ElhuzasTest: boolean;    //ok,Nok
@@ -2070,10 +2198,10 @@ var
   r2: boolean;
 begin
 // negatív elhúzás
-  ST := dinifile.ReadString('SensorCheck', 'Negative', '?');
+  ST := VTMFile.ReadString('SensorCheck', 'Negative', '?');
   if (ST = '?') then
   begin
-    dinifile.WriteString('SensorCheck', 'Negative', SenTest_N);
+    VTMFile.WriteString('SensorCheck', 'Negative', SenTest_N);
     ST := SenTest_N;
   end;
 
@@ -2091,10 +2219,10 @@ begin
 
 
 //pozitiv elhúzás
-  ST := dinifile.ReadString('SensorCheck', 'Positive', '?');
+  ST := VTMFile.ReadString('SensorCheck', 'Positive', '?');
   if (ST = '?') then
   begin
-    dinifile.WriteString('SensorCheck', 'Positive', SenTest_P);
+    VTMFile.WriteString('SensorCheck', 'Positive', SenTest_P);
     ST := SenTest_P;
   end;
   r2 := false;
@@ -2433,8 +2561,8 @@ begin
           RobotUzemKi(Sender);
           ResetR2(RO_RobotMode);  //Robot OFF, not Ready
           ResetR2(RO_Ready);      //robot Ready jel törlése
-          if SJ210VanBox.Checked then
-            SJ210Return(Sender);
+          if SJ220VanBox.Checked then
+            SJ220Return(Sender);
           m_seq := 105;
 
           Levego_KI(Sender);
@@ -2539,7 +2667,7 @@ begin
       //----------------
 
           Levego_Be(nil);
-          Elhuzas_BE(nil);
+//          Elhuzas_BE(nil);
 
           M_Timer := GetTickCount;
           M_Timer := M_Timer + 2000;
@@ -2563,10 +2691,13 @@ begin
       1:
         begin
 
+          if cbAutoLogout.checked then  CheckAutoLogout(nil);     //PM-25-0021
+
+
 
           PLC_ReSet(O_LedG1);
           PLC_ReSet(O_LedG2);
-          if not kezielhuzasbe then Elhuzas_BE(nil);
+//          if not kezielhuzasbe then Elhuzas_BE(nil);
 
           Start :=Tabmeres.TabVisible and  Zoldclick or PLCInp(I_StartG1) or PLCInp(I_StartG2) or cbContMes.Checked ; // or
           ZoldClick := false;
@@ -2616,42 +2747,6 @@ begin
 
             exit;
           end;
-
-          {2024.11.29.
-          if cbTKomp.Checked and not TMPEnabled then
-            case k_seq of
-                0: begin
-                    try
-                      tc:=-1;
-                      tc:=(strToFloatP(edtDarabC.Text);
-                    except end;
-
-                    if (tc<10) then
-                        begin
-                          SetUzenet(' Add meg a munkadarab hőmérsékletét!!', clRed);
-                          exit;
-                       end;
-                    end;
-
-                1: begin
-                    try
-                      tc:=-1;
-                      tc:=(strToFloatP(edtEtalonC.Text);
-                    except end;
-
-                    if (tc<10) then
-                       begin
-                          SetUzenet(' Add meg az ETALON hőmérsékletét!!', clRed);
-                          exit;
-                       end;
-                    end;
-
-            end;
-           }
-
-
-
-
 
 
           Assert(NDebug, '>>');
@@ -2737,13 +2832,11 @@ begin
                     exit;
                   end;
 
-                //if AktCNC=2 then
                 PLC_ReSet(O_LedG1);
                 PLC_ReSet(O_LedG2);
-               // PLC_ReSet(O_LedG3);
+
                 case AktCNC of
                   2: PLC_Set(O_LedG2);
-                  //3: PLC_Set(O_LedG3);
                   else PLC_Set(O_LedG1);
                 end;
                 KeziElhuzasBE:=false;
@@ -2752,27 +2845,6 @@ begin
                 SRCodeTimer:=0;
                 m_seq := 2;
 
-
-
-                {
-                if PLCInp(I_StartG2) then     //btn Start2 indítás
-                  begin
-                    PLC_Set(O_LedG2);  // I_StartG2
-               //     if not (AktCNC = 2) then SelCNC(2);
-                    Assert(NDebug, '>>');
-                    exit;
-                  end;
-                (*
-                if PLCInp(I_StartG3) then     //btn Start3 indítás
-                  begin
-                    PLC_Set(O_LedG3);  // I_StartG3
-                    if not (AktCNC=3) then SelCNC(3);
-                    Assert(NDebug,'>>');
-                    exit;
-                  end;    *)
-
-                PLC_Set(O_LedG1);  // I_StartG1
-               // if not (AktCNC = 1) then SelCNC(1);     }
                 Assert(NDebug, '>>');
                 exit;
               end;
@@ -2782,6 +2854,7 @@ begin
     //  end;   //kézi mód
 
           Assert(NDebug, '>>');
+
         end; //1:
 
 //***************************************************
@@ -2814,7 +2887,7 @@ begin
         150:
         begin         // Leállítás,  STOP elengedésre vár
           Levego_BE(nil);         //levegő be
-          Elhuzas_BE(Sender);
+//          Elhuzas_BE(Sender);
           SetUzenet(MSS('M0115', M0115), Sarga);  //#   ' Várj!! Készülék alapraállítás!!'
           Uzenet.height := 28;
           Uzenet.Color := Sarga;
@@ -2828,7 +2901,7 @@ begin
           if CheckTimer(1000) then
             exit;      //0.7 sec várakozás
           Mintakerek_FEL(Sender);
-          Elhuzas_BE(Sender);
+//          Elhuzas_BE(Sender);
           Darab_Ki(Sender);
           SetUzenet(MSS('M0116', M0116), clBlack); //;    //munkadarab Ki     //#    ' Darab KI, motor null. pozícióba. '
           M_Timer := GetTickCount;
@@ -3074,7 +3147,7 @@ begin
         if NewMSeq then
         begin
           Levego_BE(nil);
-          Elhuzas_BE(nil);
+//          Elhuzas_BE(nil);
           HosszElhuzas_BE(nil);
           SetUzenet('Szenzor ELHÚZÁS', clBlack);
           Assert(NDebug, '>>');
@@ -3207,7 +3280,7 @@ begin
           Assert(NDebug, '>>');
           exit;
         end;
-        Elhuzas_KI(nil);
+//        Elhuzas_KI(nil);
         HosszElhuzas_KI(nil);
         SetUzenet('22. Szenzor elhúzás KI', clBlack);   //
         M_Timer := GetTickCount + 1000; //2000msec várakozás
@@ -3282,7 +3355,7 @@ begin
         Assert(NDebug, '>>');
         Motor_BE(btnMotorBE_Bal);
         HosszElhuzas_BE(nil);
-        Elhuzas_BE(nil);
+//        Elhuzas_BE(nil);
         Darab_KI(nil);
         m_seq := 27;
         exit;
@@ -3329,11 +3402,11 @@ begin
               if wdog(5000) then  exit;    /// 5sec vár
               FHiba := 9;    //idő túllépés
               HosszElhuzas_KI(nil);
-              Elhuzas_KI(nil);              exit;
+//              Elhuzas_KI(nil);              exit;
             end;
 
           HosszElhuzas_KI(nil);
-          Elhuzas_KI(nil);
+//          Elhuzas_KI(nil);
           mxTemp := mx;
           SetUzenet('Mérés vége, kiértékelés.', clBlack);   //
           m_seq := 50; ///kiértékelés
@@ -3372,7 +3445,7 @@ begin
           1..2:
             begin
               Levego_BE(nil);         //levegő be
-              Elhuzas_BE(nil);
+//              Elhuzas_BE(nil);
               HosszElhuzas_BE(nil);
               btnTemp_KI(nil);
               SetUzenet('Várakozás: szenzor elhúzás, hőmérő hátra.', clBlack);
@@ -3412,7 +3485,7 @@ begin
                       //exit;
               end;
                 //db kint
-              Elhuzas_KI(nil);
+//              Elhuzas_KI(nil);
               HosszElhuzas_KI(nil);
               if (FHiba > 0) then
                 exit;
@@ -3527,7 +3600,7 @@ begin
             PLC_Set(O_LedSG);         //Stop nyomogomb vilagit   PM-25-0003
             HS := 1;                  //mérés Stop
             Levego_BE(nil);         //levegő be
-            Elhuzas_BE(nil);        //elhúzás
+//            Elhuzas_BE(nil);        //elhúzás
             M_Timer := GetTickCount + 1000;
             SetUzenet('Stop. Elhúzás', clBlack);
             Stop_seq := 2;
@@ -3639,65 +3712,10 @@ begin
       ;
     end;            //mérés kiértékelése
 
-        {
-
-        Read_DCM(SR600);                        //senderDCM beolvasás olvasóból
-
-        DMC_Replace(nil);
-
-        KeziDMC:=edtLTHSnr.text;                //22.07.13.
-        Assert(NDebug,'>>');
-
-
-        if (not DMC_OK or
-            //23.05.26.
-            (pos('NC',uppercase(DMC))>0) or
-            (pos('ERR',uppercase(DMC))>0)
-            )
-          and cbKeziKod.Checked and( K_seq<1)  then
-          begin
-              if length(KeziDMC)<3 then
-                begin
-                   repeat
-                   KeziDMC := InputBox('A DMC nem olvasható.', 'Írd be a DMC-t!', '');
-                   until Length(KeziDMC)>3;
-                end;
-
-              DMC:=KeziDMC;
-              DMC_OK:=True;
-              lblDMC.caption:=DMC;
-              Assert(NDebug,'>>');
-          end;
-
-            }
-          {
-
-        if not RobotMod then
-         begin
-            if  (pos('NC',uppercase(DMC))>0) or
-                (pos('ERR',uppercase(DMC))>0) or
-                (length(DMC)<4)
-              then DMC_OK:=false;
-
-            if (k_seq<1) and  DMCKell.Checked and (not DMC_OK)  then     //
-                 begin
-                    Assert(NDebug,'>>');
-                    SxSTabla(sender);     //selejt tároló
-                    SetUzenet(MSS('M0098',M0098),piros);
-                    MSG_DLG('M0098',M0098,mtError);
-                    //lblUzenet.Caption:=MSS('M0098',M0098);           //Munkadarab karanténbe: DMC hiba';   //#
-                    exit;
-                  end;
-         end;
-
-           }
-
-   //??   DMC_OK:=Length(DMC)>10;
-
     DatetimeToString(s, 'ss.z', now - ciklusIdo);
     Label9.Caption := 'Cykl: ' + s + 'sec';
 
-  end;    //teszt
+  end;
 
 
   case k_seq of
@@ -3919,17 +3937,16 @@ begin
   TOTMAN.Visible := false;
   AirgGroup.Visible := false;
   chkLog.Visible := false;
-  ErdessegGroup.Visible := false;
+
 
 //    btnCsucsZar.Caption:='Mérőfej ELŐRE';
 //    btnCsucsNyit.Caption:='HÁTRA';
 //    btnDarabBE.Caption:='Tisztítás BE';
 
-
-  ErdessegGroup.Visible := false;
-  SJ210VanBox.Visible := true;
-  SJ210VanBox.Checked := false;
+  SJ220VanBox.Visible := true;
+  SJ220VanBox.Checked := false;
   GroupBoxMitutoyo.Visible := false;      //  GBoxMitutoyo
+  ErdessegGroup.Visible := false;
 
   grpFOG1COM.Visible := false;
   grpFOG2COM.Visible := false;
@@ -4099,6 +4116,23 @@ begin
     exit;                 //#    'Biztosan törölhető a selejt tábla?'
   MSG_DLG('M0025', M0025, mterror);
 end;
+
+procedure TfrmMain.btnAddLogOutTimeClick(Sender: TObject);   //PM-25-0021
+var
+  h, m, s, ms : Word;
+  time : TDateTime;
+  strH : String;
+begin
+  time := tpLogOut.Time;
+  DecodeTime(time, h, m, s, ms);
+  strH := IntToStr(h);
+  if lbLogOutTimes.Items.IndexOf(strH)<0 then
+    begin
+      lbLogOutTimes.Items.Add(strH);
+      SaveLogoutTimes();
+    end;
+end;
+
 
 procedure TfrmMain.btnBelepEnter(Sender: TObject);
 begin
@@ -4511,7 +4545,7 @@ begin
 
     if Sender = nil then
     begin
-      CurrentLNG := DInifile.ReadString('Mentes', 'language', EN);
+      CurrentLNG := VTMFile.ReadString('Mentes', 'language', EN);
     end
     else if not (Sender = btnBelep) then
     begin
@@ -4536,7 +4570,7 @@ begin
   CL := loadIni(CurrentLNG);
   if CL <> nil then
   begin
-    DInifile.WriteString('Mentes', 'language', CurrentLNG);
+    VTMFile.WriteString('Mentes', 'language', CurrentLNG);
 
     fillProps([FrmMain], CL);
     fillProps([Form5], CL);
@@ -4653,7 +4687,7 @@ begin
   SetStatusWidth(DMCPanel, w);
   SetStatusWidth(NyomasPanel, w);
 
-  SetStatusWidth(SJ210Panel, w);
+  SetStatusWidth(SJ220Panel, w);
   SetStatusWidth(LPMPanel, w);
   PathPanel.Left := w;
 
@@ -4716,7 +4750,7 @@ begin
   if NyomasPanel.Visible and (NyomasPanel.Color = Piros) then
     inc(result);
 
-  if SJ210Panel.Visible and (SJ210Panel.Color = Piros) then
+  if SJ220Panel.Visible and (SJ220Panel.Color = Piros) then
     inc(result);
   if LPMPanel.Visible and (LPMPanel.Color = Piros) then
     inc(result);
@@ -4804,7 +4838,7 @@ var
   p: integer;
 begin
 
-  s := DInifile.ReadString('Valtozok', 'ProgramHDR', '');
+  s := VTMFile.ReadString('Valtozok', 'ProgramHDR', '');
   if not (s = '') then
     s2 := s + ' ' + MidStr(LosProjekt, pos('[', LosProjekt), 1000)
   else
@@ -4812,8 +4846,8 @@ begin
 
 
   p := Pos(']', s2);
-  if (p > 0) and not (DInifile.ReadString('Valtozok', 'SNr', '') = '') then
-    s2 := leftStr(s2, p - 1) + '/SNr:' + DInifile.Readstring('Valtozok', 'SNr', '') + midstr(s2, p, 100);
+  if (p > 0) and not (VTMFile.ReadString('Valtozok', 'SNr', '') = '') then
+    s2 := leftStr(s2, p - 1) + '/SNr:' + VTMFile.Readstring('Valtozok', 'SNr', '') + midstr(s2, p, 100);
 
   frmMain.Caption := s2;
 //  StringReplace(s2,'(C)','',[rfReplaceAll]);
@@ -4951,8 +4985,8 @@ end;
 
 procedure TfrmMain.LTH_Kodcsre_Exit(Sender: TObject);
 begin
-  DInifile.WriteString('Valtozok', rajzszam.text + '_RegiKod', LTH_regi_kod.text);
-  DInifile.WriteString('Valtozok', rajzszam.text + '_UjKod', LTH_uj_kod.text);
+  VTMFile.WriteString('Valtozok', rajzszam.text + '_RegiKod', LTH_regi_kod.text);
+  VTMFile.WriteString('Valtozok', rajzszam.text + '_UjKod', LTH_uj_kod.text);
 end;
 
 procedure TfrmMain.DeleteTabla(Sender: TObject);
@@ -5059,27 +5093,27 @@ begin
 
   RszKey := 'Par_' + label13.Caption;   //2024.12.02.
 
-  DInifile.WriteString('SQL', 'Host', HostEdit.Text);
-  DInifile.WriteString('SQL', 'User', UserEdit.Text);
-  DInifile.WriteString('SQL', 'PW', PasswordEdit.Text);
-  DInifile.WriteString('SQL', 'Database', databaseEdit.Text);
+  VTMFile.WriteString('SQL', 'Host', HostEdit.Text);
+  VTMFile.WriteString('SQL', 'User', UserEdit.Text);
+  VTMFile.WriteString('SQL', 'PW', PasswordEdit.Text);
+  VTMFile.WriteString('SQL', 'Database', databaseEdit.Text);
 
-  DInifile.WriteString(RszKey, 'Table_OP1', NaploTablaedit_OP1.Text);    //'SQL'>>RszKey     //2024.12.02.
-  DInifile.WriteString(RszKey, 'Table_OP2', NaploTablaedit_OP2.Text);    //'SQL'
-  DInifile.WriteString(RszKey, 'Table_OP3', NaploTablaedit_OP3.Text);    //'SQL'
-  DInifile.WriteString(RszKey, 'Table_OP4', NaploTablaedit_OP4.Text);    //'SQL'
+  VTMFile.WriteString(RszKey, 'Table_OP1', NaploTablaedit_OP1.Text);    //'SQL'>>RszKey     //2024.12.02.
+  VTMFile.WriteString(RszKey, 'Table_OP2', NaploTablaedit_OP2.Text);    //'SQL'
+  VTMFile.WriteString(RszKey, 'Table_OP3', NaploTablaedit_OP3.Text);    //'SQL'
+  VTMFile.WriteString(RszKey, 'Table_OP4', NaploTablaedit_OP4.Text);    //'SQL'
 
 
-  DInifile.WriteString('SQL', 'Table_LIMIT', NaploLIMIT.Text);        //17.04.16
+  VTMFile.WriteString('SQL', 'Table_LIMIT', NaploLIMIT.Text);        //17.04.16
 
-  DInifile.WriteString('SQL', 'Connect Time out', CTOut.Text);
-  DInifile.writebool('SQL', 'MySQL_Eng', MySQL_Eng.checked);
+  VTMFile.WriteString('SQL', 'Connect Time out', CTOut.Text);
+  VTMFile.writebool('SQL', 'MySQL_Eng', MySQL_Eng.checked);
   LPMPanel.Visible := MySQL_Eng.Checked;
 
-  DInifile.writebool('SQL', 'MQB2020', MQB2020.checked);
-  DInifile.writebool('SQL', 'RefDimensions', cbRefDimTable.checked);
+  VTMFile.writebool('SQL', 'MQB2020', MQB2020.checked);
+  VTMFile.writebool('SQL', 'RefDimensions', cbRefDimTable.checked);
 
-  DInifile.writebool('SQL', 'RszTabla', cbRszTabla.checked);      //2024.11.29.
+  VTMFile.writebool('SQL', 'RszTabla', cbRszTabla.checked);      //2024.11.29.
 
 
   SetupStatusPanel; //Metrix
@@ -5124,20 +5158,20 @@ begin
     if Sender = btnDatabaseSave then
     begin
 
-      DInifile.WriteString('SQL', 'Host', HostEdit.Text);
-      DInifile.WriteString('SQL', 'User', UserEdit.Text);
-      DInifile.WriteString('SQL', 'PW', PasswordEdit.Text);
-      DInifile.WriteString('SQL', 'Database', DatabaseEdit.Text);
+      VTMFile.WriteString('SQL', 'Host', HostEdit.Text);
+      VTMFile.WriteString('SQL', 'User', UserEdit.Text);
+      VTMFile.WriteString('SQL', 'PW', PasswordEdit.Text);
+      VTMFile.WriteString('SQL', 'Database', DatabaseEdit.Text);
 
-      DInifile.WriteString(RszKey, 'Table_OP1', NaploTablaedit_OP1.Text);    //'SQL'>>RszKey     //2024.12.02.
-      DInifile.WriteString(RszKey, 'Table_OP2', NaploTablaedit_OP2.Text);    //'SQL'
-      DInifile.WriteString(RszKey, 'Table_OP3', NaploTablaedit_OP3.Text);    //'SQL'
-      DInifile.WriteString(RszKey, 'Table_OP4', NaploTablaedit_OP4.Text);    //'SQL'
-
-
+      VTMFile.WriteString(RszKey, 'Table_OP1', NaploTablaedit_OP1.Text);    //'SQL'>>RszKey     //2024.12.02.
+      VTMFile.WriteString(RszKey, 'Table_OP2', NaploTablaedit_OP2.Text);    //'SQL'
+      VTMFile.WriteString(RszKey, 'Table_OP3', NaploTablaedit_OP3.Text);    //'SQL'
+      VTMFile.WriteString(RszKey, 'Table_OP4', NaploTablaedit_OP4.Text);    //'SQL'
 
 
-      DInifile.WriteString('SQL', 'Connect Time out', CTOut.Text);
+
+
+      VTMFile.WriteString('SQL', 'Connect Time out', CTOut.Text);
     end;
 
     if AudiConnection.Connected and not AudiLog1.active then
@@ -5291,23 +5325,27 @@ begin
 
    M2020:=1;
    for m := 1 to sn do   //  etabla.RowCount - 1
-      if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'')   then           //Csak látható sor
-                   try
-                        if MQB2020.checked then
-                            begin
-                                LPMRec.Mx[M2020]:=ReplaceStr(etabla.cells[15,m],',','.'); //mért érték
+      if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'') and (etabla.cells[19,m]='N')   then    //PM-25-0029
+        begin
+          try
+            if MQB2020.checked then
+              begin
+              LPMRec.Mx[M2020]:=ReplaceStr(etabla.cells[15,m],',','.'); //mért érték
 
-                                inc(M2020); //M2  selejt
-                                try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;           //színkód
-                                if e<2 then e:=0 else e:=1;  //>1 selejt
-                                LPMRec.Mx[M2020]:= inttostr(e);// selejt
-                                inc(M2020);
-                            end
-                        else
-                          begin
-                                LPMRec.Mx[(m+M_utes)]:= ReplaceStr(etabla.cells[15,m],',','.'); //régi formátum
-                          end;
-                    except;end;
+              inc(M2020); //M2  selejt
+              try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;           //színkód
+              if e<2 then e:=0 else e:=1;  //>1 selejt
+              LPMRec.Mx[M2020]:= inttostr(e);// selejt
+              inc(M2020);
+              end
+            else
+              begin
+                LPMRec.Mx[(m+M_utes)]:= ReplaceStr(etabla.cells[15,m],',','.'); //régi formátum
+            end;
+          except;end;
+        end;
+
+
 
     LPMRec.EOR:='<<'+#$0d +#$0a;
 
@@ -5356,35 +5394,38 @@ begin
 
                   if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'') and (etabla.cells[19,m]='N')  then    //Csak látható sor és ha a jellemző nincs karanténban, ezt tesztelni kell majd Dummy környezetben.
                   //if (etabla.RowHeights[m] >0) and (etabla.cells[15,m]<>'')  then           //Csak látható sor
-                   try
-                          meret:=etabla.cells[15,m];
-                          meret:=ReplaceStr(meret,',','.');
+                    begin                 //PM-25-0029
+                      try
+                            meret:=etabla.cells[15,m];
+                            meret:=ReplaceStr(meret,',','.');
 
-                          if MQB2020.checked then begin          //MQB 2020 formátum  Mx Ms, Mx+1
+                            if MQB2020.checked then begin          //MQB 2020 formátum  Mx Ms, Mx+1
 
-                          //AudiLog1.FieldValues['M'+inttostr(M2020)]:= meret;//etabla.cells[15,m]; //mért érték
+                            //AudiLog1.FieldValues['M'+inttostr(M2020)]:= meret;//etabla.cells[15,m]; //mért érték
 
-                          //PPM 2024.02.16. mezőnévek csere
-                          AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)] ]:= meret;//etabla.cells[15,m]; //mért érték
+                            //PPM 2024.02.16. mezőnévek csere
+                            AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)] ]:= meret;//etabla.cells[15,m]; //mért érték
 
-                          inc(M2020); //M2  selejt
-                          try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;   //színkód
-                          if e<2 then e:=0 else e:=1;  //>1 selejt
+                            inc(M2020); //M2  selejt
+                            try e:=strtoint(etabla.Cells[17,m]); except;e:=0;end;   //színkód
+                            if e<2 then e:=0 else e:=1;  //>1 selejt
 
-                          //AudiLog1.FieldValues['M'+inttostr(M2020)]:= inttostr(e);// selejt
-                         //PPM 2024.02.16. mezőnévek csere
-                          AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)]]:= inttostr(e);// selejtmeret;//etabla.cells[15,m]; //mért érték
+                            //AudiLog1.FieldValues['M'+inttostr(M2020)]:= inttostr(e);// selejt
+                           //PPM 2024.02.16. mezőnévek csere
+                            AudiLog1.FieldValues[MValue.Values['M'+inttostr(M2020)]]:= inttostr(e);// selejtmeret;//etabla.cells[15,m]; //mért érték
 
 
-                          inc(M2020);
-                        end
-                        else
-                        begin
-                          //AudiLog1.FieldValues['M'+inttostr(m+M_utes)]:= meret;//etabla.cells[15,m];  //régi formátum
-                          //PPM 2024.02.16. mezőnévek csere
-                          AudiLog1.FieldValues[MValue.Values['M'+inttostr(m+M_utes)]]:= meret; //etabla.cells[15,m];  //régi formátum
-                        end;
-                    except;end;
+                            inc(M2020);
+                          end
+                          else
+                          begin
+                            //AudiLog1.FieldValues['M'+inttostr(m+M_utes)]:= meret;//etabla.cells[15,m];  //régi formátum
+                            //PPM 2024.02.16. mezőnévek csere
+                            AudiLog1.FieldValues[MValue.Values['M'+inttostr(m+M_utes)]]:= meret; //etabla.cells[15,m];  //régi formátum
+                          end;
+                      except;end;
+                    end;
+
 
             AudiLog1.Post;
 
@@ -5402,13 +5443,13 @@ procedure TfrmMain.HNSSaveIni(Sender: TObject);
 var
   s: string;
 begin
-  DInifile.WriteString(s, 'Gyartosor', HNSSor.text);
-  DInifile.WriteString(s, 'Gep1', HNSGep1.text);
-  DInifile.WriteString(s, 'Gep2', HNSGep2.text);
-  DInifile.WriteString(s, 'Gep3', HNSGep3.text);
-  DInifile.WriteString(s, 'Gep4', HNSGep4.text);
+  VTMFile.WriteString(s, 'Gyartosor', HNSSor.text);
+  VTMFile.WriteString(s, 'Gep1', HNSGep1.text);
+  VTMFile.WriteString(s, 'Gep2', HNSGep2.text);
+  VTMFile.WriteString(s, 'Gep3', HNSGep3.text);
+  VTMFile.WriteString(s, 'Gep4', HNSGep4.text);
 
-  DInifile.WriteString(s, 'Operacio', HNSOperacio.text);
+  VTMFile.WriteString(s, 'Operacio', HNSOperacio.text);
 end;
 
 
@@ -5556,7 +5597,7 @@ begin
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'NyomasModulVan', PModulVan.checked);
+  VTMFile.Writebool('Valtozok', 'NyomasModulVan', PModulVan.checked);
   SetupStatusPanel;    //Metrix
 
 end;
@@ -5713,7 +5754,7 @@ begin
   else
     btnCloseFOG2Click(nil);
 
-  DInifile.Writebool('Valtozok', 'FOGUtes', cbFOGSen1.checked);
+  VTMFile.Writebool('Valtozok', 'FOGUtes', cbFOGSen1.checked);
 end;
 
 procedure TfrmMain.MeretSetup(Sender: TObject);
@@ -6227,7 +6268,7 @@ begin
  // if Sender=button61 then Button61.Caption:=dmc;
 end;
 
-procedure TfrmMain.StartSJ210(Sender: TObject);
+procedure TfrmMain.StartSJ220(Sender: TObject);
 begin
   RzReady := false;
 
@@ -6235,22 +6276,22 @@ begin
   lblRq.Caption := 'Rz:?';
   lblRz.Caption := 'RzMax:?';
 
-  SJ210.WriteText('CTSTA'#$0D);
+  SJ220.WriteText('CTSTA'#$0D);
   sleep(20);
   SJStatus := 1;
 
-  lblSJStatus.Caption := SJ210.ReadText; //ok
+  lblSJStatus.Caption := SJ220.ReadText; //ok
 end;
 
 
 
-procedure TfrmMain.SJ210Return(Sender: TObject);
+procedure TfrmMain.SJ220Return(Sender: TObject);
 begin
-  SJ210.WriteText('CTRTN'#$0D);
+  SJ220.WriteText('CTRTN'#$0D);
   sleep(20);
   SJStatus := 3;
 
-  lblSJStatus.Caption := SJ210.ReadText; //ok
+  lblSJStatus.Caption := SJ220.ReadText; //ok
 end;
 
 procedure TfrmMain.StartSR600(Sender: TObject);
@@ -6592,17 +6633,17 @@ procedure TfrmMain.PLC_INPOL(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Mentes', 'PLCIN1PNP', PLC_IN1_PNP.checked);
-  DInifile.Writebool('Mentes', 'PLCIN13PNP', PLC_IN13_PNP.checked);
+  VTMFile.Writebool('Mentes', 'PLCIN1PNP', PLC_IN1_PNP.checked);
+  VTMFile.Writebool('Mentes', 'PLCIN13PNP', PLC_IN13_PNP.checked);
 
 end;
 
-procedure TfrmMain.SJ210_IN;
+procedure TfrmMain.SJ220_IN;
 var
   tempSt, par: ansistring;
 begin
   try
-    SJ210Panel.Caption := 'SJ210' + TikTak;
+    SJ220Panel.Caption := 'SJ220' + TikTak;
   except
     ;
   end;
@@ -6611,17 +6652,17 @@ begin
     1:
       begin //várakozás mérésre st= 001-re
         setlength(tempSt, 2);
-        SJ210.ReadBuf(tempSt[1], 2);     //ok
+        SJ220.ReadBuf(tempSt[1], 2);     //ok
 
         if tempSt = 'OK' then
         begin
-          tempSt := SJ210.ReadText;
+          tempSt := SJ220.ReadText;
           setlength(tempSt, length(tempSt) - 1);
           lblSJStatus.Caption := 'St:' + tempSt + TikTak;
         end;
 
-        SJ210.PurgeRead; //  puffer ürítés
-        SJ210.WriteText('RDSTU00'#$0D);
+        SJ220.PurgeRead; //  puffer ürítés
+        SJ220.WriteText('RDSTU00'#$0D);
         if tempSt = '001' then
           SJStatus := 2;
       end;
@@ -6629,23 +6670,23 @@ begin
     2:
       begin //várakozás mérésre  st= 000-ra
         setlength(tempSt, 2);
-        SJ210.ReadBuf(tempSt[1], 2);
+        SJ220.ReadBuf(tempSt[1], 2);
 
         if tempSt = 'OK' then
         begin
-          tempSt := SJ210.ReadText;
+          tempSt := SJ220.ReadText;
           setlength(tempSt, length(tempSt) - 1);
           lblSJStatus.Caption := 'St:' + tempSt + TikTak;
           if tempSt = '000' then
           begin
 
             par := 'RDRES00';     //RDRES02 vagy 00
-            SJ210.WriteText(par + ',01,00'#$0D);
+            SJ220.WriteText(par + ',01,00'#$0D);
             sleep(40);
 
             setlength(tempSt, 10);
-            SJ210.ReadBuf(tempSt[1], 2);
-            tempSt := SJ210.ReadText;
+            SJ220.ReadBuf(tempSt[1], 2);
+            tempSt := SJ220.ReadText;
             trim(tempSt);
             if pos('.', tempSt) > 0 then
               tempSt[pos('.', tempSt)] := ',';
@@ -6659,12 +6700,12 @@ begin
 
             lblRa.Caption := 'Ra:' + formatFloat('0.000', RaTemp);  //Ra
 
-            SJ210.WriteText(par + ',02,00'#$0D);
+            SJ220.WriteText(par + ',02,00'#$0D);
             sleep(40);
 
             setlength(tempSt, 10);
-            SJ210.ReadBuf(tempSt[1], 2);
-            tempSt := SJ210.ReadText;
+            SJ220.ReadBuf(tempSt[1], 2);
+            tempSt := SJ220.ReadText;
             trim(tempSt);
             if pos('.', tempSt) > 0 then
               tempSt[pos('.', tempSt)] := ',';
@@ -6678,12 +6719,12 @@ begin
 
             lblRq.Caption := 'Rz:' + formatFloat('0.000', RzTemp);
 
-            SJ210.WriteText(par + ',03,00'#$0D);
+            SJ220.WriteText(par + ',03,00'#$0D);
             sleep(40);
 
             setlength(tempSt, 10);
-            SJ210.ReadBuf(tempSt[1], 2);
-            tempSt := SJ210.ReadText;
+            SJ220.ReadBuf(tempSt[1], 2);
+            tempSt := SJ220.ReadText;
             trim(tempSt);
             if pos('.', tempSt) > 0 then
               tempSt[pos('.', tempSt)] := ',';
@@ -6700,25 +6741,25 @@ begin
           end;      //000
         end;         //ok
 
-        SJ210.PurgeRead; //  puffer ürítés
-        SJ210.WriteText('RDSTU00'#$0D);
+        SJ220.PurgeRead; //  puffer ürítés
+        SJ220.WriteText('RDSTU00'#$0D);
 
       end;      //2:
 
     3:
       begin //várakozás mérésre st= 000-re
         setlength(tempSt, 2);
-        SJ210.ReadBuf(tempSt[1], 2);     //ok
+        SJ220.ReadBuf(tempSt[1], 2);     //ok
 
         if tempSt = 'OK' then                //    nem kell!!!#
         begin
-          tempSt := SJ210.ReadText;
+          tempSt := SJ220.ReadText;
           setlength(tempSt, length(tempSt) - 1);
           lblSJStatus.Caption := 'St:' + tempSt + TikTak;
         end;
 
-        SJ210.PurgeRead; //  puffer ürítés
-        SJ210.WriteText('RDSTU00'#$0D);
+        SJ220.PurgeRead; //  puffer ürítés
+        SJ220.WriteText('RDSTU00'#$0D);
         if tempSt = '000' then
           SJStatus := 0;
       end;
@@ -6771,6 +6812,116 @@ begin
   ClickTimer := 3;
 end;
 
+function TfrmMain.readIoLayout(): boolean;
+var
+  i : integer;
+  iniPath : String;
+  iniFile : TIniFile;
+
+begin
+  Result := false;
+  try
+    iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
+    iniFile := TIniFile.Create(iniPath);
+
+    //----PLC_Outputs-------------------------------------------------------------------------------------
+    O_MdarabLE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabLE','999')));
+    O_Motor05 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor05','999')));
+    O_LedZ := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedZ','999')));
+    O_TempBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_TempBE','999')));
+    O_FF := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_FF','999')));
+    O_LevegoBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LevegoBE','999')));
+    O_CsucsZAR := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_CsucsZAR','999')));
+    O_CsucsNYIT := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_CsucsNYIT','999')));
+    O_YSignal := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_YSignal','999')));
+    O_MdarabBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabBE','999')));
+    O_MdarabKI := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabKI','999')));
+    O_Vilagitas := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Vilagitas','999')));
+    O_LefujasBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LefujasBE','999')));
+    O_HSzenzorEl := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_HSzenzorEl','999')));
+    O_SzenzorLazit := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorLazit','999')));
+    O_SzenzorRatol := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorRatol','999')));
+    O_SzenzorEL := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorEL','999')));
+    O_M12 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_M12','999')));
+    O_LedG1 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG1','999')));
+    O_LedG2 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG2','999')));
+    O_LedG3 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG3','999')));
+    O_LedG4 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG4','999')));
+    O_LedSG := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedSG','999')));
+    O_Motor2 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor2','999')));
+
+    //----PLC_Inputs-------------------------------------------------------------------------------------
+    I_darabKINT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabKINT','999')));
+    I_darabBENT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabBENT','999')));
+    I_CsucsNYITVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_CsucsNYITVA','999')));
+    I_CsucsZARVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_CsucsZARVA','999')));
+    I_MotorPOZ := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_MotorPOZ','999')));
+    I_MotorPOZ2 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_MotorPOZ2','999')));
+    I_darabUlek := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabUlek','999')));
+    I_TempHatul := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_TempHatul','999')));
+    I_9 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_9','999')));
+    I_EmOK := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_EmOK','999')));
+    I_StartG1 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG1','999')));
+    I_StartG2 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG2','999')));
+    I_StartG3 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG3','999')));
+    I_StartG4 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG4','999')));
+    I_StopG := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StopG','999')));
+    I_FF_OK := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_FF_OK','999')));
+    I_18 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_18','999')));
+    I_19 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_19','999')));
+    I_20 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_20','999')));
+    I_21 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_21','999')));
+    I_22 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_22','999')));
+    I_23 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_23','999')));
+    I_24 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_24','999')));
+    I_AirSupply := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_AirSupply','999')));
+
+    //----ROBOT_Outputs-------------------------------------------------------------------------------------
+    RO_Ready := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Ready','999')));
+    RO_Busy := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Busy','999')));
+    RO_Meres_fut := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Meres_fut','999')));
+    RO_Failer := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Failer','999')));
+    RO_darabUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_darabUlek','999')));
+    RO_PartPresent := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_PartPresent','999')));
+    RO_Jodb := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Jodb','999')));
+    RO_UnloadAuth := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_UnloadAuth','999')));
+    RO_GripperOpen := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_GripperOpen','999')));
+    RO_LoadAuth := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_LoadAuth','999')));
+    RO_DMCError := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_DMCError','999')));
+    RO_RobotMode := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_RobotMode','999')));
+    RO_Uzemkesz := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Uzemkesz','999')));
+    RO_Selejt := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Selejt','999')));
+    RO_EtalonUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_EtalonUlek','999')));
+    RO_ValminUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValminUlek','999')));
+    RO_ValmaxUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValmaxUlek','999')));
+    RO_EtalonKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_EtalonKeres','999')));
+    RO_ValminKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValminKeres','999')));
+    RO_ValmaxKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','valtozoNev','999')));
+    RO_Karanten := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','valtozoNev','999')));
+
+    //----ROBOT_Inputs-------------------------------------------------------------------------------------
+    RI_RobotReady := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start3 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Start4 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_RobotOut := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_LoadedPart := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_UnloadedPArt := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_KalibSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_MeresSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_ValminSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_ValmaxSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Studer1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    RI_Studer2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+    Result := true;
+  finally
+    if not result then ShowMessage('I/O kiosztás olvasása fájlbl sikertelen!');
+
+  end;
+
+end;
+
 procedure TfrmMain.FormCreate(Sender: TObject);
 var
   i: Integer;
@@ -6780,20 +6931,24 @@ var
   ds: char;
   AChar: AnsiChar;
 begin
+
+  setAutoLogoutParameters();  //PM-25-0021
   setPlcVariables();
+  readIoLayout();
   MSG_Panel.Top:=  (ClientHeight div 2 )- (MSG_Panel.Height div 2);     //PM-25-0004
   MSG_Panel.Left:=  (ClientWidth div 2 )- (MSG_Panel.Width div 2);      //PM-25-0004
-
+  //Form5.btnIoSettings.OnClick(nil);
 
 
   DevelopBox.Top := 20;      //PM-25-0004
   init := true;
 
+
   NDebug := true;
   assOrig := AssertErrorProc;
 
   try
-  //Jav 23.04.03. ???
+    //Jav 23.04.03. ???
     DecimalSeparator := ','; //ShowMessage(FloatToStr(1.23));
     ListSeparator := ';';   // ShowMessage(ListSeparator);
   except
@@ -6874,14 +7029,14 @@ begin
 
   try
 
-    DInifile := TIniFile.Create(extractfilepath(application.ExeName) + 'VTM.ini');
-    DInifile.UpdateFile;
+    VTMFile := TIniFile.Create(extractfilepath(application.ExeName) + 'VTM.ini');
+    VTMFile.UpdateFile;
 
-    if (DInifile.Readstring('Valtozok', 'SNr', '?') = '?') then
-      DInifile.Writestring('Valtozok', 'SNr', '');  //empty SNr
+    if (VTMFile.Readstring('Valtozok', 'SNr', '?') = '?') then
+      VTMFile.Writestring('Valtozok', 'SNr', '');  //empty SNr
 
-    if (DInifile.Readstring('Valtozok', 'ProgramHDR', '?') = '?') then
-      DInifile.Writestring('Valtozok', 'ProgramHDR', '');  //empty SNr
+    if (VTMFile.Readstring('Valtozok', 'ProgramHDR', '?') = '?') then
+      VTMFile.Writestring('Valtozok', 'ProgramHDR', '');  //empty SNr
 
     fejlec;
 
@@ -6890,102 +7045,103 @@ begin
     except
     end;                  //selectr lang
 
-    MatrixTimer.checked := DInifile.Readbool('Valtozok', 'Matrix10sec', true);
-    KulsoMeretTimer.checked:= DInifile.Readbool('Valtozok', 'KulsoMeretMax',true );
-    KMeretMax:=DInifile.ReadInteger('Valtozok', 'KulsoMeretsec', 20);
+    MatrixTimer.checked := VTMFile.Readbool('Valtozok', 'Matrix10sec', true);
+    KulsoMeretTimer.checked:= VTMFile.Readbool('Valtozok', 'KulsoMeretMax',true );
+    KMeretMax:=VTMFile.ReadInteger('Valtozok', 'KulsoMeretsec', 20);
     edtKMeretErvenyes.Text:=IntToStr(KMeretMax);
 
-    edtExtMeasSenNr.Text := DInifile.ReadString('Valtozok','KulsoEgssegTapintoja','0');
+    edtExtMeasSenNr.Text := VTMFile.ReadString('Valtozok','KulsoEgssegTapintoja','0');
 
-    cbExtMeasUsed.Checked := DInifile.ReadBool('Valtozok','kulsoMeroEgysegVan',false);
+    cbExtMeasUsed.Checked := VTMFile.ReadBool('Valtozok','kulsoMeroEgysegVan',false);
 
-    Kalibgyak.Text := DInifile.ReadString('Valtozok', 'Kalib_ervenyes', '100');
-    OperatorKalibNull.checked := DInifile.Readbool('Valtozok', 'OperatorKalibNull', true);
+    Kalibgyak.Text := VTMFile.ReadString('Valtozok', 'Kalib_ervenyes', '100');
+    OperatorKalibNull.checked := VTMFile.Readbool('Valtozok', 'OperatorKalibNull', true);
 
-    AutoRestart.checked := DInifile.readbool('Valtozok', 'AutRestart', false);
-    TouchEn.Checked := DInifile.Readbool('Valtozok', 'TouchEn', true);
-    WatchDog.checked := DInifile.Readbool('Valtozok', 'MIdoFelugyelet', true);
-    MintakerekPozicio.checked := DInifile.Readbool('Valtozok', 'MintakerekFelugyelet', false);
-    NincsFogutes.checked := DInifile.Readbool('Valtozok', 'NincsFogutes', false);
-    NincsZegerFigyeles.checked := DInifile.Readbool('Valtozok', 'NincsZegerFigyeles', false);
+    AutoRestart.checked := VTMFile.readbool('Valtozok', 'AutRestart', false);
+    TouchEn.Checked := VTMFile.Readbool('Valtozok', 'TouchEn', true);
+    WatchDog.checked := VTMFile.Readbool('Valtozok', 'MIdoFelugyelet', true);
+    MintakerekPozicio.checked := VTMFile.Readbool('Valtozok', 'MintakerekFelugyelet', false);
+    NincsFogutes.checked := VTMFile.Readbool('Valtozok', 'NincsFogutes', false);
+    NincsZegerFigyeles.checked := VTMFile.Readbool('Valtozok', 'NincsZegerFigyeles', false);
 
-    cbElhuzas.checked := DInifile.Readbool('Valtozok', 'SzenzorElhuzasFelugyelet', true);
-    cbKitolas.checked := DInifile.Readbool('Valtozok', 'SzenzorKitolasFelugyelet', true);
+    cbElhuzas.checked := VTMFile.Readbool('Valtozok', 'SzenzorElhuzasFelugyelet', true);
+    cbKitolas.checked := VTMFile.Readbool('Valtozok', 'SzenzorKitolasFelugyelet', true);
 
-    edtSensorPullLimit.Text := DInifile.ReadString('Valtozok', 'SensorPullLimit', '200');
+    edtSensorPullLimit.Text := VTMFile.ReadString('Valtozok', 'SensorPullLimit', '200');
     edtSensorPullLimitExit(nil);
 
-    cbTempDelay.checked := DInifile.Readbool('Valtozok', 'TempDelayON', false);
-    TempDelay.Text := DInifile.ReadString('Valtozok', 'TempDelaySec', '10');
+    cbTempDelay.checked := VTMFile.Readbool('Valtozok', 'TempDelayON', false);
+    TempDelay.Text := VTMFile.ReadString('Valtozok', 'TempDelaySec', '10');
 
     cbTempDelay.Visible := true;
     TempDelay.Visible := true;
     Label91.Visible := true;
 
-    cbFelfekves.checked := DInifile.Readbool('Valtozok', 'DarabFelfekvesEllenorzes', true);
+    cbFelfekves.checked := VTMFile.Readbool('Valtozok', 'DarabFelfekvesEllenorzes', true);
 
-    cbCheckTempSenPos.checked := DInifile.Readbool('Valtozok', 'TempSensorPozicioEll', true);
+    cbCheckTempSenPos.checked := VTMFile.Readbool('Valtozok', 'TempSensorPozicioEll', true);
 
-    cbEtalonDiagram.Checked := DInifile.Readbool('Valtozok', 'EtalonDiagram', false);
+    cbEtalonDiagram.Checked := VTMFile.Readbool('Valtozok', 'EtalonDiagram', false);
     btnEtalonDig.Visible := cbEtalonDiagram.Checked;
-    cbTKomp.Checked := DInifile.Readbool('Valtozok', 'Hokomp', false);
-    TMPEnabled.Checked := DInifile.Readbool('Valtozok', 'TMPEnabled', false);
-    TMPLogOnly.Checked := DInifile.Readbool('Valtozok', 'TempLogOnly', false);
+    cbTKomp.Checked := VTMFile.Readbool('Valtozok', 'Hokomp', false);
+    TMPEnabled.Checked := VTMFile.Readbool('Valtozok', 'TMPEnabled', false);
+    TMPLogOnly.Checked := VTMFile.Readbool('Valtozok', 'TempLogOnly', false);
 
 
 //    cbTKompClick(nil);
 
-    KeziS := DInifile.ReadInteger('Valtozok', 'KeziMeres', 0);
+    KeziS := VTMFile.ReadInteger('Valtozok', 'KeziMeres', 0);
 
-    InditasCsak_dbvel.checked := DInifile.Readbool('Valtozok', 'InditasCsak_dbvel', true);
-    CsakAjtoZarva.checked := DInifile.Readbool('Valtozok', 'Ajtozarva', true);
+    InditasCsak_dbvel.checked := VTMFile.Readbool('Valtozok', 'InditasCsak_dbvel', true);
+    CsakAjtoZarva.checked := VTMFile.Readbool('Valtozok', 'Ajtozarva', true);
 
-    KodkezelesVan.checked := DInifile.readbool('Valtozok', 'KodkezelesVan', true);
-    DMCKell.checked := DInifile.Readbool('Valtozok', 'DMCKell', true);
+    KodkezelesVan.checked := VTMFile.readbool('Valtozok', 'KodkezelesVan', true);
+    DMCKell.checked := VTMFile.Readbool('Valtozok', 'DMCKell', true);
     cbKodtrimClick(nil);
 
-    Negytizedes.checked := DInifile.ReadBool('Valtozok', 'Negytizedes', false);
+    Negytizedes.checked := VTMFile.ReadBool('Valtozok', 'Negytizedes', false);
 
-    SzFelugyelet.checked := DInifile.ReadBool('Valtozok', 'SzenzorFelugyelet', false);
-    CommNaplo.checked := DInifile.Readbool('Valtozok', 'CommNaplo', false);
+    SzFelugyelet.checked := VTMFile.ReadBool('Valtozok', 'SzenzorFelugyelet', false);
+    CommNaplo.checked := VTMFile.Readbool('Valtozok', 'CommNaplo', false);
 
-    SVillog.checked := DInifile.Readbool('Valtozok', 'SzenzorVillog', true);
+    SVillog.checked := VTMFile.Readbool('Valtozok', 'SzenzorVillog', true);
 
-    HNSSor.text := DInifile.ReadString('Valtozok', 'Gyartosor', 'MBQ');
-    HNSGep1.text := DInifile.ReadString('Valtozok', 'Gep1', '111-111');
-    HNSGep2.text := DInifile.ReadString('Valtozok', 'Gep2', '111-112');
-    HNSGep3.text := DInifile.ReadString('Valtozok', 'Gep3', '111-113');
-    HNSGep4.text := DInifile.ReadString('Valtozok', 'Gep4', '111-114');
+    HNSSor.text := VTMFile.ReadString('Valtozok', 'Gyartosor', 'MBQ');
+    HNSGep1.text := VTMFile.ReadString('Valtozok', 'Gep1', '111-111');
+    HNSGep2.text := VTMFile.ReadString('Valtozok', 'Gep2', '111-112');
+    HNSGep3.text := VTMFile.ReadString('Valtozok', 'Gep3', '111-113');
+    HNSGep4.text := VTMFile.ReadString('Valtozok', 'Gep4', '111-114');
     AGCimke.Caption := HNSGep1.text;
 
-    HNSOperacio.text := DInifile.readString('Valtozok', 'Operacio', 'OP1000');
+    HNSOperacio.text := VTMFile.readString('Valtozok', 'Operacio', 'OP1000');
 
-    ment2.text := DInifile.ReadString('Valtozok', 'MNaplo2', 'c:\');
+    ment2.text := VTMFile.ReadString('Valtozok', 'MNaplo2', 'c:\');
     if (length(ment2.text) > 1) and not (RightStr(Ment2.Text, 1) = '\') then
       Ment2.Text := Ment2.Text + '\';
 
-    Ment3.text := DInifile.ReadString('Valtozok', 'MNaplo3', 'c:\');
+    Ment3.text := VTMFile.ReadString('Valtozok', 'MNaplo3', 'c:\');
     if (length(Ment3.text) > 1) and not (RightStr(Ment3.Text, 1) = '\') then
       Ment3.Text := Ment3.Text + '\';
 
-    Ment4.text := DInifile.ReadString('Valtozok', 'MNaplo4', 'c:\');
+    Ment4.text := VTMFile.ReadString('Valtozok', 'MNaplo4', 'c:\');
     if (length(Ment4.text) > 1) and not (RightStr(Ment4.Text, 1) = '\') then
       Ment4.Text := Ment4.Text + '\';
 
-    MNaplo2.checked := DInifile.readbool('Valtozok', 'MeresNaplo2', false);
-    MNaplo3.checked := DInifile.readbool('Valtozok', 'MeresNaplo3', false);
-    MNaplo4.checked := DInifile.readbool('Valtozok', 'MeresNaplo4', false);
+    MNaplo2.checked := VTMFile.readbool('Valtozok', 'MeresNaplo2', false);
+    MNaplo3.checked := VTMFile.readbool('Valtozok', 'MeresNaplo3', false);
+    MNaplo4.checked := VTMFile.readbool('Valtozok', 'MeresNaplo4', false);
 
-    EditSQLTime.text := DInifile.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
-    SQLEng.Checked := DInifile.ReadBool('Valtozok', 'SQLEngedelyezve', false);
+    EditSQLTime.text := VTMFile.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
+    SQLEng.Checked := VTMFile.ReadBool('Valtozok', 'SQLEngedelyezve', false);
+    SJ220VanBox.Checked := VTMFile.ReadBool(RszKey, 'SJ220Van', false);
 
   except
     ;
   end;
 
   try
-    dialog_br := DInifile.ReadString('Valtozok', 'Br_szam_' + HNSOperacio.Text, '0');
-    dialog_db := DInifile.Readstring('Valtozok', 'dialog_db' + HNSOperacio.Text, '0');
+    dialog_br := VTMFile.ReadString('Valtozok', 'Br_szam_' + HNSOperacio.Text, '0');
+    dialog_db := VTMFile.Readstring('Valtozok', 'dialog_db' + HNSOperacio.Text, '0');
   except
     ;
   end;
@@ -7013,7 +7169,7 @@ begin
     else
       rajzszam.Items.CommaText := RszBox;
     try
-      rajzszam.ItemIndex := DInifile.Readinteger('Valtozok', 'rajzszam', 0);
+      rajzszam.ItemIndex := VTMFile.Readinteger('Valtozok', 'rajzszam', 0);
       label13.Caption := rajzszam.Text;
       label13.AutoSize := true;
       label13.AutoSize := False;
@@ -7052,57 +7208,57 @@ begin
 
   try
 
-    EditDevName.Text := DInifile.ReadString('Mentes', 'Port', 'COM1');
-    LVDTDevName.Text := DInifile.ReadString('Mentes', 'LVDTPort', 'COM5');
-    RobotDevName.Text := DInifile.ReadString('Mentes', 'RobotPort', 'COM2');
-    AirgageDevName.Text := DInifile.ReadString('Mentes', 'AirgageModulPort', 'COM7');
-    DCMDevName.Text := DInifile.ReadString('Mentes', 'MatrixPort', 'COM4');
-    SJ210DevName.Text := DInifile.ReadString('Mentes', 'SJ210Port', 'COM5');
-    PModulDevName.Text := DInifile.ReadString('Mentes', 'NyomasModulPort', 'COM6');
-    FOG1DevName.text := DInifile.ReadString('Mentes', 'FOG1Port', 'COM8');
-    FOG2DevName.text := DInifile.ReadString('Mentes', 'FOG2Port', 'COM9');
-    JRKDevName.text := DInifile.ReadString('Mentes', 'JRKMotorPort', 'COM9');
-    TMPDevName.text := DInifile.ReadString('Mentes', 'TMPPort', 'COM10');
+    EditDevName.Text := VTMFile.ReadString('Mentes', 'Port', 'COM1');
+    LVDTDevName.Text := VTMFile.ReadString('Mentes', 'LVDTPort', 'COM5');
+    RobotDevName.Text := VTMFile.ReadString('Mentes', 'RobotPort', 'COM2');
+    AirgageDevName.Text := VTMFile.ReadString('Mentes', 'AirgageModulPort', 'COM7');
+    DCMDevName.Text := VTMFile.ReadString('Mentes', 'MatrixPort', 'COM4');
+    SJ220DevName.Text := VTMFile.ReadString('Mentes', 'SJ220Port', 'COM5');
+    PModulDevName.Text := VTMFile.ReadString('Mentes', 'NyomasModulPort', 'COM6');
+    FOG1DevName.text := VTMFile.ReadString('Mentes', 'FOG1Port', 'COM8');
+    FOG2DevName.text := VTMFile.ReadString('Mentes', 'FOG2Port', 'COM9');
+    JRKDevName.text := VTMFile.ReadString('Mentes', 'JRKMotorPort', 'COM9');
+    TMPDevName.text := VTMFile.ReadString('Mentes', 'TMPPort', 'COM10');
 
 
     //PLC NPN/PNP                                                                                    lbl
-    PLC_IN1_PNP.checked := DInifile.Readbool('Mentes', 'PLCIN1PNP', False);
-    PLC_IN13_PNP.checked := DInifile.ReadBool('Mentes', 'PLCIN13PNP', False);
+    PLC_IN1_PNP.checked := VTMFile.Readbool('Mentes', 'PLCIN1PNP', False);
+    PLC_IN13_PNP.checked := VTMFile.ReadBool('Mentes', 'PLCIN13PNP', False);
 
    //
 
 
     try
-      MatrixVanBox.checked := DInifile.Readbool('Valtozok', 'MatrixVan', false);
-      SJ210VanBox.checked := DInifile.Readbool('Valtozok', 'SJ210Van', false);
+      MatrixVanBox.checked := VTMFile.Readbool('Valtozok', 'MatrixVan', false);
+      SJ220VanBox.checked := VTMFile.Readbool('Valtozok', 'SJ220Van', false);
     except
       ;
     end;
     try
-      RobotEngedelyezve.checked := DInifile.ReadBool('Valtozok', 'RobotEngedelyezve', False);
+      RobotEngedelyezve.checked := VTMFile.ReadBool('Valtozok', 'RobotEngedelyezve', False);
       RobotengedelyezveSetup(nil);
     except
       ;
     end;
 
-    cbRobotStopLathato.checked := DInifile.Readbool('Valtozok', 'cbRobotStopLathato', false);
+    cbRobotStopLathato.checked := VTMFile.Readbool('Valtozok', 'cbRobotStopLathato', false);
 
-    cbAutostart.checked := DInifile.Readbool('Valtozok', 'cbAutostartLathato', false);
+    cbAutostart.checked := VTMFile.Readbool('Valtozok', 'cbAutostartLathato', false);
 
     UzemPanel.Visible := RobotEngedelyezve.checked;
 
-    PModulVan.checked := DInifile.Readbool('Valtozok', 'NyomasModulVan', False);
-    cbPtoum_Sqrtfv.checked := DInifile.Readbool('Valtozok', 'AirgageSqrtFv', false);
+    PModulVan.checked := VTMFile.Readbool('Valtozok', 'NyomasModulVan', False);
+    cbPtoum_Sqrtfv.checked := VTMFile.Readbool('Valtozok', 'AirgageSqrtFv', false);
 
-    AirGModulVan.checked := DInifile.Readbool('Valtozok', 'AirgageModulVan', false);
+    AirGModulVan.checked := VTMFile.Readbool('Valtozok', 'AirgageModulVan', false);
 
-    VilagitasVan.checked := DInifile.Readbool('Valtozok', 'VilagitasVan', true);
+    VilagitasVan.checked := VTMFile.Readbool('Valtozok', 'VilagitasVan', true);
 
-    cbSetMultilang.Checked := DInifile.Readbool('Valtozok', 'MultiLNGEn', false);
+    cbSetMultilang.Checked := VTMFile.Readbool('Valtozok', 'MultiLNGEn', false);
     pnLNG.Visible := cbSetMultilang.Checked;
-    cbAutLNG.Checked := DInifile.Readbool('Valtozok', 'AutLNGEn', false);
+    cbAutLNG.Checked := VTMFile.Readbool('Valtozok', 'AutLNGEn', false);
 
-    edtMCnt.Text := DInifile.ReadString('Valtozok', 'MotorMCnt', '12');
+    edtMCnt.Text := VTMFile.ReadString('Valtozok', 'MotorMCnt', '12');
     MotorCntExit(nil);
 
     OpenPLCClick(Sender); //PLC
@@ -7118,13 +7274,13 @@ begin
 
 
     MatrixVanSetup(nil);
-    SJ210VanSetup(nil);
+      SJ220VanSetup(nil);
 
 
 
 
    //////////////////////////////////////////////////////////////
-    cbFOGSen1.checked := DInifile.Readbool('Valtozok', 'FOGUtes', false);
+    cbFOGSen1.checked := VTMFile.Readbool('Valtozok', 'FOGUtes', false);
     FOG1.lblKey.Caption := 'FSEN1';
     FOG2.lblKey.Caption := 'FSEN2';
 
@@ -7158,22 +7314,22 @@ begin
 
 // adatbázis kapcsolat
 
-  HostEdit.Text := DInifile.readString('SQL', 'Host', 'lpmsys-oh.linamar.com');     //localhost
-  UserEdit.Text := DInifile.readString('SQL', 'User', 'micropa');  //Palyik János
-  PasswordEdit.Text := DInifile.readString('SQL', 'PW', 'Palyik159');
-  DatabaseEdit.Text := DInifile.readString('SQL', 'Database', 'micropa');  //logisztika
+  HostEdit.Text := VTMFile.readString('SQL', 'Host', 'lpmsys-oh.linamar.com');     //localhost
+  UserEdit.Text := VTMFile.readString('SQL', 'User', 'micropa');  //Palyik János
+  PasswordEdit.Text := VTMFile.readString('SQL', 'PW', 'Palyik159');
+  DatabaseEdit.Text := VTMFile.readString('SQL', 'Database', 'micropa');  //logisztika
 
-  NaploTablaedit_OP1.Text := DInifile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
-  NaploTablaedit_OP2.Text := DInifile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
-  NaploTablaedit_OP3.Text := DInifile.ReadString(RszKey, 'Table_OP3', 't0210003');  //'SQL'
-  NaploTablaedit_OP4.Text := DInifile.ReadString(RszKey, 'Table_OP4', 't0210004');  //'SQL'
+  NaploTablaedit_OP1.Text := VTMFile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
+  NaploTablaedit_OP2.Text := VTMFile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
+  NaploTablaedit_OP3.Text := VTMFile.ReadString(RszKey, 'Table_OP3', 't0210003');  //'SQL'
+  NaploTablaedit_OP4.Text := VTMFile.ReadString(RszKey, 'Table_OP4', 't0210004');  //'SQL'
 
-  NaploLIMIT.Text := DInifile.ReadString('SQL', 'Table_LIMIT', 'LIMIT 1');        //17.04.16
-  MQB2020.checked := DInifile.Readbool('SQL', 'MQB2020', false);
+  NaploLIMIT.Text := VTMFile.ReadString('SQL', 'Table_LIMIT', 'LIMIT 1');        //17.04.16
+  MQB2020.checked := VTMFile.Readbool('SQL', 'MQB2020', false);
 
-  cbRefDimTable.checked := DInifile.Readbool('SQL', 'RefDimensions', false);
+  cbRefDimTable.checked := VTMFile.Readbool('SQL', 'RefDimensions', false);
 
-  cbRszTabla.checked:=DInifile.readbool('SQL', 'RszTabla',false);      //2024.11.29.
+  cbRszTabla.checked:=VTMFile.readbool('SQL', 'RszTabla',false);      //2024.11.29.
 
   SQLTabla:= NaploTablaedit_OP1.Text;
   if cbRszTabla.Checked then  SQLTabla:= Label13.Caption+'_'+SQLTabla;
@@ -7185,9 +7341,9 @@ begin
 
 
 
-  CTOut.Text := DInifile.readString('SQL', 'Connect Time out', '2000');
+  CTOut.Text := VTMFile.readString('SQL', 'Connect Time out', '2000');
 
-  MySQL_Eng.checked := DInifile.Readbool('SQL', 'MySQL_Eng', false);
+  MySQL_Eng.checked := VTMFile.Readbool('SQL', 'MySQL_Eng', false);
   LPMPanel.Visible := MySQL_Eng.Checked;
 
   try
@@ -7331,13 +7487,13 @@ begin
     en := VrTimer1.Enabled;
     VrTimer1.Enabled := false;
 
-    Kodveg.Text := DInifile.ReadString('Valtozok', Rajzszam.text + '_KodVeg', '78');
-    KodHossz.Text := DInifile.ReadString('Valtozok', Rajzszam.text + '_KodHossz', '10');
+    Kodveg.Text := VTMFile.ReadString('Valtozok', Rajzszam.text + '_KodVeg', '78');
+    KodHossz.Text := VTMFile.ReadString('Valtozok', Rajzszam.text + '_KodHossz', '10');
 
-    Kodmask.text := DInifile.ReadString('Valtozok', rajzszam.text + '_KodMaszk', 'P-----/- --- ---- ----');
+    Kodmask.text := VTMFile.ReadString('Valtozok', rajzszam.text + '_KodMaszk', 'P-----/- --- ---- ----');
 
-    LTH_regi_kod.text := DInifile.ReadString('Valtozok', rajzszam.text + '_RegiKod', '02022-');
-    LTH_uj_kod.text := DInifile.ReadString('Valtozok', rajzszam.text + '_UjKod', '615122-');
+    LTH_regi_kod.text := VTMFile.ReadString('Valtozok', rajzszam.text + '_RegiKod', '02022-');
+    LTH_uj_kod.text := VTMFile.ReadString('Valtozok', rajzszam.text + '_UjKod', '615122-');
 
     DCMin.KodMask := Kodmask.text;              // 2016.10.12  !!!!!
 
@@ -7452,7 +7608,7 @@ begin
 
   if Sender = buttonOpenPLC then
   begin
-    DInifile.WriteString('Mentes', 'Port', PLCComm.DeviceName);
+    VTMFile.WriteString('Mentes', 'Port', PLCComm.DeviceName);
   end;
 
   PLCComm.WriteText('vvvv');
@@ -7484,7 +7640,7 @@ begin
 
   lblCOM1.Caption := 'opened';
 
-  MotorSpeed.Text := DInifile.ReadString('Valtozok', 'MotorSpeed', '80');
+  MotorSpeed.Text := VTMFile.ReadString('Valtozok', 'MotorSpeed', '80');
 
   MotorSpeedExit(nil);
   Sleep(20);
@@ -7493,7 +7649,7 @@ begin
   PLCComm.WriteText('MDS*');  //DC Motor Stop
  //SetMotorSpeed(0);//
 
-  MotorSpeed2.Text := DInifile.ReadString('Valtozok', 'MotorSpeed2', '80');
+  MotorSpeed2.Text := VTMFile.ReadString('Valtozok', 'MotorSpeed2', '80');
   MotorSpeed2Exit(nil);
   sleep(20);
 
@@ -7505,8 +7661,8 @@ begin
   label50.Caption := 'open ??';
 
   if Sender = Button7 then
-    DInifile.WriteString('Mentes', 'MatrixPort', DCMDevName.text);
-  DCMDevName.text := DInifile.readString('Mentes', 'MatrixPort', 'COM1');
+    VTMFile.WriteString('Mentes', 'MatrixPort', DCMDevName.text);
+  DCMDevName.text := VTMFile.readString('Mentes', 'MatrixPort', 'COM1');
 
   SR600.close;
   SR600.devicename := DCMDevName.text;
@@ -7536,7 +7692,7 @@ begin
   end;
 
   if Sender = btnOpenAirgage then
-    DInifile.WriteString('Mentes', 'AirgageModulPort', AirgageComm.DeviceName);
+    VTMFile.WriteString('Mentes', 'AirgageModulPort', AirgageComm.DeviceName);
 
   AirgageComm.WriteText('sSN*');
   sleep(50);
@@ -7565,8 +7721,8 @@ begin
   label84.Caption := 'open';
 
   if Sender = btnOpenTMP then
-    DInifile.WriteString('Mentes', 'TMPPort', TMPDevName.text);
-  TMPDevName.text := DInifile.readString('Mentes', 'TMPPort', 'COM10');
+    VTMFile.WriteString('Mentes', 'TMPPort', TMPDevName.text);
+  TMPDevName.text := VTMFile.readString('Mentes', 'TMPPort', 'COM10');
 
   TMPCOMM.Close;
   TMPCOMM.DeviceName := TMPDevName.text;
@@ -7647,7 +7803,7 @@ begin
     Label34.Caption := Trim(FOG1.SBar.Panels[0].Text) + '  ' + Trim(FOG1.SBar.Panels[1].Text);
 
     if Sender = btnOpenFOG1 then
-      DInifile.WriteString('Mentes', 'FOG1Port', FOG1DevName.text);
+      VTMFile.WriteString('Mentes', 'FOG1Port', FOG1DevName.text);
 
     OP1Start(Sender);
   finally
@@ -7696,7 +7852,7 @@ begin
     Label33.Caption := Trim(FOG2.SBar.Panels[0].Text) + '  ' + Trim(FOG2.SBar.Panels[1].Text);
 
     if Sender = btnOpenFOG2 then
-      DInifile.WriteString('Mentes', 'FOG2Port', FOG2DevName.text);
+      VTMFile.WriteString('Mentes', 'FOG2Port', FOG2DevName.text);
 
     OP2Start(Sender);
   finally
@@ -7780,7 +7936,7 @@ begin
        //JRKPanel.Visible:=true;
 
     if not init then
-      DInifile.WriteString('Mentes', 'JRKMotorPort', JRKDevName.text);
+      VTMFile.WriteString('Mentes', 'JRKMotorPort', JRKDevName.text);
 
   finally
     Tx_timer.Enabled := x;
@@ -7841,7 +7997,7 @@ begin
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'AirgageSqrtFv', cbPtoum_Sqrtfv.checked);
+  VTMFile.Writebool('Valtozok', 'AirgageSqrtFv', cbPtoum_Sqrtfv.checked);
 
 end;
 
@@ -7850,7 +8006,7 @@ begin
   cbRobotSTOP.visible := cbRobotStopLathato.Checked;
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'cbRobotStopLathato', cbRobotStopLathato.checked);
+  VTMFile.Writebool('Valtozok', 'cbRobotStopLathato', cbRobotStopLathato.checked);
 
 end;
 
@@ -7864,9 +8020,9 @@ begin
 
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'Hokomp', cbTKomp.Checked);
-  DInifile.Writebool('Valtozok', 'TMPEnabled', TMPEnabled.Checked);
-  DInifile.Writebool('Valtozok', 'TempLogOnly', TMPLogOnly.Checked);
+  VTMFile.Writebool('Valtozok', 'Hokomp', cbTKomp.Checked);
+  VTMFile.Writebool('Valtozok', 'TMPEnabled', TMPEnabled.Checked);
+  VTMFile.Writebool('Valtozok', 'TempLogOnly', TMPLogOnly.Checked);
 
 end;
 
@@ -7882,7 +8038,7 @@ begin
 
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'cbAutostartLathato', cbAutostart.checked);
+  VTMFile.Writebool('Valtozok', 'cbAutostartLathato', cbAutostart.checked);
 
 end;
 
@@ -7890,7 +8046,7 @@ procedure TfrmMain.cbCheckTempSenPosClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'TempSensorPozicioEll', cbCheckTempSenPos.checked);
+  VTMFile.Writebool('Valtozok', 'TempSensorPozicioEll', cbCheckTempSenPos.checked);
 end;
 
 function TfrmMain.Median(sensor: integer; u: real): real;
@@ -8088,16 +8244,16 @@ begin
       if AlsoMintaEllenorzes.Checked then
       begin
         inc(ValidMindbCnt);
-        DInifile.WriteInteger('Valtozok', 'ValidMindbCnt', ValidMindbCnt);  //mentés
+        VTMFile.WriteInteger('Valtozok', 'ValidMindbCnt', ValidMindbCnt);  //mentés
       end;
 
       if FelsoMintaEllenorzes.Checked then
       begin
         inc(ValidMaxdbCnt);
-        DInifile.WriteInteger('Valtozok', 'ValidMaxdbCnt', ValidMaxdbCnt);  //
+        VTMFile.WriteInteger('Valtozok', 'ValidMaxdbCnt', ValidMaxdbCnt);  //
       end;
 
-      if SJ210VanBox.Checked then
+      if SJ220VanBox.Checked then
         case AktCNC of
           1:
             if (ErdessegdbCnt1 >= 0) then
@@ -8858,13 +9014,9 @@ begin
 
   chkLicence;
 
-
-
-
   FTForm.Dec4.Checked := Negytizedes.checked;
 
   //  HideComps;
-
 
   DevModeClick(nil);
 
@@ -8949,10 +9101,10 @@ begin
 
   if OEM or (Akt_jelszo = '0630') or Szerviz2.tabvisible then     // (leftstr(Akt_jelszo,4)='0630')
   begin
-    s := DInifile.readString('Valtozok', 'P2', '?');
+    s := VTMFile.readString('Valtozok', 'P2', '?');
     if s = '?' then
     begin
-      DInifile.writeString('Valtozok', 'P2', '');
+      VTMFile.writeString('Valtozok', 'P2', '');
       s := '';
     end;
 
@@ -9457,12 +9609,17 @@ begin
         meret:='';
         for i:=1 to etabla.RowCount-1 do
            if etabla.RowHeights[i]>0 then
-            begin
-               meret:=meret+ etabla.Cells[15,i]+';';
-               try
-                 if strtoint(etabla.Cells[17,i])>1 then NotOk:=true;
-               except end;
-            end;
+            if (etabla.cells[19,i]='N') then          //PM-25-0029
+              begin
+                 meret:=meret+ etabla.Cells[15,i]+';';
+                 try
+                   if strtoint(etabla.Cells[17,i])>1 then NotOk:=true;
+                 except end;
+              end
+            else
+              begin
+                meret:=meret+ ';';                    //PM-25-0029
+              end;
 
         meret:= AnsiReplaceStr(meret,',','.');
 
@@ -9900,8 +10057,8 @@ begin
   label13.AutoSize := False;
   Label13.Width := label13.Width + 20; //méret beállítás
 
-  DInifile.Writeinteger('Valtozok', 'rajzszam', rajzszam.ItemIndex);
-  DInifile.WriteString('Valtozok', 'rajz', rajzszam.text);
+  VTMFile.Writeinteger('Valtozok', 'rajzszam', rajzszam.ItemIndex);
+  VTMFile.WriteString('Valtozok', 'rajz', rajzszam.text);
   try
     S_tolt14(Sender);
   except
@@ -10027,7 +10184,7 @@ end;
 
 procedure TfrmMain.formcloseQuery(Sender: TObject; var CanClose: Boolean);
 begin
-  dinifile.UpdateFile;
+  VTMFile.UpdateFile;
   CanClose := true;
 end;
 
@@ -10272,7 +10429,7 @@ end;
 
 procedure TfrmMain.Darab_BE(Sender: TObject);
 begin
-  if not cbCheckTempSenPos.Checked or PLCInp(8) then
+  if not cbCheckTempSenPos.Checked or PLCInp(I_TempHatul) then
     begin
       if (Sender=btnDarabBE)
       and not PLCInp(I_MotorPOZ)
@@ -10289,7 +10446,7 @@ end;
 
 procedure TfrmMain.Darab_KI(Sender: TObject);
 begin
-  if not cbCheckTempSenPos.Checked or PLCInp(8) then
+  if not cbCheckTempSenPos.Checked or PLCInp(I_TempHatul) then
     begin
        if (Sender=btnDarabKI)
           and not PLCInp(I_MotorPOZ)
@@ -10348,21 +10505,21 @@ begin
   ;
 end;
 
-procedure TfrmMain.Elhuzas_BE(Sender: TObject);
-begin
-  PLC_Set(O_SzenzorEL);  //elhúzás nyomással
-  PLC_Reset(O_SzenzorLazit);   //dugattyú visszahúzás kikapcs
-  KeziElhuzasBE := false;   //
-end;
+//procedure TfrmMain.Elhuzas_BE(Sender: TObject);
+//begin
+//  PLC_Set(O_SzenzorEL);  //elhúzás nyomással
+//  PLC_Reset(O_SzenzorLazit);   //dugattyú visszahúzás kikapcs
+//  KeziElhuzasBE := false;   //
+//end;
 
-procedure TfrmMain.Elhuzas_KI(Sender: TObject);
-begin
-  PLC_Reset(O_SzenzorEL);  // elhúzás ki
-  PLC_set(O_SzenzorLazit);        // dugattyú visszahúzás 1sec
-  VakumTimer := GetTickCount + 1000;
-  if (sender=btnSzenzorElhuzasKI) then KeziElhuzasBE := true;
-  //StesztClick(nil);
-end;
+//procedure TfrmMain.Elhuzas_KI(Sender: TObject);
+//begin
+//  PLC_Reset(O_SzenzorEL);  // elhúzás ki
+//  PLC_set(O_SzenzorLazit);        // dugattyú visszahúzás 1sec
+//  VakumTimer := GetTickCount + 1000;
+//  if (sender=btnSzenzorElhuzasKI) then KeziElhuzasBE := true;
+//  //StesztClick(nil);
+//end;
 
 procedure TfrmMain.SzenzorLazitas_BE(Sender: TObject);
 begin
@@ -10399,7 +10556,7 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  MSG_DLG('x','dfsfsdf',mtConfirmation);
+  LastCheckedHour:= -1;
 end;
 
 procedure TfrmMain.Motor_BE(Sender: TObject);
@@ -10457,7 +10614,7 @@ begin
   begin
     while p < edtMeterKey.RowCount do
     begin
-      DInifile.WriteString('MPars', 'P' + inttostr(p), edtMeterKey.Cells[1, p]);
+      VTMFile.WriteString('MPars', 'P' + inttostr(p), edtMeterKey.Cells[1, p]);
       inc(p);
     end;
     ShowMessage('Figyelem!! Indítsd újra a programot!!');
@@ -10476,44 +10633,44 @@ begin
   end;
 
   try
-    LVDT_sen := DInifile.ReadInteger('MPars', 'P1', 18);
+    LVDT_sen := VTMFile.ReadInteger('MPars', 'P1', 18);
     edtMeterKey.Cells[1, 1] := IntToStr(LVDT_sen);
   except
   end;
 
   try
-    TRow := DInifile.ReadInteger('MPars', 'P2', 19);
+    TRow := VTMFile.ReadInteger('MPars', 'P2', 19);
     edtMeterKey.Cells[1, 2] := IntToStr(TRow);
   except
   end;
 
   try
-    et_sor := DInifile.ReadInteger('MPars', 'P3', 18);
+    et_sor := VTMFile.ReadInteger('MPars', 'P3', 18);
     edtMeterKey.Cells[1, 3] := IntToStr(et_sor);
   except
   end;
 
   try
-    RzSor := DInifile.ReadInteger('MPars', 'P4', 14);
+    RzSor := VTMFile.ReadInteger('MPars', 'P4', 14);
     edtMeterKey.Cells[1, 4] := IntToStr(RzSor);
   except
   end;
 
   try
-    FOG_Sens := DInifile.ReadInteger('MPars', 'P5', 1);
+    FOG_Sens := VTMFile.ReadInteger('MPars', 'P5', 1);
     edtMeterKey.Cells[1, 5] := IntToStr(FOG_Sens);
   except
   end;
 
   try
-    p := DInifile.ReadInteger('MPars', 'P6', 26);        //Mtabla rowHigh
+    p := VTMFile.ReadInteger('MPars', 'P6', 26);        //Mtabla rowHigh
     edtMeterKey.Cells[1, 6] := IntToStr(p);
     etabla.DefaultRowHeight := p;
     ETablah := p;
   except
   end;
   try
-    p := DInifile.ReadInteger('MPars', 'P7', 11);      //Mtabla font size
+    p := VTMFile.ReadInteger('MPars', 'P7', 11);      //Mtabla font size
     edtMeterKey.Cells[1, 7] := IntToStr(p);
     f := etabla.Font;
     f.Size := p;
@@ -10550,7 +10707,7 @@ begin
 
   if init then
     exit;
-  DInifile.WriteString('Valtozok', 'MotorMCnt', edtMCnt.Text);
+  VTMFile.WriteString('Valtozok', 'MotorMCnt', edtMCnt.Text);
 end;
 
 procedure TfrmMain.MotorSpeedExit(Sender: TObject);
@@ -10579,7 +10736,7 @@ begin
 
   if init then
     exit;
-  DInifile.WriteString('Valtozok', 'MotorSpeed', MotorSpeed.Text);
+  VTMFile.WriteString('Valtozok', 'MotorSpeed', MotorSpeed.Text);
 end;
 
 procedure TfrmMain.MotorSpeed2Exit(Sender: TObject);
@@ -10608,7 +10765,7 @@ begin
 
   if init then
     exit;
-  DInifile.WriteString('Valtozok', 'MotorSpeed2', MotorSpeed2.Text);
+  VTMFile.WriteString('Valtozok', 'MotorSpeed2', MotorSpeed2.Text);
 end;
 
 
@@ -10641,7 +10798,7 @@ procedure TfrmMain.CommNaploClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'CommNaplo', CommNaplo.checked);
+  VTMFile.Writebool('Valtozok', 'CommNaplo', CommNaplo.checked);
 
 end;
 
@@ -10656,19 +10813,19 @@ end;
 procedure TfrmMain.VilagitasVanClick(Sender: TObject);
 begin
   if VilagitasVan.checked then
-    PLC_Set(O_Vilagitas)
+    Vilagitas_BE()
   else
-    PLC_Reset(O_Vilagitas);
+    Vilagitas_KI();
   if (Sender = nil) or init then
     exit;
-  DInifile.Writebool('Valtozok', 'VilagitasVan', VilagitasVan.checked);
+  VTMFile.Writebool('Valtozok', 'VilagitasVan', VilagitasVan.checked);
 end;
 
 procedure TfrmMain.SvillogClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'SzenzorVillog', SVillog.Checked);
+  VTMFile.Writebool('Valtozok', 'SzenzorVillog', SVillog.Checked);
 end;
 
 procedure TfrmMain.KodHosszExit(Sender: TObject);
@@ -10681,7 +10838,7 @@ begin
     ;
     x := 10;
   end;
-  DInifile.Writeinteger('Valtozok', rajzszam.text + '_KodHossz', x);
+  VTMFile.Writeinteger('Valtozok', rajzszam.text + '_KodHossz', x);
 
 end;
 
@@ -10691,13 +10848,13 @@ var
   s: ansistring;
 begin
   s := Kodmask.text;
-  DInifile.WriteString('Valtozok', rajzszam.text + '_KodMaszk', Kodmask.text);
+  VTMFile.WriteString('Valtozok', rajzszam.text + '_KodMaszk', Kodmask.text);
   DCMin.KodMask := s;
 end;
 
 procedure TfrmMain.KodVegExit(Sender: TObject);
 begin
-  DInifile.WriteString('Valtozok', rajzszam.text + '_KodVeg', Kodveg.Text);
+  VTMFile.WriteString('Valtozok', rajzszam.text + '_KodVeg', Kodveg.Text);
 end;
 
 procedure TfrmMain.MatrixVanSetup(Sender: TObject);
@@ -10715,23 +10872,24 @@ begin
     if init then
       exit;
 
-  DInifile.Writebool('Valtozok', 'MatrixVan', MatrixVanBox.checked);
+  VTMFile.Writebool('Valtozok', 'MatrixVan', MatrixVanBox.checked);
   SetupStatusPanel;    //Metrix
 
 end;
 
-procedure TfrmMain.SJ210VanSetup(Sender: TObject);
+procedure TfrmMain.SJ220VanSetup(Sender: TObject);
 begin
-  SJ210Panel.Visible := SJ210VanBox.checked;
-  MituParamPanel.visible := SJ210VanBox.checked;
-  GroupBoxMitutoyo.Visible := SJ210VanBox.checked;  //??
-  if SJ210vanbox.Checked then
-    openSJ210(Sender);
+  SJ220Panel.Visible := SJ220VanBox.checked;
+  MituParamPanel.visible := SJ220VanBox.checked;
+  ErdessegGroup.Visible := SJ220VanBox.Checked;
+  GroupBoxMitutoyo.Visible := SJ220VanBox.checked;  //??
+  if SJ220VanBox.Checked then
+    OpenSJ220(Sender);
 
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'SJ210Van', SJ210VanBox.checked);
+  VTMFile.Writebool('Valtozok', 'SJ220Van', SJ220VanBox.checked);
   SetupStatusPanel;    //Metrix
 
 end;
@@ -10739,10 +10897,10 @@ end;
 procedure TfrmMain.Matrix10sec(Sender: TObject);
 begin
   if init then exit;
-  DInifile.Writebool('Valtozok', 'Matrix10sec', MatrixTimer.checked);
-  DInifile.Writebool('Valtozok', 'KulsoMeretMax', KulsoMeretTimer.checked);
-  DInifile.WriteString('Valtozok', 'KulsoMeretsec', edtKMeretErvenyes.Text);
-  KMeretMax:=DInifile.ReadInteger('Valtozok', 'KulsoMeretsec', 20);
+  VTMFile.Writebool('Valtozok', 'Matrix10sec', MatrixTimer.checked);
+  VTMFile.Writebool('Valtozok', 'KulsoMeretMax', KulsoMeretTimer.checked);
+  VTMFile.WriteString('Valtozok', 'KulsoMeretsec', edtKMeretErvenyes.Text);
+  KMeretMax:=VTMFile.ReadInteger('Valtozok', 'KulsoMeretsec', 20);
   edtKMeretErvenyes.Text:=IntToStr(KMeretMax);
 
 end;
@@ -10752,14 +10910,14 @@ begin
   if init then
     exit;
   FTForm.Dec4.Checked := Negytizedes.checked;
-  DInifile.Writebool('Valtozok', 'Negytizedes', Negytizedes.checked);
+  VTMFile.Writebool('Valtozok', 'Negytizedes', Negytizedes.checked);
 end;
 
 procedure TfrmMain.WatchDogClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'MIdoFelugyelet', WatchDog.checked);
+  VTMFile.Writebool('Valtozok', 'MIdoFelugyelet', WatchDog.checked);
 
 end;
 
@@ -10767,9 +10925,9 @@ procedure TfrmMain.MinatekerekPozclick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'MintakerekFelugyelet', MintakerekPozicio.checked);
-  DInifile.Writebool('Valtozok', 'NincsFogutes', NincsFogutes.checked);
-  DInifile.Writebool('Valtozok', 'NincsZegerFigyeles', NincsZegerFigyeles.checked);
+  VTMFile.Writebool('Valtozok', 'MintakerekFelugyelet', MintakerekPozicio.checked);
+  VTMFile.Writebool('Valtozok', 'NincsFogutes', NincsFogutes.checked);
+  VTMFile.Writebool('Valtozok', 'NincsZegerFigyeles', NincsZegerFigyeles.checked);
 
 end;
 
@@ -10778,18 +10936,18 @@ begin
   btnKalibNull.Visible := OperatorKalibNull.Checked;
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'OperatorKalibNull', OperatorKalibNull.checked);
+  VTMFile.Writebool('Valtozok', 'OperatorKalibNull', OperatorKalibNull.checked);
 
 end;
 
 procedure TfrmMain.OpChange(Sender: TObject);
 begin
-  DInifile.WriteString('Valtozok', 'Gyartosor', HNSSor.text);
-  DInifile.WriteString('Valtozok', 'Gep1', HNSGep1.text);
-  DInifile.WriteString('Valtozok', 'Gep2', HNSGep2.text);
-  DInifile.WriteString('Valtozok', 'Gep3', HNSGep3.text);
-  DInifile.WriteString('Valtozok', 'Gep4', HNSGep4.text);
-  DInifile.WriteString('Valtozok', 'Operacio', HNSOperacio.text);
+  VTMFile.WriteString('Valtozok', 'Gyartosor', HNSSor.text);
+  VTMFile.WriteString('Valtozok', 'Gep1', HNSGep1.text);
+  VTMFile.WriteString('Valtozok', 'Gep2', HNSGep2.text);
+  VTMFile.WriteString('Valtozok', 'Gep3', HNSGep3.text);
+  VTMFile.WriteString('Valtozok', 'Gep4', HNSGep4.text);
+  VTMFile.WriteString('Valtozok', 'Operacio', HNSOperacio.text);
 
  // fejlec;
 end;
@@ -10798,7 +10956,7 @@ procedure TfrmMain.etelonEllclk(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'EtalonEll', EtalonEll.checked);
+  VTMFile.Writebool('Valtozok', 'EtalonEll', EtalonEll.checked);
 end;
 
 procedure TfrmMain._SaveRPar(Sender: TObject);
@@ -10818,35 +10976,36 @@ begin
 
   RszKey := 'Par_' + label13.Caption;
 
-  DInifile.WriteString(RszKey, 'EtalonID', EtalonID.text);
-  DInifile.WriteString(RszKey, 'ValMinID', ValMinID.text);
-  DInifile.WriteString(RszKey, 'ValMaxID', ValMaxID.text);
+  VTMFile.WriteString(RszKey, 'EtalonID', EtalonID.text);
+  VTMFile.WriteString(RszKey, 'ValMinID', ValMinID.text);
+  VTMFile.WriteString(RszKey, 'ValMaxID', ValMaxID.text);
 
-  DInifile.Writebool(RszKey, 'EtalonEll', EtalonEll.checked);
-  DInifile.WriteString(RszKey, 'Kalib_ervenyes', Kalibgyak.Text);
-  DInifile.WriteString(RszKey, 'KalibPerc_ervenyes', KalibgyakPerc.Text);
-  DInifile.WriteBool(RszKey, 'KalibPerc', cbKPerc.Checked);
-  DInifile.Writebool(RszKey, 'KeziKod', cbKeziKod.checked);
+  VTMFile.Writebool(RszKey, 'EtalonEll', EtalonEll.checked);
+  VTMFile.WriteString(RszKey, 'Kalib_ervenyes', Kalibgyak.Text);
+  VTMFile.WriteString(RszKey, 'KalibPerc_ervenyes', KalibgyakPerc.Text);
+  VTMFile.WriteBool(RszKey, 'KalibPerc', cbKPerc.Checked);
+  VTMFile.Writebool(RszKey, 'KeziKod', cbKeziKod.checked);
 
-  DInifile.Writebool(RszKey, 'AlsoMintaEllenozrzes', AlsoMintaEllenorzes.checked);
-  DInifile.Writebool(RszKey, 'FelsoMintaEllenozrzes', FelsoMintaEllenorzes.checked);
-  DInifile.Writebool(RszKey, 'ValidalasIsmetles', ValidalasIsmetles.checked);
-  DInifile.WriteString(RszKey, 'ValidMinGyak', ValMinGyak.Text);
-  DInifile.WriteString(RszKey, 'ValidMaxGyak', ValMaxGyak.Text);
-  SJ210VanSetup(Sender);
-  DInifile.Writebool(RszKey, 'SJ210Van', SJ210VanBox.checked);
+  VTMFile.Writebool(RszKey, 'AlsoMintaEllenozrzes', AlsoMintaEllenorzes.checked);
+  VTMFile.Writebool(RszKey, 'FelsoMintaEllenozrzes', FelsoMintaEllenorzes.checked);
+  VTMFile.Writebool(RszKey, 'ValidalasIsmetles', ValidalasIsmetles.checked);
+  VTMFile.WriteString(RszKey, 'ValidMinGyak', ValMinGyak.Text);
+  VTMFile.WriteString(RszKey, 'ValidMaxGyak', ValMaxGyak.Text);
+  SJ220VanSetup(Sender);
+//  DInifile.Writebool(RszKey, 'SJ220Van', SJ220VanBox.checked);
 
-  DInifile.WriteString(RszKey, 'ErdessegGyak1', ErdessegGyak1.Text);
-  DInifile.WriteString(RszKey, 'ErdessegGyak2', ErdessegGyak2.Text);
-  DInifile.WriteString(RszKey, 'ErdessegGyak3', ErdessegGyak3.Text);
-  DInifile.WriteInteger(RszKey, 'ValidMindbCnt', 0);
+  VTMFile.WriteString(RszKey, 'ErdessegGyak1', ErdessegGyak1.Text);
+  VTMFile.WriteString(RszKey, 'ErdessegGyak2', ErdessegGyak2.Text);
+  VTMFile.WriteString(RszKey, 'ErdessegGyak3', ErdessegGyak3.Text);
+  VTMFile.WriteInteger(RszKey, 'ValidMindbCnt', 0);
 
 
-  DInifile.WriteString(RszKey, 'HK_Alfa1000', edtHKAlfa.Text);
-  DInifile.Writebool(RszKey, 'TEMPGyakON', cbTEMPGyak.Checked);
-  DInifile.WriteString(RszKey, 'TEMPGyakdb', edtTEMPGyak.Text);
+  VTMFile.WriteString(RszKey, 'HK_Alfa1000', edtHKAlfa.Text);
+  VTMFile.Writebool(RszKey, 'TEMPGyakON', cbTEMPGyak.Checked);
+  VTMFile.WriteString(RszKey, 'TEMPGyakdb', edtTEMPGyak.Text);
+  VTMFile.WriteBool(RszKey, 'AutoLogOut', cbAutoLogout.Checked);   //PM-25-0021
 
-  TEMPGyakdb:=DInifile.Readinteger(RszKey, 'TEMPGyakdb', 1) ;//def. minden darab
+  TEMPGyakdb:=VTMFile.Readinteger(RszKey, 'TEMPGyakdb', 1) ;//def. minden darab
   edtTEMPGyak.Text:= inttostr( TEMPGyakdb);
 
 end;
@@ -10862,64 +11021,64 @@ begin
 
   RszKey := 'Par_' + label13.Caption;
 
-  EtalonID.text := DInifile.ReadString(RszKey, 'EtalonID', 'Etalon_ID');
-  ValMinID.text := DInifile.REadString(RszKey, 'ValMinID', 'ValMin_ID');
-  ValMaxID.text := DInifile.ReadString(RszKey, 'ValMaxID', 'ValMax_ID');
+  EtalonID.text := VTMFile.ReadString(RszKey, 'EtalonID', 'Etalon_ID');
+  ValMinID.text := VTMFile.REadString(RszKey, 'ValMinID', 'ValMin_ID');
+  ValMaxID.text := VTMFile.ReadString(RszKey, 'ValMaxID', 'ValMax_ID');
 
-  EtalonEll.checked := DInifile.Readbool(RszKey, 'EtalonEll', true);
-  cbKeziKod.checked := DInifile.readbool(RszKey, 'KeziKod', false);
-  EdtBr.text := DInifile.REadString(RszKey, 'BrAktual', '');
+  EtalonEll.checked := VTMFile.Readbool(RszKey, 'EtalonEll', true);
+  cbKeziKod.checked := VTMFile.readbool(RszKey, 'KeziKod', false);
+  EdtBr.text := VTMFile.REadString(RszKey, 'BrAktual', '');
   edtSNr.Text := '';
   _SaveRPar(Sender);  //set visible akt panel
 
 
-  Kalibralni := DInifile.ReadInteger(RszKey, 'Kalib_ervenyes', 100);
+  Kalibralni := VTMFile.ReadInteger(RszKey, 'Kalib_ervenyes', 100);
   Kalibgyak.Text := IntToStr(Kalibralni);
 
-  KalibgyakPerc.Text := DInifile.ReadString(RszKey, 'KalibPerc_ervenyes', '60');
-  cbKPerc.Checked := DInifile.ReadBool(RszKey, 'KalibPerc', false);
+  KalibgyakPerc.Text := VTMFile.ReadString(RszKey, 'KalibPerc_ervenyes', '60');
+  cbKPerc.Checked := VTMFile.ReadBool(RszKey, 'KalibPerc', false);
 
-  AlsoMintaEllenorzes.checked := DInifile.Readbool(RszKey, 'AlsoMintaEllenozrzes', false);
-  FelsoMintaEllenorzes.checked := DInifile.Readbool(RszKey, 'FelsoMintaEllenozrzes', false);
-  ValidalasIsmetles.checked := DInifile.Readbool(RszKey, 'ValidalasIsmetles', false);
+  AlsoMintaEllenorzes.checked := VTMFile.Readbool(RszKey, 'AlsoMintaEllenozrzes', false);
+  FelsoMintaEllenorzes.checked := VTMFile.Readbool(RszKey, 'FelsoMintaEllenozrzes', false);
+  ValidalasIsmetles.checked := VTMFile.Readbool(RszKey, 'ValidalasIsmetles', false);
 
-  x := DInifile.ReadInteger(RszKey, 'ValidMaxGyak', 100);
+  x := VTMFile.ReadInteger(RszKey, 'ValidMaxGyak', 100);
   ValMaxGyak.Text := IntToStr(x);
 
-  x := DInifile.readInteger(RszKey, 'ValidMinGyak', 100);
+  x := VTMFile.readInteger(RszKey, 'ValidMinGyak', 100);
   ValMinGyak.Text := inttostr(x);
 
-  SJ210VanBox.checked := DInifile.Readbool(RszKey, 'SJ210Van', false);
-  SJ210VanSetup(Sender);
+  SJ220VanBox.checked := VTMFile.Readbool(RszKey, 'SJ220Van', false);
+  SJ220VanSetup(Sender);
 
-  ErdessegdbCnt1 := DInifile.ReadInteger(RszKey, 'ErdessegGyak1', 100);
+  ErdessegdbCnt1 := VTMFile.ReadInteger(RszKey, 'ErdessegGyak1', 100);
   ErdessegGyak1.Text := inttostr(ErdessegdbCnt1);
   btnClErdesseg1.Caption := ErdessegGyak1.Text;
 
-  ErdessegdbCnt2 := DInifile.ReadInteger(RszKey, 'ErdessegGyak2', 100);
+  ErdessegdbCnt2 := VTMFile.ReadInteger(RszKey, 'ErdessegGyak2', 100);
   ErdessegGyak2.Text := inttostr(ErdessegdbCnt2);
   btnClErdesseg2.Caption := ErdessegGyak2.Text;
 
-  ErdessegdbCnt3 := DInifile.ReadInteger(RszKey, 'ErdessegGyak3', 100);
+  ErdessegdbCnt3 := VTMFile.ReadInteger(RszKey, 'ErdessegGyak3', 100);
   ErdessegGyak3.Text := inttostr(ErdessegdbCnt3);
   btnClErdesseg3.Caption := ErdessegGyak3.Text;
 
-  ValidMindbCnt := DInifile.ReadInteger(RszKey, 'ValidMindbCnt', 0);
+  ValidMindbCnt := VTMFile.ReadInteger(RszKey, 'ValidMindbCnt', 0);
   btnClValMin.Caption := inttostr(ValidMindbCnt);
-  ValidMaxdbCnt := DInifile.ReadInteger(RszKey, 'ValidMaxdbCnt', 0);
+  ValidMaxdbCnt := VTMFile.ReadInteger(RszKey, 'ValidMaxdbCnt', 0);
   btnClValMax.Caption := inttostr(ValidMaxdbCnt);
 
-  edtHKAlfa.Text := DInifile.ReadString(RszKey, 'HK_Alfa1000', '22,7');
+  edtHKAlfa.Text := VTMFile.ReadString(RszKey, 'HK_Alfa1000', '22,7');
 
-  cbTEMPGyak.Checked:=DInifile.Readbool(RszKey, 'TEMPGyakON',false );
+  cbTEMPGyak.Checked:=VTMFile.Readbool(RszKey, 'TEMPGyakON',false );
 
-  edtTEMPGyak.Text:=DInifile.ReadString(RszKey, 'TEMPGyakdb', '1') ;//def. minden darab
+  edtTEMPGyak.Text:=VTMFile.ReadString(RszKey, 'TEMPGyakdb', '1') ;//def. minden darab
+  cbAutoLogout.Checked:=VTMFile.Readbool(RszKey, 'AutoLogOut',false );   //PM-25-0021
 
-
-  NaploTablaedit_OP1.Text := DInifile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
-  NaploTablaedit_OP2.Text := DInifile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
-  NaploTablaedit_OP3.Text := DInifile.ReadString(RszKey, 'Table_OP3', 't0210003');  //'SQL'
-  NaploTablaedit_OP4.Text := DInifile.ReadString(RszKey, 'Table_OP4', 't0210004');  //'SQL'
+  NaploTablaedit_OP1.Text := VTMFile.ReadString(RszKey, 'Table_OP1', 't0210200');  //'SQL' >> RszKey   2024.12.02
+  NaploTablaedit_OP2.Text := VTMFile.ReadString(RszKey, 'Table_OP2', 't0210002');  //'SQL'
+  NaploTablaedit_OP3.Text := VTMFile.ReadString(RszKey, 'Table_OP3', 't0210003');  //'SQL'
+  NaploTablaedit_OP4.Text := VTMFile.ReadString(RszKey, 'Table_OP4', 't0210004');  //'SQL'
 
   init2 := false;
 
@@ -10927,31 +11086,31 @@ end;
 
 procedure TfrmMain.KalibgyakExit(Sender: TObject);
 begin
-  DInifile.WriteString(RszKey, 'Kalib_ervenyes', Kalibgyak.Text);
+  VTMFile.WriteString(RszKey, 'Kalib_ervenyes', Kalibgyak.Text);
 end;
 
 procedure TfrmMain.ValidMinClear(Sender: TObject);
 begin
   ValidMindbCnt := 0;
   btnClValMin.Caption := '0';
-  DInifile.WriteInteger(RszKey, 'ValidMindbCnt', 0);
+  VTMFile.WriteInteger(RszKey, 'ValidMindbCnt', 0);
 end;
 
 procedure TfrmMain.ValidMinGyakExit(Sender: TObject);
 begin
-  DInifile.WriteString(RszKey, 'ValidMinGyak', ValMinGyak.Text);
+  VTMFile.WriteString(RszKey, 'ValidMinGyak', ValMinGyak.Text);
 end;
 
 procedure TfrmMain.sQLConnectMent(Sender: TObject);
 begin
-  DInifile.WriteString('Valtozok', 'SQLConnect', EditSQLTime.text);
+  VTMFile.WriteString('Valtozok', 'SQLConnect', EditSQLTime.text);
 end;
 
 procedure TfrmMain.SQLEngClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.WriteBool('Valtozok', 'SQLEngedelyezve', SQLEng.Checked);
+  VTMFile.WriteBool('Valtozok', 'SQLEngedelyezve', SQLEng.Checked);
 end;
 
 procedure TfrmMain.Mentkeres(Sender: TObject);
@@ -10960,19 +11119,19 @@ var
 begin
   if (length(ment2.text) > 1) and not (RightStr(Ment2.Text, 1) = '\') then
     Ment2.Text := ment2.Text + '\';
-  DInifile.WriteString('Valtozok', 'MNaplo2', ment2.text);
+  VTMFile.WriteString('Valtozok', 'MNaplo2', ment2.text);
 
   if (length(ment3.text) > 1) and not (RightStr(Ment3.Text, 1) = '\') then
     Ment3.Text := ment3.Text + '\';
-  DInifile.WriteString('Valtozok', 'MNaplo3', ment3.text);
+  VTMFile.WriteString('Valtozok', 'MNaplo3', ment3.text);
 
   if (length(ment4.text) > 1) and not (RightStr(Ment4.Text, 1) = '\') then
     Ment4.Text := ment4.Text + '\';
-  DInifile.WriteString('Valtozok', 'MNaplo4', ment4.text);
+  VTMFile.WriteString('Valtozok', 'MNaplo4', ment4.text);
 
-  DInifile.writebool('Valtozok', 'MeresNaplo2', MNaplo2.checked);
-  DInifile.writebool('Valtozok', 'MeresNaplo3', MNaplo3.checked);
-  DInifile.writebool('Valtozok', 'MeresNaplo4', MNaplo4.checked);
+  VTMFile.writebool('Valtozok', 'MeresNaplo2', MNaplo2.checked);
+  VTMFile.writebool('Valtozok', 'MeresNaplo3', MNaplo3.checked);
+  VTMFile.writebool('Valtozok', 'MeresNaplo4', MNaplo4.checked);
 
   SetupStatusPanel;
 end;
@@ -10981,52 +11140,52 @@ procedure TfrmMain.ValidMaxClear(Sender: TObject);
 begin
   ValidMaxdbCnt := 0;
   btnClValMax.Caption := '0';
-  DInifile.WriteInteger('Valtozok', 'ValidMaxdbCnt', 0);
+  VTMFile.WriteInteger('Valtozok', 'ValidMaxdbCnt', 0);
 end;
 
 procedure TfrmMain.ValidMaxGyakExit(Sender: TObject);
 begin
-  DInifile.WriteString('Valtozok', 'ValidMaxGyak', ValMaxGyak.Text);
+  VTMFile.WriteString('Valtozok', 'ValidMaxGyak', ValMaxGyak.Text);
 end;
 
 procedure TfrmMain.EdessegGyakExit(Sender: TObject);
 begin
-  DInifile.WriteString('Valtozok', 'ErdessegGyak1', ErdessegGyak1.Text);
-  DInifile.WriteString('Valtozok', 'ErdessegGyak2', ErdessegGyak2.Text);
+  VTMFile.WriteString('Valtozok', 'ErdessegGyak1', ErdessegGyak1.Text);
+  VTMFile.WriteString('Valtozok', 'ErdessegGyak2', ErdessegGyak2.Text);
 end;
 
 procedure TfrmMain.KodkezelesVanClk(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'KodkezelesVan', KodkezelesVan.checked);
+  VTMFile.Writebool('Valtozok', 'KodkezelesVan', KodkezelesVan.checked);
 end;
 
 procedure TfrmMain.InditasCsak_dbvelClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'InditasCsak_dbvel', InditasCsak_dbvel.checked);
+  VTMFile.Writebool('Valtozok', 'InditasCsak_dbvel', InditasCsak_dbvel.checked);
 end;
 
 procedure TfrmMain.CsakAjtoZarvaClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'Ajtozarva', CsakAjtoZarva.checked);
+  VTMFile.Writebool('Valtozok', 'Ajtozarva', CsakAjtoZarva.checked);
 end;
 
 procedure TfrmMain.szFelugyeletclick(Sender: TObject);
 begin
   if Sender = SzFelugyelet then
-    DInifile.Writebool('Valtozok', 'SzenzorFelugyelet', SzFelugyelet.checked);
+    VTMFile.Writebool('Valtozok', 'SzenzorFelugyelet', SzFelugyelet.checked);
 end;
 
 procedure TfrmMain.MultiLNGPanel(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'MultiLNGEn', cbSetMultilang.Checked);
+  VTMFile.Writebool('Valtozok', 'MultiLNGEn', cbSetMultilang.Checked);
   pnLNG.Visible := cbSetMultilang.Checked;
 end;
 
@@ -11034,14 +11193,14 @@ procedure TfrmMain.AutLNGClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'AutLNGEn', cbAutLNG.Checked);
+  VTMFile.Writebool('Valtozok', 'AutLNGEn', cbAutLNG.Checked);
 end;
 
 procedure TfrmMain.TouchEnClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'TouchEn', TouchEn.Checked);
+  VTMFile.Writebool('Valtozok', 'TouchEn', TouchEn.Checked);
 end;
 
 ///setup
@@ -11049,6 +11208,19 @@ end;
 procedure TfrmMain.TouchKeyDrawKey(Sender: TObject; Key: TAdvTouchKeyItem; Canvas: TCanvas; Down: Boolean; Rect: TRect; var DefaultDraw: Boolean);
 begin
   Canvas.Brush.Color := clYellow;
+end;
+
+procedure TfrmMain.tpLogOutChange(Sender: TObject);   //PM-25-0021
+var
+  year, month, day, h, m, s, ms : Word;
+  date : TDateTime;
+
+begin
+//  date := Now;
+//  DecodeDate(date, year, month, day);
+//  DecodeTime(date, h, m, s, ms);
+//  tpLogOut.Time:= EncodeDate(2000, 1, 1) + EncodeTime(h,0,0,0);
+
 end;
 
 procedure TfrmMain.Label54Click(Sender: TObject);
@@ -11715,7 +11887,7 @@ begin
     LVDTComm.Open;
 
     if Sender = btnOpenLVDT then
-      DInifile.WriteString('Mentes', 'LVDTPort', LVDTComm.DeviceName);
+      VTMFile.WriteString('Mentes', 'LVDTPort', LVDTComm.DeviceName);
     label75.Caption := misc('M0165', M0165); // 'open';                //#
 
 
@@ -11782,7 +11954,7 @@ begin
   RobotComm.Open;
 
   if Sender = button20 then
-    DInifile.WriteString('Mentes', 'RobotPort', RobotComm.DeviceName);
+    VTMFile.WriteString('Mentes', 'RobotPort', RobotComm.DeviceName);
 
   try
     RobotComm.cts;       //port ellenőrzés
@@ -11829,7 +12001,7 @@ begin
 
 end;
 
-procedure TfrmMain.OpenSJ210(Sender: TObject);
+procedure TfrmMain.OpenSJ220(Sender: TObject);
 var
   s: ansistring;
 
@@ -11841,24 +12013,23 @@ begin
     label23.Caption := 'open ??';
 
     if Sender = Button10 then
-      DInifile.WriteString('Mentes', 'SJ210Port', SJ210DevName.text);
-    SJ210DevName.text := DInifile.readString('Mentes', 'SJ210Port', 'COM1');
+      VTMFile.WriteString('Mentes', 'SJ220Port', SJ220DevName.text);
+    SJ220DevName.text := VTMFile.readString('Mentes', 'SJ220Port', 'COM1');
 
-    SJ210.close;
-    SJ210.devicename := SJ210DevName.text;
+    SJ220.close;
+    SJ220.devicename := SJ220DevName.text;
 
-    SJ210.open;
-    SJ210.SetDTR(true);
-    SJ210.SetRTS(true);
-    //SJ210Panel.Visible:=true;
+    SJ220.open;
+    SJ220.SetDTR(true);  //SJ220-hoz kell, 210-hez nem kellet.
+    SJ220.SetRTS(true);  //SJ220-hoz kell, 210-hez nem kellet.
     try
-      SJ210.cts;       //port ellenőrzés
+      SJ220.cts;       //port ellenőrzés
 
-      if SJ210.active and (GetLastError = 0) then
-        SJ210Panel.Color := Zold
+      if SJ220.active and (GetLastError = 0) then
+        SJ220Panel.Color := Zold
       else
       begin
-        SJ210Panel.Color := Piros;
+        SJ220Panel.Color := Piros;
         Tx_timer.Enabled := x;
         exit;
       end;
@@ -11866,25 +12037,20 @@ begin
       ;
     end;
 
-    SJ210.WriteText('RDSJ 00'#$0D);
-//    SJ210.WriteStr('RDSJ 00'#$0D);
-//    SJ210.WriteText('RDSJ 00'#13);
-//    SJ210.WriteText('RDSJ 00'#13#10);
-//    SJ210.WriteText('RDSTU00'#$0D);
+    SJ220.WriteText('RDSJ 00'#$0D);
     sleep(50);
-//    ShowMessage(IntToStr(SJ210.ReadBufUsed));
-    if (SJ210.ReadBufUsed > 3) or true then
+
+    if (SJ220.ReadBufUsed > 3) then
     begin
 
       label24.Caption := 'Modell: ';
       setlength(s, 100);
-      SJ210.ReadBuf(s[1], 2);       //ok  nincs cr!!
-      s := SJ210.ReadText;
+      SJ220.ReadBuf(s[1], 2);       //ok  nincs cr!!
+      s := SJ220.ReadText;
       ShowMessage(s);
       setlength(s, 3);
 
       label24.Caption := s;
-//       ShowMessage(s);
       if s = '000' then
         label24.Caption := label24.Caption + ' Standard'
       else if s = '001' then
@@ -11918,7 +12084,7 @@ begin
   PressComm.Open;
 
   if Sender = btnOpenNyomas then
-    DInifile.WriteString('Mentes', 'NyomasModulPort', PressComm.DeviceName);
+    VTMFile.WriteString('Mentes', 'NyomasModulPort', PressComm.DeviceName);
 
   PressComm.WriteText('sSN*');
   sleep(50);
@@ -11978,9 +12144,9 @@ begin
   label78.Caption := misc('M0166', M0166);   // 'closed';        // #
 end;
 
-procedure TfrmMain.CloseSJ210(Sender: TObject);
+procedure TfrmMain.CloseSJ220(Sender: TObject);
 begin
-  SJ210.Close;
+  SJ220.Close;
   label23.Caption := misc('M0166', M0166);     // 'closed';        // #
   label24.Caption := misc('M0174', M0174);     // 'Type:?';
 end;
@@ -12092,17 +12258,17 @@ begin
       ;
     end;
 
-/////////////Mitutoyo SJ210
-    if SJ210Panel.Visible then
+/////////////Mitutoyo SJ220
+    if SJ220Panel.Visible then
     try
-      SJ210.CTS;       //port ellenőrzés
-      if SJ210.active and (GetLastError = 0) then
+      SJ220.CTS;       //port ellenőrzés
+      if SJ220.active and (GetLastError = 0) then
       begin
-        SJ210Panel.Color := Zold;
-        SJ210_IN;
+        SJ220Panel.Color := Zold;
+        SJ220_IN;
       end
       else
-        SJ210Panel.Color := Piros;
+        SJ220Panel.Color := Piros;
     except
       ;
     end;
@@ -12116,7 +12282,7 @@ begin
       else
         NyomasPanel.Color := Piros;
 
-      AirSupplyPanel.Visible := (BlinkCnt > 4) and not PLCInp(25) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
+      AirSupplyPanel.Visible := (BlinkCnt > 4) and not PLCInp(I_AirSupply) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
 
       if AirSupplyPanel.Visible and Robotmod then
       begin
@@ -12203,6 +12369,7 @@ begin
 
     if PLC_RxOk then
     try
+
       PLC_proc(Sender);
     except
       ;
@@ -12768,7 +12935,7 @@ begin
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'AirgageModulVan', AirGModulVan.checked);
+  VTMFile.Writebool('Valtozok', 'AirgageModulVan', AirGModulVan.checked);
   SetupStatusPanel;    //Metrix
 end;
 
@@ -12901,7 +13068,7 @@ procedure TfrmMain.cbElhuzasClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'SzenzorElhuzasFelugyelet', cbElhuzas.checked);
+  VTMFile.Writebool('Valtozok', 'SzenzorElhuzasFelugyelet', cbElhuzas.checked);
 end;
 
 procedure TfrmMain.edtSensorPullLimitExit(Sender: TObject);
@@ -12916,14 +13083,14 @@ begin
 
   if init then
     exit;
-  DInifile.WriteString('Valtozok', 'SensorPullLimit', edtSensorPullLimit.Text);
+  VTMFile.WriteString('Valtozok', 'SensorPullLimit', edtSensorPullLimit.Text);
 end;
 
 procedure TfrmMain.cbTempDelayClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'TempDelayON', cbTempDelay.checked);
+  VTMFile.Writebool('Valtozok', 'TempDelayON', cbTempDelay.checked);
 end;
 
 procedure TfrmMain.edtTempDelayExit(Sender: TObject);
@@ -12937,7 +13104,7 @@ begin
   end;
   if init then
     exit;
-  DInifile.WriteString('Valtozok', 'TempDelaySec', TempDelay.Text);
+  VTMFile.WriteString('Valtozok', 'TempDelaySec', TempDelay.Text);
 end;
 
 procedure TfrmMain.cbEtalonDiagramClick(Sender: TObject);
@@ -12946,7 +13113,7 @@ begin
 
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'EtalonDiagram', cbEtalonDiagram.Checked);
+  VTMFile.Writebool('Valtozok', 'EtalonDiagram', cbEtalonDiagram.Checked);
 end;
 
 //PM-25-0002
@@ -12954,7 +13121,7 @@ procedure TfrmMain.cbExtMeasUsedClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'kulsoMeroEgysegVan', cbExtMeasUsed.checked);
+  VTMFile.Writebool('Valtozok', 'kulsoMeroEgysegVan', cbExtMeasUsed.checked);
   edtExtMeasSenNr.Enabled := cbExtMeasUsed.Checked;
 end;
 
@@ -12962,7 +13129,7 @@ procedure TfrmMain.cbKitolasClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'SzenzorKitolasFelugyelet', cbKitolas.checked);
+  VTMFile.Writebool('Valtozok', 'SzenzorKitolasFelugyelet', cbKitolas.checked);
 end;
 
 procedure TfrmMain.cbKodtrimClick(Sender: TObject);
@@ -12970,7 +13137,7 @@ var
   x: integer;
 begin
   if init then
-    cbKodtrim.Checked := DInifile.Readbool('Valtozok', 'KodTrim', false);
+    cbKodtrim.Checked := VTMFile.Readbool('Valtozok', 'KodTrim', false);
 
   Label70.Visible := cbKodtrim.checked;
   Label72.Visible := cbKodtrim.checked;
@@ -12978,14 +13145,14 @@ begin
   edtKodHossz.Visible := cbKodtrim.checked;
   edtTestKod.Visible := cbKodtrim.checked;
 
-  edtKodStart.Text := DInifile.ReadString('Valtozok', 'KodStart', '0');
-  edtKodHossz.Text := DInifile.ReadString('Valtozok', 'KodHossz', '60');
-  edtTestKod.Text := DInifile.ReadString('Valtozok', 'KodMinta', 'kódminta, szelekt aktív kód!');
+  edtKodStart.Text := VTMFile.ReadString('Valtozok', 'KodStart', '0');
+  edtKodHossz.Text := VTMFile.ReadString('Valtozok', 'KodHossz', '60');
+  edtTestKod.Text := VTMFile.ReadString('Valtozok', 'KodMinta', 'kódminta, szelekt aktív kód!');
 
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'KodTrim', cbKodtrim.checked);
+  VTMFile.Writebool('Valtozok', 'KodTrim', cbKodtrim.checked);
 
 end;
 
@@ -12993,7 +13160,7 @@ procedure TfrmMain.cbFelfekvesClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'DarabFelfekvesEllenorzes', cbFelfekves.checked);
+  VTMFile.Writebool('Valtozok', 'DarabFelfekvesEllenorzes', cbFelfekves.checked);
 end;
 
 procedure TfrmMain.cbFormulaClick(Sender: TObject);
@@ -13296,7 +13463,7 @@ begin
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'RobotEngedelyezve', RobotEngedelyezve.checked);
+  VTMFile.Writebool('Valtozok', 'RobotEngedelyezve', RobotEngedelyezve.checked);
   SetupStatusPanel;
 end;
 
@@ -13376,7 +13543,7 @@ begin
   if init then
     exit;
 
-  DInifile.Writebool('Valtozok', 'DMCKell', DMCKell.checked);
+  VTMFile.Writebool('Valtozok', 'DMCKell', DMCKell.checked);
 
 end;
 
@@ -13387,8 +13554,8 @@ var
 begin
   formCloseQuery(Sender, x);
 
-  dialog_br := DInifile.ReadString('Valtozok', 'Br_szam_' + HNSOperacio.Text, '0');
-  dialog_db := DInifile.Readstring('Valtozok', 'dialog_db' + HNSOperacio.Text, '0');
+  dialog_br := VTMFile.ReadString('Valtozok', 'Br_szam_' + HNSOperacio.Text, '0');
+  dialog_db := VTMFile.Readstring('Valtozok', 'dialog_db' + HNSOperacio.Text, '0');
 //label10.Caption:='  '+misc('M0181',M0181);//+dialog_db;         //#  ' db: '
 
 
@@ -13459,7 +13626,7 @@ begin
   btnclErdesseg2.Caption := inttostr(ErdessegdbCnt2);
   btnclErdesseg3.Caption := inttostr(ErdessegdbCnt3);
 
-  if SJ210VanBox.Checked and (k_seq = 0) then
+  if SJ220VanBox.Checked and (k_seq = 0) then
     case AktCNC of
       1:
         begin
@@ -13679,6 +13846,16 @@ begin
 
 end;
 
+procedure TfrmMain.Button16Click(Sender: TObject);
+begin
+  Tisztitas_BE();
+end;
+
+procedure TfrmMain.Button17Click(Sender: TObject);
+begin
+  Tisztitas_KI();
+end;
+
 procedure TfrmMain.Button23Click(Sender: TObject);
 begin
   SetR2(RO_Jodb);
@@ -13811,7 +13988,7 @@ procedure TfrmMain.AutoRestartClick(Sender: TObject);
 begin
   if init then
     exit;
-  DInifile.Writebool('Valtozok', 'AutRestart', AutoRestart.checked);
+  VTMFile.Writebool('Valtozok', 'AutRestart', AutoRestart.checked);
 end;
 
 procedure TfrmMain.Button4Click(Sender: TObject);
@@ -13974,7 +14151,7 @@ end;
 
 procedure TfrmMain.edtBrChange(Sender: TObject);
 begin
-  DInifile.WriteString(RszKey, 'BrAktual', EdtBr.text);
+  VTMFile.WriteString(RszKey, 'BrAktual', EdtBr.text);
 
 end;
 
@@ -13987,13 +14164,13 @@ begin
     newValue := StrToInt(edtExtMeasSenNr.text);
     if (newValue >= 0) and (newValue <= 100) then
       begin
-        DInifile.WriteString('Valtozok', 'KulsoEgssegTapintoja', edtExtMeasSenNr.text);
+        VTMFile.WriteString('Valtozok', 'KulsoEgssegTapintoja', edtExtMeasSenNr.text);
         SHexagon := newValue;
       end
     else
       begin
         ShowMessage('Rossz érték! Követelmény: 0 <= érték <=100');
-        edtExtMeasSenNr.text := DInifile.ReadString('Valtozok', 'KulsoEgssegTapintoja', '0');
+        edtExtMeasSenNr.text := VTMFile.ReadString('Valtozok', 'KulsoEgssegTapintoja', '0');
       end;
   except
     on E: EConvertError do
@@ -14012,7 +14189,7 @@ begin
     ;
     x := 1;
   end;
-  DInifile.Writeinteger('Valtozok', 'KodStart', x);
+  VTMFile.Writeinteger('Valtozok', 'KodStart', x);
 
   try
     x := StrToInt(edtKodHossz.Text);
@@ -14020,8 +14197,8 @@ begin
     ;
     x := 1;
   end;
-  DInifile.Writeinteger('Valtozok', 'KodHossz', x);
-  DInifile.WriteString('Valtozok', 'KodMinta', edtTestKod.Text);
+  VTMFile.Writeinteger('Valtozok', 'KodHossz', x);
+  VTMFile.WriteString('Valtozok', 'KodMinta', edtTestKod.Text);
 
 end;
 
@@ -14125,6 +14302,12 @@ begin
   RefressMSS(true);
 end;
 
+procedure TfrmMain.btnRemLogOutTimeClick(Sender: TObject); //PM-25-0021
+begin
+  lbLogOutTimes.Items.Delete(lbLogOutTimes.ItemIndex);
+  SaveLogoutTimes();
+end;
+
 procedure TfrmMain.btnRndMClick(Sender: TObject);
 begin
   Button9.Click;
@@ -14210,11 +14393,11 @@ var
   s: TStringList;
 begin
   s := TStringList.Create;
-  Dinifile.ReadSection('PLC IO', s);
+  VTMFile.ReadSection('PLC IO', s);
   Memo2.Lines.AddStrings(s);
   Memo2.Lines.Append('----');
   s.Clear;
-  Dinifile.ReadSectionValues('PLC IO', s);
+  VTMFile.ReadSectionValues('PLC IO', s);
   Memo2.Lines.AddStrings(s);
 
   s.Free;
@@ -14239,73 +14422,92 @@ end;
 
 procedure TfrmMain.setPlcVariables();
 begin
-  setPlcInVarNames();
-  setPlcOutVarNames();
+  setMetrixInVarNames();
+  setMetrixOutVarNames();
   setPlcInPortCount(24);
   setPlcOutPortCount(24);
+//  setRobotInPortCount(24);
+//  setRobotOutPortCount(24);
 
 end;
 
 
 ///// ---------- Getters and setters-------------------------------------
-procedure TfrmMain.setPlcInVarNames();
+procedure TfrmMain.setMetrixInVarNames();
 begin
-  plcAddVarName(plcInVarNames,'I_darabKINT');
-  plcAddVarName(plcInVarNames,'I_darabBENT');
-  plcAddVarName(plcInVarNames,'I_CsucsNYITVA');
-  plcAddVarName(plcInVarNames,'I_CsucsZARVA');
-  plcAddVarName(plcInVarNames,'I_MotorPOZ');
-  plcAddVarName(plcInVarNames,'I_MotorPOZ2');
-  plcAddVarName(plcInVarNames,'I_darabUlek');
-  plcAddVarName(plcInVarNames,'I_TempHatul');
-  plcAddVarName(plcInVarNames,'I_9');
-  plcAddVarName(plcInVarNames,'I_EmOK');
-  plcAddVarName(plcInVarNames,'I_StartG1');
-  plcAddVarName(plcInVarNames,'I_StartG2');
-  plcAddVarName(plcInVarNames,'I_StartG3');
-  plcAddVarName(plcInVarNames,'I_StartG4');
-  plcAddVarName(plcInVarNames,'I_StopG');
-  plcAddVarName(plcInVarNames,'I_FF_OK');
-  plcAddVarName(plcInVarNames,'I_18');
-  plcAddVarName(plcInVarNames,'I_19');
-  plcAddVarName(plcInVarNames,'I_20');
-  plcAddVarName(plcInVarNames,'I_21');
-  plcAddVarName(plcInVarNames,'I_22');
-  plcAddVarName(plcInVarNames,'I_23');
-  plcAddVarName(plcInVarNames,'I_24');
-  plcAddVarName(plcInVarNames,'I_AirSupply');
-  plcAddVarName(plcInVarNames,'I_Ulek2');
-  plcAddVarName(plcInVarNames,'I_Ulek3');
+  //PLC       //PM-25-0030
+  metrixAddVarName(metrixInVarNames,'I_darabKINT');
+  metrixAddVarName(metrixInVarNames,'I_darabBENT');
+  metrixAddVarName(metrixInVarNames,'I_CsucsNYITVA');
+  metrixAddVarName(metrixInVarNames,'I_CsucsZARVA');
+  metrixAddVarName(metrixInVarNames,'I_MotorPOZ');
+  metrixAddVarName(metrixInVarNames,'I_darabUlek');
+  metrixAddVarName(metrixInVarNames,'I_EmOK');
+  metrixAddVarName(metrixInVarNames,'I_StartG1');
+  metrixAddVarName(metrixInVarNames,'I_StartG2');
+  metrixAddVarName(metrixInVarNames,'I_StopG');
+
+  //Robot  ????
+
+//  metrixAddVarName(metrixInVarNames,'RI_RobotReady');
+//  metrixAddVarName(metrixInVarNames,'RI_Start1');
+//  metrixAddVarName(metrixInVarNames,'RI_Start2');
+//  metrixAddVarName(metrixInVarNames,'RI_Start3');
+//  metrixAddVarName(metrixInVarNames,'RI_Start4');
+//  metrixAddVarName(metrixInVarNames,'RI_RobotOut');
+//  metrixAddVarName(metrixInVarNames,'RI_LoadedPart');
+//  metrixAddVarName(metrixInVarNames,'RI_UnloadedPArt');
+//  metrixAddVarName(metrixInVarNames,'RI_KalibSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_MeresSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_ValminSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_ValmaxSTART');
+//  metrixAddVarName(metrixInVarNames,'RI_Studer1');
+//  metrixAddVarName(metrixInVarNames,'RI_Studer2');
+
 end;
 
-procedure TfrmMain.setPlcOutVarNames();
+procedure TfrmMain.setMetrixOutVarNames();
 begin
-  plcAddVarName(plcOutVarNames,'O_Motor05');
-  plcAddVarName(plcOutVarNames,'O_LedZ');
-  plcAddVarName(plcOutVarNames,'O_TempBE');
-  plcAddVarName(plcOutVarNames,'O_FF');
-  plcAddVarName(plcOutVarNames,'O_LevegoBE');
-  plcAddVarName(plcOutVarNames,'O_CsucsZAR');
-  plcAddVarName(plcOutVarNames,'O_CsucsNYIT');
-  plcAddVarName(plcOutVarNames,'O_YSignal');
-  plcAddVarName(plcOutVarNames,'O_MdarabBE');
-  plcAddVarName(plcOutVarNames,'O_MdarabKI');
-  plcAddVarName(plcOutVarNames,'O_Vilagitas');
-  plcAddVarName(plcOutVarNames,'O_LefujasBE');
-  plcAddVarName(plcOutVarNames,'O_HSzenzorEl');
-  plcAddVarName(plcOutVarNames,'O_SzenzorLazit');
-  plcAddVarName(plcOutVarNames,'O_SzenzorRatol');
-  plcAddVarName(plcOutVarNames,'O_SzenzorEL');
-  plcAddVarName(plcOutVarNames,'O_M12');
-  plcAddVarName(plcOutVarNames,'O_LedG1');
-  plcAddVarName(plcOutVarNames,'O_LedG');
-  plcAddVarName(plcOutVarNames,'O_LedG3');
-  plcAddVarName(plcOutVarNames,'O_LedG4');
-  plcAddVarName(plcOutVarNames,'O_LedSG');
-  plcAddVarName(plcOutVarNames,'O_Motor2');
+  //PLC       //PM-25-0030
+  metrixAddVarName(metrixOutVarNames,'O_FF');
+  metrixAddVarName(metrixOutVarNames,'O_LevegoBE');
+  metrixAddVarName(metrixOutVarNames,'O_CsucsZAR');
+  metrixAddVarName(metrixOutVarNames,'O_CsucsNYIT');
+  metrixAddVarName(metrixOutVarNames,'O_MdarabBE');
+  metrixAddVarName(metrixOutVarNames,'O_MdarabKI');
+  metrixAddVarName(metrixOutVarNames,'O_Vilagitas');
+  metrixAddVarName(metrixOutVarNames,'O_SzenzorLazit');
+  metrixAddVarName(metrixOutVarNames,'O_MdarabLE');
+  metrixAddVarName(metrixOutVarNames,'O_LefujasBE');
+  metrixAddVarName(metrixOutVarNames,'O_LedG1');
+  metrixAddVarName(metrixOutVarNames,'O_LedG2');
+  metrixAddVarName(metrixOutVarNames,'O_LedSG');
+
+  //Robot
+//  metrixAddVarName(metrixOutVarNames,'RO_Ready');
+//  metrixAddVarName(metrixOutVarNames,'RO_Busy');
+//  metrixAddVarName(metrixOutVarNames,'RO_Meres_fut');
+//  metrixAddVarName(metrixOutVarNames,'RO_Failer');
+//  metrixAddVarName(metrixOutVarNames,'RO_darabUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_PartPresent');
+//  metrixAddVarName(metrixOutVarNames,'RO_Jodb');
+//  metrixAddVarName(metrixOutVarNames,'RO_UnloadAuth');
+//  metrixAddVarName(metrixOutVarNames,'RO_GripperOpen');
+//  metrixAddVarName(metrixOutVarNames,'RO_LoadAuth');
+//  metrixAddVarName(metrixOutVarNames,'RO_DMCError');
+//  metrixAddVarName(metrixOutVarNames,'RO_RobotMode');
+//  metrixAddVarName(metrixOutVarNames,'RO_Uzemkesz');
+//  metrixAddVarName(metrixOutVarNames,'RO_Selejt');
+//  metrixAddVarName(metrixOutVarNames,'RO_EtalonUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValminUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValmaxUlek');
+//  metrixAddVarName(metrixOutVarNames,'RO_EtalonKeres');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValminKeres');
+//  metrixAddVarName(metrixOutVarNames,'RO_ValmaxKeres');
+//  metrixAddVarName(metrixOutVarNames,'RO_Karanten');
 end;
 
-procedure TFrmMain.plcAddVarName(var arr: TStringArray; varName: String);
+procedure TFrmMain.metrixAddVarName(var arr: TStringArray; varName: String);
 var
   len: integer;
 begin
@@ -14324,14 +14526,14 @@ begin
   plcOutPortCount := i;
 end;
 
-function TfrmMain.getPlcInVarNames():TSTringArray;
+function TfrmMain.getMetrixInVarNames():TSTringArray;
 begin
-  result := plcInVarNames;
+  result := metrixInVarNames;
 end;
 
-function TfrmMain.getPlcOutVarNames():TSTringArray;
+function TfrmMain.getMetrixOutVarNames():TSTringArray;
 begin
-  result := plcOutVarNames;
+  result := metrixOutVarNames;
 end;
 
 function TfrmMain.getPlcInPortCount():integer;
@@ -14344,6 +14546,55 @@ begin
    result := plcOutPortCount;
 end;
 
+procedure TfrmMain.Vilagitas_BE();   //PM-25-0030
+begin
+  PLC_set(O_Vilagitas);
+end;
+
+procedure TfrmMain.Vilagitas_KI();   //PM-25-0030
+begin
+  PLC_reset(O_Vilagitas);
+end;
+
+procedure TfrmMain.Tisztitas_BE();   //PM-25-0030
+begin
+  PLC_set(O_LefujasBE);
+end;
+
+procedure	TfrmMain.Tisztitas_KI();   //PM-25-0030
+begin
+  PLC_Reset(O_LefujasBE);
+end;
+
+procedure TfrmMain.LedStart_1_BE();  //PM-25-0030
+begin
+  PLC_set(O_LedG1);
+end;
+
+procedure TfrmMain.LedStart_1_KI();  //PM-25-0030
+begin
+  PLC_Reset(O_LedG1);
+end;
+
+procedure TfrmMain.LedStart_2_BE();  //PM-25-0030
+begin
+  PLC_set(O_LedG2);
+end;
+
+procedure	TfrmMain.LedStart_2_KI();  //PM-25-0030
+begin
+  PLC_Reset(O_LedG2);
+end;
+
+procedure TfrmMain.LedSTOP_BE();     //PM-25-0030
+begin
+  PLC_set(O_LedSG);
+end;
+
+procedure TfrmMain.LedSTOP_KI();     //PM-25-0030
+begin
+  PLC_Reset(O_LedSG);
+end;
 
 end.
 

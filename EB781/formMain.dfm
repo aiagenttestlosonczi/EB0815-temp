@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = TabAtall
+    ActivePage = Tabsensor
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -17669,7 +17669,7 @@ object frmMain: TfrmMain
           Width = 325
           Height = 147
           BorderColor = clBlack
-          Caption = 'Mitutoy RJ-210 port  /38400,8,N,1/'
+          Caption = 'Mitutoy RJ-220 port  /38400,8,N,1/'
           Color = 7361596
           ParentBackground = False
           ParentColor = False
@@ -17753,7 +17753,7 @@ object frmMain: TfrmMain
           end
           object Button10: TButton
             Left = 17
-            Top = 116
+            Top = 117
             Width = 126
             Height = 27
             Caption = 'Open, save, ver'
@@ -18387,6 +18387,8 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 1
+      ExplicitTop = 37
       object Button37: TButton
         Left = 671
         Top = 325
@@ -18404,8 +18406,8 @@ object frmMain: TfrmMain
         OnClick = s_be
       end
       object NyomasSzenzorGroup: TAdvGroupBox
-        Left = 835
-        Top = 591
+        Left = 481
+        Top = 292
         Width = 455
         Height = 260
         BorderColor = clBlack
@@ -18855,8 +18857,8 @@ object frmMain: TfrmMain
         end
       end
       object AirgageModulGroup: TAdvGroupBox
-        Left = 817
-        Top = 50
+        Left = 728
+        Top = -22
         Width = 391
         Height = 553
         BorderColor = clBlack
@@ -18893,7 +18895,7 @@ object frmMain: TfrmMain
         end
         object AirST: TLabel
           Left = 173
-          Top = 528
+          Top = 529
           Width = 61
           Height = 21
           Alignment = taCenter
@@ -19106,8 +19108,8 @@ object frmMain: TfrmMain
         end
       end
       object MeretSeged: TAdvGroupBox
-        Left = 832
-        Top = -4
+        Left = 942
+        Top = 345
         Width = 459
         Height = 554
         BorderColor = clBlack
@@ -21644,8 +21646,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -861
-          Width = 269
+          Top = -884
+          Width = 265
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21664,7 +21666,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 250
+          ExplicitWidth = 246
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -27370,7 +27372,7 @@ object frmMain: TfrmMain
                 'LPMSys mez'#337'n'#233'v')
               ColWidths = (
                 50
-                113)
+                126)
             end
           end
         end
@@ -43354,7 +43356,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 359
+      Width = 357
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -43770,7 +43772,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C010104009400DC0A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400E00A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
