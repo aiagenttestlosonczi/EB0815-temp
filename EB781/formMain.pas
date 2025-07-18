@@ -834,9 +834,9 @@ type
     procedure LVDTTablaDblClickCell(Sender: TObject; ARow, ACol: Integer);
 
     procedure PLC_Proc(Sender: TObject);
-    procedure PLC_Proc0748(Sender: TObject);
+
     procedure KezimeresD18(Start: Boolean);
-    procedure MSEQ50(Sender: TObject);
+
 
 
 //    procedure meres_start(Sender: TObject);
@@ -1387,8 +1387,31 @@ type
     function SaveLogoutTimes():boolean;                   //PM-25-0021
     function LoadLogoutTimes():boolean;
     procedure Button16Click(Sender: TObject);
-    procedure Button17Click(Sender: TObject);                   //PM-25-0021
-//
+    procedure Button17Click(Sender: TObject);             //PM-25-0021
+
+
+  	function isManualStartRequested(): boolean;     //PM-25-0030
+    function isStopRequested(): Boolean;            //PM-25-0030
+    procedure stopRequested();                       //PM-25-0030
+  	function isCalibNeeded(): Boolean;              //PM-25-0030
+  	function isCalibNeededSoon(): Boolean;          //PM-25-0030
+  	procedure sendCalibNeededToRobot();             //PM-25-0030
+  	function isMachineBased(): boolean;             //PM-25-0030
+  	procedure calResultReset();                     //PM-25-0030
+  	function isCalibrationOK(): boolean;            //PM-25-0030
+  	procedure PLC_Proc_Measure(Sender: TObject);    //PM-25-0030
+  	procedure PLC_Proc_ShutDown();                  //PM-25-0030
+  	procedure getCode();                            //PM-25-0030
+  	procedure startMeas();                          //PM-25-0030
+  	function isMeasDone(): boolean;                 //PM-25-0030
+	  procedure stopMeas();                           //PM-25-0030
+	  procedure evaluateMeas(Sender: TObject);	      //PM-25-0030
+    function isEmergency(): Boolean;                 //PM-25-0030
+    procedure emergencySTOP();                      //PM-25-0030
+
+
+
+    //
 
   private
 //    LineData: Ansistring;
@@ -1447,23 +1470,13 @@ function strToFloatP(s: string): Real;
 
 
 var
-
+  progSetupDone: boolean = false;
+  originalTitle: string;
 
   //------IO-k--------------------------PM-25-0017----------
-  O_Motor05,O_MdarabLE, O_LedZ, O_TempBE, O_FF, O_LevegoBE, O_CsucsZAR, O_CsucsNYIT,
-  O_YSignal, O_MdarabBE, O_MdarabKI, O_Vilagitas, O_LefujasBE, O_HSzenzorEl,
-  O_SzenzorLazit, O_SzenzorRatol, O_SzenzorEL, O_M12, O_LedG1, O_LedG2,
-  O_LedG3, O_LedG4, O_LedSG, O_Motor2, I_darabKINT, I_darabBENT, I_CsucsNYITVA,
-  I_CsucsZARVA, I_MotorPOZ, I_MotorPOZ2, I_darabUlek, I_TempHatul, I_9, I_EmOK,
-  I_StartG1, I_StartG2, I_StartG3, I_StartG4, I_StopG, I_FF_OK, I_18, I_19,
-  I_20, I_21, I_22, I_23, I_24, I_AirSupply, RO_Ready, RO_Busy, RO_Meres_fut,
-  RO_Failer, RO_darabUlek, RO_PartPresent, RO_Jodb, RO_UnloadAuth,
-  RO_GripperOpen, RO_LoadAuth, RO_DMCError,   RI_RobotReady, RI_Start1,
-  RI_Start2, RI_Start3, RI_Start4 , RI_RobotOut, RI_LoadedPart, RI_UnloadedPArt,
-  RI_KalibSTART, RO_RobotMode, RO_Uzemkesz, RO_Selejt,   RO_EtalonUlek,
-  RO_ValminUlek, RO_ValmaxUlek, RO_EtalonKeres, RO_ValminKeres, RO_ValmaxKeres,
-  RO_Karanten, RI_MeresSTART, RI_ValminSTART, RI_ValmaxSTART, RI_Studer1,
-  RI_Studer2: integer;
+  //PLC, Robot inputok változói
+  //ToDo
+
   //---------------------------------------IO-k-PM-25-0017------
 
   archiver: TZipForge;
@@ -2405,1518 +2418,6 @@ begin
 end;
 
 
-
-
-procedure TfrmMain.PLC_Proc(Sender: TObject);
-var
-  s: string;
-  i, k, xSel, xKar, sensor: integer;
-  st, em_stop, ErdMeres: boolean;
-  TestOkNok, Start, NewKseq: boolean;
-  TempUz: integer;
-  c: TColor;
-  tc:Real;
-begin
-
-  try
-    //D18Merve
-
-    if not PLCInp(I_EmOK) then inc(EM_cnt)
-                          else EM_Cnt := 0;   //EM_NOK keyence inverz 2019.10.29.
-
-    em_stop := EM_cnt > 3;
-
-    if em_stop then
-    begin
-      MindenKI(nil);
-      SetUzenet('Fényfüggöny vagy vészstop benyomva!!', piros);      //  ' Emergency STOP:'
-      m_seq := 105; //Stop Gombra vár
-      btnStart.Enabled := false;
-      PirosClick := false;
-      exit;
-    end;
-
-    if m_seq=105 then
-    begin
-      SetUzenet('Alapra állításhoz nyomj Stop gombot!!', piros);      //' Wait for STOP btn'
-      if not PLCInp(I_StopG) then exit;                               // Stoppal hozható ki innen
-      meres_stop2(sender);
-    end;
-
-
-    if ((FFKikapcsolva = true) or (M_seq < 2)) then PLC_Set(O_FF)      //lehet nyúlkálni, szervizben és mérésen kívül kikapcsolva
-                                               else PLC_ReSet(O_FF);  //függöny aktív
-
-
-    if KeziElhuzasBE  then
-        begin
-          PLC_Reset(O_SzenzorLazit);
-          PLC_ReSet(O_SzenzorEL);
-        end;
-
-   if (GetTickCount > VakumTimer) then PLC_Reset(O_SzenzorLazit);
-
-   //ide jött 2024.02.23.
-   if GetTickCount < MessTimer then exit;
-
-    NewKseq := k_seq <> LastKseq;
-    LastKseq := k_seq;
-
-
-    Assert(NDebug, '>0');      //első assert auto törlés
-    Assert(NDebug, '>>');      //első assert auto törlés
-
-   ////-----------------------------------------------------------------
-
-
-    btnStart.Enabled := not Robotmod and (m_seq = 1);           //indítható ha nem robotmód
-
-    if not EtalonEll.Checked then  DMC_OK := true;   //nincs kód ellenőrzés
-
-
-    if DMC_OK then
-        begin
-          TempUz := 0 + K_seq;
-          Assert(NDebug, '>>');
-        end
-        else
-        begin
-          TempUz := 100 + K_seq;
-          Assert(NDebug, '>>');
-        end;
-
-    if (K_seq = 0) and ((kalibralni < 1) or (cbKPerc.Checked and (KalibralniMost < Now))) then
-     begin
-      kalkov(nil);              //kalibrálásig idő ellenőrzés
-      cbContMes.Checked:=false;
-     end;
-
-
-    if (m_seq < 2) and (Uzenet_seq <> TempUz) then
-    begin
-      Uzenet_seq := TempUz;
-
-      Assert(NDebug, '>>');
-
-      if NewKseq then
-      begin
-        if DMC_OK or not EtalonEll.Checked then
-        begin
-          s := ' a mérőkészülékbe!';
-          c := clYellow;
-        end
-        else
-        begin
-          s := ' a kódolvasóba!';
-          c := clSkyBlue;
-        end;
-
-        if EtalonEll.Checked then
-          case k_seq of         //nincs indítás
-            0:
-              SetUzenet(' Tedd a munkadarabot ' + s, c);
-            1:
-              SetUzenet(' Kalibrálás: Tedd az ' + EtalonID.Text + ' etalont' + s, c);
-            2:
-              SetUzenet(' Min. Validálás: Tedd az ' + ValMinID.Text + ' alsó határos mintát' + s, c);
-            3:
-              SetUzenet(' Max. Validálás. Tedd az ' + ValMaxID.Text + ' felső határos mintát' + s, c);
-          end
-        else
-          case k_seq of         //nincs indítás
-            0:
-              SetUzenet(' Tedd a munkadarabot ' + s, c);
-            1:
-              SetUzenet(' Kalibrálás: Tedd az etalont' + s, c);
-            2:
-              SetUzenet(' Min. Validálás: Tedd az alsó határos mintát' + s, c);
-            3:
-              SetUzenet(' Max. Validálás. Tedd az felső határos mintát' + s, c);
-          end;
-      end;
-    end;
-
-    if (Sender <> nil) then
-    begin
-      //prb
-      if ADTimer < 1000 then inc(ADTimer);
-      stopper := gettickcount;
-
-      //PLC
-      //emstop kezelés
-      if PLCInp(I_StopG) and (m_seq <= 105) and (m_seq > 0) then      //
-       begin
-        meres_stop2(nil);
-       end;
-
-
-
-      if (em_stop) or (m_seq > 99) then      // or (m_seq=5)
-      begin
-        if m_seq < 105 then         // új esemény
-        begin
-          if em_stop then
-            SetUzenet(MSS('M0067', M0067), piros);   //#     '  Fényfüggöny megszakítás miatt a mérés leállítva!'
-
-          RobotUzemKi(Sender);
-          ResetR2(RO_RobotMode);  //Robot OFF, not Ready
-          ResetR2(RO_Ready);      //robot Ready jel törlése
-          if SJ220VanBox.Checked then
-            SJ220Return(Sender);
-          m_seq := 105;
-
-          Levego_KI(Sender);
-          Motor_Ki(Sender);
-                         //  Lefujas_KI(sender);
-          Darab_KI(Sender);
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-        if em_stop then
-        begin
-          Assert(NDebug, '>>');
-          exit;  //!!!!!!  elengedésre vár
-        end;
-
-        if ((m_seq = 105) and PLCInp(I_StopG)) or (m_seq = 110) then   // sárga g.      //Stoppal hozható ki innen
-        begin
-          sleep(500);
-          m_seq := 150;     //btn STOP
-          PLC_Set(O_LedSG);  // I_StopG
-          PLC_ReSet(O_LedG1);  // I_StartG1
-          PLC_ReSet(O_LedG2);  // I_StartG2
-          Assert(NDebug, '>>');
-          exit;
-        end;
-                  //-------------------------
-
-        if not PLCComm.Active and (Form5.plc_Direct_Input.Checked = False) then
-        begin
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-        if (m_seq > 2) and (m_seq < 151) and PLCInp(I_StopG) then   //mérés stop gomb
-        begin
-          M_Timer := GetTickCount;
-          m_seq := 9;
-          Assert(NDebug, '>>');
-          PLC_Set(O_LedSG);  // I_StopG
-        end;
-
-      end;
-                //*************************************************************************
-
-      st := not em_stop;
-
-      if (m_seq > 1) and CheckTimer(100) then      //(GetTickCount < (M_Timer+msec));
-      begin
-        Assert(NDebug, '>>');
-        exit;      //művelet timer várakozás
-      end;
-                ////// m_seq test
-    end;
-
-// Single step
-    if cbSStep.Checked and (m_seq > 1) and (not SStep) then
-        begin
-          Assert(NDebug, '>>');
-          exit;
-        end;
-    SStep := false;
-
-  //MSEQ*********************************************************
-    Assert(NDebug, '>>');
-
-    case m_seq of
-      0:
-        begin
-
-          HS := 1;
-          ZoldClick := false;
-          D18Cnt := 0; // külsőt kell mérni!!
-          D18Merve.Visible := false;
-          //DMC_seq:=0;
-          SRCodeTimer:=0;
-          PLC_ReSet(O_LedG1);
-          PLC_ReSet(O_LedG2);
-
-          if cbRobotSTOP.Checked then
-          begin
-            Assert(NDebug, '>>');
-            exit;
-          end;
-
-          if CheckTimer(1000) then
-            exit;      //letolásra vár 1sec
-
-          Assert(NDebug, '>>');
-
-          ReSetR2(RO_Meres_fut);   //ciklus vége
-
-          DMC_OK := false;
-          EtalonID_OK := false;
-
-          SargaG := false;
-
-          Meresmegszakitva := false;
-
-     //---------------------
-          MindenKI(Sender);     //FF feltételes Aktiválása
-      //----------------
-
-          Levego_Be(nil);
-//          Elhuzas_BE(nil);
-
-          M_Timer := GetTickCount;
-          M_Timer := M_Timer + 2000;
-
-          Assert(NDebug, '>>');
-
-         // PlsLVDT := false;
-
-          RzOk1 := false;
-          RzOk2 := false;
-          Pathpanel.Visible := false;
-          Assert(NDebug, '>>');
-
-
-          Csucs_Nyit(nil); //2024.11.29.
-          if PLCInp(I_StartG1) or PLCInp(I_StartG2) then  exit;  //elengedésre vár
-
-          M_seq := 1;
-        end;
-
-      1:
-        begin
-
-          if cbAutoLogout.checked then  CheckAutoLogout(nil);     //PM-25-0021
-
-
-
-          PLC_ReSet(O_LedG1);
-          PLC_ReSet(O_LedG2);
-//          if not kezielhuzasbe then Elhuzas_BE(nil);
-
-          Start :=Tabmeres.TabVisible and  Zoldclick or PLCInp(I_StartG1) or PLCInp(I_StartG2) or cbContMes.Checked ; // or
-          ZoldClick := false;
-
-          if Start then     //24.01.25.
-             begin
-               if PLCInp(I_StartG1)and  not (AktCNC = 1) then SelCNC(1);
-               if PLCInp(I_StartG2)and  not (AktCNC = 2) then SelCNC(2);
-             end;
-
-
-     // mérés, kalibrálás, validálás indítás
-        if (SHexagon>0) and (cbExtMeasUsed.Checked)then  //PM-25-0002
-          begin
-              if (Start and (not PLCInp(I_darabUlek))) or (D18Cnt > 0) then
-              begin
-                Assert(NDebug, '>>');
-                if AktCNC=2 then  PLC_Set(O_LedG2)
-                            else  PLC_Set(O_LedG1);
-
-                KezimeresD18(Start);
-                if not D18Merve.Visible then exit;
-
-                M_Timer := GetTickCount + 2000;
-
-              end;
-          end;
-
-
-          if not Start then
-          begin
-            if not PLCInp(I_darabUlek) or not D18Merve.Visible then     // (D18Cnt<100)
-            begin
-
-              case k_seq of         //nincs indítás
-                0:
-                  SetUzenet(' Munkadarab mérés következik.', clYellow);
-                1:
-                  SetUzenet(MSS('x', ' Kalibrálás következik /etalon: %s/.', [EtalonID.Text]), clYellow);
-                2:
-                  SetUzenet(MSS('x', ' Validálás min. következik /%s/.', [ValminID.Text]), clYellow);
-                3:
-                  SetUzenet(MSS('x', 'Validálás max. következik /%s/.', [VAlmaxID.Text]), clYellow);
-              end;
-              Assert(NDebug, '>>');
-            end;
-
-            exit;
-          end;
-
-
-          Assert(NDebug, '>>');
-          if not (PLCInp(I_darabKINT) and PLCInp(I_CsucsNYITVA) and PLCInp(I_MotorPOZ)) then
-            begin
-              if Wait_msec(3000) then
-              begin
-                Assert(NDebug, '>>');
-                exit; //max 3 sec várakozás csúcs nyitásra
-              end;
-               ResetR2(RO_Ready);
-               Label25.Caption := 'St  NOk';
-               SetUzenet(MSS('M0069', M0069), clYellow);     // 'A készülék nincs alapon (db kint, csúcs nyitva)!!!'
-               messTimer := GetTickCount + 3000;
-               //M_Timer := GetTickCount + 2000; //hiba esetén 2000msec várakozás
-               Assert(NDebug, '>1');
-              exit;
-            end;
-
-          Label25.Caption := 'St  Ok';
-
-          ResetR2(RO_EtalonKeres);    //nincs kalibrálás
-          ResetR2(RO_ValminKeres);   //val_min
-          ResetR2(RO_ValmaxKeres);   //val_max
-
-          Assert(NDebug, '>>');
-          if (kalibralni < 1) or (cbKPerc.Checked and (KalibralniMost < Now)) then   //kalibrálásig idő ellenőrzés
-            begin
-              Assert(NDebug, '>>');
-              SetR2(RO_EtalonKeres);    //Etalon kérés robot felé
-              etalon_meres(Sender)      //kalibrálás és etelon ellenőrzés
-            end
-            else
-            begin
-              Assert(NDebug, '>>');
-              increment_db(false);     //Val min, max, erdesség  ellenorzes
-
-              if AlsoMintaEllenorzes.Checked and ValMin then
-                SetR2(RO_ValminKeres)
-              else if FelsoMintaEllenorzes.Checked and ValMax then
-                SetR2(RO_ValmaxKeres);
-            end;
-
-          btnStart.Enabled := not Robotmod;           //indítható ha nem robotmód
-
-          Assert(NDebug, '>>');
-
-          messTimer := GetTickCount + 3000;
-          M_Timer := GetTickCount + 2000; //hiba esetén 2000msec várakozás
-
-
-          if not PLCInp(I_darabUlek) then
-                begin
-
-                  if SRCodeTimer > 0 then
-                      begin
-                        StopSR600(nil);
-                        lblDMC.caption := '';
-                        DMC := '';
-                        DMC_OK := false;
-                        SRCodeTimer := 0;
-                      end;
-                 // SetUzenet(' Az induktív kapcsoló nem érzékel munkadarabot!' + #13#10 + ' A mérés csak munkadarabbal indítható!', clRed);
-
-                  Assert(NDebug, '>>');
-
-                  exit;   //tilt ha nincs db
-                end;
-
-     //     end;
-
-          messTimer := 0;
-          M_Timer := 0;    //rögtön indul
-
-   //kézi mód és start feltétel oké
-
-          if (btnStart.Enabled) and Start then
-              begin
-                if not D18Merve.Visible and cbExtMeasUsed.Checked then     //PM-25-0002
-                  begin
-                    MSG_DLG('x', ' Előbb mérj D18,0-at! ', mtWarning);
-                    Assert(NDebug, '>>');
-                    exit;
-                  end;
-
-                PLC_ReSet(O_LedG1);
-                PLC_ReSet(O_LedG2);
-
-                case AktCNC of
-                  2: PLC_Set(O_LedG2);
-                  else PLC_Set(O_LedG1);
-                end;
-                KeziElhuzasBE:=false;
-
-                DMC_OK := false;
-                SRCodeTimer:=0;
-                m_seq := 2;
-
-                Assert(NDebug, '>>');
-                exit;
-              end;
-          // {$endif}
-          Assert(NDebug, '>>');
-          exit;
-    //  end;   //kézi mód
-
-          Assert(NDebug, '>>');
-
-        end; //1:
-
-//***************************************************
-//*************** m_seq =2 Start ********************
-//***************************************************
-      2..49:
-        begin
-          PLC_Proc0748(nil);
-        end;
-
-
- // ******** mérés kiértékelés
-        50:
-        begin
-          MSEQ50(Sender);
-        end;
-//
-      105:
-        begin               //Stopppal hozható ki innen
-        end;
-//
-      110: //alapra állítás
-        begin
-          m_seq := 150;
-          HS := 1;
-        end;
-
-
-    /////////////////////////////////////////////////////////////////////////////////////////////////
-        150:
-        begin         // Leállítás,  STOP elengedésre vár
-          Levego_BE(nil);         //levegő be
-//          Elhuzas_BE(Sender);
-          SetUzenet(MSS('M0115', M0115), Sarga);  //#   ' Várj!! Készülék alapraállítás!!'
-          Uzenet.height := 28;
-          Uzenet.Color := Sarga;
-
-          M_Timer := GetTickCount;
-          m_seq := 152;
-        end;
-
-      152:
-        begin
-          if CheckTimer(1000) then
-            exit;      //0.7 sec várakozás
-          Mintakerek_FEL(Sender);
-//          Elhuzas_BE(Sender);
-          Darab_Ki(Sender);
-          SetUzenet(MSS('M0116', M0116), clBlack); //;    //munkadarab Ki     //#    ' Darab KI, motor null. pozícióba. '
-          M_Timer := GetTickCount;
-          m_seq := 153;
-        end;
-
-      153:
-        begin
-          if CheckTimer(1000) then
-            exit;      //0.7 sec várakozás
-          if not PLCInp(I_darabKINT) then
-            exit;
-          Motor_be(Sender);             //Motor be
-          M_Timer := GetTickCount + 1000;   //1 sec forgatás
-          m_seq := 155;
-          exit;
-
-        end;
-
-      154:
-        begin
-          if not (Odd(MotorCnt) and PLCInp(I_MotorPOZ) or not Odd(MotorCnt) and not PLCInp(I_MotorPOZ)) then
-          begin
-            if WDog(10000) then
-              exit;
-
-            Motor_ki(Sender);             // time out:Motor ki
-            SetUzenet('Idő túllépés hiba. Motor nincs alapon', clRed);
-            exit;
-          end;
-
-      //HL vagy LH él
-          inc(MotorCnt);
-          if PLCInp(I_MotorPOZ) or (MotorCnt < 2) then
-            exit;
-          Motor_ki(Sender);
-          m_seq := 155;
-        end;
-
-      155:
-        begin
-          Motor_ki(Sender);
-
-          Csucs_nyit(Sender);
-          Letolas_BE(Sender);
-          SetUzenet(MSS('M0117', M0117), clBlack); //;       //# ' Csúcs NYIT, darab letol'
-
-          M_Timer := GetTickCount;
-          m_seq := 156;
-        end;
-
-      156:
-        begin
-          if CheckTimer(1000) then
-            exit;      //0.7 sec várakozás
-          MindenKI(Sender);
-          SetUzenet(MSS('M0118', M0118), clBlack); //;              //#    ' Vedd ki a munkadarabot!!'
-          meres_stop(Sender);
-          M_seq := 0;
-        end;
-///////////////////////////////////////////MSEQ
-    end;    //case mSeq
-
-  finally
-  end;
-
-end;
-
-procedure TfrmMain.PLC_Proc0748(Sender: TObject);
-var
-  i, k: integer;
-  NewMSeq,Mankod: boolean;
-begin
-
-  NewMSeq := (m_seq <> LastM_seq);
-  LastM_seq := M_seq;
-
-  case M_seq of
-    2:
-      begin        //EB0748 kód olvasás, csak kóddal indulhat a mérés
-        Assert(NDebug, '>>');
-
-        Mankod:=Length(edtLTHSnr.Text) > 0;
-        if SRCodeTimer > 1 then  Dec(SRCodeTimer);
-       //   if MatrixVanBox.Checked then      //0748 kell!!! a tájolás miatt kódolvasó     //KÓDOLVASÁS kezelés
-        begin
-         if (SRCodeTimer = 0) and PLCInp(I_darabUlek) then  //olvasó indítás
-          begin
-            DMCPanel.Color := Zold;
-            lblDMC.caption := 'scann';
-            StartSR600(nil);                  //kód olvasás start
-            DMC_OK := false;
-            SRCodeTimer := 30;  //3.0 sec
-            DMC := '';
-            Assert(NDebug, '>>');
-            SetUzenet(' Kódolvasás ' + s, clSkyBlue);
-            exit;
-          end;
-
-
-          if (SRCodeTimer = 1)and (not ManKod) then      //idő letelt nincs kód
-            begin                   //nincs kód
-            //  SRCodeTimer := 0;      //stop
-              StopSR600(nil);
-              lblDMC.caption := 'no code';
-              DMC := '';
-              SetUzenet(' Nincs érvénes kód!', clYellow);
-              Uzenet_seq := -1;
-              MessTimer:=GetTickCount +1500; // 2014.01.24.
-              m_seq:=1; //???
-              Assert(NDebug, '>>');
-              exit;
-            end;
-
-          if (SR600.ReadBufUsed > 3) or ((SRCodeTimer=2) and ManKod) then     //   edtDMC Test DMC;
-          begin
-            StopSR600(nil);
-
-            messTimer := GetTickCount + 1000;
-
-            if DMC_OK then
-            begin
-              lblDMC.Caption:=DMC;
-
-              SetUzenet(' Érvényes kód!', clYellow);
-              Uzenet_seq := -1;
-            end
-            else
-            begin
-              SetUzenet(' Nincs érvényes kód!', clYellow);
-              Uzenet_seq := -1;
-              MessTimer:=GetTickCount +3000; // 2014.01.24.
-              m_seq:=1; //???
-              exit;
-            end;
-            //DMC_seq := 12;       //NyGomb elengedésre vár
-            Assert(NDebug, '>>');        //van kód
-                      //exit;
-          end;
-
-          Assert(NDebug, '>>');
-          //DMC_seq := 0;
-          if DMC_OK then
-          begin
-            KeziDMC := '';
-            edtLTHSnr.Text := '';
-            Assert(NDebug, '>>');
-               //exit;
-          end;
-        end;  //Matrix olvaso van
-
-         MessTimer:=GetTickCount +3000;
-        if EtalonEll.Checked and DMC_OK then
-          case k_seq of
-            1:
-              if not (DMC = EtalonID.Text) then
-              begin
-                MSG_DLG('x', '    Hibás etalon DMC:' + DMC, mtError);
-                Assert(NDebug, '>>');
-                m_seq := 0;
-                exit;
-              end;
-            2:
-              if not (DMC = ValMinID.Text) then
-              begin
-                MSG_DLG('x', '    Hibás Min. Validáló DMC:' + DMC, mtError);
-                Assert(NDebug, '>>');
-                m_seq := 0;
-                exit;
-              end;
-            3:
-              if not (DMC = ValMaxID.Text) then
-              begin
-                MSG_DLG('x', '    Hibás Max. Validáló DMC:' + DMC, mtError);
-                Assert(NDebug, '>>');
-                m_seq := 0;
-                exit;
-              end;
-          end;
-        //if m_seq = 0 then  exit;
-        MessTimer:=GetTickCount;
-
-        if DMC_OK then m_seq := 3; //DMC OK indulhat  a mérés
-        Assert(NDebug, '>>');
-
-        exit;
-      end;
-
-    3:
-      begin
-        Stop_seq := 0;  //strart
-       // PlsLVDT := true; /////
-
-        CiklusIdo := now;
-        btnKalibNull.Enabled := false;
-
-
-        //ZoldClick:=false;
-        lblDMC.refresh;
-
-        sensorError := 0;
-        SenErrCnt := 0;    //mérés start hiba törlés
-        FCiklus := 0;
-        FogErrCnt := 0;
-
-
-     //   MeretTorles(nil); // előző mérések törlése
-//----------------------------------------------------------
-        btnStart.Enabled := false;
-
-        FHiba := -1;
-        //Alaphelyzet ellnőrés
-
-        if not PLCInp(I_darabKINT) then
-        begin
-          FHiba := 1;   //HIBA: A mérőfej nincs hátul!
-        end
-        else if not PLCInp(I_DarabUlek) {and InditasCsak_dbvel.Checked} then
-        begin
-          FHiba := 4; // indítás csak dbvel
-        end
-        else
-        begin
-                  //SetUzenet('Szenzor ELHÚZÁS',clBlack);   //
-                  //Csucs_Zar(nil);
-          PLC_set(O_LevegoBE);
-
-          //Elhuzas_BE(nil);             //dugattyú rátolás KI   //szenzor elhúzás BE
-          PLC_Reset(O_TempBE); //hőmérő hátra
-          M_Timer := 1000+GetTickCount; //1msec várakozás
-          m_seq:=10;
-          exit;
-         end;
-      end;   // case 3:
-
-
-
-
-
-
-    10:
-      begin
-        if NewMSeq then
-        begin
-          Levego_BE(nil);
-//          Elhuzas_BE(nil);
-          HosszElhuzas_BE(nil);
-          SetUzenet('Szenzor ELHÚZÁS', clBlack);
-          Assert(NDebug, '>>');
-        end;
-
-        //temp hátul ellenőrzés???
-
-
-        if cbElhuzas.Checked and not ElhuzasTest then       //elhúzás felühgyelet
-        begin
-          if WDog(2000) then
-          begin
-            Assert(NDebug, '>>');
-            exit;    /// 2sec vár
-          end;
-          FHiba := 6;    //elhúzás hiba
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-        m_seq := 11;
-        exit;
-      end;
-
-    11:
-      begin
-        if NewMSeq then
-        begin
-          SetUzenet('Csúcs ZÁR', clBlack);   //
-          Csucs_Zar(nil);
-          M_Timer := GetTickCount + 2000; //2000msec várakozás
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-        if not PLCInp(I_CsucsZARVA) then
-        begin
-          if Wdog(2000) then
-            exit;    /// 2sec vár
-          FHiba := 9;
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-
-        //hőmérés 2024.11.20.
-        if cbTKomp.Checked and TMPEnabled.Checked then    //van hőmérő és engedélyezve a használata
-          begin
-            case k_seq of
-             0:  if (TEMPGyakdbCnt>0) then  Dec(TEMPGyakdbCnt);  //db Cnt
-             1:  TEMPGyakdbCnt:=0;    //kalibrálás
-             2,3:TEMPGyakdbCnt:=0;    //validálás
-            end;
-
-             btnTEMPGyakClr.Caption := inttostr(TEMPGyakdbCnt);
-
-            if  not cbTEMPGyak.Checked     //mindet mérni
-                or (TEMPGyakdbCnt < 1 ) then
-             begin
-                btnTemp_BE(nil); //hőmérő előre
-                try M_Timer:=StrToInt(TempDelay.Text); except
-                  M_Timer:=10;
-                  TempDelay.Text:='10';
-                  edtTempDelayExit(nil);
-                  if M_Timer<3 then M_Timer:=3;  //minimum 3 sec
-                end;
-
-                SetUzenet('Hőmérés:'+IntToStr(M_timer)+'sec.', clBlack);
-
-                M_Timer := M_Timer*1000+GetTickCount; //x msec várakozás
-                m_seq := 12;
-                exit;
-              end;
-          end;
-
-        M_Timer := 1000+GetTickCount; //1msec várakozás
-        m_seq:=20;     //ha nincs hőmérés
-
-        Assert(NDebug, '>>');
-        exit;
-      end;
-
-    12:begin
-        TMPCMeter:=TMPCelsius;
-
-        case k_seq of
-          0:   TEMPGyakdbCnt:= TEMPGyakdb;   // hőmérés db újra indul
-          1:   TEMPGyakdbCnt:=0;             //db-t mérni
-          2,3: TEMPGyakdbCnt:=0;             // -"-
-        end;
-        btnTEMPGyakClr.Caption := inttostr(TEMPGyakdbCnt);
-
-        btnTemp_KI(nil);
-        M_Timer := 1000+GetTickCount; //1msec várakozás
-        SetUzenet('Várakozás: Hőmérő háta', clBlack);
-        m_seq:=13;
-        exit;
-       end;
-
-    13: begin
-       if not PLCInp(I_TempHatul) then
-        begin
-          if Wdog(2000) then exit;    /// 2sec vár
-          FHiba := 9;
-          exit;
-        end;
-        m_seq := 20;
-        exit;
-    end ;
-
-
-
-
-    20:
-      begin
-        if NewMSeq then
-        begin
-          SetUzenet('Darab BE', clBlack);   //
-          Darab_BE(nil);
-          M_Timer := GetTickCount + 1000; //2000msec várakozás
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-        if not PLCInp(I_darabBENT) then
-        begin
-          if Wdog(3000) then
-            exit;    /// 2sec vár
-          FHiba := 9;
-          Assert(NDebug, '>>');
-          exit;
-        end;
-//        Elhuzas_KI(nil);
-        HosszElhuzas_KI(nil);
-        SetUzenet('22. Szenzor elhúzás KI', clBlack);   //
-        M_Timer := GetTickCount + 1000; //2000msec várakozás
-
-        m_seq := 23;
-        Assert(NDebug, '>>');
-        exit;
-      end;
-
-    23:
-      begin
-        fillchar(r_puff, SizeOf(r_puff), $0);
-        mx := 0;
-        SetUzenet('23.Motor indítás, forgatás POZ2-ig', clBlack);   //
-        Motor_BE(nil);
-
-        M_Timer := GetTickCount;
-        m_seq := 24;
-        Assert(NDebug, '>>');
-        exit;
-      end;
-
-    24:
-      begin
-        if not(PLCInp(I_MotorPOZ2)) then             //P6
-        begin
-          if wdog(15000) then exit;    /// max 15 sec mérés
-          FHiba := 5;    //Mincs motor pozíció jel
-          HS := 0;
-          exit;
-        end
-        else
-        begin       //FENT, mérés 1
-          SetUzenet('24.Mérés 1.', clBlack);   //
-          M_Timer := GetTickCount;
-          HS := 2; //mérés start
-          m_seq := 25;
-          Assert(NDebug, '>>');
-          exit;
-        end;
-      end;
-
-    25:
-      begin
-        if (PLCInp(I_MotorPOZ2)) then    //várakozás I6 tólfutásra
-        begin
-          if wdog(15000) then  exit;    /// max 15 sec mérés
-          FHiba := 5;    //Mincs motor pozíció jel
-          HS := 0;
-          exit;
-        end;
-
-        SetUzenet('25.Mérés 2.', clBlack);   //
-
-        m_seq := 26;
-        Assert(NDebug, '>>');
-        exit;
-      end;
-
-    26:
-      begin
-        if not (PLCInp(I_MotorPOZ2)) then             //P6
-        begin
-          if wdog(15000) then  exit;    /// max 15 sec mérés
-          FHiba := 5;    //Mincs motor pozíció jel
-          HS := 0;
-          exit;
-        end;
-        HS:=0;                     //mérés stop
-        M_Timer:=GetTickCount;
-        SetUzenet('26.Motor alapra, Darab KI', clBlack);   //
-        Assert(NDebug, '>>');
-        Motor_BE(btnMotorBE_Bal);
-        HosszElhuzas_BE(nil);
-//        Elhuzas_BE(nil);
-        Darab_KI(nil);
-        m_seq := 27;
-        exit;
-      end;
-
-    27:
-      begin
-        if not PLCInp(I_MotorPOZ) then             //P6
-        begin
-          if wdog(10000) then  exit;    /// max 10 sec mérés
-          FHiba := 5;    //Mincs motor pozíció jel
-          Motor_KI(nil);
-          exit;
-        end;
-
-        SetUzenet('27.Darab KI', clBlack);   //
-        Motor_KI(nil);
-        m_seq := 28;
-        Assert(NDebug, '>>');
-        exit;
-      end;
-
-
-    28:
-      begin
-        if not PLCInp(I_darabKINT) then
-            begin
-              if wdog(5000) then  exit;    /// 5sec vár
-              FHiba := 9;    //idő túllépés
-              exit;
-            end;
-
-        SetUzenet('Csúcs Nyit', clBlack);   //
-        Csucs_Nyit(nil);
-        m_seq := 29;
-        Assert(NDebug, '>>');
-        exit;
-      end;
-
-
-    29: begin
-        if not PLCInp(I_CsucsNYITVA) then
-            begin
-              if wdog(5000) then  exit;    /// 5sec vár
-              FHiba := 9;    //idő túllépés
-              HosszElhuzas_KI(nil);
-//              Elhuzas_KI(nil);              exit;
-            end;
-
-          HosszElhuzas_KI(nil);
-//          Elhuzas_KI(nil);
-          mxTemp := mx;
-          SetUzenet('Mérés vége, kiértékelés.', clBlack);   //
-          m_seq := 50; ///kiértékelés
-          Assert(NDebug, '>>');
-          exit;
-        end;
-
-
-
-// Hiba kezelés
-      5:
-      begin
-      end;     //nyomj STOP gombot;
-
-    8..9:
-      begin
-
-        (*
-        ////////////////////////////////////////
-        I6Fifo:=I6Fifo shl 1;
-        if PLCInp(I_MotorPOZ2) then I6Fifo :=I6Fifo or 1;
-
-        if PLCInp(I_MotorPOZ) then I6Fifo:=0;     //I6 (rövid) érvénytelenítés
-
-
-         if (I6Fifo and $2)>0 then  BitSet(PLCInput,I_MotorPOZ2)
-                              else  BitReSet(PLCInput,I_MotorPOZ2);
-
-
-       if PLCInp(I_MotorPOZ2) then  lblStopSeq.Color:=clRed
-                              else  lblStopSeq.Color:=clMoneyGreen;    *)
-       ///////////////////////////////////////////////////
-
-        case Stop_seq of
-
-          1..2:
-            begin
-              Levego_BE(nil);         //levegő be
-//              Elhuzas_BE(nil);
-              HosszElhuzas_BE(nil);
-              btnTemp_KI(nil);
-              SetUzenet('Várakozás: szenzor elhúzás, hőmérő hátra.', clBlack);
-
-              FHiba := 0;
-
-              Stop_seq := 3;
-              M_Timer := GetTickCount + 2000;
-              Assert(NDebug, '>>');
-              exit;
-            end;
-          3:
-            begin
-              if not PLCInp(I_TempHatul) then
-                 begin
-                   FHiba := 9;     //idő túllépés
-                   //SetUzenet('Várakozás: hőmérő hátra.', clBlack);
-                   exit;
-                 end;
-
-
-              if not PLCOut(O_MdarabKI) then
-              begin                         //db ki indítás
-                Darab_KI(nil);
-                SetUzenet('Darab KI', clBlack);
-                M_Timer := GetTickCount + 1000;
-                Assert(NDebug, '>>');
-                    //  exit;
-              end;
-
-              if not PLCInp(I_darabKINT) then
-              begin
-                if wdog(3000) then
-                  exit;    ///1+3sec vár
-                FHiba := 9;                   //idő túllépés
-                Assert(NDebug, '>>');
-                      //exit;
-              end;
-                //db kint
-//              Elhuzas_KI(nil);
-              HosszElhuzas_KI(nil);
-              if (FHiba > 0) then
-                exit;
-              Stop_seq := 4;
-              Assert(NDebug, '>>');
-              exit;
-            end;
-
-          4:
-            begin
-              if not PLCOut(O_Motor2) then
-              begin                         //db ki indítás
-                Motor_BE(nil);             //default irány
-                SetUzenet('Motor > Poz1-be', clBlack);
-                //M_Timer := GetTickCount + 1000;
-                Assert(NDebug, '>>');
-                exit;
-              end;
-
-//              if (PLCInp(I_MotorPOZ) or PLCInp(I_MotorPOZ2)) then
-              if PLCInp(I_MotorPOZ2)  then   // 2. forog
-              begin
-                if wdog(15000) then
-                  exit;    ///1+5sec vár
-                FHiba := 9;                   //idő túllépés
-                Assert(NDebug, '>>');
-              end;
-
-              // 5 Ki, 6 Ki
-
-                //motor NULL pozicióban      IN5 =L IN6 = 6
-              SetUzenet('Motor > Poz2-be', clBlack);
-              //M_Timer := GetTickCount;
-              Stop_seq := 5;
-              Assert(NDebug, '>>');
-              exit;
-            end;
-
-          5:
-            begin          //motor már forog +
-              if not PLCInp(I_MotorPOZ2) then
-              begin
-
-                if wdog(15000) then
-                  exit;    ///15sec vár
-                Motor_KI(nil);
-                FHiba := 9;                   //idő túllépés
-                Assert(NDebug, '>>');
-                exit;
-              end;
-                //motor NULL2 pozicióban
-              Motor_BE(btnMotorBE_Bal);  //irányt vált
-              SetUzenet('Motor < Poz1-be', clBlack);
-              //M_Timer := GetTickCount + 1000;
-              Stop_seq := 6;
-              Assert(NDebug, '>>');
-              exit;
-            end;
-
-          6:
-            begin          //motor már forog +  POZ1 és POZ2-ig
-              if not (PLCInp(I_MotorPOZ){ and PLCInp(I_MotorPOZ2)}) then
-              begin
-                if wdog(10000) then
-                  exit;    ///10sec vár
-                Motor_KI(nil);
-                FHiba := 9;                   //idő túllépés
-                Assert(NDebug, '>>');
-                exit;
-              end;
-                //motor NULL1 pozicióban - irányból
-            //  SetUzenet('Motor Stop', clBlack);
-              Motor_KI(nil);  //Motor Stop, POZ = NULL1
-
-              Csucs_Nyit(nil);
-              SetUzenet('Motor Stop, Csúcs NYIT', clBlack);
-              M_Timer := GetTickCount + 1000; //kijelzés
-
-              Stop_seq := 7;
-              Assert(NDebug, '>>');
-              exit;
-            end;
-
-          7:
-            begin
-//              if not PLCOut(O_CsucsNYIT) then
-//              begin                         //db ki indítás
-//                Csucs_Nyit(nil);
-//                SetUzenet('Csúcs NYIT', clBlack);
-//                M_Timer := GetTickCount + 1000;
-//                Assert(NDebug, '>>');
-//              end;
-
-              if not PLCInp(I_CsucsNYITVA) then
-              begin
-                if wdog(3000) then
-                  exit;    ///1+3sec vár
-                FHiba := 9;                   //idő túllépés
-                Assert(NDebug, '>>');
-                exit;
-              end;
-                //csúcs nyitva
-              SetUzenet('Készülék alapon.', clBlack);
-              m_seq := 0;
-              Assert(NDebug, '>>');
-              PLC_Reset(O_LedSG);         //Stop nyomogomb elalszik   PM-25-0003
-              exit;
-            end;
-
-        else      //stop first step
-          begin
-            PLC_Set(O_LedSG);         //Stop nyomogomb vilagit   PM-25-0003
-            HS := 1;                  //mérés Stop
-            Levego_BE(nil);         //levegő be
-//            Elhuzas_BE(nil);        //elhúzás
-            M_Timer := GetTickCount + 1000;
-            SetUzenet('Stop. Elhúzás', clBlack);
-            Stop_seq := 2;
-            Assert(NDebug, '>>');
-            exit;
-          end;
-        end;    //Stop  case
-
-      end; //8..9
-
-  end;  //m_seq
-
-
-  case FHiba of
-    0:
-      SetUzenet('A készülék alapon.', clBlack);
-    1:
-      SetUzenet('HIBA1: A mérőfej nincs alapon (fent és lent)! Nyomj STOP gombot!', clRed);
-    2:
-      SetUzenet('HIBA2: A leszorító nincs fent! Nyomj STOP gombot!!', clRed);
-    3:
-      SetUzenet('HIBA3: A munkadarabtartó nincs kint! Nyomj STOP gombot!', clRed);
-    4:
-      SetUzenet('HIBA4: A mérés csak munkadarabbal indítható! Nyomj STOP gombot és tedd be a munkadarabot!', clRed);
-
-    5:
-      SetUzenet('HIBA5: Felfekvés hiba miatt a mérés megszakítva! Nyomj STOP gombot!!', clRed);
-
-    6:
-      SetUzenet('HIBA6: Szenzor elhúzáshiba miatt a mérés megszakítva (' + EList + ') > -100um)!! Nyomj STOP gombot!', clRed);
-
-    7:
-      SetUzenet('HIBA7: Szenzor kitolás miatt a mérés megszakítva (' + EList + ')!! Nyomj STOP gombot!', clRed);
-
-    9:
-      SetUzenet('HIBA8: A műveleti idő túllépése! Nyomj STOP gombot!', clRed);
-
-    21:
-      SetUzenet('HIBA21: A hexagon mérőfej méreten kívül (S11>200um), a mérés megszakítva!! Nyomj STOP gombot!', clRed);
-  end;  //FHiba case
-
-
-  if (FHiba > 0) then
-    m_seq := 5; //várakozás
-  Stop_seq := 1;
-
-  Assert(NDebug, '>>');
-end;
-
-procedure TfrmMain.MSEQ50(Sender: TObject);
-var
-  s: string;
-  i: integer;
-begin
-  if TMPEnabled.Visible and TMPEnabled.Checked then
-  begin
-    if k_seq = 1 then
-      edtetalonc.Text := FormatFloat('0.00', TMPCMeter)  //kalibráláskor állítja be az etalon hőfokát
-    else
-      edtDarabC.Text := FormatFloat('0.00', TMPCMeter);  //darab mérés vagy validálás darab hőfok
-  end;
-
-   // ******** mérés kiértékelés
-  begin                 //nem teszt
-    uz0 := -1; // üzi lekezelve
-    m_seq := 0;
-
-   //Rz kezelés
-    if RzOk1 then
-      ErdessegClear1(0);         //db számláló =0, mehet a NC1 számlálás max-ig
-    if RzOk2 then
-      ErdessegClear2(0);         //db számláló =0          NC2
-    if RzOk3 then
-      ErdessegClear3(0);         //db számláló =0          NC2
-
-    RzOk1 := false;
-    RzOk2 := false;
-
-    case AktCNC of
-      1:
-        begin
-          Ra := RaTemp1;
-          Rz := RzTemp1;
-          RMax := RMaxTemp1;
-        end;
-      2:
-        begin
-          Ra := RaTemp2;
-          Rz := RzTemp2;
-          RMax := RMaxTemp2;
-        end;
-      3:
-        begin
-          Ra := RaTemp3;
-          Rz := RzTemp3;
-          RMax := RMaxTemp3;
-        end;
-    end;
-
-        ////////////////////////////////////////
-    mx := mxTemp;
-    for i:=0 to mx do
-
-
-    FTUnit.mx := mx;
-    try
-      Szamitas(1);
-    except
-      ;
-    end;            //mérés kiértékelése
-
-    DatetimeToString(s, 'ss.z', now - ciklusIdo);
-    Label9.Caption := 'Cykl: ' + s + 'sec';
-
-  end;
-
-
-  case k_seq of
-    0:
-      begin
-        increment_db(true);       //darabszámláló incremet
-        try
-          Audi2D := DMC;
-          mert_mentesMind(Sender);     //mentes, ha nem kalibrálás
-        finally
-        end;
-
-        if (robotErrCnt > 0) then
-        begin
-          if DMCKell.Checked and not DMC_OK then
-            SetR2(RO_Karanten); //DMC karantén
-          setR2(RO_Selejt); //selejt
-          SxSTabla(Sender);
-          lblUzenet.Caption := MSS('M0096', M0096); //+'  '+DMC;      //Munkadarab (NOk):'
-        end
-        else if DMCKell.Checked and not DMC_OK then     //
-        begin
-          Assert(NDebug, '>>');
-          SetR2(RO_Karanten);  //DMC karantén
-          setR2(RO_Selejt);    //selejt
-
-          SxSTabla(Sender);     //selejt tároló
-          lblUzenet.Caption := MSS('M0098', M0098);           //Munkadarab karanténbe: DMC hiba';   //#
-        end
-        else
-        begin
-          setR2(RO_Jodb);   //Jó db
-          lblUzenet.Caption := MSS('M0099', M0099);           //Munkadarab (Ok):'
-        end;
-
-        ShiftTend;
-      end;
-
-    1:
-      begin
-        btnKalibNull.Enabled := true;
-
-        if cbEtalonDiagram.Checked then
-          EtalLogAppend(Sender);
-
-                //DMC ellenőrzés
-        if (DMC = EtalonID.Text) or not EtalonEll.Checked or (EtalonID.Text = dmcTest.Text) then
-        begin                         //(etalon ID oké), kalibrálás
-          btnKalibNull.Enabled := true;
-
-          if kteszt_AF(1) then
-          begin //OK
-            KalibNaplo('Ok');      //Kalib., ell. OK'
-
-            MetrixAut_kal(Sender);
-
-            if robotmod then
-            begin
-                                  //setR2(RO_Jodb); //????jelzés robot felé művelet vége
-              SetUzenet(#13 + MSS('M0100', M0100), Zold);      //A mérőállomás kalibrálva.';   //#
-              Kalibralva;
-              k_seq := 0;
-              exit;
-            end;
-
-            if (AlsoMintaEllenorzes.Checked) then
-            begin
-              k_seq := 2;
-              exit;
-            end;
-
-            if (FelsoMintaEllenorzes.Checked) then
-            begin
-              k_seq := 3;
-              exit;
-            end;
-
-            Kalibralva;
-            SetUzenet(MSS('M0104', M0104), Zold);  //Mérőállomás kalibrálva.';
-            M_Timer := GetTickCount + 3000;
-            k_seq := 0;
-            exit;
-          end;
-
-                          // kalib not oke
-                          //???setR2(RO_Selejt); //jelzés robot felé kalibrálás vége NOK
-          KalibNaplo('NOk');      //Kalib., ell. OK'
-          RobotUzemKi(Sender);
-
-          if RobotMod then
-          begin
-            SetUzenet(MSS('M0105', M0105), Piros);        //Hibás munkadarab. Robot STOP!!'
-            M_Timer := GetTickCount + 3000;
-          end
-          else
-          begin
-            MSG_DLG('M0106', M0106, mtError);         //Kalibrálás a nagy eltérés miatt nem engedélyezett.'+#13+' Próbálj újra kalibrálni!!'
-          end;
-
-          etabla.Refresh;
-          exit;
-        end;
-
-                    //(etalon ID hiba)  Hibás etalon DMC
-        RobotUzemKi(Sender);
-
-        s := MSS('M0107', M0107) + EtalonID.Text;  //ezt használd:
-        MSG_DLG('x', s, mtError);
-        etabla.Refresh;
-        exit;
-      end;
-
-    2:
-      begin
-        if (DMC = ValMinID.Text) or not EtalonEll.Checked or (ValMinID.Text = dmcTest.Text) then
-        begin                           //(val. min ID oké) min. validálás
-          if kteszt_AF(2) then
-          begin //OK
-            ValidMinClear(Sender);
-            if not FelsoMintaEllenorzes.checked then
-            begin
-              Kalibralva; // ha
-              SetUzenet(MSS('M0201', M0201), Zold);     // kalibrálva, validálva
-              M_Timer := GetTickCount + 3000;
-              k_seq := 0;
-              exit;
-            end;
-
-            if (not robotmod) then
-              K_seq := 3;
-
-            exit;
-          end;
-                       //Val min Notok
-
-          if RobotMod then
-            RobotUzemKi(Sender)
-          else if ValidalasIsmetles.Checked then
-          begin
-                                      //SetUzenet('Validálási hiba!! ' + MSS('M0109',M0109,[ValMinID.text]),Piros);
-            SetUzenet(MSS('x', ' Alsó minta validálás a nagy eltérés miatt sikertelen.\n  Próbáld újra a validálást!  Val.min:' + ValMinID.Text), Piros);
-
-            M_Timer := GetTickCount + 1000;
-            K_seq := 2;       //ismétlés
-            exit;
-          end;
-
-          SetUzenet(MSS('M010', M0110), Piros);       //Alsó minta validálás a nagy eltérés miatt sikertelen.'+#13+' Próbálj újra kalibrálni!!'
-          M_Timer := GetTickCount + 1000;
-          K_seq := 0;
-          exit;
-        end;
-
-
-                  //ValminID hibás!!
-        RobotUzemKi(Sender);
-        s := MSS('M0111', M0111) + lblDMC.Caption;
-        MSG_DLG('x', s, mtError);
-      end;
-
-    3:
-      begin
-        if (DMC = ValMaxID.Text) or not EtalonEll.Checked or (ValMaxID.Text = dmcTest.Text) then
-        begin                                               //(val. max ID oké) max. validálás
-          if kteszt_AF(3) then
-          begin //OK
-            ValidMaxClear(Sender);
-            Kalibralva; // ha
-            SetUzenet(MSS('M0201', M0201), Zold);     // kalibrálva, validálva
-            M_Timer := GetTickCount + 2000;
-            k_seq := 0;
-            exit;
-          end;
-
-
-
-                        //Val max Not OK
-          if RobotMod then
-            RobotUzemKi(Sender)
-          else if ValidalasIsmetles.Checked then
-          begin           //Val max. ismétlés
-            SetUzenet(mss('x', ' Felső minta validálás a nagy eltérés miatt sikertelen.\n  Próbáld újra a validálást!  Val.max:' + ValMaxID.Text), Piros);
-            K_seq := 3;
-            M_Timer := GetTickCount + 2000;
-            exit;
-          end;
-
-          SetUzenet(MSS('M0112', M0112), Piros);     //Felső minta validálás a nagy eltérés miatt sikertelen.'+#13+' Próbálj újra kalibrálni!!'
-          M_Timer := GetTickCount + 1000;
-          k_seq := 0;
-          exit;
-        end;
-                  //ValminID hibás!!
-        RobotUzemKi(Sender);
-        s := MSS('M0113', M0111) + lblDMC.Caption;        //Hibás Max. Validáló DCM:'
-        MSG_DLG('x', s, mtError);
-      end;     //3:
-  end;
-  k_seq := 0;
-
-end;
 
 procedure TfrmMain.FormsInit;
 begin
@@ -6210,7 +4711,7 @@ begin
   DMC := 'NC';           //  xx#
   DMC_OK := True;
 
-  if not MatrixVanBox.Checked then  exit;   //Kódolvasó VAN
+  if not MatrixVanBox.Checked then exit;   //Kódolvasó VAN
 
   DMC := '';           //  xx#
   DMC_OK := false;
@@ -6229,10 +4730,6 @@ begin
   except
     ;
   end;
-
-
- ///  srx:='AA39775602S-000234##2119700046*gggg';
-
 
   if x > 0 then
   begin            //rx feldolgozása
@@ -6825,95 +5322,16 @@ begin
     iniFile := TIniFile.Create(iniPath);
 
     //----PLC_Outputs-------------------------------------------------------------------------------------
-    O_MdarabLE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabLE','999')));
-    O_Motor05 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor05','999')));
-    O_LedZ := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedZ','999')));
-    O_TempBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_TempBE','999')));
-    O_FF := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_FF','999')));
-    O_LevegoBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LevegoBE','999')));
-    O_CsucsZAR := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_CsucsZAR','999')));
-    O_CsucsNYIT := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_CsucsNYIT','999')));
-    O_YSignal := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_YSignal','999')));
-    O_MdarabBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabBE','999')));
-    O_MdarabKI := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_MdarabKI','999')));
-    O_Vilagitas := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Vilagitas','999')));
-    O_LefujasBE := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LefujasBE','999')));
-    O_HSzenzorEl := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_HSzenzorEl','999')));
-    O_SzenzorLazit := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorLazit','999')));
-    O_SzenzorRatol := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorRatol','999')));
-    O_SzenzorEL := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_SzenzorEL','999')));
-    O_M12 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_M12','999')));
-    O_LedG1 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG1','999')));
-    O_LedG2 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG2','999')));
-    O_LedG3 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG3','999')));
-    O_LedG4 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedG4','999')));
-    O_LedSG := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_LedSG','999')));
-    O_Motor2 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek','O_Motor2','999')));
+    // ToDo: outputok beolvasása ioLayout.ini-ből
 
     //----PLC_Inputs-------------------------------------------------------------------------------------
-    I_darabKINT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabKINT','999')));
-    I_darabBENT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabBENT','999')));
-    I_CsucsNYITVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_CsucsNYITVA','999')));
-    I_CsucsZARVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_CsucsZARVA','999')));
-    I_MotorPOZ := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_MotorPOZ','999')));
-    I_MotorPOZ2 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_MotorPOZ2','999')));
-    I_darabUlek := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_darabUlek','999')));
-    I_TempHatul := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_TempHatul','999')));
-    I_9 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_9','999')));
-    I_EmOK := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_EmOK','999')));
-    I_StartG1 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG1','999')));
-    I_StartG2 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG2','999')));
-    I_StartG3 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG3','999')));
-    I_StartG4 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StartG4','999')));
-    I_StopG := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_StopG','999')));
-    I_FF_OK := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_FF_OK','999')));
-    I_18 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_18','999')));
-    I_19 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_19','999')));
-    I_20 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_20','999')));
-    I_21 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_21','999')));
-    I_22 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_22','999')));
-    I_23 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_23','999')));
-    I_24 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_24','999')));
-    I_AirSupply := StrToInt((iniFile.ReadString('PLC_Inputs-ertek','I_AirSupply','999')));
+
 
     //----ROBOT_Outputs-------------------------------------------------------------------------------------
-    RO_Ready := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Ready','999')));
-    RO_Busy := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Busy','999')));
-    RO_Meres_fut := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Meres_fut','999')));
-    RO_Failer := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Failer','999')));
-    RO_darabUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_darabUlek','999')));
-    RO_PartPresent := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_PartPresent','999')));
-    RO_Jodb := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Jodb','999')));
-    RO_UnloadAuth := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_UnloadAuth','999')));
-    RO_GripperOpen := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_GripperOpen','999')));
-    RO_LoadAuth := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_LoadAuth','999')));
-    RO_DMCError := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_DMCError','999')));
-    RO_RobotMode := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_RobotMode','999')));
-    RO_Uzemkesz := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Uzemkesz','999')));
-    RO_Selejt := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_Selejt','999')));
-    RO_EtalonUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_EtalonUlek','999')));
-    RO_ValminUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValminUlek','999')));
-    RO_ValmaxUlek := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValmaxUlek','999')));
-    RO_EtalonKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_EtalonKeres','999')));
-    RO_ValminKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','RO_ValminKeres','999')));
-    RO_ValmaxKeres := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','valtozoNev','999')));
-    RO_Karanten := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek','valtozoNev','999')));
+
 
     //----ROBOT_Inputs-------------------------------------------------------------------------------------
-    RI_RobotReady := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_Start1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_Start2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_Start3 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_Start4 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_RobotOut := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_LoadedPart := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_UnloadedPArt := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_KalibSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_MeresSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_ValminSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_ValmaxSTART := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_Studer1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
-    RI_Studer2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek','valtozoNev','999')));
+
     Result := true;
   finally
     if not result then ShowMessage('I/O kiosztás olvasása fájlbl sikertelen!');
@@ -9452,135 +7870,7 @@ begin
   end;
 end;
 
-{
-procedure TfrmMain.mert_mentesMind(Sender: TObject);
-var
-  dt, FName, PFName: string;
-  nrs, hdr: ansistring;
-  fh, i, z: integer;
-  x: boolean;
-  tempColor: TColor;
-  TempSt: string;
-begin
-  if cb3149.Checked then
-    S3150Mentes(nil);
-  SaveAktTend(Sender);
-  nrs := '';
-  hdr := 'dt' + #9 + 'draw*' + #9 + 'NC' + #9 + 'Operator' + #9 + 'DMC' + #9 + '*' + #9;
 
-  dt := LogNow; //datetimetostring(dt,'yyyy.mm.dd hh:mm:ss'+#9,now);
-
-  MeresDt := now;
-  dateTimeToString(FName, 'yyymmdd', MeresDt);
-  FName := HNSOperacio.text + '_' + FName;
-
-  if not DirectoryExists(eleresi_ut + Label13.Caption) then
-    mkdir(eleresi_ut + Label13.Caption);
-
-  case AktCNC of
-    1:
-      nrs := HNSgep1.Text;
-    2:
-      nrs := HNSgep2.Text;
-    3:
-      nrs := HNSgep3.Text;
-    4:
-      nrs := HNSgep4.Text;
-  end;
-
-  nrs := dt + #9 + rajzszam.text + #9 + '#' + nrs + #9 + Akt_dolgkod + #9 + Audi2D + #9 + #9;          /// 22.05.16 dt +#9 ????
-
-  for i := 1 to etabla.RowCount - 1 do
-    if etabla.RowHeights[i] > 0 then
-    begin
-      hdr := hdr + etabla.Cells[0, i] + #9;     //csak látható sor menzés
-      nrs := nrs + etabla.Cells[15, i] + #9;
-    end
-    else
-    begin
-      hdr := hdr + #9;
-      nrs := nrs + #9;
-    end;
-
-  hdr := hdr + #13 + #10;
-  nrs := nrs + #13 + #10;
-
-  for z := 1 to 6 do
-  begin
-
-    PFName := '';
-    case z of
-     // 1: PFName:=eleresi_ut+FName;            //mindig ment
-      2:
-        PFName := eleresi_ut + 'DATA\' + FName;    //mindig ment
-      3:
-        PFName := eleresi_ut + Label13.Caption + '\' + FName;
-      4:
-        if MNaplo2.Checked then
-          PFName := Ment2.text + FName;
-      5:
-        if MNaplo3.Checked then
-          PFName := Ment3.text + FName;
-      6:
-        if MNaplo4.Checked then
-          PFName := Ment4.text + FName;
-    end;
-
-    if Length(PFName) > 1 then
-    try
-      PFName := PFName + '.txt';
-      fh := -1;
-      if DirectoryExists(ExtractFileDir(PFName)) then
-      try
-        if fileexists(PFName) then
-          fh := fileopen(PFName, fmopenWrite or fmShareDenyNone)
-        else
-        begin
-          fh := filecreate(PFName);
-          fileseek(fh, 0, 2);  //append
-          filewrite(fh, hdr[1], length(hdr));
-        end;
-        fileseek(fh, 0, 2);  //append
-        filewrite(fh, nrs[1], length(nrs));
-      finally
-        if fh > 0 then
-          FileClose(fh);
-        if not (GetLastError = 0) then
-        begin
-                          // MSG_DLG('M0149',M0149,mtError);      //#    Hiba az adatmentésben   !!!
-          MessageDlg('Adatmentés hiba:' + PFName, mtError, [mbok], 0);
-        end
-      end
-      else
-        ShowMessage('Hiba!!  A ' + ExtractFileDir(PFName) + ' útvonal nem létezik!');
-
-    finally
-      try
-        if (fh > 0) then
-          FileClose(fh);
-      finally
-      end;
-                //if not (GetLastError=0) then MSG_DLG('M0149',M0149,mtError);      //#    Hiba az adatmentésben   !!!
-    end;
-  end;
-
-  if MySQL_Eng.Checked then
-  begin
-    TempSt := Uzenet.Caption;
-    tempColor := Uzenet.Color;
-    lblUzenet.Caption := MSS('M0177', M0177);    //#  'Várakozás LPMSys-re!';
-    Uzenet.Color := Sarga;
-    Uzenet.refresh;
-
-    AudiNaplo_t16(Audi2D, AudiECode); //LPMSys feltöltés
-
-    lblUzenet.Caption := TempSt;
-    Uzenet.Color := tempColor;
-  end;
-
-  formcloseQuery(Sender, x);
-end;
-}
 //Mért értékek mentése
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
@@ -10505,21 +8795,21 @@ begin
   ;
 end;
 
-//procedure TfrmMain.Elhuzas_BE(Sender: TObject);
-//begin
-//  PLC_Set(O_SzenzorEL);  //elhúzás nyomással
-//  PLC_Reset(O_SzenzorLazit);   //dugattyú visszahúzás kikapcs
-//  KeziElhuzasBE := false;   //
-//end;
-
-//procedure TfrmMain.Elhuzas_KI(Sender: TObject);
-//begin
-//  PLC_Reset(O_SzenzorEL);  // elhúzás ki
-//  PLC_set(O_SzenzorLazit);        // dugattyú visszahúzás 1sec
-//  VakumTimer := GetTickCount + 1000;
-//  if (sender=btnSzenzorElhuzasKI) then KeziElhuzasBE := true;
-//  //StesztClick(nil);
-//end;
+procedure TfrmMain.Elhuzas_BE(Sender: TObject);
+begin
+  PLC_Set(O_SzenzorEL);  //elhúzás nyomással
+  PLC_Reset(O_SzenzorLazit);   //dugattyú visszahúzás kikapcs
+  KeziElhuzasBE := false;   //
+end;
+//
+procedure TfrmMain.Elhuzas_KI(Sender: TObject);
+begin
+  PLC_Reset(O_SzenzorEL);  // elhúzás ki
+  PLC_set(O_SzenzorLazit);        // dugattyú visszahúzás 1sec
+  VakumTimer := GetTickCount + 1000;
+  if (sender=btnSzenzorElhuzasKI) then KeziElhuzasBE := true;
+  //StesztClick(nil);
+end;
 
 procedure TfrmMain.SzenzorLazitas_BE(Sender: TObject);
 begin
@@ -10530,8 +8820,6 @@ procedure TfrmMain.SzenzorLazitas_KI(Sender: TObject);
 begin
   PLC_ReSet(O_SzenzorLazit); //
 end;
-
-
 
 procedure TfrmMain.TEMPGyakClr(Sender: TObject);
 begin
@@ -10548,9 +8836,6 @@ procedure TfrmMain.btnTemp_KI(Sender: TObject);
 begin
  PLC_ReSet(O_TempBE); //
 end;
-
-
-
 
 procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
@@ -10767,10 +9052,6 @@ begin
     exit;
   VTM_File.WriteString('Valtozok', 'MotorSpeed2', MotorSpeed2.Text);
 end;
-
-
-
-
 
 procedure TfrmMain.SetMotorSpeed(DCMSpeed: ShortInt);
 var
@@ -14597,5 +12878,644 @@ begin
   PLC_Reset(O_LedSG);
 end;
 
-end.
 
+
+//------------------------------------------------------------------------------------------
+//---EB-0749 Linkee Shaft, LPD--------------------------------------------------------------
+//------------------------------------------------------------------------------------------
+
+
+procedure TfrmMain.PLC_Proc(Sender: TObject);
+var
+  i: integer;
+  lastMode : boolean;
+
+begin
+  if not progSetupDone then exit;
+
+//---1. Vész stop ellenörzés------------------------------------------------------------------
+  if isEmergency() and (m_seq<>3000) then
+    begin
+      //emergencySTOP();
+        PLC_Reset(O_SideCarForward);
+        PLC_Reset(O_WpUP);
+        PLC_Reset(O_MeasHeadDOWN);
+        PLC_Reset(O_JawOPEN);
+        PLC_Reset(O_JawCLOSE);
+        PLC_Reset(O_RotationEnabled);
+        PLC_ReSet(O_LevegoBE);
+
+        ResetR2(RI_READY);
+
+        m_seq := 3000; //Stop Gombra vár
+        SetUzenet('Fényfüggöny vagy vészstop benyomva!', piros);      //  ' Emergency STOP:'
+
+        //MSG_DLG('x', '    Fényfüggöny vagy vészstop benyomva!', mtError);
+
+        btnStart.Enabled := false;
+        exit;
+    end;
+
+//---2. m_seq váltás ellenörse------------------------------------------------------------------
+  if isItNewMseq() then
+    outsWritten := false;
+
+//---Stop gomb ell----------------------------------------------------------------------------
+  if isStopRequested() then
+    begin
+      stopRequested();
+      exit;
+    end;
+
+
+//---Váltás robot és manuális mód közt--------------------------------------------------------
+  if (isSafeToSwitchMode) then    //Ha a gép üzemkész és várakozik mérésre vagy kalibrálásra.
+    begin
+      CheckAutoLogout(nil);
+      switchMode();
+      if RobotMod and (m_seq <> 30) then m_seq := 10;
+      if not RobotMod and (m_seq <> 110) then m_seq := 90;   //Ha nem épp darabot vr manuális módban.
+    end;
+
+  if m_seq = 0 then
+    begin
+      if RobotMod then m_seq := 10 else m_seq := 90;
+    end;
+
+
+  SetR2(RI_READY);
+  if RobotMod then
+    begin
+      if (PLCInp(I_WpInJaw) or PLCInp(I_EtalonPOS)) then
+        SetR2(RI_WpPERESENT)
+      else
+        resetR2(RI_WpPERESENT);
+    end;
+
+//---Jelzések ha kalibrálni kell-------------------------------------------------------------
+  if isCalibNeededSoon() and RobotMod then
+    sendCalibNeededToRobot();
+
+
+////---Kalibrálás indítás ha kérve volt-------------------------------------------------------
+//  if isCalibRequested() then kalkov(nil);
+
+//----Mozgás/Mérés/Kalibrálás lépések végrehajtása--------------------------------------------
+  case m_seq of
+    10..1000:
+      PLC_Proc_Measure(Sender);
+    3000..4000:
+      PLC_Proc_ShutDown();
+  end;
+ //------------------------------------------------Mozgás/Mérés/Kalibrálás lépések végrehajtása
+end;
+
+function TfrmMain.isStopRequested(): Boolean;              //PM-25-0024
+begin
+
+  if stopRequest or PLCInp(I_MeasSTOP) then
+    begin
+
+      Result := true;
+    end
+  else
+    result := false;
+  stopRequest := false;
+end;
+
+function TfrmMain.isManualStartRequested(): boolean;         //PM-25-0024
+begin
+  Result := startRequest or PLCInp(I_MeasSTART);
+  startRequest := false;
+end;
+
+procedure TfrmMain.stopRequested();                             //PM-25-0024
+begin
+  SetUzenet('STOP', clYellow);
+  if (m_seq <> 3000) or (m_seq <> 3001) then begin m_seq := 3001 end;;
+  stopRequest := false;
+end;
+
+function TfrmMain.isCalibNeeded(): Boolean;                    //PM-25-0024
+begin
+  if k_seq = 1 then
+  begin
+    result := true;
+    exit;
+  end;
+
+  if (KalibralniMost <= Now) or (Kalibralni <= 0) then
+    Result := true
+  else
+    result := false;
+end;
+
+function TfrmMain.isCalibNeededSoon(): Boolean;                    //PM-25-0024
+begin
+  Result := Kozel_a_kalib;
+end;
+
+procedure TfrmMain.sendCalibNeededToRobot();                    //PM-25-0024
+begin
+  if RobotMod then
+    SetR2(RI_CalNEEDED);
+
+end;
+
+function TfrmMain.isMachineBased(): boolean;              //PM-25-0024
+var
+  status: Boolean;
+begin
+  Result := (PLCInp(I_SideCarBACK) and not PLCInp(I_SideCarFRONT) and PLCInp(I_WpBOTTOM) and not PLCInp(I_WpTOP) and PLCInp(I_MeasHeadTOP) and not PLCInp(I_MeasHeadBOTTOM) and not PLCInp(I_WpInJaw) and PLCInp(I_RotationPOS));
+
+end;
+
+procedure TfrmMain.calResultReset();                     //PM-25-0024
+begin
+  calResult.calib := false;
+  calResult.min := false;
+  calResult.max := false;
+  calResult.status := 'notCalibrated';
+  if AlsoMintaEllenorzes.Checked or FelsoMintaEllenorzes.Checked then
+    calResult.status := calResult.status + 'notValidatedBy';
+  if AlsoMintaEllenorzes.Checked then
+    calResult.status := calResult.status + 'Min';
+  if FelsoMintaEllenorzes.Checked then
+    calResult.status := calResult.status + 'Max';
+
+end;
+
+function TfrmMain.isCalibrationOK(): boolean;            //PM-25-0024
+begin
+  result := calResult.calib;
+  if (not calResult.min) and AlsoMintaEllenorzes.checked then
+    Result := false;
+  if (not calResult.max) and FelsoMintaEllenorzes.checked then
+    Result := false;
+
+end;
+
+procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
+var
+  i: integer;
+begin
+     //TODO fő mérési ciklus
+//  case m_seq of
+//
+//
+//  end;
+end;
+
+procedure TfrmMain.PLC_Proc_ShutDown();      //PM-25-0024
+var
+  i: integer;
+begin
+
+
+    ///////////////////////////////////////////////////////////////////////////////
+////////////////Alapra állás hiba esetén///////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//  case m_seq of
+
+//  end;
+end;
+
+procedure TfrmMain.getCode();          //PM-25-0024
+var
+  Mankod: boolean;
+begin
+  if NewMSeq then
+    SRCodeTimer := 0;
+
+  Mankod := Length(edtLTHSnr.Text) > 0;
+
+  if SRCodeTimer > 1 then
+    Dec(SRCodeTimer);
+
+  begin
+
+    //Kódolvasás START---------------------------------------------------
+    if (SRCodeTimer = 0) then  //olvasó indítás
+    begin
+      DMCPanel.Color := Zold;
+      lblDMC.caption := 'scann';
+      StartSR600(nil);                  //kód olvasás start
+      DMC_OK := false;
+      SRCodeTimer := 30;                //3.0 sec
+      DMC := '';
+      Assert(NDebug, '>>');
+      SetUzenet(' Kódolvasás ' + s, clSkyBlue);
+      exit;
+    end;
+		//---------------------------------------------------Kódolvasás START
+
+    //Ha letelt a kódolvasásra szánt idő és nincs megadva manuális kód---------------------
+    if (SRCodeTimer = 1) and (not Mankod) then      //idő letelt nincs kód
+    begin                   //nincs kód
+
+      StopSR600(nil);
+      lblDMC.caption := 'no code';
+      DMC := '';
+      SetUzenet(' Nincs érvénes kód!', clYellow);
+      m_seq := 3001;
+      Uzenet_seq := -1;
+      Assert(NDebug, '>>');
+      exit;
+    end;
+    //---------------------Ha letelt a kódolvasásra szánt idő és nincs megadva manuális kód
+
+    //Ha volt olvasás, vagy nem de man kód van-------------------------------------------------------
+    if (SR600.ReadBufUsed > 3) or ((SRCodeTimer = 2) and Mankod) then     //   edtDMC Test DMC;
+    begin
+      StopSR600(nil);
+
+      messTimer := GetTickCount + 1000;
+
+      if DMC_OK then
+      begin
+        lblDMC.Caption := DMC;
+
+        SetUzenet(' Érvényes kód!', clYellow);
+        Uzenet_seq := -1;
+      end
+      else
+      begin
+        SetUzenet(' Nincs érvényes kód!', clYellow);
+        Uzenet_seq := -1;
+        MessTimer := GetTickCount + 3000; // 2014.01.24.
+        exit;
+      end;
+              //DMC_seq := 12;       //NyGomb elengedésre vár
+      Assert(NDebug, '>>');        //van kód
+                        //exit;
+    end;
+     //-------------------------------------------------------Ha volt olvasás, vagy nem de man kód van
+
+
+    if DMC_OK then
+    begin
+      KeziDMC := '';
+      edtLTHSnr.Text := '';
+      Assert(NDebug, '>>');
+               //exit;
+    end;
+  end;  //Matrix olvaso van
+
+
+  MessTimer := GetTickCount + 3000;
+  if EtalonEll.Checked and DMC_OK then
+    case k_seq of
+      1:
+        if not (DMC = EtalonID.Text) then
+        begin
+          MSG_DLG('x', '    Hibás etalon DMC:' + DMC, mtError);
+          Assert(NDebug, '>>');
+          m_seq := 0;
+          exit;
+        end;
+      2:
+        if not (DMC = ValMinID.Text) then
+        begin
+          MSG_DLG('x', '    Hibás Min. Validáló DMC:' + DMC, mtError);
+          Assert(NDebug, '>>');
+          m_seq := 0;
+          exit;
+        end;
+      3:
+        if not (DMC = ValMaxID.Text) then
+        begin
+          MSG_DLG('x', '    Hibás Max. Validáló DMC:' + DMC, mtError);
+          Assert(NDebug, '>>');
+          m_seq := 0;
+          exit;
+        end;
+    end;
+        //if m_seq = 0 then  exit;
+//        MessTimer:=GetTickCount;
+//
+//        if DMC_OK then m_seq := 3; //DMC OK indulhat  a mérés
+//        Assert(NDebug, '>>');
+
+  exit;
+end;
+
+procedure TfrmMain.startMeas();              //PM-25-0024
+//Tapintó adatok olvasása az LVDT() függvényben történik, melyet a TX_timerhez
+//rendelt TxStartM hív meg minden lefutásakor. Az LVDT()-ben van egy if, ami
+//az r_puff-ba tölti a tapintó adatokat ha HS=2 és mx<mx_meresszam
+begin
+  mx := 0;
+  HS := 2;
+end;
+
+function TfrmMain.isMeasDone(): boolean;              //PM-25-0024
+//Tapintó adatok csak addig kerülnek át az r_puff-ba amíg Mx<Mx_meresszam
+begin
+  result := Mx >= Mx_meresszam;
+end;
+
+procedure TfrmMain.stopMeas();              //PM-25-0024
+//Tapintó adatok csak addig kerülnek át az r_puff-ba amíg Mx<Mx_meresszam
+//Mx automatikusan inkrementálódik minden tapintó oolvasásnál, de HS<>1-gyel
+//biztosan elkerülhető az r_puff akaratlan írása.
+begin
+  mxTemp := mx;
+  HS := 1;
+end;
+
+procedure TfrmMain.evaluateMeas(Sender: TObject);      //PM-25-0024: MSEQ50 renamed
+var
+  s: string;
+  i, k, xs: integer;
+begin
+  if TMPEnabled.Visible and TMPEnabled.Checked then
+  begin
+    if k_seq = 1 then
+      edtetalonc.Text := FormatFloat('0.00', TMPCMeter)  //kalibráláskor állítja be az etalon hőfokát
+    else
+      edtDarabC.Text := FormatFloat('0.00', TMPCMeter);  //darab mérés vagy validálás darab hőfok
+  end;
+
+   // ******** mérés kiértékelés
+  begin                 //nem teszt
+    uz0 := -1; // üzi lekezelve
+
+   //Rz kezelés
+    if RzOk1 then
+      ErdessegClear1(0);         //db számláló =0, mehet a NC1 számlálás max-ig
+    if RzOk2 then
+      ErdessegClear2(0);         //db számláló =0          NC2
+    if RzOk3 then
+      ErdessegClear3(0);         //db számláló =0          NC2
+
+    RzOk1 := false;
+    RzOk2 := false;
+
+    case AktCNC of
+      1:
+        begin
+          Ra := RaTemp1;
+          Rz := RzTemp1;
+          RMax := RMaxTemp1;
+        end;
+      2:
+        begin
+          Ra := RaTemp2;
+          Rz := RzTemp2;
+          RMax := RMaxTemp2;
+        end;
+      3:
+        begin
+          Ra := RaTemp3;
+          Rz := RzTemp3;
+          RMax := RMaxTemp3;
+        end;
+    end;
+
+        ////////////////////////////////////////
+    mx := mxTemp;
+//    for i:=0 to mx do
+
+
+    FTUnit.mx := mx;
+    try
+      Szamitas(1);
+    except
+      ;
+    end;            //mérés kiértékelése
+
+    DatetimeToString(s, 'ss.z', now - ciklusIdo);
+    Label9.Caption := 'Cykl: ' + s + 'sec';
+
+  end;
+
+  case ciklus of
+    0:   //darab mérés
+      begin
+        increment_db(true);       //darabszámláló incremet
+        try
+          Audi2D := DMC;
+          mert_mentes_WOPS0427(Sender);     //mentes, ha nem kalibrálás
+
+          for k := 1 to et_sor do     //PM-25-0024
+            if (etabla.RowHeights[k] > 0) and (leftstr(etabla.Cells[17, k] + '0', 1) > '1') then
+              inc(xs);  //Csak látható NOK sorok számlálás
+
+
+          AudiECode := xs; // Piros     //PM-25-0024
+          //if AudiConnection.Connected and not AudiLog1.active then
+          if MySQL_Eng.checked and AudiConnection.Connected then AudiNaplo_t16_WOPS0427(Audi2D, AudiECode);    //PM-25-0024
+
+
+        finally
+        end;
+
+        if (robotErrCnt > 0) then
+        begin
+          if DMCKell.Checked and not DMC_OK then
+//          setR2(RI_WpNOK); //selejt
+            SxSTabla(Sender);
+          lblUzenet.Caption := MSS('M0096', M0096); //+'  '+DMC;      //Munkadarab (NOk):'
+        end
+        else if DMCKell.Checked and not DMC_OK then     //
+        begin
+          Assert(NDebug, '>>');
+//          setR2(RI_WpNOK);    //selejt
+          SxSTabla(Sender);     //selejt tároló
+          lblUzenet.Caption := MSS('M0098', M0098);           //Munkadarab karanténbe: DMC hiba';   //#
+        end
+        else
+        begin
+//          setR2(RI_WpOK);   //Jó db
+          lblUzenet.Caption := MSS('M0099', M0099);           //Munkadarab (Ok):'
+        end;
+
+        ShiftTend;
+
+      end;
+
+    1:    //kalibrálás
+      begin
+        btnKalibNull.Enabled := true;
+
+        if cbEtalonDiagram.Checked then
+          EtalLogAppend(Sender);
+
+        //DMC ellenőrzés
+        if not ((DMC = EtalonID.Text) or not EtalonEll.Checked or (EtalonID.Text = dmcTest.Text)) then
+        begin   //(etalon ID hiba)  Hibás etalon DMC
+          if RobotMod then
+            dmcNotokToRobot();
+
+          s := MSS('M0107', M0107) + EtalonID.Text;  //ezt használd:
+          MSG_DLG('x', s, mtError);
+          etabla.Refresh;
+          exit;
+
+        end;
+
+        if RobotMod then
+          dmcOkToRobot();
+
+        btnKalibNull.Enabled := true;
+
+        calResult.calib := kteszt_AF(1);
+
+        if calResult.calib then               //(etalon ID oké), kalibrálás
+        begin //OK
+          KalibNaplo('Ok');      //Kalib., ell. OK'
+          MetrixAut_kal(Sender);
+          calResult.status := 'calibrated';
+          if (AlsoMintaEllenorzes.Checked) then
+          begin
+//            k_seq := 2;
+            calResult.status := 'notValidated';
+            exit;
+          end;
+
+          if (FelsoMintaEllenorzes.Checked) then
+          begin
+//            k_seq := 3;
+            calResult.status := 'notValidated';
+            exit;
+          end;
+          Kalibralva;
+          SetUzenet(MSS('M0104', M0104), Zold);  //Mérőállomás kalibrálva.';
+          M_Timer := GetTickCount + 3000;
+//          k_seq := 0;
+          exit;
+        end
+        else
+        begin
+          KalibNaplo('NOk');      //Kalib., ell. OK'
+          calResultReset();
+          calResult.status := 'calibrationFailed';
+          MSG_DLG('M0106', M0106, mtError);         //Kalibrálás a nagy eltérés miatt nem engedélyezett.'+#13+' Próbálj újra kalibrálni!!'
+          etabla.Refresh;
+          exit;
+        end;
+      end;
+
+    2:
+      begin
+        if not ((DMC = ValMinID.Text) or not EtalonEll.Checked or (ValMinID.Text = dmcTest.Text)) then
+        begin //ValminID hibás!!
+          RobotUzemKi(Sender);
+          s := MSS('M0111', M0111) + lblDMC.Caption;
+          MSG_DLG('x', s, mtError);
+          exit;
+        end;
+
+        calResult.min := kteszt_AF(2);
+        //(val. min ID oké) min. validálás
+        if calResult.min then
+        begin //OK
+          ValidMinClear(Sender);             //todo megnézni mire használja
+          if not FelsoMintaEllenorzes.checked then
+          begin
+            Kalibralva; // ha
+            SetUzenet(MSS('M0201', M0201), Zold);     // kalibrálva, validálva
+            M_Timer := GetTickCount + 3000;
+//            k_seq := 0;
+            calResult.status := 'calibratedAndValidatedByMin';
+            exit;
+          end
+          else
+            k_seq := 3;
+          exit;
+        end;
+
+        if (not calResult.min) and ValidalasIsmetles.Checked then
+        begin
+          SetUzenet(MSS('x', ' Alsó minta validálás a nagy eltérés miatt sikertelen.\n  Próbáld újra a validálást!  Val.min:' + ValMinID.Text), Piros);
+          calResult.min := false;
+          calResult.status := 'minFailed';
+          M_Timer := GetTickCount + 1000;
+//          K_seq := 2;       //ismétlés
+          exit;
+        end;
+
+        //Val min Notok
+        SetUzenet(MSS('M010', M0110), Piros);       //Alsó minta validálás a nagy eltérés miatt sikertelen.'+#13+' Próbálj újra kalibrálni!!'
+        calResult.min := false;
+        calResult.status := 'minFailed';
+        M_Timer := GetTickCount + 1000;
+//        K_seq := 0;
+        exit;
+
+      end;
+
+    3:
+      begin
+        if not ((DMC = ValMaxID.Text) or not EtalonEll.Checked or (ValMaxID.Text = dmcTest.Text)) then
+        begin             //ValminID hibás!!
+          RobotUzemKi(Sender);
+          calResult.max := false;
+          calResult.status := 'maxFailed';
+          s := MSS('M0113', M0111) + lblDMC.Caption;        //Hibás Max. Validáló DCM:'
+          MSG_DLG('x', s, mtError);
+          exit;
+        end;
+
+        calResult.max := kteszt_AF(3);
+
+        //(val. max ID oké) max. validálás
+        if calResult.max then
+        begin //OK
+          ValidMaxClear(Sender);
+          Kalibralva; // ha
+          calResult.status := 'calibratedAndValidatedByMinMax';
+          SetUzenet(MSS('M0201', M0201), Zold);     // kalibrálva, validálva
+          M_Timer := GetTickCount + 2000;
+//          k_seq := 0;
+          exit;
+        end;
+
+        //Val max Not OK
+        if (not calResult.max) and ValidalasIsmetles.Checked then
+        begin           //Val max. ismétlés
+          SetUzenet(mss('x', ' Felső minta validálás a nagy eltérés miatt sikertelen.\n  Próbáld újra a validálást!  Val.max:' + ValMaxID.Text), Piros);
+          calResult.status := 'maxFailed';
+//          K_seq := 3;
+          M_Timer := GetTickCount + 2000;
+          exit;
+        end;
+
+        SetUzenet(MSS('M0112', M0112), Piros);     //Felső minta validálás a nagy eltérés miatt sikertelen.'+#13+' Próbálj újra kalibrálni!!'
+        M_Timer := GetTickCount + 1000;
+        calResult.max := false;
+        calResult.status := 'maxFailed';
+//        k_seq := 0;
+        exit;
+      end;     //3:
+  end;
+//  k_seq := 0;
+
+end;
+
+
+function TfrmMain.isEmergency(): boolean;
+begin
+  if (not PLCInp(I_EmOK)) then
+//    Result := False
+//  else
+//    Result := true;
+
+  begin
+    inc(EM_cnt);
+  end
+  else
+  begin
+    EM_Cnt := 0;   //EM_NOK keyence inverz 2019.10.29.
+  end;
+  Result := (EM_cnt > 3);
+
+
+end;
+
+
+//------------------------------------------------------------------------------------------
+//-----------------------------------------------------------------EB-0749 Linkee Shaft, LPD
+//------------------------------------------------------------------------------------------
+
+end.
