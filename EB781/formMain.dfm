@@ -21664,8 +21664,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -907
-          Width = 242
+          Top = -953
+          Width = 196
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21684,8 +21684,8 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitTop = -884
-          ExplicitWidth = 246
+          ExplicitTop = -930
+          ExplicitWidth = 219
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -43413,7 +43413,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 355
+      Width = 351
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -43829,7 +43829,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C010104009400E40A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400EC0A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
