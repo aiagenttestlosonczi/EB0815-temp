@@ -8,52 +8,45 @@
   resources were bound to the produced executable.
 */
 
-#define formMain_M0165 64688
-#define formMain_M0166 64689
-#define formMain_M0167 64690
-#define formMain_M0168 64691
-#define formMain_M0169 64692
-#define formMain_M0174 64693
-#define formMain_M0177 64694
-#define formMain_M0178 64695
-#define formMain_M0179 64696
-#define formMain_M0180 64697
-#define formMain_M0183 64698
-#define formMain_M0184 64699
-#define formMain_M0187 64700
-#define formMain_M0201 64701
-#define formMain_M0131 64704
-#define formMain_M0132 64705
-#define formMain_M0133 64706
-#define formMain_M0137 64707
-#define formMain_M0138 64708
-#define formMain_M0139 64709
-#define formMain_M0144 64710
-#define formMain_M0149 64711
-#define formMain_M0150 64712
-#define formMain_M0151 64713
-#define formMain_M0156 64714
-#define formMain_M0157 64715
-#define formMain_M0158 64716
-#define formMain_M0161 64717
-#define formMain_M0163 64718
-#define formMain_M0164 64719
-#define formMain_M0099 64720
-#define formMain_M0100 64721
-#define formMain_M0101 64722
-#define formMain_M0104 64723
-#define formMain_M0105 64724
-#define formMain_M0106 64725
-#define formMain_M0107 64726
-#define formMain_M0110 64727
-#define formMain_M0111 64728
-#define formMain_M0112 64729
-#define formMain_M0115 64730
-#define formMain_M0116 64731
-#define formMain_M0117 64732
-#define formMain_M0118 64733
-#define formMain_M0119 64734
-#define formMain_M0130 64735
+#define formMain_M0178 64688
+#define formMain_M0179 64689
+#define formMain_M0180 64690
+#define formMain_M0183 64691
+#define formMain_M0184 64692
+#define formMain_M0187 64693
+#define formMain_M0201 64694
+#define formMain_M0149 64704
+#define formMain_M0150 64705
+#define formMain_M0151 64706
+#define formMain_M0156 64707
+#define formMain_M0157 64708
+#define formMain_M0158 64709
+#define formMain_M0161 64710
+#define formMain_M0163 64711
+#define formMain_M0164 64712
+#define formMain_M0165 64713
+#define formMain_M0166 64714
+#define formMain_M0167 64715
+#define formMain_M0168 64716
+#define formMain_M0169 64717
+#define formMain_M0174 64718
+#define formMain_M0177 64719
+#define formMain_M0101 64720
+#define formMain_M0104 64721
+#define formMain_M0106 64722
+#define formMain_M0107 64723
+#define formMain_M0110 64724
+#define formMain_M0111 64725
+#define formMain_M0112 64726
+#define formMain_M0119 64727
+#define formMain_M0130 64728
+#define formMain_M0131 64729
+#define formMain_M0132 64730
+#define formMain_M0133 64731
+#define formMain_M0137 64732
+#define formMain_M0138 64733
+#define formMain_M0139 64734
+#define formMain_M0144 64735
 #define formMain_M0055 64736
 #define formMain_M0056 64737
 #define formMain_M0057 64738
@@ -66,10 +59,10 @@
 #define formMain_M0064 64745
 #define formMain_M0065 64746
 #define formMain_M0066 64747
-#define formMain_M0067 64748
-#define formMain_M0069 64749
-#define formMain_M0096 64750
-#define formMain_M0098 64751
+#define formMain_M0096 64748
+#define formMain_M0098 64749
+#define formMain_M0099 64750
+#define formMain_M0100 64751
 #define formMain_M0025 64752
 #define formMain_M0026 64753
 #define formMain_M0030 64754
@@ -856,13 +849,6 @@
 #define SysConst_SIntOverflow 65535
 STRINGTABLE
 BEGIN
-	formMain_M0165,	"open"
-	formMain_M0166,	"closed"
-	formMain_M0167,	"Kereszttapintású"
-	formMain_M0168,	"Tapintó-visszahúzású"
-	formMain_M0169,	"open OK"
-	formMain_M0174,	"Type:?"
-	formMain_M0177,	"Várakozás LPMSys-re!"
 	formMain_M0178,	"BE"
 	formMain_M0179,	"KI"
 	formMain_M0180,	"Biztosan nullázod a nyomás szenzorokat?"
@@ -870,13 +856,6 @@ BEGIN
 	formMain_M0184,	"Hiba az kalibrációs adatok betöltésében!!!"
 	formMain_M0187,	"LPMSys konfigurációs hiba!\\n  Kevés a méretek száma (Mxx) az LPMSys táblában!\\n  Növeld meg a méretmezõk számát legalább:"
 	formMain_M0201,	" A mérõállomás kalibrálva, validálva!!"
-	formMain_M0131,	"Átállítva, de nincs mentve. Ha menteni akarod, nyomj mentés gombot!"
-	formMain_M0132,	"Felhasználó"
-	formMain_M0133,	"Jelszó"
-	formMain_M0137,	"Töltsd ki a dolgozó kódot!"
-	formMain_M0138,	"Nincs ilyen dolgozó!"
-	formMain_M0139,	"Hibás jelszó!"
-	formMain_M0144,	"Nem sikerült könytárat létrehozni!!"
 	formMain_M0149,	"Hiba az adatmentésben   !!!"
 	formMain_M0150,	"törlés??"
 	formMain_M0151,	"%s-t  töröljem?"
@@ -886,22 +865,29 @@ BEGIN
 	formMain_M0161,	"Kalibrálás"
 	formMain_M0163,	"Mentsem a dolgozó táblát?"
 	formMain_M0164,	"Törlés:"
-	formMain_M0099,	"    Munkadarab (Ok):"
-	formMain_M0100,	" Kalib., ell. OK"
+	formMain_M0165,	"open"
+	formMain_M0166,	"closed"
+	formMain_M0167,	"Kereszttapintású"
+	formMain_M0168,	"Tapintó-visszahúzású"
+	formMain_M0169,	"open OK"
+	formMain_M0174,	"Type:?"
+	formMain_M0177,	"Várakozás LPMSys-re!"
 	formMain_M0101,	" Mérõállomás kalibrálva.\\n Validálás. Tedd be a %s alsó méret validáló darabot!!"
 	formMain_M0104,	" Mérõállomás kalibrálva."
-	formMain_M0105,	"    Hibás munkadarab. Robot STOP!!"
 	formMain_M0106,	"    Kalibrálás a nagy eltérés miatt nem engedélyezett.\\n  Próbálj újra kalibrálni!!"
 	formMain_M0107,	"    Hibás etalon DCM:"
 	formMain_M0110,	" Alsó minta validálás a nagy eltérés miatt sikertelen.\\n  Próbálj újra kalibrálni!!"
 	formMain_M0111,	"    Hibás Min. Validáló DCM:"
 	formMain_M0112,	" Felsõ minta validálás a nagy eltérés miatt sikertelen.\\n  Próbálj újra kalibrálni!!"
-	formMain_M0115,	" Várj!! Készülék alapraállítás!!"
-	formMain_M0116,	" Darab KI, motor null. pozícióba. "
-	formMain_M0117,	" Csúcs NYIT, darab letol"
-	formMain_M0118,	" Vedd ki a munkadarabot!!"
 	formMain_M0119,	"Kalib:"
 	formMain_M0130,	"Biztosan alapra állítható a szenzorfelügyelet értékei?"
+	formMain_M0131,	"Átállítva, de nincs mentve. Ha menteni akarod, nyomj mentés gombot!"
+	formMain_M0132,	"Felhasználó"
+	formMain_M0133,	"Jelszó"
+	formMain_M0137,	"Töltsd ki a dolgozó kódot!"
+	formMain_M0138,	"Nincs ilyen dolgozó!"
+	formMain_M0139,	"Hibás jelszó!"
+	formMain_M0144,	"Nem sikerült könytárat létrehozni!!"
 	formMain_M0055,	"Beav. max."
 	formMain_M0056,	"Beav. min."
 	formMain_M0057,	"Etalon"
@@ -914,10 +900,10 @@ BEGIN
 	formMain_M0064,	"tûrés +/-"
 	formMain_M0065,	"Felsõ minta"
 	formMain_M0066,	"tûrés +/-"
-	formMain_M0067,	"  Fényfüggöny vagy vészstop megszakítás miatt a mérés leállítva!"
-	formMain_M0069,	" A készülék nincs alapon (db kint, csúcs nyitva, motorpozíció null). Nyomj STOP gombot!!"
 	formMain_M0096,	"    Munkadarab (NOk):"
 	formMain_M0098,	"    Munkadarab karanténbe: DMC hiba"
+	formMain_M0099,	"    Munkadarab (Ok):"
+	formMain_M0100,	" Kalib., ell. OK"
 	formMain_M0025,	"Biztosan törölhetõ a selejt tábla?"
 	formMain_M0026,	"Selejt "
 	formMain_M0030,	"Az adatbázis nincs kapcsolva!"
@@ -1723,15 +1709,15 @@ END
 /* Unit2.dfm */
 /* DCMIn.dfm */
 /* c:\program files (x86)\codegear\rad studio\6.0\lib\SDL\R6\SDL_rchart.res */
-/* FTUnit.dfm */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\FTUnit.dfm */
 /* C:\__PI\egyeb_komponens\JEDI\2009\complete\jcl\lib\d12\JclUnicode.res */
 /* C:\__PI\egyeb_komponens\JEDI\2009\complete\jvcl\Resources\JvConsts.res */
 /* UnitIoSettings.dfm */
-/* Unit5.dfm */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\Unit5.dfm */
 /* WebHelp.dfm */
 /* Unit9.dfm */
 /* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\formMain.DFM */
-/* Unit1.dfm */
+/* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\Unit1.dfm */
 /* SPlashUnit.dfm */
 /* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\FontResource.res */
 /* C:\__PI\_sourceCodes\delphi\METRIX-Universal\EB781\METRIX_EB078100.RES */
