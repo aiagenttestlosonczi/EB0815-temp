@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabbelep
+    ActivePage = Tabmeres
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -772,8 +772,6 @@ object frmMain: TfrmMain
       TextColor = 12490615
       OnEnter = TabbelepShow
       OnShow = TabbelepShow
-      ExplicitLeft = 1
-      ExplicitTop = 37
       DesignSize = (
         1404
         892)
@@ -21249,6 +21247,34 @@ object frmMain: TfrmMain
             3C70543C70543C70543C70543C70543C70543C70543C70543C70543C70543C70
             543C70543C70543C0000}
         end
+        object btnRCalibStart: TAdvToolButton
+          Left = 1066
+          Top = 25
+          Width = 151
+          Height = 43
+          Anchors = [akLeft, akBottom]
+          AutoThemeAdapt = False
+          BorderColor = 13677466
+          BorderDownColor = 13677466
+          BorderHotColor = 13677466
+          Color = 13677466
+          ColorTo = 13677466
+          ColorDown = 13677466
+          ColorDownTo = 13677466
+          ColorHot = clYellow
+          ColorHotTo = clYellow
+          ColorChecked = 13677466
+          ColorCheckedTo = 13677466
+          Caption = #201'rd. kalib.'
+          Font.Charset = EASTEUROPE_CHARSET
+          Font.Color = 7361597
+          Font.Height = -15
+          Font.Name = 'Roboto Mono'
+          Font.Style = [fsBold]
+          ParentFont = False
+          OnClick = ZoldGClick
+          Version = '1.3.5.1'
+        end
         object cbService: TCheckBox
           Left = 1088
           Top = 0
@@ -21350,7 +21376,7 @@ object frmMain: TfrmMain
         end
         object HKbox: TGroupBox
           Left = 167
-          Top = -4
+          Top = 4
           Width = 226
           Height = 64
           Caption = 'H'#337'kompenz'#225'l'#225's'
@@ -21381,7 +21407,7 @@ object frmMain: TfrmMain
           end
           object Label81: TLabel
             Left = 126
-            Top = 18
+            Top = 12
             Width = 174
             Height = 18
             AutoSize = False
@@ -21605,7 +21631,7 @@ object frmMain: TfrmMain
         SelectionTextColor = clHighlightText
         ShowSelection = False
         DesignSize = (
-          1205
+          1224
           717)
         ColWidths = (
           100
@@ -21646,8 +21672,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -999
-          Width = 169
+          Top = -1022
+          Width = 165
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21666,6 +21692,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
+          ExplicitWidth = 146
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -21693,9 +21720,9 @@ object frmMain: TfrmMain
         end
       end
       object Uzenet: TPanel
-        Left = -1
-        Top = 774
-        Width = 1217
+        Left = 0
+        Top = 776
+        Width = 1228
         Height = 30
         Anchors = [akLeft, akRight, akBottom]
         BevelOuter = bvNone
@@ -21703,12 +21730,12 @@ object frmMain: TfrmMain
         ParentBackground = False
         TabOrder = 1
         DesignSize = (
-          1217
+          1228
           30)
         object lblUzenet: TLabel
           Left = 6
           Top = 0
-          Width = 368
+          Width = 379
           Height = 24
           Anchors = [akLeft, akTop, akRight]
           Caption = 'Kalibr'#225'l'#225's: Tedd be az EB-0757 etalont!'
@@ -21720,6 +21747,7 @@ object frmMain: TfrmMain
           Font.Style = []
           ParentColor = False
           ParentFont = False
+          ExplicitWidth = 368
         end
       end
       object PanelP4: TAdvPanel
@@ -26971,6 +26999,8 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = -3
+          ExplicitTop = 21
           object AdvGroupBox1: TAdvGroupBox
             Left = 15
             Top = 9
@@ -27464,7 +27494,7 @@ object frmMain: TfrmMain
               Top = 367
               Width = 233
               Height = 19
-              Caption = 'Munkadarab felfekv'#233's ellen'#337'rz'#233'se'
+              Caption = 'Felfekv'#233's ellen'#246'rz'#233's'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -27591,6 +27621,38 @@ object frmMain: TfrmMain
               TabOrder = 31
               Text = '0'
               OnChange = edtExtMeasSenNrChange
+            end
+            object cbEmCounting: TCheckBox
+              Left = 26
+              Top = 394
+              Width = 122
+              Height = 19
+              Caption = 'EM sz'#225'ml'#225'l'#225's'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWhite
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 32
+              OnClick = cbEmCountingClick
+            end
+            object edtEmCount: TEdit
+              Left = 145
+              Top = 390
+              Width = 48
+              Height = 26
+              Alignment = taCenter
+              Color = clInfoBk
+              Font.Charset = ANSI_CHARSET
+              Font.Color = clBlack
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 33
+              Text = '3'
+              OnExit = cbEmCountingClick
             end
           end
         end
@@ -40732,8 +40794,8 @@ object frmMain: TfrmMain
     end
   end
   object Kbd_Panel: TPanel
-    Left = -431
-    Top = 54
+    Left = -418
+    Top = 65
     Width = 448
     Height = 633
     BevelOuter = bvNone
@@ -41125,7 +41187,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 347
+      Width = 345
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41541,7 +41603,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C010104009400F40A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400F80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
