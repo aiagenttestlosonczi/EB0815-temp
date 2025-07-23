@@ -1,0 +1,3 @@
+{DONE : Kell egy "érdesség kalibrálás" gomb ami csak gépbeállítónak jelenik meg.}
+{DONE : outputok beolvasása ioLayout.ini-bõl}
+{DONE : PLC ls robot inputok változóit beírni}

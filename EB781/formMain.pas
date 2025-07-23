@@ -5286,18 +5286,19 @@ begin
      O_LedG1:= StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'O_LedG1', '999')));
      O_LedG2:= StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'O_LedG2', '999')));
      O_LedSG:= StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'O_LedSG', '999')));
+     O_MotorStart:= StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'O_MotorStart', '999')));
 
     //----PLC_Inputs-------------------------------------------------------------------------------------
-    I_darabKINT := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_darabKINT', '999')));
-    I_darabBENT := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_darabBENT', '999')));
-    I_CsucsNYITVA := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_CsucsNYITVA', '999')));
-    I_CsucsZARVA  := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_CsucsZARVA', '999')));
-    I_MotorPOZ  := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_MotorPOZ', '999')));
-    I_darabUlek := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_darabUlek', '999')));
-    I_EmOK  := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_EmOK', '999')));
-    I_StartG1	 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_StartG1', '999')));
-    I_StartG2	 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_StartG2', '999')));
-    I_StopG	 := StrToInt((iniFile.ReadString('PLC_Outputs-ertek', 'I_StopG', '999')));
+    I_darabKINT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_darabKINT', '999')));
+    I_darabBENT := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_darabBENT', '999')));
+    I_CsucsNYITVA := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_CsucsNYITVA', '999')));
+    I_CsucsZARVA  := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_CsucsZARVA', '999')));
+    I_MotorPOZ  := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_MotorPOZ', '999')));
+    I_darabUlek := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_darabUlek', '999')));
+    I_EmOK  := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_EmOK', '999')));
+    I_StartG1	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StartG1', '999')));
+    I_StartG2	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StartG2', '999')));
+    I_StopG	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StopG', '999')));
 
     //----ROBOT_Outputs-------------------------------------------------------------------------------------
     RO_1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_1', '999')));
@@ -9024,7 +9025,7 @@ end;
 
 procedure TfrmMain.SJ220VanSetup(Sender: TObject);
 begin
-  ShowMessage(BoolToStr(SJ220VanBox.checked));
+
   SJ220Panel.Visible := SJ220VanBox.checked;
   MituParamPanel.visible := SJ220VanBox.checked;
   ErdessegGroup.Visible := SJ220VanBox.Checked;
@@ -12713,6 +12714,7 @@ begin
   metrixAddVarName(metrixOutVarNames,'O_LedG1');
   metrixAddVarName(metrixOutVarNames,'O_LedG2');
   metrixAddVarName(metrixOutVarNames,'O_LedSG');
+  metrixAddVarName(metrixOutVarNames,'O_MotorStart');
 
   //Robot
 //  metrixAddVarName(metrixOutVarNames,'RO_Ready');
@@ -12985,7 +12987,7 @@ end;
 procedure TfrmMain.stopRequested();                             //PM-25-0024
 begin
   SetUzenet('STOP', clYellow);
-  if (m_seq <> 3000) or (m_seq <> 3001) then begin m_seq := 3001 end;;
+  if (m_seq <> 3000) then begin m_seq := 3010 end;
   stopRequest := false;
 end;
 
