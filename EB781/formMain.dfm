@@ -19316,10 +19316,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object GroupBox9: TAdvGroupBox
             Left = 3
             Top = 4
@@ -19881,10 +19877,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 237
             Top = 208
@@ -19986,10 +19978,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 12
             Top = 23
@@ -21284,7 +21272,7 @@ object frmMain: TfrmMain
           Font.Name = 'Roboto Mono'
           Font.Style = [fsBold]
           ParentFont = False
-          OnClick = ZoldGClick
+          OnClick = btnRCalibStartClick
           Version = '1.3.5.1'
         end
         object cbService: TCheckBox
@@ -21684,8 +21672,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1045
-          Width = 161
+          Top = -1114
+          Width = 149
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21704,7 +21692,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 142
+          ExplicitWidth = 130
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -21848,8 +21836,8 @@ object frmMain: TfrmMain
           Version = '1.3.5.1'
         end
         object btnStart: TAdvToolButton
-          Left = 14
-          Top = 735
+          Left = 11
+          Top = 736
           Width = 151
           Height = 43
           Anchors = [akLeft, akBottom]
@@ -22769,7 +22757,7 @@ object frmMain: TfrmMain
             Top = 24
             Width = 1794
             Height = 339
-            ActivePage = tabEditTabla
+            ActivePage = Szerviz2
             ActiveFont.Charset = DEFAULT_CHARSET
             ActiveFont.Color = clWhite
             ActiveFont.Height = -11
@@ -23399,10 +23387,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Label11: TLabel
                 Left = 5
                 Top = 226
@@ -25195,6 +25179,8 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 10
+          ExplicitTop = 22
           object GroupBox2: TAdvGroupBox
             Left = 9
             Top = 3
@@ -25602,7 +25588,6 @@ object frmMain: TfrmMain
               Height = 18
               Caption = '2D olvas'#243' van'
               Checked = True
-              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clYellow
               Font.Height = -15
@@ -27014,10 +26999,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = -3
-          ExplicitTop = 21
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 15
             Top = 9
@@ -29749,10 +29730,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 19
@@ -41208,7 +41185,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 343
+      Width = 337
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41624,7 +41601,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C010104009400FC0A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400080B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
