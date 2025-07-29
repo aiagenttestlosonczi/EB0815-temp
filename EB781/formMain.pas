@@ -4672,14 +4672,13 @@ var
   sRx, s, cmd: ansistring;
   key: char;
 begin
-
   EtalonID_OK := false;
 
   DMC := 'NC';           //  xx#
   DMC_OK := True;
 
-  if not MatrixVanBox.Checked then exit;   //Kódolvasó VAN
-
+  if not MatrixVanBox.Checked then
+     exit;   //Kódolvasó VAN
   DMC := '';           //  xx#
   DMC_OK := false;
 
@@ -4697,7 +4696,6 @@ begin
   except
     ;
   end;
-
   if x > 0 then
   begin            //rx feldolgozása
     try
@@ -4753,8 +4751,8 @@ var
 begin
   SargaG := false;  //sárga nyomava nyugta
 
-  if (m_seq > 1) and (m_seq < 100) and not (Sender = nil) then
-    exit;
+//  if (m_seq > 1) and (m_seq < 100) and not (Sender = nil) then
+//    exit;
 
   EtalonID_OK := false;
   DMC_OK := false;
@@ -4776,7 +4774,7 @@ begin
   DMC3.Color := clMoneyGreen;
 
 
-  if Sender=Button21 then
+  if (Sender=Button21)  then
       begin
         timer:=GetTickCount+3000;
         while  ((SR600.ReadBufUsed < 3)and(GetTickCount<timer))do ;
@@ -4788,7 +4786,8 @@ end;
 procedure TfrmMain.StopSR600(Sender: TObject);
 begin
 
-    sleep(50); //
+    sleep(50);          //
+
     Read_DCM(SR600);                //senderDCM beolvasás olvasóból
 
 //  if (not DMC_OK) and (Length(edtLTHSnr.Text) > 0) then
@@ -13002,9 +13001,6 @@ begin
     sendCalibNeededToRobot();
 
 
-////---Kalibrálás indítás ha kérve volt-------------------------------------------------------
-//  if isCalibRequested() then kalkov(nil);
-
 //----Mozgás/Mérés/Kalibrálás lépések végrehajtása--------------------------------------------
   case m_seq of
     10..1000:
@@ -13119,7 +13115,7 @@ begin
                           isCodeReadRequested()  ) then
                   begin                 //kimenetek vezérlése a lépésnek megfelelően
                     SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-                    getCode();
+
                     outsWritten := true;
                     exit;
                   end
@@ -13137,6 +13133,7 @@ begin
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
+          getCode();
           if NewMSeq then M_Timer := GetTickCount;
 
           if not outsWritten then
@@ -14701,6 +14698,7 @@ end;
 function TfrmMain.isCodeOK(): boolean;		//PM-25-0030
 begin
     result := DMC_OK;
+
 end;
 
 procedure TfrmMain.getCode();        //PM-25-0030
@@ -14715,6 +14713,7 @@ begin
   if SRCodeTimer > 1 then
     Dec(SRCodeTimer);
 
+
   begin
 
     //Kódolvasás START---------------------------------------------------
@@ -14722,6 +14721,7 @@ begin
     begin
       DMCPanel.Color := Zold;
       lblDMC.caption := 'scann';
+
       StartSR600(nil);                  //kód olvasás start
       DMC_OK := false;
       SRCodeTimer := 30;                //3.0 sec
@@ -14750,6 +14750,7 @@ begin
     //Ha volt olvasás, vagy nem de man kód van-------------------------------------------------------
     if (SR600.ReadBufUsed > 3) or ((SRCodeTimer = 2) and Mankod) then     //   edtDMC Test DMC;
     begin
+
       StopSR600(nil);
 
       messTimer := GetTickCount + 1000;
