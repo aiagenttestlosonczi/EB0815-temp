@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = TabAtall
+    ActivePage = Tabmeres
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -17128,7 +17128,7 @@ object frmMain: TfrmMain
           Font.Style = []
           ParentFont = False
           TabOrder = 15
-          OnClick = Read_DCM
+          OnClick = stopCodeReader
         end
         object Button64: TButton
           Left = 433
@@ -19695,7 +19695,7 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 17
-              OnClick = StopSR600
+              OnClick = stopCodeReading
             end
             object ErdessegGroup: TAdvGroupBox
               Left = 577
@@ -19944,7 +19944,7 @@ object frmMain: TfrmMain
             Font.Style = []
             ParentFont = False
             TabOrder = 3
-            OnClick = StopSR600
+            OnClick = stopCodeReading
           end
           object Button48: TButton
             Left = 363
@@ -21471,7 +21471,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 4
           Visible = False
-          object edtLTHSnr: TEdit
+          object edtManCode: TEdit
             Left = 3
             Top = 18
             Width = 346
@@ -21486,9 +21486,9 @@ object frmMain: TfrmMain
             HideSelection = False
             ParentFont = False
             TabOrder = 0
-            OnEnter = edtLTHSnrEnter
-            OnExit = edtLTHSnrExit
-            OnKeyUp = edtLTHSnrKeyUp
+            OnEnter = edtManCodeEnter
+            OnExit = edtManCodeExit
+            OnKeyUp = edtManCodeKeyUp
           end
         end
       end
@@ -21672,8 +21672,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1137
-          Width = 145
+          Top = -1229
+          Width = 110
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21692,7 +21692,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 126
+          ExplicitWidth = 91
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -21836,7 +21836,7 @@ object frmMain: TfrmMain
           Version = '1.3.5.1'
         end
         object btnStart: TAdvToolButton
-          Left = 11
+          Left = 14
           Top = 736
           Width = 151
           Height = 43
@@ -25569,6 +25569,7 @@ object frmMain: TfrmMain
               Width = 169
               Height = 18
               Caption = '"K'#243'dkezel'#233's" van'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -25576,7 +25577,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              Visible = False
               OnClick = KodkezelesVanClk
             end
             object MatrixVanBox: TCheckBox
@@ -25784,7 +25784,7 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 12
               Visible = False
-              OnClick = Read_DCM
+              OnClick = stopCodeReader
             end
             object cbKodtrim: TCheckBox
               Left = 26
@@ -25792,6 +25792,7 @@ object frmMain: TfrmMain
               Width = 268
               Height = 18
               Caption = 'K'#243'd trimmel'#233's:'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -25799,7 +25800,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 13
-              Visible = False
               OnClick = cbKodtrimClick
             end
             object edtKodStart: TEdit
@@ -25841,6 +25841,7 @@ object frmMain: TfrmMain
               Height = 72
               BorderColor = clBlack
               Caption = 'K'#243'dcsere'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -25849,7 +25850,6 @@ object frmMain: TfrmMain
               ParentCtl3D = True
               ParentFont = False
               TabOrder = 16
-              Visible = False
               object Label86: TLabel
                 Left = 134
                 Top = 19
@@ -26101,6 +26101,7 @@ object frmMain: TfrmMain
               Width = 257
               Height = 18
               Caption = 'Automatikus kijelentkez'#233's'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -40790,20 +40791,26 @@ object frmMain: TfrmMain
     end
   end
   object Kbd_Panel: TPanel
-    Left = -418
-    Top = 65
+    Left = -430
+    Top = 147
     Width = 448
     Height = 633
     BevelOuter = bvNone
+    BorderWidth = 5
     Color = 7361596
+    Padding.Left = 3
+    Padding.Top = 3
+    Padding.Right = 3
+    Padding.Bottom = 3
     ParentBackground = False
     TabOrder = 4
     Visible = False
     object edt: TLabel
-      Left = 9
-      Top = 4
-      Width = 330
+      Left = 8
+      Top = 8
+      Width = 432
       Height = 18
+      Align = alTop
       Alignment = taCenter
       AutoSize = False
       Caption = 'edt'
@@ -40816,21 +40823,16 @@ object frmMain: TfrmMain
       ParentColor = False
       ParentFont = False
       Transparent = False
-    end
-    object ok: TButton
-      Left = 346
-      Top = 26
-      Width = 80
-      Height = 44
-      Caption = 'OK'
-      TabOrder = 0
-      Visible = False
+      ExplicitLeft = 9
+      ExplicitTop = 4
+      ExplicitWidth = 330
     end
     object edtNum: TEdit
       Left = 8
-      Top = 20
-      Width = 330
+      Top = 26
+      Width = 432
       Height = 50
+      Align = alTop
       AutoSize = False
       Color = 15391952
       Font.Charset = DEFAULT_CHARSET
@@ -40839,15 +40841,18 @@ object frmMain: TfrmMain
       Font.Name = 'Open Sans Semibold'
       Font.Style = []
       ParentFont = False
-      TabOrder = 1
+      TabOrder = 0
+      ExplicitTop = 20
+      ExplicitWidth = 330
     end
     object TouchKey: TAdvTouchKeyboard
-      Left = 3
-      Top = 74
-      Width = 160
-      Height = 200
+      Left = 8
+      Top = 76
+      Width = 432
+      Height = 549
       Margins.Left = 5
       Margins.Bottom = 5
+      Align = alClient
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -40
@@ -40858,7 +40863,7 @@ object frmMain: TfrmMain
       Keys = <
         item
           X = 0
-          Y = 0
+          Y = 10
           Caption = '<-'
           KeyValue = 8
           ShiftKeyValue = -1
@@ -40876,7 +40881,7 @@ object frmMain: TfrmMain
         end
         item
           X = 108
-          Y = 0
+          Y = 10
           Caption = '/'
           KeyValue = 111
           ShiftKeyValue = -1
@@ -40894,7 +40899,7 @@ object frmMain: TfrmMain
         end
         item
           X = 215
-          Y = 0
+          Y = 10
           Caption = 'C'
           KeyValue = 46
           ShiftKeyValue = -1
@@ -41134,6 +41139,8 @@ object frmMain: TfrmMain
       Version = '1.2.3.0'
       OnKeyDown = Kbd_down
       OnDrawKey = TouchKeyDrawKey
+      ExplicitLeft = 14
+      ExplicitTop = 75
     end
   end
   object MSG_Panel: TPanel
@@ -41183,7 +41190,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 335
+      Width = 327
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41599,7 +41606,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C0101040094000C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C0101040094001C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
