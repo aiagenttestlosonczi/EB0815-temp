@@ -262,12 +262,6 @@ end;
 
 procedure TForm5.btnIoSettingsClick(Sender: TObject);
 begin
-//  fromIoLayout.setPlcVariableNames('IN',frmMain.getPlcInVarNames);
-//  fromIoLayout.setPlcVariableNames('OUT',frmMain.getPlcOutVarNames);
-//  fromIoLayout.setNrOfPortsOnPlc('IN',frmMain.getPlcInPortCount);
-//  fromIoLayout.setNrOfPortsOnPlc('OUT',frmMain.getPlcOutPortCount);
-//  fromIoLayout.Create();
-
   fromIoLayout.setMetrixVars(frmMain.getMetrixInVarNames, frmMain.getMetrixOutVarNames);
 
   fromIoLayout.Visible := True;
@@ -331,8 +325,10 @@ end;
 
 function TForm5.readIoLayout():boolean;
 var
-  i: integer;
+  i, nr: integer;
   plcInNames, plcOutNames, robotInNames, robotOutNames: array of String;
+  keys: TStringList;
+  sectionName : String;
 
 begin
   PLCOutputs := '';
@@ -346,18 +342,83 @@ begin
   for i := 1 to Length(plcInNames) - 1 do plcInNames[i] := 'I'+IntToStr(i)+' ';
 
   SetLength(plcOutNames,17);
-  plcOutNames[0] := 'PLC Output Def ;
+  plcOutNames[0] := 'PLC Output Def';
   for i := 1 to Length(plcOutNames) - 1 do plcOutNames[i] := 'O'+IntToStr(i)+' ';
-  SetLength(plcInNames,17);
+
+  SetLength(robotInNames,17);
+  robotInNames[0] := 'Robot IF Input Def';
   for i := 1 to Length(robotInNames) - 1 do robotInNames[i] := 'I'+IntToStr(i)+' ';
-  SetLength(plcInNames,17);
+
+  SetLength(robotOutNames,17);
+  robotOutNames[0] := 'Robot IF Output Def';
   for i := 01 to Length(robotOutNames) - 1 do robotOutNames[i] := 'O'+IntToStr(i)+' ';
 
   try
     iniPath := ExtractFilePath(ParamStr(0)) + 'ioLayout.ini';
     iniFile := TIniFile.Create(iniPath);
 
+    //[PLC_Inputs-ertek]---------------------------------------------
+    sectionName := 'PLC_Inputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        plcInNames[nr] := plcInNames[nr] + keys[i];
+      end;
 
+    PLC_Input_Box.Items.Clear;
+    for i := 0 to Length(plcInNames) - 1 do PLC_Input_Box.Items.Add(plcInNames[i]);
+    PLC_Input_Box.Header[0] := true;
+
+    //[PLC_Outputs-ertek]--------------------------------------
+    sectionName := 'PLC_Outputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        plcOutNames[nr] := plcOutNames[nr] + keys[i];
+      end;
+
+    PLC_Out_Box.Items.Clear;
+    PLCO.Cols[0].Clear;
+    for i := 0 to Length(plcOutNames) - 1 do
+      begin
+        PLC_Out_Box.Items.Add(plcOutNames[i]);
+        PLCO.Cols[0].Add(plcOutNames[i]);
+      end;
+    PLC_Out_Box.Header[0] := true;
+
+    //[ROBOT_Inputs-ertek]--------------------------------------
+    sectionName := 'ROBOT_Inputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        robotInNames[nr] := robotInNames[nr] + keys[i];
+      end;
+
+    Robot_Input_Box.Items.Clear;
+    for i := 0 to Length(robotInNames) - 1 do Robot_Input_Box.Items.Add(robotInNames[i]);
+    Robot_Input_Box.Header[0] := true;
+
+    //[ROBOT_Outputs-ertek]--------------------------------------
+    sectionName := 'ROBOT_Outputs-ertek';
+    keys := TStringList.Create();
+    iniFile.ReadSection(sectionName,keys);
+
+    for i := 0 to keys.Count - 1 do
+      begin
+        nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
+        robotOutNames[nr] := robotOutNames[nr] + keys[i];
+      end;
+
+    Robot_Out_Box.Items.Clear;
+    for i := 0 to Length(robotOutNames) - 1 do Robot_Out_Box.Items.Add(robotOutNames[i]);
+    Robot_Out_Box.Header[0] := true;
 
     result := true;
   finally
@@ -379,7 +440,6 @@ begin
   PLCOUT_OFF.Header[0]:=true;
   PLCOUT_ON.Header[0]:=true;
 
-
  // R2SimBox.Header[0]:=true;
   Robot_Input_box.Header[0]:=true;
   Robot_Out_box.Header[0]:=true;
@@ -388,8 +448,6 @@ begin
   RobotIN_OFF.Header[0]:=true;
   RobotOUT_ON.Header[0]:=true;
   RobotOUT_OFF.Header[0]:=true;
-
-
 
   AnalogIn.ColWidths[1]:=100;
   AnalogIn.Cells[0,0]:='ANA1';
@@ -406,33 +464,8 @@ begin
   MotorST.Cells[0,3]:='M2 st';
   MotorST.Cells[0,4]:='pos';
 
-  PLC_Out_Box.Items.Clear;
-  PLC_Out_Box.Items.CommaText:=PLCOutputs;
-  PLC_Out_box.Header[0]:=true;
   PLCOUT_ON.Header[0]:=true;
   PLCOUT_OFF.Header[0]:=true;
-
-
-
-  PLC_Input_Box.Items.Clear;
-  PLC_Input_Box.Items.CommaText:=PLCInputs;
-  PLC_Input_Box.Header[0]:=true;
-
-  PLCO.Cols[0].Clear;
-  PLCO.Cols[0].CommaText:=PLCOutputs;
-
-  Robot_Out_Box.Items.Clear;
-  Robot_Out_Box.Items.CommaText:=ROBOTOutputs;
-  Robot_Out_Box.Header[0]:=false;
-
-
-
-  Robot_Input_Box.Items.Clear;
-  Robot_Input_Box.Items.CommaText:=RobotInputs;
-  Robot_Input_Box.Header[0]:=true;
-
-
-
 
   PLCIN_SON:=0; //OR mask
   PLCIN_SOFF:=$FFFFFFFF; //AND mask
@@ -445,8 +478,6 @@ begin
 
   ROBOTOUT_SON:=0; //OR mask
   ROBOTOUT_SOFF:=$FFFFFFFF; //AND mask
-
-
 
 end;
 

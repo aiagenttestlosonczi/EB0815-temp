@@ -263,7 +263,7 @@ end;
 procedure TForm5.btnIoSettingsClick(Sender: TObject);
 begin
   fromIoLayout.setMetrixVars(frmMain.getMetrixInVarNames, frmMain.getMetrixOutVarNames);
-
+  fromIoLayout.btnReadFromFileClick(nil);
   fromIoLayout.Visible := True;
 end;
 

@@ -493,15 +493,13 @@ begin
 end;
 
 procedure TfromIoLayout.btnFileInfoClick(Sender: TObject);
-const
-  path : string = iniPath;
 var
   lastMod : string;
 begin
   lastMod := 'nincs adat';
   if FileExists(iniPath) then lastMod := DateTimeToStr(GetFileLastModified(iniPath));
 
-  ShowMessage('Fájl:\n' + path +'\n\nUtolsó módosítás:\n' + lastMod );
+  ShowMessage('Fájl:' + #13#10 + iniPath + #13#10 + #13#10 + 'Utolsó módosítás:' + #13#10 + lastMod );
 end;
 
 
@@ -679,7 +677,7 @@ begin
 
       end;
 
-
+     btnFileInfo.Enabled := true;
 
 end;
 procedure TfromIoLayout.btnWriteFileClick(Sender: TObject);

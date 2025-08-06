@@ -140,6 +140,7 @@ object fromIoLayout: TfromIoLayout
       Height = 42
       Align = alRight
       Caption = '?'
+      Enabled = False
       TabOrder = 4
       OnClick = btnFileInfoClick
       ExplicitLeft = 745
