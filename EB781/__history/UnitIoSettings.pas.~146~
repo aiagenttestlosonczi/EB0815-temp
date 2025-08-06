@@ -45,9 +45,10 @@ type
     procedure addToGrid;
     procedure btnAssignClick(Sender: TObject);
     procedure presetPlc();
+    procedure presetRobot();
     procedure presetUi();
     procedure setUsageAs(group: string; portName: String; listName : String; used: Boolean);
-    procedure setCommentAs(group: string; portName: String; listName : String; com: TStringList);
+    procedure setCommentAs(group: string; portName: String; listName : String; com: String);
     procedure btnDeAssignClick(Sender: TObject);
     procedure removeFromGrid();
     procedure tmrUIControlTimer(Sender: TObject);
@@ -81,14 +82,19 @@ var
   fromIoLayout: TfromIoLayout;
   Plc : device;
   sysVars : device;
+  robot : device;
   iniPath : string;
 
 
 const
-  PLC_INPUT_COUNT : Integer = 24;
-  PLC_OUTPUT_COUNT : Integer = 24;
+  PLC_INPUT_COUNT : Integer = 32;
+  PLC_OUTPUT_COUNT : Integer = 16;
+  ROBOT_INPUT_COUNT : Integer = 16;
+  ROBOT_OUTPUT_COUNT : Integer = 16;
   PLC_INPORTS_NAME : string = 'PLC_Inputs';
   PLC_OUTPORTS_NAME : string = 'PLC_Outputs';
+  ROBOT_INPORTS_NAME : string = 'ROBOT_Inputs';
+  ROBOT_OUTPORTS_NAME : string = 'ROBOT_Outputs';
 
 
 implementation
@@ -118,11 +124,17 @@ var
   dev : device;
 
 begin
-  if listName = 'listPlcVariables' then  dev := sysVars
-    else if listName = 'listDevPorts' then dev := plc;
 
-  if groupName = PLC_INPORTS_NAME then  portsToCheck := dev.inPorts
-    else if groupName = PLC_OUTPORTS_NAME then portsToCheck := dev.outPorts;
+  if listName = 'listPlcVariables' then  dev := sysVars
+    else if listName = 'listDevPorts' then
+      begin
+
+        if Pos('ROBOT',groupName)>0 then dev := robot
+          else if Pos('PLC',groupName)>0 then  dev := plc;
+      end;
+
+  if Pos('Inputs',groupName)>0 then  portsToCheck := dev.inPorts
+    else if Pos('Outputs',groupName)>0 then portsToCheck := dev.outPorts;
 
   Result := portsToCheck;
 end;
@@ -249,7 +261,10 @@ begin
           tableHandler.updateRow(strGrid,selectedRow,emptyArray);
         end;
 
-    else  tableHandler.deleteSelectedRow(strGrid, selectedRow);
+    else
+      begin
+        tableHandler.deleteSelectedRow(strGrid, selectedRow);
+      end;
   end;
 
   setUsageAs(values[4],values[0], 'listDevPorts', false);
@@ -265,12 +280,12 @@ var
 
 begin
   portsToCheck:= selectPorts(group, listName);
+
   for i := 0 to portsToCheck.nrOfports - 1 do
         if portsToCheck.ports[i].name = portName then portsToCheck.ports[i].isUsed := used;
-
 end;
 
-procedure TfromIoLayout.setCommentAs(group: string; portName: String; listName : String; com: TStringList);
+procedure TfromIoLayout.setCommentAs(group: string; portName: String; listName : String; com: String);
 var
   i:integer;
   dev : device;
@@ -279,7 +294,11 @@ var
 begin
   portsToCheck:= selectPorts(group, listName);
   for i := 0 to portsToCheck.nrOfports - 1 do
-        if portsToCheck.ports[i].name = portName then portsToCheck.ports[i].comment := com;
+        if portsToCheck.ports[i].name = portName then
+        begin
+          portsToCheck.ports[i].comment.clear;
+          portsToCheck.ports[i].comment.Add(com);
+        end;
 
 end;
 
@@ -330,7 +349,7 @@ begin
   if listDevPorts.ItemIndex<0 then memoPortInfo.Lines.Clear;
   if listPlcVariables.ItemIndex<0 then memoVarInfo.Lines.Clear;
 
-  if (strGrid.RowCount=2) and (strGrid.Cells[0,1] = '') then btnDeAssign.Enabled := false;
+  if (strGrid.RowCount=2) and (strGrid.Cells[0,1] = '') and (btnDeAssign.Enabled = True) then btnDeAssign.Enabled := false;
 
 end;
 
@@ -338,6 +357,8 @@ procedure TfromIoLayout.presetUi;
 begin
   cbPortGroups.Items.Add(Plc.inPorts.name);
   cbPortGroups.Items.Add(Plc.outPorts.name);
+  cbPortGroups.Items.Add(robot.inPorts.name);
+  cbPortGroups.Items.Add(robot.outPorts.name);
 end;
 
 procedure TfromIoLayout.presetPlc;
@@ -364,6 +385,34 @@ begin
       Plc.outPorts.ports[i].name := IntToStr(i+1);
       Plc.outPorts.ports[i].comment := TStringList.Create;
       Plc.outPorts.ports[i].isUsed := false;
+     end;
+
+end;
+
+procedure TfromIoLayout.presetRobot;
+var
+  i : integer;
+begin
+   robot.name := 'Robot';
+   robot.inPorts.name := ROBOT_INPORTS_NAME;
+   robot.outPorts.name := ROBOT_OUTPORTS_NAME;
+
+   robot.inPorts.nrOfports := ROBOT_INPUT_COUNT;
+   SetLength(robot.inPorts.ports,ROBOT_INPUT_COUNT);
+   for i := 0 to ROBOT_INPUT_COUNT-1 do
+    begin
+      robot.inPorts.ports[i].name := IntToStr(i+1);
+      robot.inPorts.ports[i].comment := TStringList.Create;
+      robot.inPorts.ports[i].isUsed := false;
+    end;
+
+   robot.outPorts.nrOfports := ROBOT_OUTPUT_COUNT;
+   SetLength(robot.outPorts.ports,ROBOT_OUTPUT_COUNT);
+   for i := 0 to ROBOT_OUTPUT_COUNT-1 do
+     begin
+      robot.outPorts.ports[i].name := IntToStr(i+1);
+      robot.outPorts.ports[i].comment := TStringList.Create;
+      robot.outPorts.ports[i].isUsed := false;
      end;
 
 end;
@@ -582,15 +631,12 @@ begin
                 //Beolvasott adatok mentése
                 port := getPort(group, 'listDevPorts', portNr);
                 setUsageAs(group,portNr,'listDevPorts',true);
-                strList := TStringList.Create;
-                strList.Add(portCom);
-                port.comment := strList;
+                setCommentAs(group,portNr,'listDevPorts',portCom);
+
 
                 port := getPort(group, 'listPlcVariables', varName);
                 setUsageAs(group,varName,'listPlcVariables',true);
-                strList := TStringList.Create;
-                strList.Add(varCom);
-                port.comment := strList;
+                setCommentAs(group,varName,'listPlcVariables',varCom);
 
 
                 cbPortGroupsChange(nil);
@@ -648,6 +694,16 @@ begin
     begin
       portsToList := plc.outPorts;
       varsToList := sysVars.outPorts;
+    end
+  else if selected = ROBOT_INPORTS_NAME then
+    begin
+      portsToList := robot.inPorts;
+      varsToList := sysVars.inPorts;
+    end
+  else if selected = ROBOT_OUTPORTS_NAME then
+    begin
+      portsToList := robot.outPorts;
+      varsToList := sysVars.outPorts;
     end;
 
   listDevPorts.Items.Clear();
@@ -669,6 +725,7 @@ begin
   iniFile := TIniFile.Create(iniPath);
   setGrid();
   presetPlc();
+  presetRobot();
   presetUI();
   //loadIniFile();
 

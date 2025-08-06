@@ -12707,22 +12707,16 @@ begin
   metrixAddVarName(metrixInVarNames,'I_StartG2');
   metrixAddVarName(metrixInVarNames,'I_StopG');
 
-  //Robot  ????
-
-//  metrixAddVarName(metrixInVarNames,'RI_RobotReady');
-//  metrixAddVarName(metrixInVarNames,'RI_Start1');
-//  metrixAddVarName(metrixInVarNames,'RI_Start2');
-//  metrixAddVarName(metrixInVarNames,'RI_Start3');
-//  metrixAddVarName(metrixInVarNames,'RI_Start4');
-//  metrixAddVarName(metrixInVarNames,'RI_RobotOut');
-//  metrixAddVarName(metrixInVarNames,'RI_LoadedPart');
-//  metrixAddVarName(metrixInVarNames,'RI_UnloadedPArt');
-//  metrixAddVarName(metrixInVarNames,'RI_KalibSTART');
-//  metrixAddVarName(metrixInVarNames,'RI_MeresSTART');
-//  metrixAddVarName(metrixInVarNames,'RI_ValminSTART');
-//  metrixAddVarName(metrixInVarNames,'RI_ValmaxSTART');
-//  metrixAddVarName(metrixInVarNames,'RI_Studer1');
-//  metrixAddVarName(metrixInVarNames,'RI_Studer2');
+  //Robot  //PM-25-0030
+  metrixAddVarName(metrixInVarNames,'RI_READY');
+  metrixAddVarName(metrixInVarNames,'RI_BUSY');
+  metrixAddVarName(metrixInVarNames,'RI_WpNotPresent');
+  metrixAddVarName(metrixInVarNames,'RI_CalNEEDED');
+  metrixAddVarName(metrixInVarNames,'RI_DmcNOK');
+  metrixAddVarName(metrixInVarNames,'RI_WpOK');
+  metrixAddVarName(metrixInVarNames,'RI_WpNOK');
+  metrixAddVarName(metrixInVarNames,'RI_CalOK');
+  metrixAddVarName(metrixInVarNames,'RI_CalNOK');
 
 end;
 
@@ -12744,28 +12738,12 @@ begin
   metrixAddVarName(metrixOutVarNames,'O_LedSG');
   metrixAddVarName(metrixOutVarNames,'O_MotorStart');
 
-  //Robot
-//  metrixAddVarName(metrixOutVarNames,'RO_Ready');
-//  metrixAddVarName(metrixOutVarNames,'RO_Busy');
-//  metrixAddVarName(metrixOutVarNames,'RO_Meres_fut');
-//  metrixAddVarName(metrixOutVarNames,'RO_Failer');
-//  metrixAddVarName(metrixOutVarNames,'RO_darabUlek');
-//  metrixAddVarName(metrixOutVarNames,'RO_PartPresent');
-//  metrixAddVarName(metrixOutVarNames,'RO_Jodb');
-//  metrixAddVarName(metrixOutVarNames,'RO_UnloadAuth');
-//  metrixAddVarName(metrixOutVarNames,'RO_GripperOpen');
-//  metrixAddVarName(metrixOutVarNames,'RO_LoadAuth');
-//  metrixAddVarName(metrixOutVarNames,'RO_DMCError');
-//  metrixAddVarName(metrixOutVarNames,'RO_RobotMode');
-//  metrixAddVarName(metrixOutVarNames,'RO_Uzemkesz');
-//  metrixAddVarName(metrixOutVarNames,'RO_Selejt');
-//  metrixAddVarName(metrixOutVarNames,'RO_EtalonUlek');
-//  metrixAddVarName(metrixOutVarNames,'RO_ValminUlek');
-//  metrixAddVarName(metrixOutVarNames,'RO_ValmaxUlek');
-//  metrixAddVarName(metrixOutVarNames,'RO_EtalonKeres');
-//  metrixAddVarName(metrixOutVarNames,'RO_ValminKeres');
-//  metrixAddVarName(metrixOutVarNames,'RO_ValmaxKeres');
-//  metrixAddVarName(metrixOutVarNames,'RO_Karanten');
+  //Robot            //PM-25-0030
+  metrixAddVarName(metrixOutVarNames,'RO_DoorClosed');
+  metrixAddVarName(metrixOutVarNames,'RO_StartMeas_1');
+  metrixAddVarName(metrixOutVarNames,'RO_StartMeas_2');
+  metrixAddVarName(metrixOutVarNames,'RO_StartCalib');
+
 end;
 
 procedure TFrmMain.metrixAddVarName(var arr: TStringArray; varName: String);
@@ -12930,7 +12908,7 @@ end;
 function TfrmMain.isMachineWaiting(): Boolean;     //PM-25-0024
 begin
   //Todo: Robot, átgondolni mikor safe to switch
-  result := m_seq = 0 or m_seq = 10;
+  result := (m_seq = 0) or (m_seq = 10);
 end;
 
 //------------------------------------------------------------------------------------------
@@ -13089,13 +13067,18 @@ begin
   case m_seq of
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-          if NewMSeq then begin enableStart(); M_Timer := GetTickCount; end;
+          if NewMSeq then
+            begin
+              enableStart();
+              M_Timer := GetTickCount;
+              SetUzenet('Munkadarabra vár', clBlack);  //<---Üzenet lépésről
+            end;
 
           if not outsWritten then
             begin
                 //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK() and
-                          isStartRequested()  ) then
+                if(   isEmOK() and
+                      isStartRequested()  ) then
                   begin                 //kimenetek vezérlése a lépésnek megfelelően
                     SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
 

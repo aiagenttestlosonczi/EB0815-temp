@@ -87,6 +87,7 @@ object fromIoLayout: TfromIoLayout
       GroupIndex = 1
       Caption = 'Inf'#243' m'#243'dos'#237't'#225's'
       OnClick = btnInfoChangeClick
+      ExplicitLeft = 82
       ExplicitTop = -3
     end
     object btnAssign: TButton
@@ -106,7 +107,9 @@ object fromIoLayout: TfromIoLayout
       Height = 39
       Align = alRight
       Caption = 'Ment'#233's'
+      Enabled = False
       TabOrder = 1
+      OnClick = btnWriteFileClick
     end
     object btnReadFromFile: TButton
       Left = 479
@@ -116,6 +119,7 @@ object fromIoLayout: TfromIoLayout
       Align = alRight
       Caption = 'Olvas'#225's'
       TabOrder = 2
+      OnClick = btnReadFromFileClick
     end
     object btnDeAssign: TButton
       Left = 338
@@ -171,8 +175,7 @@ object fromIoLayout: TfromIoLayout
       Align = alClient
       ItemHeight = 13
       TabOrder = 0
-      ExplicitLeft = -3
-      ExplicitTop = 20
+      OnClick = listDevPortsClick
     end
     object memoPortInfo: TMemo
       Left = 1
@@ -212,8 +215,6 @@ object fromIoLayout: TfromIoLayout
       ItemHeight = 13
       TabOrder = 0
       OnClick = listPlcVariablesClick
-      ExplicitLeft = 5
-      ExplicitTop = 8
     end
     object memoVarInfo: TMemo
       Left = 1
@@ -225,8 +226,6 @@ object fromIoLayout: TfromIoLayout
       Color = clMenu
       ReadOnly = True
       TabOrder = 1
-      ExplicitLeft = -3
-      ExplicitTop = 220
     end
   end
   object pnlRight: TPanel

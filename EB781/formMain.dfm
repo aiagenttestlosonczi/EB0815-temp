@@ -19316,6 +19316,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object GroupBox9: TAdvGroupBox
             Left = 3
             Top = 4
@@ -19877,6 +19881,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 237
             Top = 208
@@ -19978,6 +19986,10 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 12
             Top = 23
@@ -21672,8 +21684,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1229
-          Width = 110
+          Top = -1252
+          Width = 106
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21692,7 +21704,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 91
+          ExplicitWidth = 87
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -22787,6 +22799,10 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
+              ExplicitLeft = 0
+              ExplicitTop = 0
+              ExplicitWidth = 0
+              ExplicitHeight = 0
               object MernokBox: TAdvGroupBox
                 Left = 3
                 Top = 3
@@ -26998,6 +27014,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 15
             Top = 9
@@ -29729,6 +29749,10 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 19
@@ -40842,8 +40866,6 @@ object frmMain: TfrmMain
       Font.Style = []
       ParentFont = False
       TabOrder = 0
-      ExplicitTop = 20
-      ExplicitWidth = 330
     end
     object TouchKey: TAdvTouchKeyboard
       Left = 8
@@ -41139,8 +41161,6 @@ object frmMain: TfrmMain
       Version = '1.2.3.0'
       OnKeyDown = Kbd_down
       OnDrawKey = TouchKeyDrawKey
-      ExplicitLeft = 14
-      ExplicitTop = 75
     end
   end
   object MSG_Panel: TPanel
@@ -41190,7 +41210,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 327
+      Width = 325
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41606,7 +41626,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C0101040094001C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400200B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
