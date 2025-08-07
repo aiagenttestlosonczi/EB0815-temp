@@ -812,7 +812,8 @@ type
     btnMotorToNextPos: TButton;
     cbEmCounting: TCheckBox;
     edtEmCount: TEdit;
-    btnRCalibStart: TAdvToolButton;                             //PM-25-0024
+    btnRCalibStart: TAdvToolButton;
+    cbTempSensorAvailable: TCheckBox;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1525,6 +1526,7 @@ type
     procedure btnReSetAllClick(Sender: TObject);
     procedure cbEmCountingClick(Sender: TObject);
     procedure btnRCalibStartClick(Sender: TObject);
+    procedure cbTempSensorAvailableClick(Sender: TObject);
 
 //------------------------------------------Gép specifikus methodok--
 
@@ -5725,8 +5727,8 @@ begin
       ;
     end;
 
-    cbRobotStopLathato.checked := VTM_File.Readbool('Valtozok', 'cbRobotStopLathato', false);
-
+    cbRobotStopLathato.checked := VTM_File.Readbool('Valtozok', 'RobotEngedelyezve', false);
+    cbTempSensorAvailable.checked := VTM_File.ReadBool('Valtozok', 'BeepitettHomeroVan', False);
     cbAutostart.checked := VTM_File.Readbool('Valtozok', 'cbAutostartLathato', false);
 
     UzemPanel.Visible := RobotEngedelyezve.checked;
@@ -5865,7 +5867,7 @@ begin
   Timer3.Enabled := true;
   btnRCalibStart.Caption := 'Érdességmérő'#13#10'kalibrálása';
   disableStart();
-
+  FormResize(nil);
 
 end;
 
@@ -11338,6 +11340,22 @@ begin
   VTM_File.Writebool('Valtozok', 'TempDelayON', cbTempDelay.checked);
 end;
 
+procedure TfrmMain.cbTempSensorAvailableClick(Sender: TObject);
+var
+  status : boolean;
+begin
+  status := cbTempSensorAvailable.Checked;
+
+  TempMeterGroup.Visible := status;
+  if not status then btnCloseTMP.Click;
+
+  if init then
+    exit;
+
+  VTM_File.Writebool('Valtozok', 'BeepitettHomeroVan', cbTempSensorAvailable.checked);
+
+end;
+
 procedure TfrmMain.edtTempDelayExit(Sender: TObject);
 var
   i: integer;
@@ -13103,405 +13121,317 @@ begin
   case getMseq() of
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-          if NewMSeq then begin enableStart(); LedRefresh('OFF') end;
+        if NewMSeq then begin enableStart(); LedRefresh('OFF') end;
 
-          if isWpInMachine() then
-            begin
-              SetUzenet('Startra vár', clBlack);
-              enableStart();
-            end
-          else
-            begin
-              SetUzenet('Munkadarabra vár', clBlack);
-              disableStart();
-            end;
+        if isWpInMachine() then
+          begin
+            SetUzenet('Startra vár', clBlack);
+            enableStart();
+          end
+        else
+          begin
+            SetUzenet('Munkadarabra vár', clBlack);
+            disableStart();
+          end;
 
+        if(isStepConditionOk(getMseq())) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
 
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
+            LedRefresh('START');
+            FFBe();
+            Levego_BE();
+            setOutsWritten(true);
+            disableStart();
+            setMseq(20);
+            exit;
+          end;
 
-                    SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
-                    LedRefresh('START');
-                    FFBe();
-                    Levego_BE();
-                    setOutsWritten(true);
-                    disableStart();
-                    setMseq(20);
-                    exit;
-                  end
-            end;
       end;
 
 
     20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-                    setMseq(30);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(20)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
+            setMseq(30);
+            exit;
+          end
+
       end;
 
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-              codeReading();
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('30. Indítási feltételek ellenörzése', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(40);
-                    exit;
-                  end;
-            end;
+        codeReading();
+        if(isStepConditionOk(30)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('30. Indítási feltételek ellenörzése', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(40);
+            exit;
+          end;
+
       end;
 
 
     40:   //40.LÉPÉS: Kézi üzem - LEDek bekapcsolása
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('40. LEDek bekapcsolása', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(50);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(40)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('40. LEDek bekapcsolása', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(50);
+            exit;
+          end
+
       end;
 
 
     50:   //50.LÉPÉS: Kézi üzem - Szenzor elhúzás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('50. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(60);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(50)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('50. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
+            SzenzorLazitas_BE();
+            setOutsWritten(true);
+            setMseq(60);
+            exit;
+          end;
+
       end;
 
 
     60:   //60.LÉPÉS: Kézi üzem - Csúcstisztítás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('60. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_BE();
-                    setOutsWritten(true);
-                    setMseq(70);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(60)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('60. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
+            Tisztitas_BE();
+            setOutsWritten(true);
+            setMseq(70);
+            exit;
+          end;
       end;
 
 
     70:   //70.LÉPÉS: Kézi üzem - Csúcs zár
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('70. Csúcs zár', clBlack);  //<---Üzenet lépésről
-                    Csucs_Zar();
-                    setOutsWritten(true);
-                    setMseq(80);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(70)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('70. Csúcs zár', clBlack);  //<---Üzenet lépésről
+            Csucs_Zar();
+            setOutsWritten(true);
+            setMseq(80);
+            exit;
+          end;
       end;
 
 
     80:   //80.LÉPÉS: Kézi üzem - Csúcsfurat tisztítás KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('80. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_KI();
-                    setOutsWritten(true);
-                    setMseq(90);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(80)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('80. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
+            Tisztitas_KI();
+            setOutsWritten(true);
+            setMseq(90);
+            exit;
+          end;
       end;
 
 
     90:   //90.LÉPÉS: Kézi üzem - Munkadarab BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('90. Munkadarab BE', clBlack);  //<---Üzenet lépésről
-                    Darab_BE();
-                    setOutsWritten(true);
-                    setMseq(100);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(90)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('90. Munkadarab BE', clBlack);  //<---Üzenet lépésről
+            Darab_BE();
+            setOutsWritten(true);
+            setMseq(100);
+            exit;
+          end;
       end;
 
 
     100:   //100.LÉPÉS: Kézi üzem - Hosszmérő elhúzás KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('100. Hosszmérő elhúzás KI', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_KI();
-                    setOutsWritten(true);
-                    setMseq(110);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(100)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('100. Hosszmérő elhúzás KI', clBlack);  //<---Üzenet lépésről
+            SzenzorLazitas_KI();
+            setOutsWritten(true);
+            setMseq(110);
+            exit;
+          end;
       end;
 
 
     110:   //110.LÉPÉS: Kézi üzem - Motor forgatás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('110. Motor forgatás', clBlack);  //<---Üzenet lépésről
-                    Forgas_START();
-                    setOutsWritten(true);
-                    setMseq(120);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(110)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('110. Motor forgatás', clBlack);  //<---Üzenet lépésről
+            Forgas_START();
+            setOutsWritten(true);
+            setMseq(120);
+            exit;
+          end;
       end;
 
 
     120:   //120.LÉPÉS: Kézi üzem - Mérés/Kalibrálás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('120. Mérés/Kalibrálás', clBlack);  //<---Üzenet lépésről
-                    startMeas();
-                    setOutsWritten(true);
-                    setMseq(130);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(120)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('120. Mérés/Kalibrálás', clBlack);  //<---Üzenet lépésről
+            startMeas();
+            setOutsWritten(true);
+            setMseq(130);
+            exit;
+          end;
       end;
 
 
     130:   //130.LÉPÉS: Kézi üzem - Mérés STOP
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('130. Mérés STOP', clBlack);  //<---Üzenet lépésről
-                    stopMeas();
-                    setOutsWritten(true);
-                    setMseq(140);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(130)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('130. Mérés STOP', clBlack);  //<---Üzenet lépésről
+            stopMeas();
+            setOutsWritten(true);
+            setMseq(140);
+            exit;
+          end;
       end;
 
 
     140:   //140.LÉPÉS: Kézi üzem - Motor megállítás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('140. Motor megállítás', clBlack);  //<---Üzenet lépésről
-                    Forgas_STOP();
-                    setOutsWritten(true);
-                    setMseq(150);
-                    exit;
-                  end
-            end;
-      end;
+        if(isStepConditionOk(140)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('140. Motor megállítás', clBlack);  //<---Üzenet lépésről
+            Forgas_STOP();
+            setOutsWritten(true);
+            setMseq(150);
+            exit;
+          end;
+        end;
 
 
     150:   //150.LÉPÉS: Kézi üzem - Hosszmérő elhúzás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(160);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(150)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
+            SzenzorLazitas_BE();
+            setOutsWritten(true);
+            setMseq(160);
+            exit;
+          end;
       end;
 
 
     160:   //160.LÉPÉS: Kézi üzem - Érdesség mérés
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('160. Érdesség mérés', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(170);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(160)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('160. Érdesség mérés', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(170);
+            exit;
+          end;
       end;
 
 
     170:   //170.LÉPÉS: Kézi üzem - Munkadarab KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
-                    Darab_KI();
-                    setOutsWritten(true);
-                    setMseq(180);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(170)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
+            Darab_KI();
+            setOutsWritten(true);
+            setMseq(180);
+            exit;
+          end;
       end;
 
 
     180:   //180.LÉPÉS: Kézi üzem - Csúcs nyit
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('180. Csúcs nyit', clBlack);  //<---Üzenet lépésről
-                    Csucs_Nyit();
-                    setOutsWritten(true);
-                    setMseq(190);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(180)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('180. Csúcs nyit', clBlack);  //<---Üzenet lépésről
+            Csucs_Nyit();
+            setOutsWritten(true);
+            setMseq(190);
+            exit;
+          end;
       end;
 
 
     190:   //190.LÉPÉS: Kézi üzem - Munkadarab űlékre
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('190. Munkadarab űlékre', clBlack);  //<---Üzenet lépésről
-                    Letolas_BE();
-                    setOutsWritten(true);
-                    setMseq(200);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(190)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('190. Munkadarab űlékre', clBlack);  //<---Üzenet lépésről
+            Letolas_BE();
+            setOutsWritten(true);
+            setMseq(200);
+            exit;
+          end;
       end;
 
 
     200:   //200.LÉPÉS: Kézi üzem - Várakozás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('200. Várakozás', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(210);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(200)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('200. Várakozás', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(210);
+            exit;
+          end;
       end;
 
 
     210:   //210.LÉPÉS: Kézi üzem - MD. letoló vissza
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('210. MD. letoló vissza', clBlack);  //<---Üzenet lépésről
-                    Letolas_KI();
-                    setOutsWritten(true);
-                    setMseq(220);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(210)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('210. MD. letoló vissza', clBlack);  //<---Üzenet lépésről
+            Letolas_KI();
+            setOutsWritten(true);
+            setMseq(220);
+            exit;
+          end;
       end;
 
 
     220:   //220.LÉPÉS: Kézi üzem - Nyomógomb ledek kikapcsolása
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('220. Nyomógomb ledek kikapcsolása', clBlack);  //<---Üzenet lépésről
-                    LedOFF();
-                    setOutsWritten(true);
-                    setMseq(230);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(220)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('220. Nyomógomb ledek kikapcsolása', clBlack);  //<---Üzenet lépésről
+            LedOFF();
+            setOutsWritten(true);
+            setMseq(230);
+            exit;
+          end;
       end;
 
 
     230:   //230.LÉPÉS: Kézi üzem - Fényfüggöny ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('230. Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-                    FFKi();
-                    setOutsWritten(true);
-                    setMseq(0);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(230)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('230. Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
+            FFKi();
+            setOutsWritten(true);
+            setMseq(0);
+            exit;
+          end;
       end;
   end;
 end;
@@ -13554,7 +13484,7 @@ begin
   case getMseq() of
     3000:   //3000.LÉPÉS: Kézi üzem - Alapra álláshoz nyomj STOP-ot!
       begin
-        if(isStepConditionOk(getMseq())) then
+        if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
             if isMachineBased() then setMseq(3020);
 
@@ -13566,177 +13496,140 @@ begin
 
     3020:   //3020.LÉPÉS: Kézi üzem - Hosszmérő elhúzás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3020. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
-                    LedRefresh('STOP');
-                    FFBe();
-                    Levego_BE();
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(3030);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3020)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3020. Alapra állás: Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
+            LedRefresh('STOP');
+            FFBe();
+            Levego_BE();
+            SzenzorLazitas_BE();
+            setOutsWritten(true);
+            setMseq(3030);
+            exit;
+          end
+
       end;
 
 
     3030:   //3030.LÉPÉS: Kézi üzem - Forgás STOP
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3030. Forgás STOP', clBlack);  //<---Üzenet lépésről
-                    Forgas_STOP();
-                    setOutsWritten(true);
-                    setMseq(3040);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3030)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3030. Alapra állás: Forgás STOP', clBlack);  //<---Üzenet lépésről
+            Forgas_STOP();
+            setOutsWritten(true);
+            setMseq(3040);
+            exit;
+          end;
+
       end;
 
 
     3040:   //3040.LÉPÉS: Kézi üzem - Alkatrész ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3040. Alkatrész ki', clBlack);  //<---Üzenet lépésről
-                    Darab_KI();
-                    setOutsWritten(true);
-                    setMseq(3050);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3040)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3040. Alapra állás: Alkatrész ki', clBlack);  //<---Üzenet lépésről
+            Darab_KI();
+            setOutsWritten(true);
+            setMseq(3050);
+            exit;
+          end;
       end;
 
 
     3050:   //3050.LÉPÉS: Kézi üzem - Csúcs nyit
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3050. Csúcs nyit', clBlack);  //<---Üzenet lépésről
-                    Csucs_Nyit();
-                    setOutsWritten(true);
-                    setMseq(3060);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3050)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3050. Alapra állás: Csúcs nyit', clBlack);  //<---Üzenet lépésről
+            Csucs_Nyit();
+            setOutsWritten(true);
+            setMseq(3060);
+            exit;
+          end
+
       end;
 
 
     3060:   //3060.LÉPÉS: Kézi üzem - Alkatrészt letol
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3060. Alkatrészt letol...(várakozás)', clBlack);  //<---Üzenet lépésről
-                    Letolas_BE();
-                    setOutsWritten(true);
-                    setMseq(3070);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3060)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3060. Alapra állás: Alkatrészt letol...(várakozás)', clBlack);  //<---Üzenet lépésről
+            Letolas_BE();
+            setOutsWritten(true);
+            setMseq(3070);
+            exit;
+          end
       end;
 
 
     3070:   //3070.LÉPÉS: Kézi üzem - Vár
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    Sleep(2000);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
-                    setOutsWritten(true);
-                    setMseq(3080);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3070)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            Sleep(2000);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+            setOutsWritten(true);
+            setMseq(3080);
+            exit;
+          end
       end;
 
 
     3080:   //3080.LÉPÉS: Kézi üzem - Alkatrész letolás ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3080. Alkatrész letolás ki', clBlack);  //<---Üzenet lépésről
-                    Letolas_KI();
-                    setOutsWritten(true);
-                    setMseq(3090);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3080)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3080. Alapra állás: Alkatrész letolás ki', clBlack);  //<---Üzenet lépésről
+            Letolas_KI();
+            setOutsWritten(true);
+            setMseq(3090);
+            exit;
+          end
       end;
 
 
     3090:   //3090.LÉPÉS: Kézi üzem - Forgás alapra
       begin
-          if not getOutsWritten() then
+        if(isStepConditionOk(3090)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            if not isRotationInPosition then
             begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    if not isRotationInPosition then
-                    begin
-                      SetUzenet('3090. Forgás alapra', clBlack);  //<---Üzenet lépésről
-                      Forgas_START();
-                    end;
-                    setOutsWritten(true);
-                    setMseq(3100);
-                    exit;
-                  end
+              SetUzenet('3090. Alapra állás: Forgás alapra', clBlack);  //<---Üzenet lépésről
+              Forgas_START();
             end;
+            setOutsWritten(true);
+            setMseq(3100);
+            exit;
+          end
       end;
 
 
     3100:   //3100.LÉPÉS: Kézi üzem - Forgás stop
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3100. Forgás stop', clBlack);  //<---Üzenet lépésről
-                    Forgas_STOP();
-                    setOutsWritten(true);
-                    setMseq(3110);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3100)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3100. Alapra állás: Forgás stop', clBlack);  //<---Üzenet lépésről
+            Forgas_STOP();
+            setOutsWritten(true);
+            setMseq(3110);
+            exit;
+          end
       end;
 
 
     3110:   //3110.LÉPÉS: Kézi üzem - Fényfüggöny ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStepConditionOk(getMseq())) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3110. Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-                    FFKi();
-                    LedOFF();
-                    setOutsWritten(true);
-                    setMseq(0);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3110)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3110. Alapra állás: Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
+            FFKi();
+            LedOFF();
+            setOutsWritten(true);
+            setMseq(0);
+            exit;
+          end
       end;
   end;
 end;
@@ -13746,121 +13639,89 @@ begin
   case getMseq() of
     2000:   //2000.LÉPÉS: Kézi üzem - Érdesség kalibrálás start
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isMachineBased() and
-                          isWpOUT() and
-                          isStockOPEN() and
-                          isEmOK() and
-                          isRCalibRequested()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2000. Érdesség kalibrálás start', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(2010);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2000)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2000. Érdesség kalibrálás start', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(2010);
+            exit;
+          end;
       end;
 
 
     2010:   //2010.LÉPÉS: Kézi üzem - Szenzor elhúzás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2010. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(2020);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2010)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2010. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
+            SzenzorLazitas_BE();
+            setOutsWritten(true);
+            setMseq(2020);
+            exit;
+          end;
       end;
 
 
     2020:   //2020.LÉPÉS: Kézi üzem - Csúcstisztítás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2020. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_BE();
-                    setOutsWritten(true);
-                    setMseq(2030);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2020)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2020. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
+            Tisztitas_BE();
+            setOutsWritten(true);
+            setMseq(2030);
+            exit;
+          end;
       end;
 
 
     2030:   //2030.LÉPÉS: Kézi üzem - Csúcs zár
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2030. Csúcs zár', clBlack);  //<---Üzenet lépésről
-                    Csucs_Zar();
-                    setOutsWritten(true);
-                    setMseq(2040);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2030)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2030. Csúcs zár', clBlack);  //<---Üzenet lépésről
+            Csucs_Zar();
+            setOutsWritten(true);
+            setMseq(2040);
+            exit;
+          end;
       end;
 
 
     2040:   //2040.LÉPÉS: Kézi üzem - Csúcsfurat tisztítás KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2040. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_KI();
-                    setOutsWritten(true);
-                    setMseq(2050);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2040)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2040. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
+            Tisztitas_KI();
+            setOutsWritten(true);
+            setMseq(2050);
+            exit;
+          end;
       end;
 
 
     2050:   //2050.LÉPÉS: Kézi üzem - Munkadarab BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2050. Munkadarab BE', clBlack);  //<---Üzenet lépésről
-                    Darab_BE();
-                    setOutsWritten(true);
-                    setMseq(2060);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2050)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2050. Munkadarab BE', clBlack);  //<---Üzenet lépésről
+            Darab_BE();
+            setOutsWritten(true);
+            setMseq(2060);
+            exit;
+          end;
       end;
 
 
     2060:   //2060.LÉPÉS: Kézi üzem - Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(  isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2060. Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2060)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2060. Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            exit;
+          end;
       end;
 
 
@@ -14290,7 +14151,6 @@ end;
 function TfrmMain.isCodeOK(): boolean;		//PM-25-0030
 begin
     result := DMC_OK;
-
 end;
 
 procedure TfrmMain.codeReading();        //PM-25-0030
@@ -14331,7 +14191,7 @@ begin
       lblDMC.caption := 'no code';
       DMC := '';
       SetUzenet(' Nincs érvénes kód!', clYellow);
-      setMseq(3020);
+      setMseq(3000);
       Uzenet_seq := -1;
       Assert(NDebug, '>>');
       exit;
@@ -14355,7 +14215,7 @@ begin
           SetUzenet(' Kódolvasás sikertelen, manuális kód: OK', clYellow);
           DMC := edtManCode.text;
           lblDMC.caption := edtManCode.text;
-          DMC_OK := True;
+          //DMC_OK := True;
           edtManCode.Text := '';
           Uzenet_seq := -1;
           MessTimer := GetTickCount + 3000; // 2014.01.24.
@@ -14528,7 +14388,7 @@ begin
       end;
       exit;
     end;
-  if state ='STOP' then begin PLC_set(O_LedSG); btnStop.Color := selectedStopBGRND; btnStop.ColorTo := selectedStopBGRND; end;
+  if state ='STOP' then begin PLC_set(O_LedSG); btnStop.Font.Color := selectedStopFontColor; btnStop.Color := selectedStopBGRND; btnStop.ColorTo := selectedStopBGRND; end;
 
 end;
 
@@ -14691,7 +14551,10 @@ end;
 
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
-  if outsWritten then begin result := false; exit; end;
+  Result := false;
+  if stepNr <> m_seq then exit;
+
+  if outsWritten then exit;
 
   case stepNr of
     //Mérés/Kalibrálá lépések:

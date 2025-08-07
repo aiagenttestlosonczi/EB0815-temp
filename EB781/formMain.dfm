@@ -732,7 +732,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabmeres
+    ActivePage = Tabservice
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -18252,6 +18252,7 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentCtl3D = True
           TabOrder = 12
+          Visible = False
           object Label83: TLabel
             Left = 17
             Top = 56
@@ -19316,10 +19317,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object GroupBox9: TAdvGroupBox
             Left = 3
             Top = 4
@@ -19881,10 +19878,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 237
             Top = 208
@@ -19986,10 +19979,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 12
             Top = 23
@@ -21684,8 +21673,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1298
-          Width = 98
+          Top = -1321
+          Width = 94
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21704,7 +21693,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 79
+          ExplicitWidth = 75
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -22799,10 +22788,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object MernokBox: TAdvGroupBox
                 Left = 3
                 Top = 3
@@ -27014,10 +26999,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 15
             Top = 9
@@ -27247,15 +27228,15 @@ object frmMain: TfrmMain
               OnClick = PModulVanSetup
             end
             object Robotengedelyezve: TCheckBox
-              Left = 333
-              Top = 30
+              Left = 329
+              Top = 24
               Width = 222
               Height = 28
               Caption = 'Robot enged'#233'lyezve'
               Color = 7361596
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
-              Font.Height = -18
+              Font.Height = -15
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentColor = False
@@ -27670,6 +27651,23 @@ object frmMain: TfrmMain
               TabOrder = 33
               Text = '3'
               OnExit = cbEmCountingClick
+            end
+            object cbTempSensorAvailable: TCheckBox
+              Left = 329
+              Top = 407
+              Width = 222
+              Height = 28
+              Caption = 'H'#337'm'#233'rs'#233'klet m'#233'r'#233's van'
+              Color = 7361596
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWhite
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentColor = False
+              ParentFont = False
+              TabOrder = 34
+              OnClick = cbTempSensorAvailableClick
             end
           end
         end
@@ -29749,10 +29747,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 19
@@ -41210,7 +41204,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 321
+      Width = 319
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41626,7 +41620,7 @@ object frmMain: TfrmMain
     Left = 1044
     Top = 64
     Bitmap = {
-      494C010104009400280B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C0101040094002C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
