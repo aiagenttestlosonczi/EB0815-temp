@@ -813,7 +813,9 @@ type
     cbEmCounting: TCheckBox;
     edtEmCount: TEdit;
     btnRCalibStart: TAdvToolButton;
-    cbTempSensorAvailable: TCheckBox;                             //PM-25-0024
+    cbTempSensorAvailable: TCheckBox;
+    tmrRotationTimer: TVrTimer;
+    btnNextStep: TButton;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1370,7 +1372,8 @@ type
     procedure switchMode();
     procedure dmcOkToRobot();                    //PM-25-0024
     procedure dmcNotokToRobot();                    //PM-25-0024
-
+    procedure setjumpToNextStep(b: boolean);                  //PM-25-0030
+    function isjumpToNextStep(): boolean;           //PM-25-0030
 
 //--Gép specifikus methodok------------------------------------------
     procedure LedStart_1_BE();                  //PM-25-0030
@@ -1527,6 +1530,8 @@ type
     procedure cbEmCountingClick(Sender: TObject);
     procedure btnRCalibStartClick(Sender: TObject);
     procedure cbTempSensorAvailableClick(Sender: TObject);
+    procedure tmrRotationTimerTimer(Sender: TObject);
+    procedure btnNextStepClick(Sender: TObject);
 
 //------------------------------------------Gép specifikus methodok--
 
@@ -1592,7 +1597,7 @@ var
   originalTitle: string;
   NewMSeq: boolean;
   outsWritten: boolean;
-
+  jumpToNextStep: boolean;                      //PM-25-0030
 
   //------IO-k--------------------------PM-25-0017----------
   //PLC, Robot inputok változói
@@ -2027,7 +2032,7 @@ const
   cXa = -1;
   cRa = -2;
   meresszam = 900;
-  mx_meresszam = 900; //?????   nincs forgatás
+  mx_meresszam = 100; //?????   nincs forgatás
 
 
   // {$I PLC_IO.txt}
@@ -5399,7 +5404,7 @@ begin
     RI_WpNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpNOK', '999')));
     RI_CalOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalOK', '999')));
     RI_CalNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalNOK', '999')));
-    
+
     Result := true;
   finally
     if not result then ShowMessage('I/O kiosztás olvasása fájlbol sikertelen!');
@@ -6280,6 +6285,16 @@ begin
     end;
   end;
   TMPComm.PurgeRead;
+end;
+
+procedure TfrmMain.tmrRotationTimerTimer(Sender: TObject);
+begin
+  if isRotationInPosition then
+    begin
+      btnMotorKI.Click();
+      tmrRotationTimer.Enabled := false;
+    end;
+
 end;
 
 procedure TfrmMain.CloseAirgege(Sender: TObject);
@@ -7511,6 +7526,11 @@ begin
   application.Minimize;
 end;
 
+procedure TfrmMain.btnNextStepClick(Sender: TObject);
+begin
+  setjumpToNextStep(True);
+end;
+
 procedure TfrmMain.btnNormalClick(Sender: TObject);
 begin
   btnMaxim.Visible := true;
@@ -7533,8 +7553,8 @@ procedure TfrmMain.btnMotorToNextPosClick(Sender: TObject);   //PM-25-0030
 var
   rotationNeeded: boolean;
 begin
-  rotationNeeded := true;
-  while rotationNeeded do rotationNeeded := not MotorToNextPos();
+  btnMotorBE.Click();
+  tmrRotationTimer.Enabled := true;
 end;
 
 procedure TfrmMain.btnMouseEnter(Sender: TObject);
@@ -12805,7 +12825,7 @@ begin
   metrixAddVarName(metrixOutVarNames,'O_MdarabBE');
   metrixAddVarName(metrixOutVarNames,'O_MdarabKI');
   metrixAddVarName(metrixOutVarNames,'O_Vilagitas');
-  metrixAddVarName(metrixOutVarNames,'O_SzenzorLazit');
+  metrixAddVarName(metrixOutVarNames,'O_HSzenzorEl');
   metrixAddVarName(metrixOutVarNames,'O_MdarabLE');
   metrixAddVarName(metrixOutVarNames,'O_LefujasBE');
   metrixAddVarName(metrixOutVarNames,'O_LedG1');
@@ -13194,7 +13214,7 @@ begin
         if(isStepConditionOk(50)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('50. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
-            SzenzorLazitas_BE();
+            HosszElhuzas_BE();
             setOutsWritten(true);
             setMseq(60);
             exit;
@@ -13260,7 +13280,7 @@ begin
         if(isStepConditionOk(100)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('100. Hosszmérő elhúzás KI', clBlack);  //<---Üzenet lépésről
-            SzenzorLazitas_KI();
+            HosszElhuzas_KI();
             setOutsWritten(true);
             setMseq(110);
             exit;
@@ -13325,7 +13345,7 @@ begin
         if(isStepConditionOk(150)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
-            SzenzorLazitas_BE();
+            HosszElhuzas_BE();
             setOutsWritten(true);
             setMseq(160);
             exit;
@@ -13413,9 +13433,10 @@ begin
       begin
         if(isStepConditionOk(220)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('220. Nyomógomb ledek kikapcsolása', clBlack);  //<---Üzenet lépésről
+            SetUzenet('220. Mérés kiértékelése', clBlack);  //<---Üzenet lépésről
             LedOFF();
             setOutsWritten(true);
+            evaluateMeas(nil);
             setMseq(230);
             exit;
           end;
@@ -13433,6 +13454,7 @@ begin
             exit;
           end;
       end;
+
   end;
 end;
 
@@ -13502,7 +13524,7 @@ begin
             LedRefresh('STOP');
             FFBe();
             Levego_BE();
-            SzenzorLazitas_BE();
+            HosszElhuzas_BE();
             setOutsWritten(true);
             setMseq(3030);
             exit;
@@ -13654,7 +13676,7 @@ begin
         if(isStepConditionOk(2010)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('2010. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
-            SzenzorLazitas_BE();
+            HosszElhuzas_BE();
             setOutsWritten(true);
             setMseq(2020);
             exit;
@@ -14030,6 +14052,18 @@ begin
   //TodO: Robot DMC OK to robot SetR2(RI_DmcOK);
 end;
 
+procedure TfrmMain.setjumpToNextStep(b: boolean);                  //PM-25-0030
+begin
+  jumpToNextStep := b;
+end;
+
+
+function TfrmMain.isjumpToNextStep(): boolean;           //PM-25-0030
+begin
+  Result:=jumpToNextStep;
+  jumpToNextStep := false;
+end;
+
 procedure TfrmMain.dmcNotokToRobot();                    //PM-25-0024
 begin
   //TodO: Robot DMC NotOK to robot ResetR2(RI_DmcOK);
@@ -14215,7 +14249,7 @@ begin
           SetUzenet(' Kódolvasás sikertelen, manuális kód: OK', clYellow);
           DMC := edtManCode.text;
           lblDMC.caption := edtManCode.text;
-          //DMC_OK := True;
+          DMC_OK := True;
           edtManCode.Text := '';
           Uzenet_seq := -1;
           MessTimer := GetTickCount + 3000; // 2014.01.24.
@@ -14551,13 +14585,16 @@ end;
 
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
+  if isjumpToNextStep() then begin Result := true; exit; end;
+
   Result := false;
-  if stepNr <> m_seq then exit;
+
 
   if outsWritten then exit;
 
+
   case stepNr of
-    //Mérés/Kalibrálá lépések:
+    //Mérés/Kalibrálás lépések:
     10:   begin Result :=  isEmOK() and isWpInMachine() and isStartRequested();                                         exit; end;
     20:   begin Result :=  isEmOK();                                                                                    exit; end;
     30:   begin Result :=  isEmOK() and isWpOUT() and isStockOPEN() and isRotationInPosition() and isCodeOK();          exit; end;
@@ -14570,7 +14607,7 @@ begin
     100:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
     110:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
     120:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
-    130:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
+    130:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED() and isMeasDone();               exit; end;
     140:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
     150:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
     160:  begin Result :=  isEmOK() and isWPinPosition and isWpIN() and isStockCLOSED();                                exit; end;
