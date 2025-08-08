@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabsensor
+    ActivePage = Tabmeres
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -21449,7 +21449,7 @@ object frmMain: TfrmMain
           end
         end
         object LTHSnrPanel: TGroupBox
-          Left = 701
+          Left = 708
           Top = 19
           Width = 352
           Height = 52
@@ -23841,11 +23841,12 @@ object frmMain: TfrmMain
         ParentBackground = False
         ShowCaption = False
         TabOrder = 3
-        object Label5: TLabel
-          Left = 1174
-          Top = 13
+        object lblUnitSTATIC: TLabel
+          Left = 1013
+          Top = 0
           Width = 39
-          Height = 18
+          Height = 36
+          Align = alRight
           Alignment = taCenter
           AutoSize = False
           Caption = '[mm]'
@@ -23858,12 +23859,16 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 968
+          ExplicitTop = 2
         end
-        object Label13: TLabel
-          Left = 69
-          Top = 4
+        object lblPN: TLabel
+          Left = 60
+          Top = 0
           Width = 199
-          Height = 24
+          Height = 36
+          Align = alLeft
           AutoSize = False
           Caption = 'Nincs kiv'#225'lasztott rajz!  '
           Color = clYellow
@@ -23875,12 +23880,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 69
+          ExplicitTop = 4
+          ExplicitHeight = 24
         end
         object lblKalib: TLabel
-          Left = 947
-          Top = 10
+          Left = 1052
+          Top = 0
           Width = 169
-          Height = 18
+          Height = 36
+          Align = alRight
           Alignment = taCenter
           AutoSize = False
           Caption = 'Kalibr'#225'l'#225's'
@@ -23893,12 +23903,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = False
+          Layout = tlCenter
+          ExplicitLeft = 947
+          ExplicitTop = 10
+          ExplicitHeight = 18
         end
-        object Label64: TLabel
-          Left = 2
-          Top = 8
-          Width = 68
-          Height = 18
+        object lblRszSTATIC: TLabel
+          Left = 0
+          Top = 0
+          Width = 60
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = 'Rajzsz:'
@@ -23911,12 +23926,14 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
         end
-        object AGCimke: TLabel
-          Left = 328
-          Top = 4
+        object lblCNC: TLabel
+          Left = 303
+          Top = 0
           Width = 89
-          Height = 24
+          Height = 36
+          Align = alLeft
           AutoSize = False
           Caption = '0000'
           Color = clYellow
@@ -23928,12 +23945,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 328
+          ExplicitTop = 8
+          ExplicitHeight = 24
         end
-        object Label10: TLabel
-          Left = 278
-          Top = 8
+        object lblCncSTATIC: TLabel
+          Left = 259
+          Top = 0
           Width = 44
-          Height = 18
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = 'G'#233'p:'
@@ -23946,12 +23968,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 278
+          ExplicitTop = 8
+          ExplicitHeight = 18
         end
-        object LabelPP5: TLabel
-          Left = 405
-          Top = 8
+        object lblDolgozoSTATIC: TLabel
+          Left = 392
+          Top = 0
           Width = 68
-          Height = 18
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = 'Dolgoz'#243':'
@@ -23964,12 +23991,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 405
+          ExplicitTop = 8
+          ExplicitHeight = 18
         end
         object lblDolgozo: TLabel
-          Left = 479
-          Top = 2
+          Left = 460
+          Top = 0
           Width = 84
-          Height = 24
+          Height = 36
+          Align = alLeft
           AutoSize = False
           Caption = '- - -'
           Color = clYellow
@@ -23977,20 +24009,25 @@ object frmMain: TfrmMain
           Font.Color = clWhite
           Font.Height = -19
           Font.Name = 'Tahoma'
-          Font.Style = []
+          Font.Style = [fsBold]
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 479
+          ExplicitTop = 2
+          ExplicitHeight = 24
         end
-        object Label26: TLabel
-          Left = 562
-          Top = 8
-          Width = 43
-          Height = 18
+        object lblDmcSTATIC: TLabel
+          Left = 544
+          Top = 0
+          Width = 82
+          Height = 36
           Margins.Left = 5
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
-          Caption = 'DM:'
+          Caption = 'Alkatr'#233'sz:'
           Color = clBtnFace
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWhite
@@ -24000,12 +24037,14 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
         end
         object lblDMC: TLabel
-          Left = 604
-          Top = 4
+          Left = 626
+          Top = 0
           Width = 312
-          Height = 24
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = '0000'
@@ -24018,6 +24057,10 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = False
+          Layout = tlCenter
+          ExplicitLeft = 604
+          ExplicitTop = 4
+          ExplicitHeight = 24
         end
       end
       object TestPanel: TPanel
@@ -27993,7 +28036,7 @@ object frmMain: TfrmMain
                     ExplicitLeft = 681
                     ExplicitTop = 19
                   end
-                  inherited Label26: TLabel
+                  inherited lblDmcStatic: TLabel
                     Left = 514
                     Top = 85
                     Width = 31
@@ -28587,7 +28630,7 @@ object frmMain: TfrmMain
                     ExplicitTop = 43
                     ExplicitWidth = 291
                     ExplicitHeight = 234
-                    inherited Label13: TLabel
+                    inherited lblPN: TLabel
                       Left = 17
                       Top = 34
                       Font.Color = clInfoBk
@@ -29022,7 +29065,7 @@ object frmMain: TfrmMain
                     ExplicitLeft = 681
                     ExplicitTop = 19
                   end
-                  inherited Label26: TLabel
+                  inherited lblDmcStatic: TLabel
                     Left = 514
                     Top = 85
                     Width = 31
@@ -29609,7 +29652,7 @@ object frmMain: TfrmMain
                     ExplicitTop = 43
                     ExplicitWidth = 291
                     ExplicitHeight = 234
-                    inherited Label13: TLabel
+                    inherited lblPN: TLabel
                       Left = 17
                       Top = 34
                       ExplicitLeft = 17
@@ -31322,8 +31365,8 @@ object frmMain: TfrmMain
       Version = '1.3.5.1'
     end
     object btnMaxim: TAdvToolButton
-      Left = 1326
-      Top = 5
+      Left = 1327
+      Top = 9
       Width = 35
       Height = 33
       Anchors = [akTop, akRight]

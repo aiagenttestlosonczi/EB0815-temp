@@ -430,15 +430,15 @@ type
     Label53: TLabel;
     Label54: TLabel;
     PanelP6: TPanel;
-    Label5: TLabel;
-    Label13: TLabel;
+    lblUnitSTATIC: TLabel;
+    lblPN: TLabel;
     lblKalib: TLabel;
-    Label64: TLabel;
-    AGCimke: TLabel;
-    Label10: TLabel;
-    LabelPP5: TLabel;
+    lblRszSTATIC: TLabel;
+    lblCNC: TLabel;
+    lblCncSTATIC: TLabel;
+    lblDolgozoSTATIC: TLabel;
     lblDolgozo: TLabel;
-    Label26: TLabel;
+    lblDmcSTATIC: TLabel;
     lblDMC: TLabel;
     PanelP7: TAdvPanel;
     Image3: TImage;
@@ -3642,7 +3642,7 @@ begin
 
   if init then exit;
 
-  RszKey := 'Par_' + label13.Caption;   //2024.12.02.
+  RszKey := 'Par_' + lblPN.Caption;   //2024.12.02.
 
   VTM_File.WriteString('SQL', 'Host', HostEdit.Text);
   VTM_File.WriteString('SQL', 'User', UserEdit.Text);
@@ -3697,7 +3697,7 @@ begin
     end;
 
     SQLTabla:=NaploTablaedit_OP1.Text;
-    if cbRszTabla.Checked then SQLTabla:=label13.Caption+'_'+ SQLTabla;
+    if cbRszTabla.Checked then SQLTabla:=lblPN.Caption+'_'+ SQLTabla;
     grAktTabla.Caption:=SQLTabla;
 
 
@@ -3766,7 +3766,7 @@ begin
   if Sender = BtnTablaOP3 then SQLTabla := NaploTablaedit_OP3.Text;
   if Sender = BtnTablaOP4 then SQLTabla := NaploTablaedit_OP4.Text;
 
-  if cbRszTabla.Checked then SQLTabla:=Label13.Caption+'_'+SQLTabla;    //2024.11.29.
+  if cbRszTabla.Checked then SQLTabla:=lblPN.Caption+'_'+SQLTabla;    //2024.11.29.
 
   grAktTabla.Caption:=SQLTabla;
 
@@ -5604,7 +5604,7 @@ begin
     HNSGep2.text := VTM_File.ReadString('Valtozok', 'Gep2', '111-112');
     HNSGep3.text := VTM_File.ReadString('Valtozok', 'Gep3', '111-113');
     HNSGep4.text := VTM_File.ReadString('Valtozok', 'Gep4', '111-114');
-    AGCimke.Caption := HNSGep1.text;
+    lblCNC.Caption := HNSGep1.text;
 
     HNSOperacio.text := VTM_File.readString('Valtozok', 'Operacio', 'OP1000');
 
@@ -5663,10 +5663,10 @@ begin
       rajzszam.Items.CommaText := RszBox;
     try
       rajzszam.ItemIndex := VTM_File.Readinteger('Valtozok', 'rajzszam', 0);
-      label13.Caption := rajzszam.Text;
-      label13.AutoSize := true;
-      label13.AutoSize := False;
-      Label13.Width := label13.Width + 20; //méret beállítás
+      lblPN.Caption := rajzszam.Text;
+      lblPN.AutoSize := true;
+      lblPN.AutoSize := False;
+      lblPN.Width := lblPN.Width + 20; //méret beállítás
     except
       ;
     end;
@@ -5828,7 +5828,7 @@ begin
   cbRszTabla.checked:=VTM_File.readbool('SQL', 'RszTabla',false);      //2024.11.29.
 
   SQLTabla:= NaploTablaedit_OP1.Text;
-  if cbRszTabla.Checked then  SQLTabla:= Label13.Caption+'_'+SQLTabla;
+  if cbRszTabla.Checked then  SQLTabla:= lblPN.Caption+'_'+SQLTabla;
 
   grAktTabla.Caption := 'LPMSys tábla:' +SQLTabla;
 
@@ -5903,7 +5903,7 @@ var
   sor: integer;
   Draw:string;
 begin
-  Draw:=Label13.Caption;  //2024.11.27.
+  Draw:=lblPN.Caption;  //2024.11.27.
   if not fileexists(eleresi_ut +Draw+ 'Sensor_cal_V20.dat') then  Draw:='';
 
 
@@ -7761,7 +7761,7 @@ begin
   if Length(EditNewDraw.text) > 0 then
     Draw := EditNewDraw.text // new draw
   else
-    Draw := Label13.caption; //+dt;
+    Draw := lblPN.caption; //+dt;
   TablaSzerk.Checked := false;
 
   CopyNomEtalon(nil);
@@ -7795,7 +7795,7 @@ begin
   if Length(EditNewDraw.text) > 0 then
     Draw := EditNewDraw.text // new draw
   else
-    Draw := Label13.caption; //+dt;
+    Draw := lblPN.caption; //+dt;
 
   dateTimeToString(dt, '_yymmdd_hhmmss', now);
 
@@ -8065,7 +8065,7 @@ begin
 
         head:=head+meret+#13+#10;
 
-        if not DirectoryExists(Label13.Caption+'/') then mkdir(Label13.Caption+'/');
+        if not DirectoryExists(lblPN.Caption+'/') then mkdir(lblPN.Caption+'/');
 //        if not DirectoryExists(eleresi_ut+Label13.Caption) then mkdir(eleresi_ut+Label13.Caption);
 
         MeresDt:=now;
@@ -8089,7 +8089,7 @@ begin
               case i of
                 1: PFName:=eleresi_ut+FName;            //PPM ment aut/manu
                 2: PFName:=eleresi_ut+'DATA\'+FName;    //mindig ment
-                3: PFName:=eleresi_ut+Label13.Caption+'\'+FName;
+                3: PFName:=eleresi_ut+lblPN.Caption+'\'+FName;
                 4: if MNaplo2.Checked   then PFName:=Ment2.text+FName;
                 5: if MNaplo3.Checked   then PFName:=Ment3.text+FName;
                 6: if MNaplo4.Checked   then PFName:=Ment4.text+FName;
@@ -8486,14 +8486,14 @@ begin
 
   dialog.rajzszam_info.Text := rajzszam.Text;
 
-  label13.Caption := rajzszam.Text;
+  lblPN.Caption := rajzszam.Text;
 
-  RszKey := 'Par_' + label13.Caption;
+  RszKey := 'Par_' + lblPN.Caption;
   _LoadRPar(nil);
 
-  label13.AutoSize := true;
-  label13.AutoSize := False;
-  Label13.Width := label13.Width + 20; //méret beállítás
+  lblPN.AutoSize := true;
+  lblPN.AutoSize := False;
+  lblPN.Width := lblPN.Width + 20; //méret beállítás
 
   VTM_File.Writeinteger('Valtozok', 'rajzszam', rajzszam.ItemIndex);
   VTM_File.WriteString('Valtozok', 'rajz', rajzszam.text);
@@ -9118,7 +9118,7 @@ end;
 procedure TfrmMain.MatrixVanSetup(Sender: TObject);
 begin
   DMCPanel.Visible := MatrixVanBox.checked;
-  Label26.Visible := MatrixVanBox.checked;
+  lblDmcStatic.Visible := MatrixVanBox.checked;
   lblDMC.Visible := MatrixVanBox.checked;
   grpDMC.Visible := MatrixVanBox.checked;
   if matrixvanbox.Checked then
@@ -9233,7 +9233,7 @@ begin
 
   if init or Init2 then exit;
 
-  RszKey := 'Par_' + label13.Caption;
+  RszKey := 'Par_' + lblPN.Caption;
 
   VTM_File.WriteString(RszKey, 'EtalonID', EtalonID.text);
   VTM_File.WriteString(RszKey, 'ValMinID', ValMinID.text);
@@ -9278,7 +9278,7 @@ begin
 
   init2 := true;
 
-  RszKey := 'Par_' + label13.Caption;
+  RszKey := 'Par_' + lblPN.Caption;
 
   EtalonID.text := VTM_File.ReadString(RszKey, 'EtalonID', 'Etalon_ID');
   ValMinID.text := VTM_File.REadString(RszKey, 'ValMinID', 'ValMin_ID');
@@ -9543,7 +9543,7 @@ begin
     case AktCNC of
       2:
         begin
-          AGCimke.Caption := HNSGep2.text;
+          lblCNC.Caption := HNSGep2.text;
           lblDolgozo.Caption := Akt_dolgkod;
           SQLtabla := NaploTablaedit_OP2.Text;
 
@@ -9558,7 +9558,7 @@ begin
 
     else
       begin
-        AGCimke.Caption := HNSGep1.text;
+        lblCNC.Caption := HNSGep1.text;
         lblDolgozo.Caption := Akt_dolgkod;
         SQLtabla := NaploTablaedit_OP1.Text;
         AktCNC := 1;
