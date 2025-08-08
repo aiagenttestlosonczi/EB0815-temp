@@ -13367,6 +13367,7 @@ begin
         if(isStepConditionOk(160)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('160. Érdesség mérés', clBlack);  //<---Üzenet lépésről
+            StartSJ220();
             setOutsWritten(true);
             setMseq(170);
             exit;
