@@ -1965,6 +1965,7 @@ var
   SmSensor:integer=1;
   Hezagolo:real=50;
   Akt_m:Real=1;
+  mx_meresszam: integer = 100; //PM-25-0030: változó lett érték OEM setupon beállítható
 
   //EB-0796-PLC kimenetek
   O_FF: integer;       //PM-25-0030
@@ -2032,7 +2033,7 @@ const
   cXa = -1;
   cRa = -2;
   meresszam = 900;
-  mx_meresszam = 100; //?????   nincs forgatás
+
 
 
   // {$I PLC_IO.txt}
@@ -3854,7 +3855,8 @@ begin
 
    if (sn+7)>AudiLog1.FieldCount then
       begin
-          MessageDlg((MSS('M0187',M0187)+intToStr(sn)),mtError,[mbOK],0);
+          MessageDlg((MSS('M0187',M0187)+intToStr(sn)),mtError,[mbOK],0);     //LPMSyS konfigurációs hiba
+
       end;
    //frissít
    gep:='xCNC';
@@ -8865,6 +8867,7 @@ begin
   p := 1;
   if Sender = btnSaveKey then
   begin
+
     while p < edtMeterKey.RowCount do
     begin
       VTM_File.WriteString('MPars', 'P' + inttostr(p), edtMeterKey.Cells[1, p]);
@@ -8928,6 +8931,12 @@ begin
     f := etabla.Font;
     f.Size := p;
     etabla.Font := f;
+  except
+  end;
+  try           //PM-25-0030
+    p := VTM_File.ReadInteger('MPars', 'P8', 100);      //Mtabla font size
+    edtMeterKey.Cells[1, 8] := IntToStr(p);
+    mx_meresszam := p;
   except
   end;
 

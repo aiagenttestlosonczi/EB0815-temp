@@ -6,13 +6,9 @@ object frmMain: TfrmMain
   Caption = 'LPD Rotor Shaft  OP700  (C) Losonczi Kft. 2021'
   ClientHeight = 966
   ClientWidth = 1412
-  Color = clBtnFace
+  Color = clGradientActiveCaption
   DoubleBuffered = True
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Tahoma'
-  Font.Style = []
+  ParentFont = True
   Icon.Data = {
     0000010006003030000001000800A80E0000660000002020000001000800A808
     00000E0F0000101000000100080068050000B61700003030000001002000A825
@@ -21667,8 +21663,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1321
-          Width = 94
+          Top = -1367
+          Width = 86
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21687,7 +21683,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitWidth = 75
+          ExplicitWidth = 67
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -27373,7 +27369,7 @@ object frmMain: TfrmMain
                 Left = 18
                 Top = 18
                 Width = 224
-                Height = 179
+                Height = 188
                 FixedCols = 1
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clBlack
@@ -27388,11 +27384,22 @@ object frmMain: TfrmMain
                   'RzLine-nr=14'
                   'Tooth_Sensor_Cnt=1'
                   'MtablaRowHigh=26'
-                  'MtablaFontSize=11')
+                  'MtablaFontSize=11'
+                  'MertPontokSzama=100')
                 TabOrder = 0
                 ColWidths = (
                   150
                   68)
+                RowHeights = (
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18)
               end
               object btnSaveKey: TButton
                 Left = 256
@@ -29917,7 +29924,7 @@ object frmMain: TfrmMain
     end
     object MLang_1: TAdvTabSheet
       Caption = 'Lang_Teszt'
-      Color = clBtnFace
+      Color = clGradientActiveCaption
       ColorTo = clNone
       TabColor = 4797474
       TabColorTo = clNone
@@ -41207,7 +41214,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 319
+      Width = 315
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41623,7 +41630,7 @@ object frmMain: TfrmMain
     Left = 124
     Top = 682
     Bitmap = {
-      494C0101040094002C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400340B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
