@@ -388,9 +388,9 @@ type
     TouchKey: TAdvTouchKeyboard;
     etabla: TAdvStringGrid;
     imScope: TImage;
-    Uzenet: TPanel;
+    pnl_Meas_MsgPanel: TPanel;
     lblUzenet: TLabel;
-    PanelP4: TAdvPanel;
+    pnl_Meas_SidePanel: TAdvPanel;
     btnRobotKi: TAdvToolButton;
     btnRobotBe: TAdvToolButton;
     btnStart: TAdvToolButton;
@@ -429,7 +429,7 @@ type
     Label11: TLabel;
     Label53: TLabel;
     Label54: TLabel;
-    PanelP6: TPanel;
+    pnl_Meas_HdrPanel: TPanel;
     lblUnitSTATIC: TLabel;
     lblPN: TLabel;
     lblKalib: TLabel;
@@ -440,7 +440,7 @@ type
     lblDolgozo: TLabel;
     lblDmcSTATIC: TLabel;
     lblDMC: TLabel;
-    PanelP7: TAdvPanel;
+    pnl_Meas_BottomPanel: TAdvPanel;
     Image3: TImage;
     SJ220: TVaComm;
     edtUser: TEdit;
@@ -579,7 +579,7 @@ type
     KalNull: TButton;
     btnReCalc: TButton;
     btnRndM: TButton;
-    TestPanel: TPanel;
+    pnl_Meas_TestPanel: TPanel;
     RefDLG: TButton;
     RefDLG2: TButton;
     DevMode: TCheckBox;
@@ -660,9 +660,6 @@ type
     KalibgyakPerc: TEdit;
     cbKPerc: TCheckBox;
     cbKeziKod: TCheckBox;
-    BrPanel: TGroupBox;
-    edtBr: TEdit;
-    edtSNr: TEdit;
     Label67: TLabel;
     HNSGep3: TEdit;
     Label68: TLabel;
@@ -815,7 +812,11 @@ type
     btnRCalibStart: TAdvToolButton;
     cbTempSensorAvailable: TCheckBox;
     tmrRotationTimer: TVrTimer;
-    btnNextStep: TButton;                             //PM-25-0024
+    btnNextStep: TButton;
+    pnl_Meas_btns: TAdvPanel;
+    checkBoxok: TAdvTabSheet;
+    edtBr: TEdit;
+    edtSnr: TEdit;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1132,7 +1133,7 @@ type
     procedure SetupStatusPanel;
     procedure SetStatusWidth(sender: TPanel; var w: integer);
     procedure FormResize(Sender: TObject);
-    procedure PanelP7Resize(Sender: TObject);
+    procedure pnl_Meas_BottomPanelResize(Sender: TObject);
     procedure btnMaximClick(Sender: TObject);
     procedure btnExitClick(Sender: TObject);
     procedure btnMinimizeClick(Sender: TObject);
@@ -1272,7 +1273,7 @@ type
     procedure MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 
     procedure RefCalDisp;
-    procedure edtBrChange(Sender: TObject);
+//    procedure edtBrChange(Sender: TObject);
     procedure cbEtalonDiagramClick(Sender: TObject);
     procedure btnEtalonDigClick(Sender: TObject);
     procedure SaveEtalLog(Sender: TObject);
@@ -1464,49 +1465,7 @@ type
     procedure resetAllResultsToRobot();          //PM-25-0030
 
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
-    function isStep10_condition(): Boolean;            //PM-25-0030
-    function isStep20_condition(): Boolean;            //PM-25-0030
-    function isStep30_condition(): Boolean;            //PM-25-0030
-    function isStep40_condition(): Boolean;            //PM-25-0030
-    function isStep50_condition(): Boolean;            //PM-25-0030
-    function isStep60_condition(): Boolean;            //PM-25-0030
-    function isStep70_condition(): Boolean;            //PM-25-0030
-    function isStep80_condition(): Boolean;            //PM-25-0030
-    function isStep90_condition(): Boolean;            //PM-25-0030
-    function isStep100_condition(): Boolean;            //PM-25-0030
-    function isStep110_condition(): Boolean;            //PM-25-0030
-    function isStep120_condition(): Boolean;            //PM-25-0030
-    function isStep130_condition(): Boolean;            //PM-25-0030
-    function isStep140_condition(): Boolean;            //PM-25-0030
-    function isStep150_condition(): Boolean;            //PM-25-0030
-    function isStep160_condition(): Boolean;            //PM-25-0030
-    function isStep170_condition(): Boolean;            //PM-25-0030
-    function isStep180_condition(): Boolean;            //PM-25-0030
-    function isStep190_condition(): Boolean;            //PM-25-0030
-    function isStep200_condition(): Boolean;            //PM-25-0030
-    function isStep210_condition(): Boolean;            //PM-25-0030
-    function isStep220_condition(): Boolean;            //PM-25-0030
-    function isStep230_condition(): Boolean;            //PM-25-0030
-    function isStep2000_condition(): Boolean;            //PM-25-0030
-    function isStep2010_condition(): Boolean;            //PM-25-0030
-    function isStep2020_condition(): Boolean;            //PM-25-0030
-    function isStep2030_condition(): Boolean;            //PM-25-0030
-    function isStep2040_condition(): Boolean;            //PM-25-0030
-    function isStep2050_condition(): Boolean;            //PM-25-0030
-    function isStep2060_condition(): Boolean;            //PM-25-0030
-    function isStep2070_condition(): Boolean;            //PM-25-0030
-    function isStep3010_condition(): Boolean;            //PM-25-0030
-    function isStep3000_condition(): Boolean;            //PM-25-0030
-    function isStep3020_condition(): Boolean;            //PM-25-0030
-    function isStep3030_condition(): Boolean;            //PM-25-0030
-    function isStep3040_condition(): Boolean;            //PM-25-0030
-    function isStep3050_condition(): Boolean;            //PM-25-0030
-    function isStep3060_condition(): Boolean;            //PM-25-0030
-    function isStep3070_condition(): Boolean;            //PM-25-0030
-    function isStep3080_condition(): Boolean;            //PM-25-0030
-    function isStep3090_condition(): Boolean;            //PM-25-0030
-    function isStep3100_condition(): Boolean;            //PM-25-0030
-    function isStep3110_condition(): Boolean;            //PM-25-0030
+    
 
     procedure evaluateMeas(Sender: TObject);
     procedure btnLevegoBEClick(Sender: TObject);
@@ -2532,8 +2491,8 @@ begin
       bkColor := $00493524;  //defaul
 
     lblUzenet.caption := S;
-    Uzenet.Height := lblUzenet.Height;
-    Uzenet.Color := bkColor;
+    pnl_Meas_MsgPanel.Height := lblUzenet.Height;
+    pnl_Meas_MsgPanel.Color := bkColor;
     lblUzenet.Color := bkColor;
     if Round((0.30 * GetRValue(bkColor)) + (0.59 * GetGValue(bkColor)) + (0.11 * GetBValue(bkColor))) > 127 then
       lblUzenet.Font.Color := clBlack
@@ -3555,7 +3514,7 @@ begin
   DevelopBox.Visible := DevMode.Checked;
   Szerviz2.tabvisible := DevMode.Checked;
   MLang_1.tabVisible := DevMode.Checked;
-  TestPanel.Visible := DevMode.Checked;
+  pnl_Meas_TestPanel.Visible := DevMode.Checked;
 end;
 
 procedure TfrmMain.InitStabla(Sender: TObject);
@@ -5865,7 +5824,7 @@ begin
   DevelopBox.Visible := DevMode.Checked;
   Szerviz2.tabvisible := DevMode.Checked;
   MLang_1.tabVisible := DevMode.Checked;
-  TestPanel.Visible := DevMode.Checked;
+  pnl_Meas_TestPanel.Visible := DevMode.Checked;
 
   VrTimer1.Enabled := MySQL_Eng.Checked;
 
@@ -5890,11 +5849,11 @@ begin
   edtUser.Top := imageP1.Top +  78;
   edtPW.Top := imageP1.Top +  118;
 
-  btnRCalibStart.Left := PanelP7.Width - 165;
+  btnRCalibStart.Left := pnl_Meas_BottomPanel.Width - 165;
 
-  uzenet.Left := etabla.Left;
-  uzenet.Width := etabla.Width;
-  uzenet.Top := etabla.Top + etabla.Height-2;
+  pnl_Meas_MsgPanel.Left := etabla.Left;
+  pnl_Meas_MsgPanel.Width := etabla.Width;
+  pnl_Meas_MsgPanel.Top := etabla.Top + etabla.Height-2;
 
 end;
 
@@ -7871,7 +7830,7 @@ begin
   begin
   end;
 
-  Uzenet.Color := $00493524;
+  pnl_Meas_MsgPanel.Color := $00493524;
 
   btnResetAll.click; //
 
@@ -8124,16 +8083,16 @@ begin
        //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van. Tesztelni kell majd
        if MySQL_Eng.Checked and ((not cbService.Checked) or cbLpmsysAtServiceMeas.Checked) then
           begin
-               tempSt:= Uzenet.Caption;
-               TemPColor:=Uzenet.Color;
+               tempSt:= pnl_Meas_MsgPanel.Caption;
+               TemPColor:=pnl_Meas_MsgPanel.Color;
                lblUzenet.Caption:=MSS('M0177',M0177);    //#  'Várakozás LPMSys-re!';
-               Uzenet.Color:=Sarga;
-               Uzenet.refresh;
+               pnl_Meas_MsgPanel.Color:=Sarga;
+               pnl_Meas_MsgPanel.refresh;
 
                AudiNaplo_t16(Audi2D,AudiECode); //LPMSys feltöltés
 
                lblUzenet.Caption:=tempSt;
-               Uzenet.Color:=TemPColor;
+               pnl_Meas_MsgPanel.Color:=TemPColor;
           end;
 end;
 
@@ -8651,9 +8610,9 @@ begin
   Kbd_Panel.Visible := false;
 end;
 
-procedure TfrmMain.PanelP7Resize(Sender: TObject);
+procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
 begin
-  image3.Left := (PanelP7.Width - image3.Width) div 2;
+  image3.Left := (pnl_Meas_BottomPanel.Width - image3.Width) div 2;
 end;
 
 procedure TfrmMain.datMentes(Sender: TObject);
@@ -9226,7 +9185,7 @@ begin
 
   //  if Sender=cbKeziKod then
   //       begin
-  BrPanel.Visible := False; //EB0748
+
   LTHSnrPanel.Visible := cbKeziKod.Checked;
 
   //       end;
@@ -9286,8 +9245,8 @@ begin
 
   EtalonEll.checked := VTM_File.Readbool(RszKey, 'EtalonEll', true);
   cbKeziKod.checked := VTM_File.readbool(RszKey, 'KeziKod', false);
-  EdtBr.text := VTM_File.REadString(RszKey, 'BrAktual', '');
-  edtSNr.Text := '';
+
+//  edtSNr.Text := '';
 //  _SaveRPar(Sender);  //set visible akt panel
 
 
@@ -12494,11 +12453,11 @@ begin
   edtNum.Text := (Sender as Tedit).Text;
 end;
 
-procedure TfrmMain.edtBrChange(Sender: TObject);
-begin
-  VTM_File.WriteString(RszKey, 'BrAktual', EdtBr.text);
-
-end;
+//procedure TfrmMain.edtBrChange(Sender: TObject);
+//begin
+//  VTM_File.WriteString(RszKey, 'BrAktual', EdtBr.text);
+//
+//end;
 
 //PM-25-0002
 procedure TfrmMain.edtExtMeasSenNrChange(Sender: TObject);
@@ -12687,7 +12646,7 @@ end;
 procedure TfrmMain.RefressMSS(User: boolean);
 begin
   lblUzenet.caption := StringReplace(Format(misc(Last2Mess, Last2def), [Last2Args[0], Last2Args[1]]), '\n', #13#10, [rfReplaceAll]);
-  Uzenet.Height := lblUzenet.Height;
+  pnl_Meas_MsgPanel.Height := lblUzenet.Height;
 end;
 
 procedure TfrmMain.xxxx(Sender: TObject);
@@ -14654,284 +14613,6 @@ begin
     3110: begin Result := isEmOK();                                                                                     exit; end;
   end;
 
-
 end;
-
-
-
-function TfrmMain.isStep10_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK() and isWpInMachine() and isStartRequested();
-end;
-
-
-function TfrmMain.isStep20_condition(): Boolean;            //PM-25-0030
-begin
-  Result :=  isEmOK();
-end;
-
-
-function TfrmMain.isStep30_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWpOUT() and isStockOPEN() and isRotationInPosition() and isEmOK() and isCodeOK();
-end;
-
-
-function TfrmMain.isStep40_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isMachineBased() and isWPinPosition and isEmOK();
-end;
-
-
-function TfrmMain.isStep50_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition() and isEmOK();
-end;
-
-
-function TfrmMain.isStep60_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isEmOK();
-end;
-
-
-function TfrmMain.isStep70_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isEmOK();
-end;
-
-
-function TfrmMain.isStep80_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep90_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep100_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep110_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep120_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep130_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep140_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep150_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep160_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep170_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK() and isRoughnessDone();
-end;
-
-
-function TfrmMain.isStep180_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpOUT() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep190_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep200_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep210_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep220_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep230_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2000_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2010_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2020_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2030_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2040_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2050_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2060_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2070_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep3010_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep3000_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3020_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3030_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3040_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3050_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWpOUT() and isEmOK();
-end;
-
-
-function TfrmMain.isStep3060_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK() and isStockOPEN();
-end;
-
-
-function TfrmMain.isStep3070_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3080_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3090_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3100_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isRotationInPosition() and isEmOK();
-end;
-
-
-function TfrmMain.isStep3110_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-
 
 end.
