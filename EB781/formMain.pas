@@ -14048,7 +14048,8 @@ end;
 
 function TfrmMain.isWPinPosition: boolean;		//PM-25-0030
 begin
-   Result := PLCInp(I_darabUlek);
+  if InditasCsak_dbvel.Checked then  result := PLCInp(I_darabUlek)
+  else result := True;
 end;
 
 function TfrmMain.isWpOUT(): boolean;		//PM-25-0030
