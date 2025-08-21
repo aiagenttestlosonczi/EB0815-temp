@@ -309,7 +309,7 @@ type
     NaploLIMIT: TEdit;
     Label6: TLabel;
     EtalonID: TEdit;
-    InditasCsak_dbvel: TCheckBox;
+    cbForbidStartWithoutWp: TCheckBox;
     HNSSor: TEdit;
     Label2: TLabel;
     Label18: TLabel;
@@ -388,9 +388,9 @@ type
     TouchKey: TAdvTouchKeyboard;
     etabla: TAdvStringGrid;
     imScope: TImage;
-    Uzenet: TPanel;
+    pnl_Meas_MsgPanel: TPanel;
     lblUzenet: TLabel;
-    PanelP4: TAdvPanel;
+    pnl_Meas_SidePanel: TAdvPanel;
     btnRobotKi: TAdvToolButton;
     btnRobotBe: TAdvToolButton;
     btnStart: TAdvToolButton;
@@ -429,18 +429,18 @@ type
     Label11: TLabel;
     Label53: TLabel;
     Label54: TLabel;
-    PanelP6: TPanel;
-    Label5: TLabel;
-    Label13: TLabel;
+    pnl_Meas_HdrPanel: TPanel;
+    lblUnitSTATIC: TLabel;
+    lblPN: TLabel;
     lblKalib: TLabel;
-    Label64: TLabel;
-    AGCimke: TLabel;
-    Label10: TLabel;
-    LabelPP5: TLabel;
+    lblRszSTATIC: TLabel;
+    lblCNC: TLabel;
+    lblCncSTATIC: TLabel;
+    lblDolgozoSTATIC: TLabel;
     lblDolgozo: TLabel;
-    Label26: TLabel;
+    lblDmcSTATIC: TLabel;
     lblDMC: TLabel;
-    PanelP7: TAdvPanel;
+    pnl_Meas_BottomPanel: TAdvPanel;
     Image3: TImage;
     SJ220: TVaComm;
     edtUser: TEdit;
@@ -579,7 +579,7 @@ type
     KalNull: TButton;
     btnReCalc: TButton;
     btnRndM: TButton;
-    TestPanel: TPanel;
+    pnl_Meas_TestPanel: TPanel;
     RefDLG: TButton;
     RefDLG2: TButton;
     DevMode: TCheckBox;
@@ -660,9 +660,6 @@ type
     KalibgyakPerc: TEdit;
     cbKPerc: TCheckBox;
     cbKeziKod: TCheckBox;
-    BrPanel: TGroupBox;
-    edtBr: TEdit;
-    edtSNr: TEdit;
     Label67: TLabel;
     HNSGep3: TEdit;
     Label68: TLabel;
@@ -806,13 +803,19 @@ type
     btnRemLogOutTime: TColorButton;
     btnTESZT: TButton;
     btnStockCleanOn: TButton;
-    btnStockCleanOFF: TButton;    //PM-25-0021
-
-    btnStart_2: TAdvToolButton;
+    btnStockCleanOFF: TButton;
+    btnCodeRead: TAdvToolButton;
     btnMotorToNextPos: TButton;
     cbEmCounting: TCheckBox;
     edtEmCount: TEdit;
-    btnRCalibStart: TAdvToolButton;                             //PM-25-0024
+    btnRCalibStart: TAdvToolButton;
+    cbTempSensorAvailable: TCheckBox;
+    tmrRotationTimer: TVrTimer;
+    btnNextStep: TButton;
+    pnl_Meas_btns: TAdvPanel;
+    checkBoxok: TAdvTabSheet;
+    edtBr: TEdit;
+    edtSnr: TEdit;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1056,7 +1059,7 @@ type
     procedure _LoadRPar(Sender: TObject);
 
     procedure ZoldGClick(Sender: TObject);
-    procedure InditasCsak_dbvelClick(Sender: TObject);
+    procedure cbForbidStartWithoutWpClick(Sender: TObject);
     procedure CsakAjtoZarvaClick(Sender: TObject);
 
     procedure Mment(Sender: TObject);
@@ -1129,7 +1132,7 @@ type
     procedure SetupStatusPanel;
     procedure SetStatusWidth(sender: TPanel; var w: integer);
     procedure FormResize(Sender: TObject);
-    procedure PanelP7Resize(Sender: TObject);
+    procedure pnl_Meas_BottomPanelResize(Sender: TObject);
     procedure btnMaximClick(Sender: TObject);
     procedure btnExitClick(Sender: TObject);
     procedure btnMinimizeClick(Sender: TObject);
@@ -1269,7 +1272,7 @@ type
     procedure MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 
     procedure RefCalDisp;
-    procedure edtBrChange(Sender: TObject);
+//    procedure edtBrChange(Sender: TObject);
     procedure cbEtalonDiagramClick(Sender: TObject);
     procedure btnEtalonDigClick(Sender: TObject);
     procedure SaveEtalLog(Sender: TObject);
@@ -1369,7 +1372,8 @@ type
     procedure switchMode();
     procedure dmcOkToRobot();                    //PM-25-0024
     procedure dmcNotokToRobot();                    //PM-25-0024
-
+    procedure setjumpToNextStep(b: boolean);                  //PM-25-0030
+    function isjumpToNextStep(): boolean;           //PM-25-0030
 
 //--Gép specifikus methodok------------------------------------------
     procedure LedStart_1_BE();                  //PM-25-0030
@@ -1396,6 +1400,7 @@ type
     function isMeasDone(): boolean;		          //PM-25-0030
     function isStopRequested(): boolean;		    //PM-25-0030
 
+    function isCodeReadRequested(): Boolean;                        //PM-25-0030
     function isCodeOK(): boolean;		            //PM-25-0030
     procedure codeReading();                        //PM-25-0030
     procedure Tisztitas_BE();      //PM-25-0030
@@ -1425,6 +1430,7 @@ type
     procedure testToTitle(text: string);           //PM-25-0024
     procedure test(value: string);                 //PM-25-0024
     function isCalibNeeded(): Boolean;             //PM-25-0024
+    function isAirSupplyAboveMin(): boolean;      //PM-25-0030
     function isCalibNeededSoon(): Boolean;                    //PM-25-0024
     procedure sendCalibNeededToRobot();                    //PM-25-0024
     procedure calResultReset();                     //PM-25-0024
@@ -1459,49 +1465,9 @@ type
     procedure resetCalNotOkToRobot();          //PM-25-0030
     procedure resetAllResultsToRobot();          //PM-25-0030
 
-    function isStep10_condition(): Boolean;            //PM-25-0030
-    function isStep20_condition(): Boolean;            //PM-25-0030
-    function isStep30_condition(): Boolean;            //PM-25-0030
-    function isStep40_condition(): Boolean;            //PM-25-0030
-    function isStep50_condition(): Boolean;            //PM-25-0030
-    function isStep60_condition(): Boolean;            //PM-25-0030
-    function isStep70_condition(): Boolean;            //PM-25-0030
-    function isStep80_condition(): Boolean;            //PM-25-0030
-    function isStep90_condition(): Boolean;            //PM-25-0030
-    function isStep100_condition(): Boolean;            //PM-25-0030
-    function isStep110_condition(): Boolean;            //PM-25-0030
-    function isStep120_condition(): Boolean;            //PM-25-0030
-    function isStep130_condition(): Boolean;            //PM-25-0030
-    function isStep140_condition(): Boolean;            //PM-25-0030
-    function isStep150_condition(): Boolean;            //PM-25-0030
-    function isStep160_condition(): Boolean;            //PM-25-0030
-    function isStep170_condition(): Boolean;            //PM-25-0030
-    function isStep180_condition(): Boolean;            //PM-25-0030
-    function isStep190_condition(): Boolean;            //PM-25-0030
-    function isStep200_condition(): Boolean;            //PM-25-0030
-    function isStep210_condition(): Boolean;            //PM-25-0030
-    function isStep220_condition(): Boolean;            //PM-25-0030
-    function isStep230_condition(): Boolean;            //PM-25-0030
-    function isStep2000_condition(): Boolean;            //PM-25-0030
-    function isStep2010_condition(): Boolean;            //PM-25-0030
-    function isStep2020_condition(): Boolean;            //PM-25-0030
-    function isStep2030_condition(): Boolean;            //PM-25-0030
-    function isStep2040_condition(): Boolean;            //PM-25-0030
-    function isStep2050_condition(): Boolean;            //PM-25-0030
-    function isStep2060_condition(): Boolean;            //PM-25-0030
-    function isStep2070_condition(): Boolean;            //PM-25-0030
-    function isStep3010_condition(): Boolean;            //PM-25-0030
-    function isStep3000_condition(): Boolean;            //PM-25-0030
-    function isStep3020_condition(): Boolean;            //PM-25-0030
-    function isStep3030_condition(): Boolean;            //PM-25-0030
-    function isStep3040_condition(): Boolean;            //PM-25-0030
-    function isStep3050_condition(): Boolean;            //PM-25-0030
-    function isStep3060_condition(): Boolean;            //PM-25-0030
-    function isStep3070_condition(): Boolean;            //PM-25-0030
-    function isStep3080_condition(): Boolean;            //PM-25-0030
-    function isStep3090_condition(): Boolean;            //PM-25-0030
-    function isStep3100_condition(): Boolean;            //PM-25-0030
-    function isStep3110_condition(): Boolean;            //PM-25-0030
+
+    function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
+    
 
     procedure evaluateMeas(Sender: TObject);
     procedure btnLevegoBEClick(Sender: TObject);
@@ -1524,6 +1490,12 @@ type
     procedure btnReSetAllClick(Sender: TObject);
     procedure cbEmCountingClick(Sender: TObject);
     procedure btnRCalibStartClick(Sender: TObject);
+    procedure cbTempSensorAvailableClick(Sender: TObject);
+    procedure tmrRotationTimerTimer(Sender: TObject);
+    procedure btnNextStepClick(Sender: TObject);
+    procedure btnCodeReadClick(Sender: TObject);
+    procedure setCodeReadReqest(b: boolean);    //PM-25-0030
+
 
 //------------------------------------------Gép specifikus methodok--
 
@@ -1579,6 +1551,7 @@ function strToFloatP(s: string): Real;
 
 
 var
+  partPresentStatus: Boolean = false;           //PM-25-0030
   possibleToStart : boolean = false;            //PM-25-0030
   rCalibRequest: boolean = false;               //PM-25-0030
   prevMotorPos: boolean;                        //PM-25-0030
@@ -1586,10 +1559,11 @@ var
   progSetupDone: boolean = false;
   stopRequest: Boolean = false;                 //PM-25-0024
   startRequest: Boolean;                        //PM-25-0024
+  codeReadRequest: Boolean;                        //PM-25-0030
   originalTitle: string;
   NewMSeq: boolean;
   outsWritten: boolean;
-
+  jumpToNextStep: boolean;                      //PM-25-0030
 
   //------IO-k--------------------------PM-25-0017----------
   //PLC, Robot inputok változói
@@ -1957,6 +1931,7 @@ var
   SmSensor:integer=1;
   Hezagolo:real=50;
   Akt_m:Real=1;
+  mx_meresszam: integer = 100; //PM-25-0030: változó lett érték OEM setupon beállítható
 
   //EB-0796-PLC kimenetek
   O_FF: integer;       //PM-25-0030
@@ -2024,7 +1999,7 @@ const
   cXa = -1;
   cRa = -2;
   meresszam = 900;
-  mx_meresszam = 900; //?????   nincs forgatás
+
 
 
   // {$I PLC_IO.txt}
@@ -2514,17 +2489,20 @@ end;
 
 //Metrix 2020
 procedure TfrmMain.SetUzenet(S: string; bkColor: Tcolor);
+var
+  originalColor : TColor;
 begin
   try
-
+    if bkColor = clWhite then bkColor := lblUzenet.Color;
+                               
     SaveMess(nil);
 
     if bkColor = clBlack then
       bkColor := $00493524;  //defaul
 
     lblUzenet.caption := S;
-    Uzenet.Height := lblUzenet.Height;
-    Uzenet.Color := bkColor;
+    pnl_Meas_MsgPanel.Height := lblUzenet.Height;
+    pnl_Meas_MsgPanel.Color := bkColor;
     lblUzenet.Color := bkColor;
     if Round((0.30 * GetRValue(bkColor)) + (0.59 * GetGValue(bkColor)) + (0.11 * GetBValue(bkColor))) > 127 then
       lblUzenet.Font.Color := clBlack
@@ -3546,7 +3524,7 @@ begin
   DevelopBox.Visible := DevMode.Checked;
   Szerviz2.tabvisible := DevMode.Checked;
   MLang_1.tabVisible := DevMode.Checked;
-  TestPanel.Visible := DevMode.Checked;
+  pnl_Meas_TestPanel.Visible := DevMode.Checked;
 end;
 
 procedure TfrmMain.InitStabla(Sender: TObject);
@@ -3633,7 +3611,7 @@ begin
 
   if init then exit;
 
-  RszKey := 'Par_' + label13.Caption;   //2024.12.02.
+  RszKey := 'Par_' + lblPN.Caption;   //2024.12.02.
 
   VTM_File.WriteString('SQL', 'Host', HostEdit.Text);
   VTM_File.WriteString('SQL', 'User', UserEdit.Text);
@@ -3688,7 +3666,7 @@ begin
     end;
 
     SQLTabla:=NaploTablaedit_OP1.Text;
-    if cbRszTabla.Checked then SQLTabla:=label13.Caption+'_'+ SQLTabla;
+    if cbRszTabla.Checked then SQLTabla:=lblPN.Caption+'_'+ SQLTabla;
     grAktTabla.Caption:=SQLTabla;
 
 
@@ -3757,7 +3735,7 @@ begin
   if Sender = BtnTablaOP3 then SQLTabla := NaploTablaedit_OP3.Text;
   if Sender = BtnTablaOP4 then SQLTabla := NaploTablaedit_OP4.Text;
 
-  if cbRszTabla.Checked then SQLTabla:=Label13.Caption+'_'+SQLTabla;    //2024.11.29.
+  if cbRszTabla.Checked then SQLTabla:=lblPN.Caption+'_'+SQLTabla;    //2024.11.29.
 
   grAktTabla.Caption:=SQLTabla;
 
@@ -3846,7 +3824,8 @@ begin
 
    if (sn+7)>AudiLog1.FieldCount then
       begin
-          MessageDlg((MSS('M0187',M0187)+intToStr(sn)),mtError,[mbOK],0);
+          MessageDlg((MSS('M0187',M0187)+intToStr(sn)),mtError,[mbOK],0);     //LPMSyS konfigurációs hiba
+
       end;
    //frissít
    gep:='xCNC';
@@ -5335,7 +5314,6 @@ begin
   ZoldClick := true;
   ClickTimer := 3;
   if Sender = btnstart then SelCNC(1);
-  if Sender = btnstart_2 then SelCNC(2);
   startRequest := true;
 end;
 
@@ -5396,7 +5374,7 @@ begin
     RI_WpNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpNOK', '999')));
     RI_CalOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalOK', '999')));
     RI_CalNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalNOK', '999')));
-    
+
     Result := true;
   finally
     if not result then ShowMessage('I/O kiosztás olvasása fájlbol sikertelen!');
@@ -5575,7 +5553,7 @@ begin
 
     KeziS := VTM_File.ReadInteger('Valtozok', 'KeziMeres', 0);
 
-    InditasCsak_dbvel.checked := VTM_File.Readbool('Valtozok', 'InditasCsak_dbvel', true);
+    cbForbidStartWithoutWp.checked := VTM_File.Readbool('Valtozok', 'InditasCsak_dbvel', true);
     CsakAjtoZarva.checked := VTM_File.Readbool('Valtozok', 'Ajtozarva', true);
 
     KodkezelesVan.checked := VTM_File.readbool('Valtozok', 'KodkezelesVan', false);
@@ -5594,7 +5572,7 @@ begin
     HNSGep2.text := VTM_File.ReadString('Valtozok', 'Gep2', '111-112');
     HNSGep3.text := VTM_File.ReadString('Valtozok', 'Gep3', '111-113');
     HNSGep4.text := VTM_File.ReadString('Valtozok', 'Gep4', '111-114');
-    AGCimke.Caption := HNSGep1.text;
+    lblCNC.Caption := HNSGep1.text;
 
     HNSOperacio.text := VTM_File.readString('Valtozok', 'Operacio', 'OP1000');
 
@@ -5653,10 +5631,10 @@ begin
       rajzszam.Items.CommaText := RszBox;
     try
       rajzszam.ItemIndex := VTM_File.Readinteger('Valtozok', 'rajzszam', 0);
-      label13.Caption := rajzszam.Text;
-      label13.AutoSize := true;
-      label13.AutoSize := False;
-      Label13.Width := label13.Width + 20; //méret beállítás
+      lblPN.Caption := rajzszam.Text;
+      lblPN.AutoSize := true;
+      lblPN.AutoSize := False;
+      lblPN.Width := lblPN.Width + 20; //méret beállítás
     except
       ;
     end;
@@ -5724,8 +5702,8 @@ begin
       ;
     end;
 
-    cbRobotStopLathato.checked := VTM_File.Readbool('Valtozok', 'cbRobotStopLathato', false);
-
+    cbRobotStopLathato.checked := VTM_File.Readbool('Valtozok', 'RobotEngedelyezve', false);
+    cbTempSensorAvailable.checked := VTM_File.ReadBool('Valtozok', 'BeepitettHomeroVan', False);
     cbAutostart.checked := VTM_File.Readbool('Valtozok', 'cbAutostartLathato', false);
 
     UzemPanel.Visible := RobotEngedelyezve.checked;
@@ -5818,7 +5796,7 @@ begin
   cbRszTabla.checked:=VTM_File.readbool('SQL', 'RszTabla',false);      //2024.11.29.
 
   SQLTabla:= NaploTablaedit_OP1.Text;
-  if cbRszTabla.Checked then  SQLTabla:= Label13.Caption+'_'+SQLTabla;
+  if cbRszTabla.Checked then  SQLTabla:= lblPN.Caption+'_'+SQLTabla;
 
   grAktTabla.Caption := 'LPMSys tábla:' +SQLTabla;
 
@@ -5855,7 +5833,7 @@ begin
   DevelopBox.Visible := DevMode.Checked;
   Szerviz2.tabvisible := DevMode.Checked;
   MLang_1.tabVisible := DevMode.Checked;
-  TestPanel.Visible := DevMode.Checked;
+  pnl_Meas_TestPanel.Visible := DevMode.Checked;
 
   VrTimer1.Enabled := MySQL_Eng.Checked;
 
@@ -5864,7 +5842,7 @@ begin
   Timer3.Enabled := true;
   btnRCalibStart.Caption := 'Érdességmérő'#13#10'kalibrálása';
   disableStart();
-
+  FormResize(nil);
 
 end;
 
@@ -5880,11 +5858,11 @@ begin
   edtUser.Top := imageP1.Top +  78;
   edtPW.Top := imageP1.Top +  118;
 
-  btnRCalibStart.Left := PanelP7.Width - 165;
+  btnRCalibStart.Left := pnl_Meas_BottomPanel.Width - 165;
 
-  uzenet.Left := etabla.Left;
-  uzenet.Width := etabla.Width;
-  uzenet.Top := etabla.Top + etabla.Height-2;
+  pnl_Meas_MsgPanel.Left := etabla.Left;
+  pnl_Meas_MsgPanel.Width := etabla.Width;
+  pnl_Meas_MsgPanel.Top := etabla.Top + etabla.Height-2;
 
 end;
 
@@ -5893,7 +5871,7 @@ var
   sor: integer;
   Draw:string;
 begin
-  Draw:=Label13.Caption;  //2024.11.27.
+  Draw:=lblPN.Caption;  //2024.11.27.
   if not fileexists(eleresi_ut +Draw+ 'Sensor_cal_V20.dat') then  Draw:='';
 
 
@@ -6279,6 +6257,16 @@ begin
   TMPComm.PurgeRead;
 end;
 
+procedure TfrmMain.tmrRotationTimerTimer(Sender: TObject);
+begin
+  if isRotationInPosition then
+    begin
+      btnMotorKI.Click();
+      tmrRotationTimer.Enabled := false;
+    end;
+
+end;
+
 procedure TfrmMain.CloseAirgege(Sender: TObject);
 begin
   AirgageComm.Close;
@@ -6459,6 +6447,16 @@ procedure TfrmMain.btnCloseFOG2Click(Sender: TObject);
 begin
   FOG2.ButtonCloseClick(nil);
   Label33.Caption := FOG2.SBar.Panels[0].Text;
+end;
+
+procedure TfrmMain.btnCodeReadClick(Sender: TObject);
+begin
+  setCodeReadReqest(true);
+end;
+
+procedure TfrmMain.setCodeReadReqest(b: boolean);    //PM-25-0030
+begin
+  codeReadRequest := b;
 end;
 
 procedure TfrmMain.btnCsucsNyitClick(Sender: TObject);
@@ -7508,6 +7506,11 @@ begin
   application.Minimize;
 end;
 
+procedure TfrmMain.btnNextStepClick(Sender: TObject);
+begin
+  setjumpToNextStep(True);
+end;
+
 procedure TfrmMain.btnNormalClick(Sender: TObject);
 begin
   btnMaxim.Visible := true;
@@ -7530,8 +7533,8 @@ procedure TfrmMain.btnMotorToNextPosClick(Sender: TObject);   //PM-25-0030
 var
   rotationNeeded: boolean;
 begin
-  rotationNeeded := true;
-  while rotationNeeded do rotationNeeded := not MotorToNextPos();
+  btnMotorBE.Click();
+  tmrRotationTimer.Enabled := true;
 end;
 
 procedure TfrmMain.btnMouseEnter(Sender: TObject);
@@ -7736,7 +7739,7 @@ begin
   if Length(EditNewDraw.text) > 0 then
     Draw := EditNewDraw.text // new draw
   else
-    Draw := Label13.caption; //+dt;
+    Draw := lblPN.caption; //+dt;
   TablaSzerk.Checked := false;
 
   CopyNomEtalon(nil);
@@ -7770,7 +7773,7 @@ begin
   if Length(EditNewDraw.text) > 0 then
     Draw := EditNewDraw.text // new draw
   else
-    Draw := Label13.caption; //+dt;
+    Draw := lblPN.caption; //+dt;
 
   dateTimeToString(dt, '_yymmdd_hhmmss', now);
 
@@ -7846,7 +7849,7 @@ begin
   begin
   end;
 
-  Uzenet.Color := $00493524;
+  pnl_Meas_MsgPanel.Color := $00493524;
 
   btnResetAll.click; //
 
@@ -8040,7 +8043,7 @@ begin
 
         head:=head+meret+#13+#10;
 
-        if not DirectoryExists(Label13.Caption+'/') then mkdir(Label13.Caption+'/');
+        if not DirectoryExists(lblPN.Caption+'/') then mkdir(lblPN.Caption+'/');
 //        if not DirectoryExists(eleresi_ut+Label13.Caption) then mkdir(eleresi_ut+Label13.Caption);
 
         MeresDt:=now;
@@ -8064,7 +8067,7 @@ begin
               case i of
                 1: PFName:=eleresi_ut+FName;            //PPM ment aut/manu
                 2: PFName:=eleresi_ut+'DATA\'+FName;    //mindig ment
-                3: PFName:=eleresi_ut+Label13.Caption+'\'+FName;
+                3: PFName:=eleresi_ut+lblPN.Caption+'\'+FName;
                 4: if MNaplo2.Checked   then PFName:=Ment2.text+FName;
                 5: if MNaplo3.Checked   then PFName:=Ment3.text+FName;
                 6: if MNaplo4.Checked   then PFName:=Ment4.text+FName;
@@ -8099,16 +8102,16 @@ begin
        //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van. Tesztelni kell majd
        if MySQL_Eng.Checked and ((not cbService.Checked) or cbLpmsysAtServiceMeas.Checked) then
           begin
-               tempSt:= Uzenet.Caption;
-               TemPColor:=Uzenet.Color;
+               tempSt:= pnl_Meas_MsgPanel.Caption;
+               TemPColor:=pnl_Meas_MsgPanel.Color;
                lblUzenet.Caption:=MSS('M0177',M0177);    //#  'Várakozás LPMSys-re!';
-               Uzenet.Color:=Sarga;
-               Uzenet.refresh;
+               pnl_Meas_MsgPanel.Color:=Sarga;
+               pnl_Meas_MsgPanel.refresh;
 
                AudiNaplo_t16(Audi2D,AudiECode); //LPMSys feltöltés
 
                lblUzenet.Caption:=tempSt;
-               Uzenet.Color:=TemPColor;
+               pnl_Meas_MsgPanel.Color:=TemPColor;
           end;
 end;
 
@@ -8461,14 +8464,14 @@ begin
 
   dialog.rajzszam_info.Text := rajzszam.Text;
 
-  label13.Caption := rajzszam.Text;
+  lblPN.Caption := rajzszam.Text;
 
-  RszKey := 'Par_' + label13.Caption;
+  RszKey := 'Par_' + lblPN.Caption;
   _LoadRPar(nil);
 
-  label13.AutoSize := true;
-  label13.AutoSize := False;
-  Label13.Width := label13.Width + 20; //méret beállítás
+  lblPN.AutoSize := true;
+  lblPN.AutoSize := False;
+  lblPN.Width := lblPN.Width + 20; //méret beállítás
 
   VTM_File.Writeinteger('Valtozok', 'rajzszam', rajzszam.ItemIndex);
   VTM_File.WriteString('Valtozok', 'rajz', rajzszam.text);
@@ -8626,9 +8629,9 @@ begin
   Kbd_Panel.Visible := false;
 end;
 
-procedure TfrmMain.PanelP7Resize(Sender: TObject);
+procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
 begin
-  image3.Left := (PanelP7.Width - image3.Width) div 2;
+  image3.Left := (pnl_Meas_BottomPanel.Width - image3.Width) div 2;
 end;
 
 procedure TfrmMain.datMentes(Sender: TObject);
@@ -8842,6 +8845,7 @@ begin
   p := 1;
   if Sender = btnSaveKey then
   begin
+
     while p < edtMeterKey.RowCount do
     begin
       VTM_File.WriteString('MPars', 'P' + inttostr(p), edtMeterKey.Cells[1, p]);
@@ -8905,6 +8909,12 @@ begin
     f := etabla.Font;
     f.Size := p;
     etabla.Font := f;
+  except
+  end;
+  try           //PM-25-0030
+    p := VTM_File.ReadInteger('MPars', 'P8', 100);      //Mtabla font size
+    edtMeterKey.Cells[1, 8] := IntToStr(p);
+    mx_meresszam := p;
   except
   end;
 
@@ -9086,7 +9096,7 @@ end;
 procedure TfrmMain.MatrixVanSetup(Sender: TObject);
 begin
   DMCPanel.Visible := MatrixVanBox.checked;
-  Label26.Visible := MatrixVanBox.checked;
+  lblDmcStatic.Visible := MatrixVanBox.checked;
   lblDMC.Visible := MatrixVanBox.checked;
   grpDMC.Visible := MatrixVanBox.checked;
   if matrixvanbox.Checked then
@@ -9194,14 +9204,14 @@ begin
 
   //  if Sender=cbKeziKod then
   //       begin
-  BrPanel.Visible := False; //EB0748
+
   LTHSnrPanel.Visible := cbKeziKod.Checked;
 
   //       end;
 
   if init or Init2 then exit;
 
-  RszKey := 'Par_' + label13.Caption;
+  RszKey := 'Par_' + lblPN.Caption;
 
   VTM_File.WriteString(RszKey, 'EtalonID', EtalonID.text);
   VTM_File.WriteString(RszKey, 'ValMinID', ValMinID.text);
@@ -9246,7 +9256,7 @@ begin
 
   init2 := true;
 
-  RszKey := 'Par_' + label13.Caption;
+  RszKey := 'Par_' + lblPN.Caption;
 
   EtalonID.text := VTM_File.ReadString(RszKey, 'EtalonID', 'Etalon_ID');
   ValMinID.text := VTM_File.REadString(RszKey, 'ValMinID', 'ValMin_ID');
@@ -9254,8 +9264,8 @@ begin
 
   EtalonEll.checked := VTM_File.Readbool(RszKey, 'EtalonEll', true);
   cbKeziKod.checked := VTM_File.readbool(RszKey, 'KeziKod', false);
-  EdtBr.text := VTM_File.REadString(RszKey, 'BrAktual', '');
-  edtSNr.Text := '';
+
+//  edtSNr.Text := '';
 //  _SaveRPar(Sender);  //set visible akt panel
 
 
@@ -9392,11 +9402,11 @@ begin
   VTM_File.Writebool('Valtozok', 'KodkezelesVan', KodkezelesVan.checked);
 end;
 
-procedure TfrmMain.InditasCsak_dbvelClick(Sender: TObject);
+procedure TfrmMain.cbForbidStartWithoutWpClick(Sender: TObject);
 begin
   if init then
     exit;
-  VTM_File.Writebool('Valtozok', 'InditasCsak_dbvel', InditasCsak_dbvel.checked);
+  VTM_File.Writebool('Valtozok', 'InditasCsak_dbvel', cbForbidStartWithoutWp.checked);
 end;
 
 procedure TfrmMain.CsakAjtoZarvaClick(Sender: TObject);
@@ -9476,7 +9486,7 @@ begin
   PLC_OutPut.OutBits := 0;
   FFKi();
   resetReadyToRobot();
-  PLC_reset(O_Vilagitas);
+  PLC_set(O_Vilagitas);
    //Vilagítás bit
 //  if lblFF.Visible then
 //    FFKi();    //FF KI bit
@@ -9511,7 +9521,7 @@ begin
     case AktCNC of
       2:
         begin
-          AGCimke.Caption := HNSGep2.text;
+          lblCNC.Caption := HNSGep2.text;
           lblDolgozo.Caption := Akt_dolgkod;
           SQLtabla := NaploTablaedit_OP2.Text;
 
@@ -9519,22 +9529,20 @@ begin
           btnStop.ColorTo:= neutralFontColor;
           btnStart.Color:= neutralBGRND;
           btnStart.ColorTo:= neutralFontColor;
-          btnStart_2.Color:= selectedStartBGRND;
-          btnStart_2.ColorTo:= selectedStartBGRND;
+
 
         end;
 
     else
       begin
-        AGCimke.Caption := HNSGep1.text;
+        lblCNC.Caption := HNSGep1.text;
         lblDolgozo.Caption := Akt_dolgkod;
         SQLtabla := NaploTablaedit_OP1.Text;
         AktCNC := 1;
 
         btnStop.Color:= neutralBGRND;
         btnStop.ColorTo:= neutralFontColor;
-        btnStart_2.Color:= neutralBGRND;
-        btnStart_2.ColorTo:= neutralFontColor;
+
         btnStart.Color:= selectedStartBGRND;
         btnStart.ColorTo:= selectedStartBGRND;
       end;
@@ -10516,7 +10524,8 @@ begin
       else
         NyomasPanel.Color := Piros;
 
-      AirSupplyPanel.Visible := (BlinkCnt > 4) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
+        AirSupplyPanel.Visible := (BlinkCnt > 4) and not isAirSupplyAboveMin(); // PM-25-0030
+//      AirSupplyPanel.Visible := (BlinkCnt > 4) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
 
       if AirSupplyPanel.Visible and Robotmod then
       begin
@@ -11335,6 +11344,22 @@ begin
   if init then
     exit;
   VTM_File.Writebool('Valtozok', 'TempDelayON', cbTempDelay.checked);
+end;
+
+procedure TfrmMain.cbTempSensorAvailableClick(Sender: TObject);
+var
+  status : boolean;
+begin
+  status := cbTempSensorAvailable.Checked;
+
+  TempMeterGroup.Visible := status;
+  if not status then btnCloseTMP.Click;
+
+  if init then
+    exit;
+
+  VTM_File.Writebool('Valtozok', 'BeepitettHomeroVan', cbTempSensorAvailable.checked);
+
 end;
 
 procedure TfrmMain.edtTempDelayExit(Sender: TObject);
@@ -12446,11 +12471,11 @@ begin
   edtNum.Text := (Sender as Tedit).Text;
 end;
 
-procedure TfrmMain.edtBrChange(Sender: TObject);
-begin
-  VTM_File.WriteString(RszKey, 'BrAktual', EdtBr.text);
-
-end;
+//procedure TfrmMain.edtBrChange(Sender: TObject);
+//begin
+//  VTM_File.WriteString(RszKey, 'BrAktual', EdtBr.text);
+//
+//end;
 
 //PM-25-0002
 procedure TfrmMain.edtExtMeasSenNrChange(Sender: TObject);
@@ -12639,7 +12664,7 @@ end;
 procedure TfrmMain.RefressMSS(User: boolean);
 begin
   lblUzenet.caption := StringReplace(Format(misc(Last2Mess, Last2def), [Last2Args[0], Last2Args[1]]), '\n', #13#10, [rfReplaceAll]);
-  Uzenet.Height := lblUzenet.Height;
+  pnl_Meas_MsgPanel.Height := lblUzenet.Height;
 end;
 
 procedure TfrmMain.xxxx(Sender: TObject);
@@ -12786,7 +12811,7 @@ begin
   metrixAddVarName(metrixOutVarNames,'O_MdarabBE');
   metrixAddVarName(metrixOutVarNames,'O_MdarabKI');
   metrixAddVarName(metrixOutVarNames,'O_Vilagitas');
-  metrixAddVarName(metrixOutVarNames,'O_SzenzorLazit');
+  metrixAddVarName(metrixOutVarNames,'O_HSzenzorEl');
   metrixAddVarName(metrixOutVarNames,'O_MdarabLE');
   metrixAddVarName(metrixOutVarNames,'O_LefujasBE');
   metrixAddVarName(metrixOutVarNames,'O_LedG1');
@@ -12985,7 +13010,7 @@ begin
     begin
         resetAllOutpts();
         setMseq(3000); //Stop Gombra vár
-        SetUzenet('Fényfüggöny vagy vészstop benyomva!', piros);      //  ' Emergency STOP:'
+        SetUzenet('Fényfüggöny vagy vészstop benyomva! -> Ciklus megszakítva. ', piros);      //  ' Emergency STOP:'
         exit;
     end;
 
@@ -13005,6 +13030,7 @@ begin
       exit;
     end;
 
+//---Alkatrész kivétel ellenörzése------------------------------------------------------------
 
 //---Váltás robot és manuális mód közt--------------------------------------------------------
   if (isMachineWaitingForPart()) then    //Ha a gép üzemkész és várakozik mérésre vagy kalibrálásra.
@@ -13057,6 +13083,11 @@ begin
     result := false;
 end;
 
+function TfrmMain.isAirSupplyAboveMin(): boolean;      //PM-25-0030
+begin
+  result := StrToFloat(NyomasTabla.Cells[2,1]) >= StrToFloat(NyomasTabla.Cells[3,1]);
+end;
+
 function TfrmMain.isCalibNeededSoon(): Boolean;                    //PM-25-0024
 begin
   Result := Kozel_a_kalib;
@@ -13098,436 +13129,369 @@ procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
 var
   i: integer;
 begin
-
   case getMseq() of
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-          if NewMSeq then begin enableStart(); LedRefresh('OFF') end;
+        if NewMSeq() then FFKi();        
+        if isWPinPosition() then
+          begin
+            SetUzenet('Vegye ki az alkatrészt a gépből és olvasson kódot.', clBlack);
+            btnCodeRead.Enabled := false;
+          end
+        else
+          begin
+            SetUzenet('Mérés előtt olvasson kódot', clBlack);
+            btnCodeRead.Enabled := true;
+          end;
 
-          if isWpInMachine() then
-            begin
-              SetUzenet('Startra vár', clBlack);
-              enableStart();
-            end
-          else
-            begin
-              SetUzenet('Munkadarabra vár', clBlack);
-              disableStart();
-            end;
+        if isStepConditionOk(10) then
+        begin
+          SetUzenet('Kódolvasás...', clBlack);
+          setOutsWritten(true);
+          setMseq(11);
+          exit;
+        end;
 
-
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep10_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-
-                    SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
-                    LedRefresh('START');
-                    FFBe();
-                    Levego_BE();
-                    setOutsWritten(true);
-                    disableStart();
-                    setMseq(20);
-                    exit;
-                  end
-            end;
       end;
 
-
-    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
+    11:
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep20_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-                    setMseq(30);
-                    exit;
-                  end
-            end;
+        if not isCodeOK then codeReading()
+        else
+          begin
+            if isWpInMachine() then
+              begin
+                SetUzenet('Startra vár', clBlack);
+                enableStart();
+              end
+            else
+              begin
+                SetUzenet(lblDMC.Caption + ' jelű darabra vár', clBlack);
+                disableStart();
+              end;
+
+            if(isStepConditionOk(11)) then
+              begin                 //kimenetek vezérlése a lépésnek megfelelően
+
+                SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
+                LedRefresh('START');
+                FFBe();
+                Levego_BE();
+                setOutsWritten(true);
+                disableStart();
+                setMseq(30);
+                exit;
+              end;
+          end;
       end;
+
+//    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
+//      begin
+//        if(isStepConditionOk(20)) then
+//          begin                 //kimenetek vezérlése a lépésnek megfelelően
+//            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
+//            setMseq(30);
+//            exit;
+//          end
+//
+//      end;
 
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-              codeReading();
-                if(isStep30_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('30. Indítási feltételek ellenörzése', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(40);
-                    exit;
-                  end;
-            end;
+        if(isStepConditionOk(30)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('30. Indítási feltételek ellenörzése', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(40);
+            exit;
+          end;
+
       end;
 
 
     40:   //40.LÉPÉS: Kézi üzem - LEDek bekapcsolása
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep40_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('40. LEDek bekapcsolása', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(50);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(40)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('40. LEDek bekapcsolása', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(50);
+            exit;
+          end
+
       end;
 
 
     50:   //50.LÉPÉS: Kézi üzem - Szenzor elhúzás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep50_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('50. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(60);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(50)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('50. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
+            HosszElhuzas_BE();
+            setOutsWritten(true);
+            setMseq(60);
+            exit;
+          end;
+
       end;
 
 
     60:   //60.LÉPÉS: Kézi üzem - Csúcstisztítás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep60_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('60. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_BE();
-                    setOutsWritten(true);
-                    setMseq(70);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(60)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('60. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
+            Tisztitas_BE();
+            setOutsWritten(true);
+            setMseq(70);
+            exit;
+          end;
       end;
 
 
     70:   //70.LÉPÉS: Kézi üzem - Csúcs zár
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep70_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('70. Csúcs zár', clBlack);  //<---Üzenet lépésről
-                    Csucs_Zar();
-                    setOutsWritten(true);
-                    setMseq(80);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(70)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('70. Csúcs zár', clBlack);  //<---Üzenet lépésről
+            Csucs_Zar();
+            setOutsWritten(true);
+            setMseq(80);
+            exit;
+          end;
       end;
 
 
     80:   //80.LÉPÉS: Kézi üzem - Csúcsfurat tisztítás KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep80_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('80. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_KI();
-                    setOutsWritten(true);
-                    setMseq(90);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(80)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('80. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
+            Tisztitas_KI();
+            setOutsWritten(true);
+            setMseq(90);
+            exit;
+          end;
       end;
 
 
     90:   //90.LÉPÉS: Kézi üzem - Munkadarab BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep90_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('90. Munkadarab BE', clBlack);  //<---Üzenet lépésről
-                    Darab_BE();
-                    setOutsWritten(true);
-                    setMseq(100);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(90)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('90. Munkadarab BE', clBlack);  //<---Üzenet lépésről
+            Darab_BE();
+            setOutsWritten(true);
+            setMseq(100);
+            exit;
+          end;
       end;
 
 
     100:   //100.LÉPÉS: Kézi üzem - Hosszmérő elhúzás KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep100_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('100. Hosszmérő elhúzás KI', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_KI();
-                    setOutsWritten(true);
-                    setMseq(110);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(100)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('100. Hosszmérő elhúzás KI', clBlack);  //<---Üzenet lépésről
+            HosszElhuzas_KI();
+            setOutsWritten(true);
+            setMseq(110);
+            exit;
+          end;
       end;
 
 
     110:   //110.LÉPÉS: Kézi üzem - Motor forgatás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep110_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('110. Motor forgatás', clBlack);  //<---Üzenet lépésről
-                    Forgas_START();
-                    setOutsWritten(true);
-                    setMseq(120);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(110)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('110. Motor forgatás', clBlack);  //<---Üzenet lépésről
+            Forgas_START();
+            setOutsWritten(true);
+            setMseq(120);
+            exit;
+          end;
       end;
 
 
     120:   //120.LÉPÉS: Kézi üzem - Mérés/Kalibrálás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep120_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('120. Mérés/Kalibrálás', clBlack);  //<---Üzenet lépésről
-                    startMeas();
-                    setOutsWritten(true);
-                    setMseq(130);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(120)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('120. Mérés/Kalibrálás', clBlack);  //<---Üzenet lépésről
+            startMeas();
+            setOutsWritten(true);
+            setMseq(130);
+            exit;
+          end;
       end;
 
 
     130:   //130.LÉPÉS: Kézi üzem - Mérés STOP
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep130_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('130. Mérés STOP', clBlack);  //<---Üzenet lépésről
-                    stopMeas();
-                    setOutsWritten(true);
-                    setMseq(140);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(130)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('130. Mérés/Kalibrálás STOP', clBlack);  //<---Üzenet lépésről
+            stopMeas();
+            setOutsWritten(true);
+            setMseq(140);
+            exit;
+          end;
       end;
 
 
     140:   //140.LÉPÉS: Kézi üzem - Motor megállítás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep140_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('140. Motor megállítás', clBlack);  //<---Üzenet lépésről
-                    Forgas_STOP();
-                    setOutsWritten(true);
-                    setMseq(150);
-                    exit;
-                  end
-            end;
-      end;
+        if(isStepConditionOk(140)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('140. Motor megállítás', clBlack);  //<---Üzenet lépésről
+            Forgas_STOP();
+            setOutsWritten(true);
+            setMseq(150);
+            exit;
+          end;
+        end;
 
 
     150:   //150.LÉPÉS: Kézi üzem - Hosszmérő elhúzás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(       isWPinPosition and
-                          isWpIN() and
-                          isStockCLOSED() and
-                          isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(160);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(150)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
+            HosszElhuzas_BE();
+            setOutsWritten(true);
+            if SJ220VanBox.checked and not isCalibNeeded() then setMseq(160)
+              else setMseq(170);
+            exit;
+          end;
       end;
 
 
     160:   //160.LÉPÉS: Kézi üzem - Érdesség mérés
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(       isWPinPosition and
-                          isWpIN() and
-                          isStockCLOSED() and
-                          isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('160. Érdesség mérés', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(170);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(160)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('160. Érdesség mérés', clBlack);  //<---Üzenet lépésről
+            StartSJ220();
+            setOutsWritten(true);
+            setMseq(170);
+            exit;
+          end;
       end;
 
 
     170:   //170.LÉPÉS: Kézi üzem - Munkadarab KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isWPinPosition and
-                          isWpIN() and
-                          isStockCLOSED() and
-                          isEmOK() and
-                          isRoughnessDone()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
-                    Darab_KI();
-                    setOutsWritten(true);
-                    setMseq(180);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(170)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
+            Darab_KI();
+            setOutsWritten(true);
+            setMseq(180);
+            exit;
+          end;
       end;
 
 
     180:   //180.LÉPÉS: Kézi üzem - Csúcs nyit
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(       isWPinPosition and
-                          isWpOUT() and
-                          isStockCLOSED() and
-                          isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('180. Csúcs nyit', clBlack);  //<---Üzenet lépésről
-                    Csucs_Nyit();
-                    setOutsWritten(true);
-                    setMseq(190);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(180)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('180. Csúcs nyit', clBlack);  //<---Üzenet lépésről
+            Csucs_Nyit();
+            setOutsWritten(true);
+            setMseq(190);
+            exit;
+          end;
       end;
 
 
     190:   //190.LÉPÉS: Kézi üzem - Munkadarab űlékre
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(       isWPinPosition and
-                          isWpOUT() and
-                          isStockOPEN() and
-                          isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('190. Munkadarab űlékre', clBlack);  //<---Üzenet lépésről
-                    Letolas_BE();
-                    setOutsWritten(true);
-                    setMseq(200);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(190)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('190. Munkadarab űlékre', clBlack);  //<---Üzenet lépésről
+            Letolas_BE();
+            setOutsWritten(true);
+            setMseq(200);
+            exit;
+          end;
       end;
 
 
     200:   //200.LÉPÉS: Kézi üzem - Várakozás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('200. Várakozás', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(210);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(200)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('200. Darab letolára várakozás', clBlack);  //<---Üzenet lépésről
+            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+            setOutsWritten(true);
+            setMseq(210);
+            exit;
+          end;
       end;
 
 
     210:   //210.LÉPÉS: Kézi üzem - MD. letoló vissza
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(       isWPinPosition and
-                          isWpOUT() and
-                          isStockOPEN() and
-                          isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('210. MD. letoló vissza', clBlack);  //<---Üzenet lépésről
-                    Letolas_KI();
-                    setOutsWritten(true);
-                    setMseq(220);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(210)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('210. MD. letoló vissza', clBlack);  //<---Üzenet lépésről
+            Letolas_KI();
+            setOutsWritten(true);
+            setMseq(220);
+            exit;
+          end;
       end;
 
 
     220:   //220.LÉPÉS: Kézi üzem - Nyomógomb ledek kikapcsolása
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('220. Nyomógomb ledek kikapcsolása', clBlack);  //<---Üzenet lépésről
-                    LedOFF();
-                    setOutsWritten(true);
-                    setMseq(230);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(220)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('220. Mérés kiértékelése', clBlack);  //<---Üzenet lépésről
+            LedOFF();
+            setOutsWritten(true);
+            evaluateMeas(nil);
+            setMseq(230);
+            exit;
+          end;
       end;
 
 
     230:   //230.LÉPÉS: Kézi üzem - Fényfüggöny ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('230. Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-                    FFKi();
-                    setOutsWritten(true);
-                    setMseq(0);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(230)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('230. Mérés kész. Alkatrész kivehető', clBlack);  //<---Üzenet lépésről
+            FFKi();
+            setOutsWritten(true);
+            setMseq(240);
+            exit;
+          end;
       end;
+
+    240:   //240.LÉPÉS: Alkatrész kivételre vár
+      begin
+      if(isStepConditionOk(240)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('240. Alkatrész kivéve', clBlack);  //<---Üzenet lépésről
+            DMC := '';
+            DMC_OK := false;
+            lblDMC.Caption := 'no code';
+            E_Betolt(Sender);
+            setOutsWritten(true);
+            setMseq(0);
+          end;
+      end;
+
   end;
 end;
 
 procedure TfrmMain.enableStart();                  //PM-25-0030
 begin
   btnStart.Enabled := true;
-  btnStart_2.Enabled := true;
   btnRCalibStart.Enabled := true;
   possibleToStart := true;
 end;
@@ -13536,7 +13500,6 @@ end;
 procedure TfrmMain.disableStart();                 //PM-25-0030
 begin
   btnStart.Enabled := false;
-  btnStart_2.Enabled := false;
   btnRCalibStart.Enabled := false;
   possibleToStart := false;
 end;
@@ -13572,11 +13535,11 @@ begin
   case getMseq() of
     3000:   //3000.LÉPÉS: Kézi üzem - Alapra álláshoz nyomj STOP-ot!
       begin
-        if(isStep3000_condition()) then
+        if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
-            if isMachineBased() then setMseq(3020);
+            if isMachineBased() then begin setMseq(0); exit; end;
 
-            SetUzenet('3000. Alapra álláshoz nyomj STOP-ot!', clBlack);  //<---Üzenet lépésről
+            SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
             exit;
           end
@@ -13584,177 +13547,142 @@ begin
 
     3020:   //3020.LÉPÉS: Kézi üzem - Hosszmérő elhúzás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3020_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3020. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
-                    LedRefresh('STOP');
-                    FFBe();
-                    Levego_BE();
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(3030);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3020)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            if isMachineBased() then begin setMseq(0); exit; end;
+            SetUzenet('3020. Alapra állás: Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
+            LedRefresh('STOP');
+            Tisztitas_KI();
+            FFBe();
+            Levego_BE();
+            HosszElhuzas_BE();
+            setOutsWritten(true);
+            setMseq(3030);
+            exit;
+          end
+
       end;
 
 
     3030:   //3030.LÉPÉS: Kézi üzem - Forgás STOP
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3030_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3030. Forgás STOP', clBlack);  //<---Üzenet lépésről
-                    Forgas_STOP();
-                    setOutsWritten(true);
-                    setMseq(3040);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3030)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3030. Alapra állás: Forgás STOP', clBlack);  //<---Üzenet lépésről
+            Forgas_STOP();
+            setOutsWritten(true);
+            setMseq(3040);
+            exit;
+          end;
+
       end;
 
 
     3040:   //3040.LÉPÉS: Kézi üzem - Alkatrész ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3040_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3040. Alkatrész ki', clBlack);  //<---Üzenet lépésről
-                    Darab_KI();
-                    setOutsWritten(true);
-                    setMseq(3050);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3040)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3040. Alapra állás: Alkatrész ki', clBlack);  //<---Üzenet lépésről
+            Darab_KI();
+            setOutsWritten(true);
+            setMseq(3050);
+            exit;
+          end;
       end;
 
 
     3050:   //3050.LÉPÉS: Kézi üzem - Csúcs nyit
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3050_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3050. Csúcs nyit', clBlack);  //<---Üzenet lépésről
-                    Csucs_Nyit();
-                    setOutsWritten(true);
-                    setMseq(3060);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3050)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3050. Alapra állás: Csúcs nyit', clBlack);  //<---Üzenet lépésről
+            Csucs_Nyit();
+            setOutsWritten(true);
+            setMseq(3060);
+            exit;
+          end
+
       end;
 
 
     3060:   //3060.LÉPÉS: Kézi üzem - Alkatrészt letol
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3060_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3060. Alkatrészt letol...(várakozás)', clBlack);  //<---Üzenet lépésről
-                    Letolas_BE();
-                    setOutsWritten(true);
-                    setMseq(3070);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3060)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3060. Alapra állás: Alkatrészt letol...(várakozás)', clBlack);  //<---Üzenet lépésről
+            Letolas_BE();
+            setOutsWritten(true);
+            setMseq(3070);
+            exit;
+          end
       end;
 
 
     3070:   //3070.LÉPÉS: Kézi üzem - Vár
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3070_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    Sleep(2000);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
-                    setOutsWritten(true);
-                    setMseq(3080);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3070)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+            setOutsWritten(true);
+            setMseq(3080);
+            exit;
+          end
       end;
 
 
     3080:   //3080.LÉPÉS: Kézi üzem - Alkatrész letolás ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3080_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3080. Alkatrész letolás ki', clBlack);  //<---Üzenet lépésről
-                    Letolas_KI();
-                    setOutsWritten(true);
-                    setMseq(3090);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3080)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3080. Alapra állás: Alkatrész letolás ki', clBlack);  //<---Üzenet lépésről
+            Letolas_KI();
+            setOutsWritten(true);
+            setMseq(3090);
+            exit;
+          end
       end;
 
 
     3090:   //3090.LÉPÉS: Kézi üzem - Forgás alapra
       begin
-          if not getOutsWritten() then
+        if(isStepConditionOk(3090)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            if not isRotationInPosition then
             begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3090_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    if not isRotationInPosition then
-                    begin
-                      SetUzenet('3090. Forgás alapra', clBlack);  //<---Üzenet lépésről
-                      Forgas_START();
-                    end;
-                    setOutsWritten(true);
-                    setMseq(3100);
-                    exit;
-                  end
+              SetUzenet('3090. Alapra állás: Forgás alapra', clBlack);  //<---Üzenet lépésről
+              Forgas_START();
             end;
+            setOutsWritten(true);
+            setMseq(3100);
+            exit;
+          end
       end;
 
 
     3100:   //3100.LÉPÉS: Kézi üzem - Forgás stop
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3100_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3100. Forgás stop', clBlack);  //<---Üzenet lépésről
-                    Forgas_STOP();
-                    setOutsWritten(true);
-                    setMseq(3110);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3100)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3100. Alapra állás: Forgás stop', clBlack);  //<---Üzenet lépésről
+            Forgas_STOP();
+            setOutsWritten(true);
+            setMseq(3110);
+            exit;
+          end
       end;
 
 
     3110:   //3110.LÉPÉS: Kézi üzem - Fényfüggöny ki
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isStep3110_condition()) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('3110. Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-                    FFKi();
-                    LedOFF();
-                    setOutsWritten(true);
-                    setMseq(0);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(3110)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('3110. Alapra állás: Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
+            FFKi();
+            LedOFF();
+            setOutsWritten(true);
+            setMseq(0);
+            exit;
+          end
       end;
   end;
 end;
@@ -13764,121 +13692,89 @@ begin
   case getMseq() of
     2000:   //2000.LÉPÉS: Kézi üzem - Érdesség kalibrálás start
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isMachineBased() and
-                          isWpOUT() and
-                          isStockOPEN() and
-                          isEmOK() and
-                          isRCalibRequested()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2000. Érdesség kalibrálás start', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    setMseq(2010);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2000)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2000. Érdesség kalibrálás start', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            setMseq(2010);
+            exit;
+          end;
       end;
 
 
     2010:   //2010.LÉPÉS: Kézi üzem - Szenzor elhúzás
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2010. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
-                    SzenzorLazitas_BE();
-                    setOutsWritten(true);
-                    setMseq(2020);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2010)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2010. Szenzor elhúzás', clBlack);  //<---Üzenet lépésről
+            HosszElhuzas_BE();
+            setOutsWritten(true);
+            setMseq(2020);
+            exit;
+          end;
       end;
 
 
     2020:   //2020.LÉPÉS: Kézi üzem - Csúcstisztítás BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(                           isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2020. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_BE();
-                    setOutsWritten(true);
-                    setMseq(2030);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2020)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2020. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
+            Tisztitas_BE();
+            setOutsWritten(true);
+            setMseq(2030);
+            exit;
+          end;
       end;
 
 
     2030:   //2030.LÉPÉS: Kézi üzem - Csúcs zár
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2030. Csúcs zár', clBlack);  //<---Üzenet lépésről
-                    Csucs_Zar();
-                    setOutsWritten(true);
-                    setMseq(2040);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2030)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2030. Csúcs zár', clBlack);  //<---Üzenet lépésről
+            Csucs_Zar();
+            setOutsWritten(true);
+            setMseq(2040);
+            exit;
+          end;
       end;
 
 
     2040:   //2040.LÉPÉS: Kézi üzem - Csúcsfurat tisztítás KI
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2040. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
-                    Tisztitas_KI();
-                    setOutsWritten(true);
-                    setMseq(2050);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2040)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2040. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
+            Tisztitas_KI();
+            setOutsWritten(true);
+            setMseq(2050);
+            exit;
+          end;
       end;
 
 
     2050:   //2050.LÉPÉS: Kézi üzem - Munkadarab BE
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2050. Munkadarab BE', clBlack);  //<---Üzenet lépésről
-                    Darab_BE();
-                    setOutsWritten(true);
-                    setMseq(2060);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2050)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2050. Munkadarab BE', clBlack);  //<---Üzenet lépésről
+            Darab_BE();
+            setOutsWritten(true);
+            setMseq(2060);
+            exit;
+          end;
       end;
 
 
     2060:   //2060.LÉPÉS: Kézi üzem - Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot
       begin
-          if not getOutsWritten() then
-            begin
-                //Kimenetek vezérlése ha kezdeti feltétel teljesül
-                if(  isEmOK()  ) then
-                  begin                 //kimenetek vezérlése a lépésnek megfelelően
-                    SetUzenet('2060. Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot', clBlack);  //<---Üzenet lépésről
-                    setOutsWritten(true);
-                    exit;
-                  end
-            end;
+        if(isStepConditionOk(2060)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('2060. Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot', clBlack);  //<---Üzenet lépésről
+            setOutsWritten(true);
+            exit;
+          end;
       end;
 
 
@@ -14065,7 +13961,7 @@ begin
           Kalibralva;
           SetUzenet(MSS('M0104', M0104), Zold);  //Mérőállomás kalibrálva.';
           M_Timer := GetTickCount + 3000;
-//          k_seq := 0;
+          k_seq := 0;
           exit;
         end
         else
@@ -14187,6 +14083,18 @@ begin
   //TodO: Robot DMC OK to robot SetR2(RI_DmcOK);
 end;
 
+procedure TfrmMain.setjumpToNextStep(b: boolean);                  //PM-25-0030
+begin
+  jumpToNextStep := b;
+end;
+
+
+function TfrmMain.isjumpToNextStep(): boolean;           //PM-25-0030
+begin
+  Result:=jumpToNextStep;
+  jumpToNextStep := false;
+end;
+
 procedure TfrmMain.dmcNotokToRobot();                    //PM-25-0024
 begin
   //TodO: Robot DMC NotOK to robot ResetR2(RI_DmcOK);
@@ -14196,12 +14104,13 @@ end;
 
 function TfrmMain.isMachineBased(): boolean;		//PM-25-0030
 begin
-    Result := isWpOUT() and isStockOPEN() and isRotationInPosition() and not ispushDownActive();
+    Result := isWpOUT() and isStockOPEN() and isRotationInPosition() and not ispushDownActive() and isAirSupplyAboveMin();
 end;
 
 function TfrmMain.isWPinPosition: boolean;		//PM-25-0030
 begin
-   Result := PLCInp(I_darabUlek);
+  if cbForbidStartWithoutWp.Checked then  result := PLCInp(I_darabUlek)
+  else result := True;
 end;
 
 function TfrmMain.isWpOUT(): boolean;		//PM-25-0030
@@ -14279,7 +14188,8 @@ end;
 
 function TfrmMain.isRoughnessDone(): boolean;		//PM-25-0030
 begin
-   result := roughnessDone;
+  if SJ220VanBox.Checked and not isCalibNeeded() then result := roughnessDone
+  else result := true;
 end;
 
 function TfrmMain.isMeasDone(): boolean;		//PM-25-0030
@@ -14307,9 +14217,15 @@ end;
 
 function TfrmMain.isCodeOK(): boolean;		//PM-25-0030
 begin
-    result := DMC_OK;
-
+  result := DMC_OK;
 end;
+
+function TfrmMain.isCodeReadRequested(): Boolean;                        //PM-25-0030
+begin
+  result := codeReadRequest;
+  setCodeReadReqest(false);
+end;
+
 
 procedure TfrmMain.codeReading();        //PM-25-0030
 var
@@ -14349,7 +14265,7 @@ begin
       lblDMC.caption := 'no code';
       DMC := '';
       SetUzenet(' Nincs érvénes kód!', clYellow);
-      setMseq(3020);
+      setMseq(3000);
       Uzenet_seq := -1;
       Assert(NDebug, '>>');
       exit;
@@ -14371,6 +14287,7 @@ begin
       else
         begin
           SetUzenet(' Kódolvasás sikertelen, manuális kód: OK', clYellow);
+
           DMC := edtManCode.text;
           lblDMC.caption := edtManCode.text;
           DMC_OK := True;
@@ -14542,11 +14459,11 @@ begin
     begin
       case AktCNC of
         1: begin PLC_set(O_LEDG1); btnStart.Color:= selectedStartBGRND; btnStart.ColorTo:= selectedStartBGRND; end;
-        2: begin PLC_set(O_LEDG2); btnStart_2.Color:= selectedStartBGRND; btnStart_2.ColorTo:= selectedStartBGRND; end;
+//        2: begin PLC_set(O_LEDG2); btnStart_2.Color:= selectedStartBGRND; btnStart_2.ColorTo:= selectedStartBGRND; end;
       end;
       exit;
     end;
-  if state ='STOP' then begin PLC_set(O_LedSG); btnStop.Color := selectedStopBGRND; btnStop.ColorTo := selectedStopBGRND; end;
+  if state ='STOP' then begin PLC_set(O_LedSG); btnStop.Font.Color := selectedStopFontColor; btnStop.Color := selectedStopBGRND; btnStop.ColorTo := selectedStopBGRND; end;
 
 end;
 
@@ -14557,8 +14474,6 @@ begin
     PLC_reset(O_LedSG);
     btnStart.Color:= neutralBGRND;
     btnStart.ColorTo := neutralBGRND;
-    btnStart_2.Color := neutralBGRND;
-    btnStart_2.ColorTo := neutralBGRND;
     btnStop.Color := neutralBGRND;
     btnStop.ColorTo := neutralBGRND;
 
@@ -14692,6 +14607,7 @@ begin
   ResetR2(RI_CalNOK);
 end;
 
+
 procedure TfrmMain.resetAllResultsToRobot();          //PM-25-0030
 begin
   resetWpOkToRobot();
@@ -14706,283 +14622,69 @@ begin
   Result := PLCInp(I_darabUlek);
 end;
 
-function TfrmMain.isStep10_condition(): Boolean;            //PM-25-0030
+function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
-  Result := isEmOK() and isWpInMachine() and isStartRequested();
-end;
+  if isjumpToNextStep() then begin Result := true; exit; end;
 
-
-function TfrmMain.isStep20_condition(): Boolean;            //PM-25-0030
-begin
-  Result :=  isEmOK();
-end;
-
-
-function TfrmMain.isStep30_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWpOUT() and isStockOPEN() and isRotationInPosition() and isEmOK() and isCodeOK();
-end;
-
-
-function TfrmMain.isStep40_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isMachineBased() and isWPinPosition and isEmOK();
-end;
-
-
-function TfrmMain.isStep50_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition() and isEmOK();
-end;
-
-
-function TfrmMain.isStep60_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isEmOK();
-end;
-
-
-function TfrmMain.isStep70_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isEmOK();
-end;
-
-
-function TfrmMain.isStep80_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep90_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep100_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep110_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep120_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep130_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep140_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWPinPosition and isWpIN() and isStockCLOSED() and isEmOK();
-end;
-
-
-function TfrmMain.isStep150_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
   Result := false;
+
+
+  if outsWritten then exit;
+
+
+  case stepNr of
+    //Mérés/Kalibrálás lépések:
+    10:   begin Result :=  isEmOK() and not isWpInMachine() and isCodeReadRequested();                                  exit; end;
+    11:   begin Result :=  isEmOK() and isWpInMachine() and isStartRequested() and isCodeOK();                          exit; end;
+    20:   begin Result :=  isEmOK();                                                                                    exit; end;
+    30:   begin Result :=  isEmOK() and isWpOUT() and isStockOPEN() and isRotationInPosition() and isCodeOK();          exit; end;
+    40:   begin Result :=  isEmOK() and isMachineBased() and isWPinPosition;                                            exit; end;
+    50:   begin Result :=  isEmOK() and isWPinPosition();                                                               exit; end;
+    60:   begin Result :=  isEmOK() and isWPinPosition();                                                               exit; end;
+    70:   begin Result :=  isEmOK() and isWPinPosition();                                                               exit; end;
+    80:   begin Result :=  isEmOK() and isWPinPosition and isStockCLOSED();                                             exit; end;
+    90:   begin Result :=  isEmOK() and isWPinPosition and isStockCLOSED();                                             exit; end;
+    100:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    110:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    120:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    130:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isMeasDone();                                  exit; end;
+    140:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    150:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    160:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    170:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isRoughnessDone();                             exit; end;
+    180:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                  exit; end;
+    190:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
+    200:  begin Result :=  isEmOK();                                                                                    exit; end;
+    210:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
+    220:  begin Result :=  isEmOK();                                                                                    exit; end;
+    230:  begin Result :=  isEmOK();                                                                                    exit; end;
+    240:  begin Result :=  isEmOK() and not isWPinPosition();                                                           exit; end;
+
+    //Érdesség kalibrálás lépések:
+    2000: begin Result := isEmOK() and isMachineBased() and isWpOUT() and isStockOPEN() and isRCalibRequested();        exit; end;
+    2010: begin Result := isEmOK();                                                                                     exit; end;
+    2020: begin Result := isEmOK();                                                                                     exit; end;
+    2030: begin Result := isEmOK();                                                                                     exit; end;
+    2040: begin Result := isEmOK();                                                                                     exit; end;
+    2050: begin Result := isEmOK();                                                                                     exit; end;
+    2060: begin Result := isEmOK();                                                                                     exit; end;
+    2070: begin Result := isEmOK();                                                                                     exit; end;
+    3010: begin Result := isEmOK();                                                                                     exit; end;
+
+    //Alapra állás lépések:
+    3000: begin Result := isEmOK();                                                                                     exit; end;
+    3020: begin Result := isEmOK();                                                                                     exit; end;
+    3030: begin Result := isEmOK();                                                                                     exit; end;
+    3040: begin Result := isEmOK();                                                                                     exit; end;
+    3050: begin Result := isEmOK() and isWpOUT();                                                                       exit; end;
+    3060: begin Result := isEmOK() and isStockOPEN();                                                                   exit; end;
+    3070: begin Result := isEmOK();                                                                                     exit; end;
+    3080: begin Result := isEmOK();                                                                                     exit; end;
+    3090: begin Result := isEmOK();                                                                                     exit; end;
+    3100: begin Result := isEmOK() and isRotationInPosition();                                                          exit; end;
+    3110: begin Result := isEmOK();                                                                                     exit; end;
+  end;
+
 end;
-
-
-function TfrmMain.isStep160_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep170_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep180_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep190_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep200_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep210_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep220_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep230_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2000_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2010_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2020_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2030_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2040_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2050_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2060_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep2070_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep3010_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := false;
-end;
-
-
-function TfrmMain.isStep3000_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3020_condition(): Boolean;            //PM-25-0030
-begin
-  //ToDo: autogeneralt method
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3030_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3040_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3050_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isWpOUT() and isEmOK();
-end;
-
-
-function TfrmMain.isStep3060_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK() and isStockOPEN();
-end;
-
-
-function TfrmMain.isStep3070_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3080_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3090_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-function TfrmMain.isStep3100_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isRotationInPosition() and isEmOK();
-end;
-
-
-function TfrmMain.isStep3110_condition(): Boolean;            //PM-25-0030
-begin
-  Result := isEmOK();
-end;
-
-
-
 
 end.

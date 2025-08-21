@@ -803,9 +803,8 @@ type
     btnRemLogOutTime: TColorButton;
     btnTESZT: TButton;
     btnStockCleanOn: TButton;
-    btnStockCleanOFF: TButton;    //PM-25-0021
-
-    btnStart_2: TAdvToolButton;
+    btnStockCleanOFF: TButton;
+    btnCodeRead: TAdvToolButton;
     btnMotorToNextPos: TButton;
     cbEmCounting: TCheckBox;
     edtEmCount: TEdit;
@@ -1401,6 +1400,7 @@ type
     function isMeasDone(): boolean;		          //PM-25-0030
     function isStopRequested(): boolean;		    //PM-25-0030
 
+    function isCodeReadRequested(): Boolean;                        //PM-25-0030
     function isCodeOK(): boolean;		            //PM-25-0030
     procedure codeReading();                        //PM-25-0030
     procedure Tisztitas_BE();      //PM-25-0030
@@ -1493,6 +1493,9 @@ type
     procedure cbTempSensorAvailableClick(Sender: TObject);
     procedure tmrRotationTimerTimer(Sender: TObject);
     procedure btnNextStepClick(Sender: TObject);
+    procedure btnCodeReadClick(Sender: TObject);
+    procedure setCodeReadReqest(b: boolean);    //PM-25-0030
+
 
 //------------------------------------------Gép specifikus methodok--
 
@@ -1556,6 +1559,7 @@ var
   progSetupDone: boolean = false;
   stopRequest: Boolean = false;                 //PM-25-0024
   startRequest: Boolean;                        //PM-25-0024
+  codeReadRequest: Boolean;                        //PM-25-0030
   originalTitle: string;
   NewMSeq: boolean;
   outsWritten: boolean;
@@ -5310,7 +5314,6 @@ begin
   ZoldClick := true;
   ClickTimer := 3;
   if Sender = btnstart then SelCNC(1);
-  if Sender = btnstart_2 then SelCNC(2);
   startRequest := true;
 end;
 
@@ -6444,6 +6447,16 @@ procedure TfrmMain.btnCloseFOG2Click(Sender: TObject);
 begin
   FOG2.ButtonCloseClick(nil);
   Label33.Caption := FOG2.SBar.Panels[0].Text;
+end;
+
+procedure TfrmMain.btnCodeReadClick(Sender: TObject);
+begin
+  setCodeReadReqest(true);
+end;
+
+procedure TfrmMain.setCodeReadReqest(b: boolean);    //PM-25-0030
+begin
+  codeReadRequest := b;
 end;
 
 procedure TfrmMain.btnCsucsNyitClick(Sender: TObject);
@@ -9516,8 +9529,7 @@ begin
           btnStop.ColorTo:= neutralFontColor;
           btnStart.Color:= neutralBGRND;
           btnStart.ColorTo:= neutralFontColor;
-          btnStart_2.Color:= selectedStartBGRND;
-          btnStart_2.ColorTo:= selectedStartBGRND;
+
 
         end;
 
@@ -9530,8 +9542,7 @@ begin
 
         btnStop.Color:= neutralBGRND;
         btnStop.ColorTo:= neutralFontColor;
-        btnStart_2.Color:= neutralBGRND;
-        btnStart_2.ColorTo:= neutralFontColor;
+
         btnStart.Color:= selectedStartBGRND;
         btnStart.ColorTo:= selectedStartBGRND;
       end;
@@ -13118,54 +13129,77 @@ procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
 var
   i: integer;
 begin
-
   case getMseq() of
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-        if NewMSeq then begin enableStart(); LedRefresh('OFF') end;
+        if isItNewMseq() then FFKi();
 
-        if isWpInMachine() then
+        if isWPinPosition() then
           begin
-            SetUzenet('Startra vár', clBlack);
-            enableStart();
+            SetUzenet('Vegye ki az alkatrészt a gépből és olvasson kódot.', clBlack);
+            btnCodeRead.Enabled := false;
           end
         else
           begin
-            SetUzenet('Munkadarabra vár', clBlack);
-            disableStart();
+            SetUzenet('Mérés előtt olvasson kódot', clBlack);
+            btnCodeRead.Enabled := true;
           end;
 
-        if(isStepConditionOk(getMseq())) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-
-            SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
-            LedRefresh('START');
-            FFBe();
-            Levego_BE();
-            setOutsWritten(true);
-            disableStart();
-            setMseq(20);
-            exit;
-          end;
+        if isStepConditionOk(10) then
+        begin
+          SetUzenet('Kódolvasás...', clBlack);
+          setOutsWritten(true);
+          setMseq(11);
+          exit;
+        end;
 
       end;
 
-
-    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
+    11:
       begin
-        if(isStepConditionOk(20)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-            setMseq(30);
-            exit;
-          end
+        if not isCodeOK then codeReading()
+        else
+          begin
+            if isWpInMachine() then
+              begin
+                SetUzenet('Startra vár', clBlack);
+                enableStart();
+              end
+            else
+              begin
+                SetUzenet(lblDMC.Caption + ' jelű darabra vár', clBlack);
+                disableStart();
+              end;
 
+            if(isStepConditionOk(11)) then
+              begin                 //kimenetek vezérlése a lépésnek megfelelően
+
+                SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
+                LedRefresh('START');
+                FFBe();
+                Levego_BE();
+                setOutsWritten(true);
+                disableStart();
+                setMseq(30);
+                exit;
+              end;
+          end;
       end;
+
+//    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
+//      begin
+//        if(isStepConditionOk(20)) then
+//          begin                 //kimenetek vezérlése a lépésnek megfelelően
+//            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
+//            setMseq(30);
+//            exit;
+//          end
+//
+//      end;
 
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
-        codeReading();
         if(isStepConditionOk(30)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('30. Indítási feltételek ellenörzése', clBlack);  //<---Üzenet lépésről
@@ -13328,7 +13362,6 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            test(BoolToStr(isCalibNeeded()));
             if SJ220VanBox.checked and not isCalibNeeded() then setMseq(160)
               else setMseq(170);
             exit;
@@ -13460,7 +13493,6 @@ end;
 procedure TfrmMain.enableStart();                  //PM-25-0030
 begin
   btnStart.Enabled := true;
-  btnStart_2.Enabled := true;
   btnRCalibStart.Enabled := true;
   possibleToStart := true;
 end;
@@ -13469,7 +13501,6 @@ end;
 procedure TfrmMain.disableStart();                 //PM-25-0030
 begin
   btnStart.Enabled := false;
-  btnStart_2.Enabled := false;
   btnRCalibStart.Enabled := false;
   possibleToStart := false;
 end;
@@ -13508,7 +13539,7 @@ begin
         if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
             if isMachineBased() then begin setMseq(0); exit; end;
-
+            FFKi();
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
             exit;
@@ -14187,8 +14218,15 @@ end;
 
 function TfrmMain.isCodeOK(): boolean;		//PM-25-0030
 begin
-    result := DMC_OK;
+  result := DMC_OK;
 end;
+
+function TfrmMain.isCodeReadRequested(): Boolean;                        //PM-25-0030
+begin
+  result := codeReadRequest;
+  setCodeReadReqest(false);
+end;
+
 
 procedure TfrmMain.codeReading();        //PM-25-0030
 var
@@ -14250,6 +14288,7 @@ begin
       else
         begin
           SetUzenet(' Kódolvasás sikertelen, manuális kód: OK', clYellow);
+
           DMC := edtManCode.text;
           lblDMC.caption := edtManCode.text;
           DMC_OK := True;
@@ -14421,7 +14460,7 @@ begin
     begin
       case AktCNC of
         1: begin PLC_set(O_LEDG1); btnStart.Color:= selectedStartBGRND; btnStart.ColorTo:= selectedStartBGRND; end;
-        2: begin PLC_set(O_LEDG2); btnStart_2.Color:= selectedStartBGRND; btnStart_2.ColorTo:= selectedStartBGRND; end;
+//        2: begin PLC_set(O_LEDG2); btnStart_2.Color:= selectedStartBGRND; btnStart_2.ColorTo:= selectedStartBGRND; end;
       end;
       exit;
     end;
@@ -14436,8 +14475,6 @@ begin
     PLC_reset(O_LedSG);
     btnStart.Color:= neutralBGRND;
     btnStart.ColorTo := neutralBGRND;
-    btnStart_2.Color := neutralBGRND;
-    btnStart_2.ColorTo := neutralBGRND;
     btnStop.Color := neutralBGRND;
     btnStop.ColorTo := neutralBGRND;
 
@@ -14598,7 +14635,8 @@ begin
 
   case stepNr of
     //Mérés/Kalibrálás lépések:
-    10:   begin Result :=  isEmOK() and isWpInMachine() and isStartRequested();                                         exit; end;
+    10:   begin Result :=  isEmOK() and not isWpInMachine() and isCodeReadRequested();                                  exit; end;
+    11:   begin Result :=  isEmOK() and isWpInMachine() and isStartRequested() and isCodeOK();                          exit; end;
     20:   begin Result :=  isEmOK();                                                                                    exit; end;
     30:   begin Result :=  isEmOK() and isWpOUT() and isStockOPEN() and isRotationInPosition() and isCodeOK();          exit; end;
     40:   begin Result :=  isEmOK() and isMachineBased() and isWPinPosition;                                            exit; end;
