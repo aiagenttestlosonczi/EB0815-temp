@@ -803,8 +803,9 @@ type
     btnRemLogOutTime: TColorButton;
     btnTESZT: TButton;
     btnStockCleanOn: TButton;
-    btnStockCleanOFF: TButton;
-    btnReadCode: TAdvToolButton;
+    btnStockCleanOFF: TButton;    //PM-25-0021
+
+    btnStart_2: TAdvToolButton;
     btnMotorToNextPos: TButton;
     cbEmCounting: TCheckBox;
     edtEmCount: TEdit;
@@ -13119,47 +13120,33 @@ var
 begin
 
   case getMseq() of
-    9:    //Kódolvasásra vár
-       begin
-       if True then
-
-
-       if NewMSeq then begin enableStart(); LedRefresh('OFF') end;
-       end;
-
-
-
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-        if isStepConditionOk(10) then
-        begin
+        if NewMSeq then begin enableStart(); LedRefresh('OFF') end;
 
+        if isWpInMachine() then
+          begin
+            SetUzenet('Startra vár', clBlack);
+            enableStart();
+          end
+        else
+          begin
+            SetUzenet('Munkadarabra vár', clBlack);
+            disableStart();
+          end;
 
-          if isWpInMachine() then
-            begin
-              SetUzenet('Startra vár', clBlack);
-              enableStart();
-            end
-          else
-            begin
-              SetUzenet('Munkadarabra vár', clBlack);
-              disableStart();
-            end;
+        if(isStepConditionOk(getMseq())) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
 
-          if(isStepConditionOk(getMseq())) then
-            begin                 //kimenetek vezérlése a lépésnek megfelelően
-
-              SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
-              LedRefresh('START');
-              FFBe();
-              Levego_BE();
-              setOutsWritten(true);
-              disableStart();
-              setMseq(20);
-              exit;
-            end;
-        end;
-
+            SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
+            LedRefresh('START');
+            FFBe();
+            Levego_BE();
+            setOutsWritten(true);
+            disableStart();
+            setMseq(20);
+            exit;
+          end;
 
       end;
 
@@ -13341,6 +13328,7 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
+            test(BoolToStr(isCalibNeeded()));
             if SJ220VanBox.checked and not isCalibNeeded() then setMseq(160)
               else setMseq(170);
             exit;
