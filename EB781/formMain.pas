@@ -2484,9 +2484,12 @@ end;
 
 //Metrix 2020
 procedure TfrmMain.SetUzenet(S: string; bkColor: Tcolor);
+var
+  originalColor : TColor;
 begin
   try
-
+    if bkColor = clWhite then bkColor := lblUzenet.Color;
+                               
     SaveMess(nil);
 
     if bkColor = clBlack then
@@ -12995,7 +12998,7 @@ begin
     begin
         resetAllOutpts();
         setMseq(3000); //Stop Gombra vár
-        SetUzenet('Fényfüggöny vagy vészstop benyomva!', piros);      //  ' Emergency STOP:'
+        SetUzenet('Fényfüggöny vagy vészstop benyomva! -> Ciklus megszakítva. ', piros);      //  ' Emergency STOP:'
         exit;
     end;
 
@@ -13490,7 +13493,7 @@ begin
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
             if isMachineBased() then begin setMseq(0); exit; end;
 
-            SetUzenet('3000. Alapra álláshoz nyomj STOP-ot!', clBlack);  //<---Üzenet lépésről
+            SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
             exit;
           end
