@@ -24551,7 +24551,7 @@ object frmMain: TfrmMain
         Top = 0
         Width = 1404
         Height = 892
-        ActivePage = OEMSetup
+        ActivePage = TabSheet1
         ActiveFont.Charset = DEFAULT_CHARSET
         ActiveFont.Color = clWhite
         ActiveFont.Height = -11

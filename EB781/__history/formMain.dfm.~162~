@@ -6,13 +6,9 @@ object frmMain: TfrmMain
   Caption = 'LPD Rotor Shaft  OP700  (C) Losonczi Kft. 2021'
   ClientHeight = 966
   ClientWidth = 1412
-  Color = clBtnFace
+  Color = clGradientActiveCaption
   DoubleBuffered = True
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Tahoma'
-  Font.Style = []
+  ParentFont = True
   Icon.Data = {
     0000010006003030000001000800A80E0000660000002020000001000800A808
     00000E0F0000101000000100080068050000B61700003030000001002000A825
@@ -17128,7 +17124,7 @@ object frmMain: TfrmMain
           Font.Style = []
           ParentFont = False
           TabOrder = 15
-          OnClick = Read_DCM
+          OnClick = stopCodeReader
         end
         object Button64: TButton
           Left = 433
@@ -18252,6 +18248,7 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentCtl3D = True
           TabOrder = 12
+          Visible = False
           object Label83: TLabel
             Left = 17
             Top = 56
@@ -18404,8 +18401,8 @@ object frmMain: TfrmMain
         OnClick = s_be
       end
       object NyomasSzenzorGroup: TAdvGroupBox
-        Left = 481
-        Top = 292
+        Left = 432
+        Top = 249
         Width = 455
         Height = 260
         BorderColor = clBlack
@@ -18855,8 +18852,8 @@ object frmMain: TfrmMain
         end
       end
       object AirgageModulGroup: TAdvGroupBox
-        Left = 728
-        Top = -22
+        Left = 1010
+        Top = 336
         Width = 391
         Height = 553
         BorderColor = clBlack
@@ -18932,8 +18929,8 @@ object frmMain: TfrmMain
         end
         object AirGTabla: TAdvStringGrid
           Tag = 1
-          Left = 3
-          Top = 17
+          Left = 11
+          Top = 13
           Width = 388
           Height = 488
           Cursor = crDefault
@@ -19106,8 +19103,8 @@ object frmMain: TfrmMain
         end
       end
       object MeretSeged: TAdvGroupBox
-        Left = 942
-        Top = 345
+        Left = 848
+        Top = 3
         Width = 459
         Height = 554
         BorderColor = clBlack
@@ -19141,8 +19138,8 @@ object frmMain: TfrmMain
         end
         object S_beall: TAdvStringGrid
           Tag = 1
-          Left = 1
-          Top = 17
+          Left = 3
+          Top = 26
           Width = 446
           Height = 491
           Cursor = crDefault
@@ -19281,7 +19278,7 @@ object frmMain: TfrmMain
       end
       object ServiceControll: TAdvPageControl
         Left = 3
-        Top = 578
+        Top = 575
         Width = 701
         Height = 314
         ActivePage = ControllPage1
@@ -19425,7 +19422,6 @@ object frmMain: TfrmMain
               Color = 12754303
               ParentColor = False
               Transparent = False
-              Visible = False
               OnClick = StesztClick
             end
             object btnLevegoBE: TButton
@@ -19531,7 +19527,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 6
-              Visible = False
               OnClick = btnLetolasBEClick
             end
             object btnHosszElhuzasBE: TButton
@@ -19562,7 +19557,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 8
-              Visible = False
               OnClick = btnLetolasKIClick
             end
             object btnHosszElhuzasKi: TButton
@@ -19664,7 +19658,6 @@ object frmMain: TfrmMain
               Height = 18
               Caption = 'Vil'#225'g'#237't'#225's'
               TabOrder = 15
-              Visible = False
               OnClick = VilagitasClick
             end
             object Button21: TButton
@@ -19695,7 +19688,7 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 17
-              OnClick = StopSR600
+              OnClick = stopCodeReading
             end
             object ErdessegGroup: TAdvGroupBox
               Left = 577
@@ -19833,7 +19826,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 20
-              Visible = False
               OnClick = btnStockCleanOnClick
             end
             object btnStockCleanOFF: TButton
@@ -19849,7 +19841,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 21
-              Visible = False
               OnClick = btnStockCleanOFFClick
             end
             object btnMotorToNextPos: TButton
@@ -19944,7 +19935,7 @@ object frmMain: TfrmMain
             Font.Style = []
             ParentFont = False
             TabOrder = 3
-            OnClick = StopSR600
+            OnClick = stopCodeReading
           end
           object Button48: TButton
             Left = 363
@@ -20617,9 +20608,9 @@ object frmMain: TfrmMain
       DesignSize = (
         1404
         892)
-      object PanelP7: TAdvPanel
-        Left = 0
-        Top = 810
+      object pnl_Meas_BottomPanel: TAdvPanel
+        Left = -9
+        Top = 808
         Width = 1231
         Height = 77
         Anchors = [akLeft, akRight, akBottom]
@@ -20627,7 +20618,7 @@ object frmMain: TfrmMain
         Color = 7361596
         TabOrder = 4
         UseDockManager = True
-        OnResize = PanelP7Resize
+        OnResize = pnl_Meas_BottomPanelResize
         Version = '1.7.8.1'
         Caption.Color = clHighlight
         Caption.ColorTo = clNone
@@ -21247,6 +21238,26 @@ object frmMain: TfrmMain
             3C70543C70543C70543C70543C70543C70543C70543C70543C70543C70543C70
             543C70543C70543C0000}
         end
+        object D18Merve: TLabel
+          Left = 632
+          Top = -8
+          Width = 153
+          Height = 28
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'D18 M'#233'rve'
+          Color = clOlive
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clYellow
+          Font.Height = -21
+          Font.Name = 'Tahoma'
+          Font.Pitch = fpFixed
+          Font.Style = []
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          Visible = False
+        end
         object cbService: TCheckBox
           Left = 1088
           Top = 0
@@ -21263,63 +21274,6 @@ object frmMain: TfrmMain
           TabOrder = 0
           Visible = False
         end
-        object BrPanel: TGroupBox
-          Left = 701
-          Top = 17
-          Width = 276
-          Height = 52
-          Caption = 'BR/sorsz'#225'm'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clInactiveCaption
-          Font.Height = -15
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          ParentFont = False
-          TabOrder = 1
-          Visible = False
-          object edtSNr: TEdit
-            Left = 112
-            Top = 23
-            Width = 74
-            Height = 26
-            Alignment = taCenter
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -15
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            MaxLength = 6
-            NumbersOnly = True
-            ParentFont = False
-            TabOrder = 0
-            Text = '12345'
-            OnEnter = Edit_Enter
-            OnExit = Edit_UserExit
-            OnKeyUp = Edit_KeyUp
-          end
-          object edtBr: TEdit
-            Left = 19
-            Top = 23
-            Width = 75
-            Height = 26
-            TabStop = False
-            Alignment = taCenter
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -15
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            MaxLength = 6
-            NumbersOnly = True
-            ParentFont = False
-            TabOrder = 1
-            Text = '123456'
-            OnChange = edtBrChange
-            OnEnter = Edit_Enter
-            OnExit = Edit_UserExit
-            OnKeyUp = Edit_KeyUp
-          end
-        end
         object btnEtalonDig: TColorButton
           Left = 3
           Top = 31
@@ -21333,7 +21287,7 @@ object frmMain: TfrmMain
           Font.Name = 'Open Sans Semibold'
           Font.Style = []
           ParentFont = False
-          TabOrder = 2
+          TabOrder = 1
           OnClick = btnEtalonDigClick
           ClickColor = clSkyBlue
           HoverColor = 11765862
@@ -21348,7 +21302,7 @@ object frmMain: TfrmMain
         end
         object HKbox: TGroupBox
           Left = 167
-          Top = -4
+          Top = 4
           Width = 226
           Height = 64
           Caption = 'H'#337'kompenz'#225'l'#225's'
@@ -21358,7 +21312,7 @@ object frmMain: TfrmMain
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
           ParentFont = False
-          TabOrder = 3
+          TabOrder = 2
           Visible = False
           object Label80: TLabel
             Left = 23
@@ -21379,7 +21333,7 @@ object frmMain: TfrmMain
           end
           object Label81: TLabel
             Left = 126
-            Top = 18
+            Top = 12
             Width = 174
             Height = 18
             AutoSize = False
@@ -21429,39 +21383,52 @@ object frmMain: TfrmMain
             Text = '  ,  '
           end
         end
-        object LTHSnrPanel: TGroupBox
-          Left = 701
-          Top = 19
-          Width = 352
-          Height = 52
-          Caption = 'sorsz'#225'm'
+        object AirSupplyPanel: TPanel
+          Left = 1066
+          Top = 25
+          Width = 153
+          Height = 44
+          Caption = 'NO AIR SUPPLY !'
+          Color = 5000404
           Font.Charset = DEFAULT_CHARSET
-          Font.Color = clInactiveCaption
+          Font.Color = clWhite
+          Font.Height = -18
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentBackground = False
+          ParentFont = False
+          TabOrder = 3
+          Visible = False
+        end
+        object edtBr: TEdit
+          Left = 803
+          Top = 37
+          Width = 69
+          Height = 26
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
           Font.Height = -15
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 4
+          Text = 'edtBr'
           Visible = False
-          object edtLTHSnr: TEdit
-            Left = 3
-            Top = 18
-            Width = 346
-            Height = 26
-            Alignment = taCenter
-            Color = clInfoBk
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -15
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            HideSelection = False
-            ParentFont = False
-            TabOrder = 0
-            OnEnter = edtLTHSnrEnter
-            OnExit = edtLTHSnrExit
-            OnKeyUp = edtLTHSnrKeyUp
-          end
+        end
+        object edtSnr: TEdit
+          Left = 898
+          Top = 40
+          Width = 81
+          Height = 26
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -15
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 5
+          Text = 'edtSnr'
+          Visible = False
         end
       end
       object etabla: TAdvStringGrid
@@ -21603,7 +21570,7 @@ object frmMain: TfrmMain
         SelectionTextColor = clHighlightText
         ShowSelection = False
         DesignSize = (
-          1205
+          1224
           717)
         ColWidths = (
           100
@@ -21644,8 +21611,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1022
-          Width = 146
+          Top = -1436
+          Width = 74
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21664,6 +21631,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
+          ExplicitWidth = 55
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -21690,10 +21658,10 @@ object frmMain: TfrmMain
           end
         end
       end
-      object Uzenet: TPanel
-        Left = -1
-        Top = 774
-        Width = 1217
+      object pnl_Meas_MsgPanel: TPanel
+        Left = 0
+        Top = 776
+        Width = 1228
         Height = 30
         Anchors = [akLeft, akRight, akBottom]
         BevelOuter = bvNone
@@ -21701,7 +21669,7 @@ object frmMain: TfrmMain
         ParentBackground = False
         TabOrder = 1
         DesignSize = (
-          1217
+          1228
           30)
         object lblUzenet: TLabel
           Left = 6
@@ -21720,7 +21688,7 @@ object frmMain: TfrmMain
           ParentFont = False
         end
       end
-      object PanelP4: TAdvPanel
+      object pnl_Meas_SidePanel: TAdvPanel
         Left = 1223
         Top = 0
         Width = 181
@@ -21737,6 +21705,8 @@ object frmMain: TfrmMain
         TabOrder = 2
         UseDockManager = True
         Version = '1.7.8.1'
+        BorderColor = 7361596
+        BorderWidth = 5
         Caption.Color = clHighlight
         Caption.ColorTo = clNone
         Caption.Font.Charset = DEFAULT_CHARSET
@@ -21750,9 +21720,6 @@ object frmMain: TfrmMain
         StatusBar.Font.Height = -11
         StatusBar.Font.Name = 'Tahoma'
         StatusBar.Font.Style = []
-        DesignSize = (
-          181
-          892)
         FullHeight = 664
         object btnRobotKi: TAdvToolButton
           Left = 121
@@ -21804,34 +21771,6 @@ object frmMain: TfrmMain
           Font.Style = [fsBold]
           ParentFont = False
           OnClick = RobotUzemBe
-          Version = '1.3.5.1'
-        end
-        object btnStart: TAdvToolButton
-          Left = 14
-          Top = 735
-          Width = 151
-          Height = 43
-          Anchors = [akLeft, akBottom]
-          AutoThemeAdapt = False
-          BorderColor = 13677466
-          BorderDownColor = 13677466
-          BorderHotColor = 13677466
-          Color = 13677466
-          ColorTo = 13677466
-          ColorDown = 13677466
-          ColorDownTo = 13677466
-          ColorHot = clLime
-          ColorHotTo = clLime
-          ColorChecked = 13677466
-          ColorCheckedTo = 13677466
-          Caption = 'START 1'
-          Font.Charset = EASTEUROPE_CHARSET
-          Font.Color = 7361597
-          Font.Height = -32
-          Font.Name = 'Roboto Mono Medium'
-          Font.Style = [fsBold]
-          ParentFont = False
-          OnClick = ZoldGClick
           Version = '1.3.5.1'
         end
         object Image4: TImage
@@ -22623,59 +22562,12 @@ object frmMain: TfrmMain
             70543C70543C70543C70543C70543C70543C70543C70543C70543C70543C7054
             3C70543C70543C70543C70543C70543C70543C70543C}
         end
-        object btnStop: TAdvToolButton
-          Left = 14
-          Top = 834
-          Width = 151
+        object btnRCalibStart: TAdvToolButton
+          Left = 5
+          Top = 710
+          Width = 171
           Height = 43
-          Anchors = [akLeft, akBottom]
-          AutoThemeAdapt = False
-          BorderDownColor = clBlack
-          BorderHotColor = clBlack
-          Color = 13677466
-          ColorTo = 13677466
-          ColorDown = 13677466
-          ColorDownTo = 13677466
-          ColorHot = clRed
-          ColorHotTo = clRed
-          ColorChecked = 13677466
-          ColorCheckedTo = 13677466
-          Caption = 'STOP'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clMaroon
-          Font.Height = -32
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          ParentFont = False
-          OnClick = meres_stop2
-          Version = '1.3.5.1'
-        end
-        object D18Merve: TLabel
-          Left = 11
-          Top = 667
-          Width = 153
-          Height = 28
-          Alignment = taCenter
-          AutoSize = False
-          Caption = 'D18 M'#233'rve'
-          Color = clOlive
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clYellow
-          Font.Height = -21
-          Font.Name = 'Tahoma'
-          Font.Pitch = fpFixed
-          Font.Style = []
-          ParentColor = False
-          ParentFont = False
-          Transparent = False
-          Visible = False
-        end
-        object btnStart_2: TAdvToolButton
-          Left = 14
-          Top = 785
-          Width = 151
-          Height = 43
-          Anchors = [akLeft, akBottom]
+          Align = alBottom
           AutoThemeAdapt = False
           BorderColor = 13677466
           BorderDownColor = 13677466
@@ -22684,19 +22576,21 @@ object frmMain: TfrmMain
           ColorTo = 13677466
           ColorDown = 13677466
           ColorDownTo = 13677466
-          ColorHot = clLime
-          ColorHotTo = clLime
+          ColorHot = clYellow
+          ColorHotTo = clYellow
           ColorChecked = 13677466
           ColorCheckedTo = 13677466
-          Caption = 'START 2'
+          Caption = #201'rd. kalib.'
           Font.Charset = EASTEUROPE_CHARSET
           Font.Color = 7361597
-          Font.Height = -32
-          Font.Name = 'Roboto Mono Medium'
+          Font.Height = -15
+          Font.Name = 'Roboto Mono'
           Font.Style = [fsBold]
           ParentFont = False
-          OnClick = ZoldGClick
+          OnClick = btnRCalibStartClick
           Version = '1.3.5.1'
+          ExplicitLeft = 11
+          ExplicitTop = 709
         end
         object Etalong: TAdvGroupBox
           Left = 0
@@ -22833,9 +22727,9 @@ object frmMain: TfrmMain
                   OnClick = TablaSzerkClick
                 end
                 object btnTablaMent: TPanel
-                  Left = 4
-                  Top = 143
-                  Width = 124
+                  Left = 20
+                  Top = 190
+                  Width = 125
                   Height = 35
                   BevelOuter = bvNone
                   Caption = 'T'#225'bla ment'#233's'
@@ -22850,6 +22744,48 @@ object frmMain: TfrmMain
                   ParentFont = False
                   TabOrder = 3
                   OnClick = e_mentes
+                  OnMouseEnter = btnMouseEnter
+                  OnMouseLeave = btnMouseLeave
+                end
+                object btnDeleteRow: TPanel
+                  Left = 20
+                  Top = 152
+                  Width = 125
+                  Height = 26
+                  BevelOuter = bvNone
+                  Caption = 'Sor t'#246'rl'#233's'
+                  Color = 4797732
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWhite
+                  Font.Height = -15
+                  Font.Name = 'Open Sans Semibold'
+                  Font.Pitch = fpFixed
+                  Font.Style = []
+                  ParentBackground = False
+                  ParentFont = False
+                  TabOrder = 4
+                  OnClick = btnInsertRowClick
+                  OnMouseEnter = btnMouseEnter
+                  OnMouseLeave = btnMouseLeave
+                end
+                object btnInsertRow: TPanel
+                  Left = 20
+                  Top = 115
+                  Width = 125
+                  Height = 26
+                  BevelOuter = bvNone
+                  Caption = 'Sorbesz'#250'r'#225's'
+                  Color = 4797732
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWhite
+                  Font.Height = -15
+                  Font.Name = 'Open Sans Semibold'
+                  Font.Pitch = fpFixed
+                  Font.Style = []
+                  ParentBackground = False
+                  ParentFont = False
+                  TabOrder = 5
+                  OnClick = btnInsertRowClick
                   OnMouseEnter = btnMouseEnter
                   OnMouseLeave = btnMouseLeave
                 end
@@ -23434,46 +23370,6 @@ object frmMain: TfrmMain
                 OnMouseEnter = btnMouseEnter
                 OnMouseLeave = btnMouseLeave
               end
-              object btnInsertRow: TPanel
-                Left = -3
-                Top = 250
-                Width = 102
-                Height = 26
-                BevelOuter = bvNone
-                Caption = '<< Sorbesz'#250'r'#225's'
-                Color = 4797732
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWhite
-                Font.Height = -15
-                Font.Name = 'Open Sans Semibold'
-                Font.Style = []
-                ParentBackground = False
-                ParentFont = False
-                TabOrder = 1
-                OnClick = btnInsertRowClick
-                OnMouseEnter = btnMouseEnter
-                OnMouseLeave = btnMouseLeave
-              end
-              object btnDeleteRow: TPanel
-                Left = 106
-                Top = 250
-                Width = 63
-                Height = 26
-                BevelOuter = bvNone
-                Caption = '<<t'#246'rl'#233's'
-                Color = 4797732
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWhite
-                Font.Height = -15
-                Font.Name = 'Open Sans Semibold'
-                Font.Style = []
-                ParentBackground = False
-                ParentFont = False
-                TabOrder = 2
-                OnClick = btnInsertRowClick
-                OnMouseEnter = btnMouseEnter
-                OnMouseLeave = btnMouseLeave
-              end
               object Panel7: TPanel
                 Left = 8
                 Top = 36
@@ -23489,7 +23385,7 @@ object frmMain: TfrmMain
                 Font.Style = []
                 ParentBackground = False
                 ParentFont = False
-                TabOrder = 3
+                TabOrder = 1
                 OnClick = ShowFormula
                 OnMouseEnter = btnMouseEnter
                 OnMouseLeave = btnMouseLeave
@@ -23509,7 +23405,7 @@ object frmMain: TfrmMain
                 Font.Style = []
                 ParentBackground = False
                 ParentFont = False
-                TabOrder = 4
+                TabOrder = 2
                 OnClick = LoadPLCIObtn
                 OnMouseEnter = btnMouseEnter
                 OnMouseLeave = btnMouseLeave
@@ -23529,7 +23425,7 @@ object frmMain: TfrmMain
                 Font.Style = []
                 ParentBackground = False
                 ParentFont = False
-                TabOrder = 5
+                TabOrder = 3
                 OnClick = S3150Mentes
                 OnMouseEnter = btnMouseEnter
                 OnMouseLeave = btnMouseLeave
@@ -23548,7 +23444,7 @@ object frmMain: TfrmMain
                 Font.Style = []
                 ParentColor = False
                 ParentFont = False
-                TabOrder = 6
+                TabOrder = 4
               end
               object cbDebug: TCheckBox
                 Left = 5
@@ -23562,7 +23458,7 @@ object frmMain: TfrmMain
                 Font.Name = 'Tahoma'
                 Font.Style = []
                 ParentFont = False
-                TabOrder = 7
+                TabOrder = 5
                 OnClick = cbDebugClick
               end
               object cbDebug2sec: TCheckBox
@@ -23577,7 +23473,7 @@ object frmMain: TfrmMain
                 Font.Name = 'Tahoma'
                 Font.Style = []
                 ParentFont = False
-                TabOrder = 8
+                TabOrder = 6
                 OnClick = cbDebug2secClick
               end
               object Button60: TButton
@@ -23586,7 +23482,7 @@ object frmMain: TfrmMain
                 Width = 32
                 Height = 20
                 Caption = '+mx'
-                TabOrder = 9
+                TabOrder = 7
                 OnClick = Button60Click
               end
               object cbSStep: TCheckBox
@@ -23601,7 +23497,7 @@ object frmMain: TfrmMain
                 Font.Name = 'Tahoma'
                 Font.Style = []
                 ParentFont = False
-                TabOrder = 10
+                TabOrder = 8
               end
               object btnStep: TButton
                 Left = 93
@@ -23609,7 +23505,7 @@ object frmMain: TfrmMain
                 Width = 83
                 Height = 19
                 Caption = 'Step'
-                TabOrder = 11
+                TabOrder = 9
                 OnClick = btnStepClick
               end
               object edtMSeq: TEdit
@@ -23625,7 +23521,7 @@ object frmMain: TfrmMain
                 Font.Pitch = fpFixed
                 Font.Style = []
                 ParentFont = False
-                TabOrder = 12
+                TabOrder = 10
                 Text = '0'
               end
               object btnSetMseq: TButton
@@ -23634,17 +23530,115 @@ object frmMain: TfrmMain
                 Width = 31
                 Height = 19
                 Caption = '<<'
-                TabOrder = 13
+                TabOrder = 11
                 OnClick = btnSetMseqClick
               end
               object Button66: TButton
-                Left = 8
-                Top = 200
-                Width = 116
+                Left = 7
+                Top = 187
+                Width = 87
                 Height = 20
                 Caption = '!!!Kalibr'#225'lva!!!'
-                TabOrder = 14
+                TabOrder = 12
                 OnClick = Button66Click
+              end
+              object btnNextStep: TButton
+                Left = 100
+                Top = 187
+                Width = 72
+                Height = 20
+                Caption = 'nextStep'
+                TabOrder = 13
+                OnClick = btnNextStepClick
+              end
+            end
+            object checkBoxok: TAdvTabSheet
+              Caption = 'checkBoxok'
+              Color = 7361596
+              ColorTo = clNone
+              TabColor = 4797474
+              TabColorTo = clNone
+              TextColor = 12490615
+              DesignSize = (
+                1786
+                306)
+              object cbCont1min: TCheckBox
+                Left = 97
+                Top = 287
+                Width = 81
+                Height = 19
+                Anchors = [akLeft, akBottom]
+                Caption = 'Cont. 1min'
+                Color = 7361596
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWhite
+                Font.Height = -12
+                Font.Name = 'Tahoma'
+                Font.Pitch = fpFixed
+                Font.Style = []
+                ParentColor = False
+                ParentFont = False
+                TabOrder = 0
+                Visible = False
+              end
+              object cbContMes: TCheckBox
+                Left = 11
+                Top = 287
+                Width = 89
+                Height = 19
+                Anchors = [akLeft, akBottom]
+                Caption = 'Continuous'
+                Color = 7361596
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWhite
+                Font.Height = -12
+                Font.Name = 'Tahoma'
+                Font.Pitch = fpFixed
+                Font.Style = []
+                ParentColor = False
+                ParentFont = False
+                TabOrder = 1
+                Visible = False
+              end
+              object cbRobotSTOP: TCheckBox
+                Left = 12
+                Top = 288
+                Width = 123
+                Height = 18
+                Anchors = [akLeft, akBottom]
+                Caption = 'Robot STOP'
+                Color = 7361596
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWhite
+                Font.Height = -12
+                Font.Name = 'Tahoma'
+                Font.Pitch = fpFixed
+                Font.Style = []
+                ParentColor = False
+                ParentFont = False
+                TabOrder = 2
+                Visible = False
+                OnClick = prbMXClick
+              end
+              object cbTWCam: TCheckBox
+                Left = 12
+                Top = 288
+                Width = 123
+                Height = 18
+                Anchors = [akLeft, akBottom]
+                Caption = 'TeamViewer CAM'
+                Color = 7361596
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWhite
+                Font.Height = -12
+                Font.Name = 'Tahoma'
+                Font.Pitch = fpFixed
+                Font.Style = []
+                ParentColor = False
+                ParentFont = False
+                TabOrder = 3
+                Visible = False
+                OnClick = cbTWCamClick
               end
             end
           end
@@ -23705,103 +23699,163 @@ object frmMain: TfrmMain
           EdgePen.Style = psDot
           Color = 7361596
         end
-        object cbRobotSTOP: TCheckBox
-          Left = 12
-          Top = 643
-          Width = 123
-          Height = 18
-          Anchors = [akLeft, akBottom]
-          Caption = 'Robot STOP'
-          Color = 7361596
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWhite
-          Font.Height = -12
-          Font.Name = 'Tahoma'
-          Font.Pitch = fpFixed
-          Font.Style = []
-          ParentColor = False
-          ParentFont = False
+        object pnl_Meas_btns: TAdvPanel
+          Left = 5
+          Top = 753
+          Width = 171
+          Height = 134
+          Align = alBottom
+          BevelOuter = bvNone
+          ParentColor = True
           TabOrder = 3
-          Visible = False
-          OnClick = prbMXClick
+          UseDockManager = True
+          Version = '1.7.8.1'
+          BorderColor = 7361596
+          Caption.Color = clHighlight
+          Caption.ColorTo = clNone
+          Caption.Font.Charset = DEFAULT_CHARSET
+          Caption.Font.Color = clHighlightText
+          Caption.Font.Height = -12
+          Caption.Font.Name = 'Tahoma'
+          Caption.Font.Style = []
+          StatusBar.Font.Charset = DEFAULT_CHARSET
+          StatusBar.Font.Color = clWindowText
+          StatusBar.Font.Height = -12
+          StatusBar.Font.Name = 'Tahoma'
+          StatusBar.Font.Style = []
+          FullHeight = 42
+          object btnStart: TAdvToolButton
+            Left = 0
+            Top = 5
+            Width = 171
+            Height = 43
+            Align = alBottom
+            AutoThemeAdapt = False
+            BorderColor = 13677466
+            BorderDownColor = 13677466
+            BorderHotColor = 13677466
+            Color = 13677466
+            ColorTo = 13677466
+            ColorDown = 13677466
+            ColorDownTo = 13677466
+            ColorHot = clLime
+            ColorHotTo = clLime
+            ColorChecked = 13677466
+            ColorCheckedTo = 13677466
+            Caption = 'START 1'
+            Font.Charset = EASTEUROPE_CHARSET
+            Font.Color = 7361597
+            Font.Height = -32
+            Font.Name = 'Roboto Mono Medium'
+            Font.Style = [fsBold]
+            ParentFont = False
+            OnClick = ZoldGClick
+            Version = '1.3.5.1'
+            ExplicitLeft = 14
+            ExplicitTop = 736
+            ExplicitWidth = 151
+          end
+          object btnStart_2: TAdvToolButton
+            Left = 0
+            Top = 48
+            Width = 171
+            Height = 43
+            Align = alBottom
+            AutoThemeAdapt = False
+            BorderColor = 13677466
+            BorderDownColor = 13677466
+            BorderHotColor = 13677466
+            Color = 13677466
+            ColorTo = 13677466
+            ColorDown = 13677466
+            ColorDownTo = 13677466
+            ColorHot = clLime
+            ColorHotTo = clLime
+            ColorChecked = 13677466
+            ColorCheckedTo = 13677466
+            Caption = 'START 2'
+            Font.Charset = EASTEUROPE_CHARSET
+            Font.Color = 7361597
+            Font.Height = -32
+            Font.Name = 'Roboto Mono Medium'
+            Font.Style = [fsBold]
+            ParentFont = False
+            OnClick = ZoldGClick
+            Version = '1.3.5.1'
+            ExplicitLeft = 14
+            ExplicitTop = 785
+            ExplicitWidth = 151
+          end
+          object btnStop: TAdvToolButton
+            Left = 0
+            Top = 91
+            Width = 171
+            Height = 43
+            Align = alBottom
+            AutoThemeAdapt = False
+            BorderDownColor = clBlack
+            BorderHotColor = clBlack
+            Color = 13677466
+            ColorTo = 13677466
+            ColorDown = 13677466
+            ColorDownTo = 13677466
+            ColorHot = clRed
+            ColorHotTo = clRed
+            ColorChecked = 13677466
+            ColorCheckedTo = 13677466
+            Caption = 'STOP'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clMaroon
+            Font.Height = -32
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            OnClick = meres_stop2
+            Version = '1.3.5.1'
+            ExplicitLeft = 5
+            ExplicitTop = -6
+            ExplicitWidth = 150
+          end
         end
-        object cbContMes: TCheckBox
-          Left = 11
-          Top = 593
-          Width = 89
-          Height = 19
-          Anchors = [akLeft, akBottom]
-          Caption = 'Continuous'
-          Color = 7361596
+        object LTHSnrPanel: TGroupBox
+          Left = 5
+          Top = 651
+          Width = 171
+          Height = 59
+          Align = alBottom
+          Caption = 'K'#233'zi k'#243'dbevitel'
           Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWhite
-          Font.Height = -12
+          Font.Color = clInactiveCaption
+          Font.Height = -15
           Font.Name = 'Tahoma'
-          Font.Pitch = fpFixed
-          Font.Style = []
-          ParentColor = False
+          Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 4
           Visible = False
-        end
-        object cbCont1min: TCheckBox
-          Left = 97
-          Top = 593
-          Width = 81
-          Height = 19
-          Anchors = [akLeft, akBottom]
-          Caption = 'Cont. 1min'
-          Color = 7361596
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWhite
-          Font.Height = -12
-          Font.Name = 'Tahoma'
-          Font.Pitch = fpFixed
-          Font.Style = []
-          ParentColor = False
-          ParentFont = False
-          TabOrder = 5
-          Visible = False
-        end
-        object cbTWCam: TCheckBox
-          Left = 12
-          Top = 618
-          Width = 123
-          Height = 18
-          Anchors = [akLeft, akBottom]
-          Caption = 'TeamViewer CAM'
-          Color = 7361596
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWhite
-          Font.Height = -12
-          Font.Name = 'Tahoma'
-          Font.Pitch = fpFixed
-          Font.Style = []
-          ParentColor = False
-          ParentFont = False
-          TabOrder = 6
-          Visible = False
-          OnClick = cbTWCamClick
-        end
-        object AirSupplyPanel: TPanel
-          Left = 11
-          Top = 510
-          Width = 153
-          Height = 44
-          Caption = 'NO AIR SUPPLY !'
-          Color = 5000404
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWhite
-          Font.Height = -18
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          ParentBackground = False
-          ParentFont = False
-          TabOrder = 7
-          Visible = False
+          object edtManCode: TEdit
+            Left = 2
+            Top = 20
+            Width = 167
+            Height = 37
+            Align = alClient
+            Alignment = taCenter
+            Color = clInfoBk
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            HideSelection = False
+            ParentFont = False
+            TabOrder = 0
+            OnEnter = edtManCodeEnter
+            OnExit = edtManCodeExit
+            OnKeyUp = edtManCodeKeyUp
+            ExplicitHeight = 26
+          end
         end
       end
-      object PanelP6: TPanel
+      object pnl_Meas_HdrPanel: TPanel
         Left = 1
         Top = 0
         Width = 1221
@@ -23812,11 +23866,12 @@ object frmMain: TfrmMain
         ParentBackground = False
         ShowCaption = False
         TabOrder = 3
-        object Label5: TLabel
-          Left = 1174
-          Top = 13
+        object lblUnitSTATIC: TLabel
+          Left = 1013
+          Top = 0
           Width = 39
-          Height = 18
+          Height = 36
+          Align = alRight
           Alignment = taCenter
           AutoSize = False
           Caption = '[mm]'
@@ -23829,12 +23884,16 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 968
+          ExplicitTop = 2
         end
-        object Label13: TLabel
-          Left = 69
-          Top = 4
+        object lblPN: TLabel
+          Left = 60
+          Top = 0
           Width = 199
-          Height = 24
+          Height = 36
+          Align = alLeft
           AutoSize = False
           Caption = 'Nincs kiv'#225'lasztott rajz!  '
           Color = clYellow
@@ -23846,12 +23905,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 69
+          ExplicitTop = 4
+          ExplicitHeight = 24
         end
         object lblKalib: TLabel
-          Left = 947
-          Top = 10
+          Left = 1052
+          Top = 0
           Width = 169
-          Height = 18
+          Height = 36
+          Align = alRight
           Alignment = taCenter
           AutoSize = False
           Caption = 'Kalibr'#225'l'#225's'
@@ -23864,12 +23928,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = False
+          Layout = tlCenter
+          ExplicitLeft = 947
+          ExplicitTop = 10
+          ExplicitHeight = 18
         end
-        object Label64: TLabel
-          Left = 2
-          Top = 8
-          Width = 68
-          Height = 18
+        object lblRszSTATIC: TLabel
+          Left = 0
+          Top = 0
+          Width = 60
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = 'Rajzsz:'
@@ -23882,12 +23951,14 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
         end
-        object AGCimke: TLabel
-          Left = 328
-          Top = 4
+        object lblCNC: TLabel
+          Left = 303
+          Top = 0
           Width = 89
-          Height = 24
+          Height = 36
+          Align = alLeft
           AutoSize = False
           Caption = '0000'
           Color = clYellow
@@ -23899,12 +23970,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 328
+          ExplicitTop = 8
+          ExplicitHeight = 24
         end
-        object Label10: TLabel
-          Left = 278
-          Top = 8
+        object lblCncSTATIC: TLabel
+          Left = 259
+          Top = 0
           Width = 44
-          Height = 18
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = 'G'#233'p:'
@@ -23917,12 +23993,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 278
+          ExplicitTop = 8
+          ExplicitHeight = 18
         end
-        object LabelPP5: TLabel
-          Left = 405
-          Top = 8
+        object lblDolgozoSTATIC: TLabel
+          Left = 392
+          Top = 0
           Width = 68
-          Height = 18
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = 'Dolgoz'#243':'
@@ -23935,12 +24016,17 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 405
+          ExplicitTop = 8
+          ExplicitHeight = 18
         end
         object lblDolgozo: TLabel
-          Left = 479
-          Top = 2
+          Left = 460
+          Top = 0
           Width = 84
-          Height = 24
+          Height = 36
+          Align = alLeft
           AutoSize = False
           Caption = '- - -'
           Color = clYellow
@@ -23948,20 +24034,25 @@ object frmMain: TfrmMain
           Font.Color = clWhite
           Font.Height = -19
           Font.Name = 'Tahoma'
-          Font.Style = []
+          Font.Style = [fsBold]
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
+          ExplicitLeft = 479
+          ExplicitTop = 2
+          ExplicitHeight = 24
         end
-        object Label26: TLabel
-          Left = 562
-          Top = 8
-          Width = 43
-          Height = 18
+        object lblDmcSTATIC: TLabel
+          Left = 544
+          Top = 0
+          Width = 82
+          Height = 36
           Margins.Left = 5
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
-          Caption = 'DM:'
+          Caption = 'Alkatr'#233'sz:'
           Color = clBtnFace
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWhite
@@ -23971,12 +24062,14 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = True
+          Layout = tlCenter
         end
         object lblDMC: TLabel
-          Left = 604
-          Top = 4
+          Left = 626
+          Top = 0
           Width = 312
-          Height = 24
+          Height = 36
+          Align = alLeft
           Alignment = taCenter
           AutoSize = False
           Caption = '0000'
@@ -23989,9 +24082,13 @@ object frmMain: TfrmMain
           ParentColor = False
           ParentFont = False
           Transparent = False
+          Layout = tlCenter
+          ExplicitLeft = 604
+          ExplicitTop = 4
+          ExplicitHeight = 24
         end
       end
-      object TestPanel: TPanel
+      object pnl_Meas_TestPanel: TPanel
         Left = 3
         Top = 531
         Width = 1053
@@ -25540,6 +25637,7 @@ object frmMain: TfrmMain
               Width = 169
               Height = 18
               Caption = '"K'#243'dkezel'#233's" van'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -25547,7 +25645,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              Visible = False
               OnClick = KodkezelesVanClk
             end
             object MatrixVanBox: TCheckBox
@@ -25557,7 +25654,6 @@ object frmMain: TfrmMain
               Height = 18
               Caption = '2D olvas'#243' van'
               Checked = True
-              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clYellow
               Font.Height = -15
@@ -25756,7 +25852,7 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 12
               Visible = False
-              OnClick = Read_DCM
+              OnClick = stopCodeReader
             end
             object cbKodtrim: TCheckBox
               Left = 26
@@ -25764,6 +25860,7 @@ object frmMain: TfrmMain
               Width = 268
               Height = 18
               Caption = 'K'#243'd trimmel'#233's:'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -25771,7 +25868,6 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 13
-              Visible = False
               OnClick = cbKodtrimClick
             end
             object edtKodStart: TEdit
@@ -25813,6 +25909,7 @@ object frmMain: TfrmMain
               Height = 72
               BorderColor = clBlack
               Caption = 'K'#243'dcsere'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -25821,7 +25918,6 @@ object frmMain: TfrmMain
               ParentCtl3D = True
               ParentFont = False
               TabOrder = 16
-              Visible = False
               object Label86: TLabel
                 Left = 134
                 Top = 19
@@ -26073,6 +26169,7 @@ object frmMain: TfrmMain
               Width = 257
               Height = 18
               Caption = 'Automatikus kijelentkez'#233's'
+              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
               Font.Height = -15
@@ -26969,11 +27066,9 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = -3
-          ExplicitTop = 21
           object AdvGroupBox1: TAdvGroupBox
-            Left = 15
-            Top = 9
+            Left = 16
+            Top = 3
             Width = 1133
             Height = 597
             BorderColor = clBlack
@@ -27088,14 +27183,13 @@ object frmMain: TfrmMain
               Visible = False
               OnClick = CsakAjtoZarvaClick
             end
-            object InditasCsak_dbvel: TCheckBox
+            object cbForbidStartWithoutWp: TCheckBox
               Left = 29
               Top = 115
               Width = 256
               Height = 19
               Caption = 'Ind'#237't'#225's csak darabbal'
               Checked = True
-              Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clYellow
               Font.Height = -15
@@ -27104,7 +27198,7 @@ object frmMain: TfrmMain
               ParentFont = False
               State = cbChecked
               TabOrder = 3
-              OnClick = InditasCsak_dbvelClick
+              OnClick = cbForbidStartWithoutWpClick
             end
             object MintakerekPozicio: TCheckBox
               Left = 29
@@ -27200,15 +27294,15 @@ object frmMain: TfrmMain
               OnClick = PModulVanSetup
             end
             object Robotengedelyezve: TCheckBox
-              Left = 333
-              Top = 30
+              Left = 329
+              Top = 24
               Width = 222
               Height = 28
               Caption = 'Robot enged'#233'lyezve'
               Color = 7361596
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWhite
-              Font.Height = -18
+              Font.Height = -15
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentColor = False
@@ -27342,7 +27436,7 @@ object frmMain: TfrmMain
                 Left = 18
                 Top = 18
                 Width = 224
-                Height = 179
+                Height = 188
                 FixedCols = 1
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clBlack
@@ -27357,11 +27451,22 @@ object frmMain: TfrmMain
                   'RzLine-nr=14'
                   'Tooth_Sensor_Cnt=1'
                   'MtablaRowHigh=26'
-                  'MtablaFontSize=11')
+                  'MtablaFontSize=11'
+                  'MertPontokSzama=100')
                 TabOrder = 0
                 ColWidths = (
                   150
                   68)
+                RowHeights = (
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18
+                  18)
               end
               object btnSaveKey: TButton
                 Left = 256
@@ -27605,7 +27710,7 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 32
-              OnClick = cbFelfekvesClick
+              OnClick = cbEmCountingClick
             end
             object edtEmCount: TEdit
               Left = 145
@@ -27622,7 +27727,24 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 33
               Text = '3'
-              OnExit = edtSensorPullLimitExit
+              OnExit = cbEmCountingClick
+            end
+            object cbTempSensorAvailable: TCheckBox
+              Left = 329
+              Top = 407
+              Width = 222
+              Height = 28
+              Caption = 'H'#337'm'#233'rs'#233'klet m'#233'r'#233's van'
+              Color = 7361596
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWhite
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentColor = False
+              ParentFont = False
+              TabOrder = 34
+              OnClick = cbTempSensorAvailableClick
             end
           end
         end
@@ -27938,7 +28060,7 @@ object frmMain: TfrmMain
                     ExplicitLeft = 681
                     ExplicitTop = 19
                   end
-                  inherited Label26: TLabel
+                  inherited lblDmcStatic: TLabel
                     Left = 514
                     Top = 85
                     Width = 31
@@ -28532,7 +28654,7 @@ object frmMain: TfrmMain
                     ExplicitTop = 43
                     ExplicitWidth = 291
                     ExplicitHeight = 234
-                    inherited Label13: TLabel
+                    inherited lblPN: TLabel
                       Left = 17
                       Top = 34
                       Font.Color = clInfoBk
@@ -28967,7 +29089,7 @@ object frmMain: TfrmMain
                     ExplicitLeft = 681
                     ExplicitTop = 19
                   end
-                  inherited Label26: TLabel
+                  inherited lblDmcStatic: TLabel
                     Left = 514
                     Top = 85
                     Width = 31
@@ -29554,7 +29676,7 @@ object frmMain: TfrmMain
                     ExplicitTop = 43
                     ExplicitWidth = 291
                     ExplicitHeight = 234
-                    inherited Label13: TLabel
+                    inherited lblPN: TLabel
                       Left = 17
                       Top = 34
                       ExplicitLeft = 17
@@ -29869,7 +29991,7 @@ object frmMain: TfrmMain
     end
     object MLang_1: TAdvTabSheet
       Caption = 'Lang_Teszt'
-      Color = clBtnFace
+      Color = clGradientActiveCaption
       ColorTo = clNone
       TabColor = 4797474
       TabColorTo = clNone
@@ -31267,8 +31389,8 @@ object frmMain: TfrmMain
       Version = '1.3.5.1'
     end
     object btnMaxim: TAdvToolButton
-      Left = 1326
-      Top = 5
+      Left = 1327
+      Top = 9
       Width = 35
       Height = 33
       Anchors = [akTop, akRight]
@@ -40764,20 +40886,26 @@ object frmMain: TfrmMain
     end
   end
   object Kbd_Panel: TPanel
-    Left = -431
-    Top = 54
+    Left = -430
+    Top = 147
     Width = 448
     Height = 633
     BevelOuter = bvNone
+    BorderWidth = 5
     Color = 7361596
+    Padding.Left = 3
+    Padding.Top = 3
+    Padding.Right = 3
+    Padding.Bottom = 3
     ParentBackground = False
     TabOrder = 4
     Visible = False
     object edt: TLabel
-      Left = 9
-      Top = 4
-      Width = 330
+      Left = 8
+      Top = 8
+      Width = 432
       Height = 18
+      Align = alTop
       Alignment = taCenter
       AutoSize = False
       Caption = 'edt'
@@ -40790,21 +40918,16 @@ object frmMain: TfrmMain
       ParentColor = False
       ParentFont = False
       Transparent = False
-    end
-    object ok: TButton
-      Left = 346
-      Top = 26
-      Width = 80
-      Height = 44
-      Caption = 'OK'
-      TabOrder = 0
-      Visible = False
+      ExplicitLeft = 9
+      ExplicitTop = 4
+      ExplicitWidth = 330
     end
     object edtNum: TEdit
       Left = 8
-      Top = 20
-      Width = 330
+      Top = 26
+      Width = 432
       Height = 50
+      Align = alTop
       AutoSize = False
       Color = 15391952
       Font.Charset = DEFAULT_CHARSET
@@ -40813,15 +40936,16 @@ object frmMain: TfrmMain
       Font.Name = 'Open Sans Semibold'
       Font.Style = []
       ParentFont = False
-      TabOrder = 1
+      TabOrder = 0
     end
     object TouchKey: TAdvTouchKeyboard
-      Left = 3
-      Top = 74
-      Width = 160
-      Height = 200
+      Left = 8
+      Top = 76
+      Width = 432
+      Height = 549
       Margins.Left = 5
       Margins.Bottom = 5
+      Align = alClient
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -40
@@ -40832,7 +40956,7 @@ object frmMain: TfrmMain
       Keys = <
         item
           X = 0
-          Y = 0
+          Y = 10
           Caption = '<-'
           KeyValue = 8
           ShiftKeyValue = -1
@@ -40850,7 +40974,7 @@ object frmMain: TfrmMain
         end
         item
           X = 108
-          Y = 0
+          Y = 10
           Caption = '/'
           KeyValue = 111
           ShiftKeyValue = -1
@@ -40868,7 +40992,7 @@ object frmMain: TfrmMain
         end
         item
           X = 215
-          Y = 0
+          Y = 10
           Caption = 'C'
           KeyValue = 46
           ShiftKeyValue = -1
@@ -41157,7 +41281,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 345
+      Width = 309
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41318,20 +41442,20 @@ object frmMain: TfrmMain
     Filter = 'Etalon file (*.ETA)|*.ETA|excel file (*.xls)|*.xls'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoReadOnlyReturn, ofEnableSizing]
     Left = 936
-    Top = 160
+    Top = 778
   end
   object Timer3: TTimer
     Enabled = False
     Interval = 1500
     OnTimer = Timer3Timer
     Left = 1152
-    Top = 160
+    Top = 778
   end
   object SaveDialog1: TSaveDialog
     DefaultExt = 'txt'
     Filter = '*.txt'
     Left = 1044
-    Top = 160
+    Top = 778
   end
   object IdIcmpClient1: TIdIcmpClient
     ReceiveTimeout = 500
@@ -41340,15 +41464,15 @@ object frmMain: TfrmMain
     IPVersion = Id_IPv4
     PacketSize = 100
     Left = 936
-    Top = 64
+    Top = 682
   end
   object VrTimer1: TVrTimer
     Enabled = False
     Interval = 5000
     TimerType = ttSystem
     OnTimer = PingLPMSys
-    Left = 1368
-    Top = 256
+    Left = 936
+    Top = 922
   end
   object ADOConn: TADOConnection
     CommandTimeout = 1
@@ -41359,7 +41483,7 @@ object frmMain: TfrmMain
     AfterConnect = ADOConnAfterConnect
     AfterDisconnect = ADOConnAfterDisconnect
     Left = 936
-    Top = 16
+    Top = 634
   end
   object Query: TADOQuery
     Connection = ADOConn
@@ -41378,12 +41502,12 @@ object frmMain: TfrmMain
       'select GETDATE()'
       '')
     Left = 1044
-    Top = 16
+    Top = 634
   end
   object DataSource: TDataSource
     DataSet = Query
     Left = 1368
-    Top = 16
+    Top = 634
   end
   object SR600: TVaComm
     AutoOpen = True
@@ -41404,7 +41528,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 1044
-    Top = 256
+    Top = 874
   end
   object JogCombo: TColumnComboEditLink
     Tag = 0
@@ -41432,7 +41556,7 @@ object frmMain: TfrmMain
     LookupColumn = 0
     LookupIncr = False
     Left = 1152
-    Top = 16
+    Top = 634
   end
   object TX_Timer: TVrTimer
     Enabled = False
@@ -41440,31 +41564,31 @@ object frmMain: TfrmMain
     TimerType = ttSystem
     Priority = tpTimeCritical
     OnTimer = TXStartM
-    Left = 1260
-    Top = 256
+    Left = 1368
+    Top = 874
   end
   object OpenDialog3: TOpenDialog
     DefaultExt = 'dat'
     Filter = 'szenzor dat|*V20.dat'
     Options = [ofReadOnly, ofHideReadOnly, ofEnableSizing]
     Left = 1260
-    Top = 112
+    Top = 730
   end
   object OpenDialog2: TOpenDialog
     DefaultExt = 'S20'
     Filter = 'Adat file (*.dat)|*.dat|'#246'sszes|*.*'
     Options = [ofReadOnly, ofFileMustExist, ofEnableSizing]
-    Left = 1136
-    Top = 112
+    Left = 1152
+    Top = 730
   end
   object MyCommand1: TMyCommand
     Left = 1152
-    Top = 64
+    Top = 682
   end
   object DSAudi1: TMyDataSource
     DataSet = AudiLog1
     Left = 1368
-    Top = 64
+    Top = 682
   end
   object PLCComm: TVaComm
     Baudrate = br115200
@@ -41483,7 +41607,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 1152
-    Top = 208
+    Top = 826
   end
   object LVDTComm: TVaComm
     Baudrate = br115200
@@ -41503,7 +41627,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 1044
-    Top = 208
+    Top = 826
   end
   object AudiConnection: TMyConnection
     Database = 'Audi'
@@ -41514,7 +41638,7 @@ object frmMain: TfrmMain
     Server = 'localhost'
     LoginPrompt = False
     Left = 1260
-    Top = 64
+    Top = 682
   end
   object AudiLog1: TMyQuery
     Connection = AudiConnection
@@ -41524,7 +41648,7 @@ object frmMain: TfrmMain
     AutoCalcFields = False
     FetchAll = False
     Left = 936
-    Top = 112
+    Top = 730
   end
   object RobotComm: TVaComm
     Baudrate = br115200
@@ -41543,7 +41667,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 1368
-    Top = 208
+    Top = 826
   end
   object SJ220: TVaComm
     Baudrate = br38400
@@ -41563,7 +41687,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 936
-    Top = 256
+    Top = 874
   end
   object RobotImages: TImageList
     Height = 50
@@ -41571,9 +41695,9 @@ object frmMain: TfrmMain
     ShareImages = True
     Width = 50
     Left = 1044
-    Top = 64
+    Top = 682
     Bitmap = {
-      494C010104009400F80A32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400400B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -44184,7 +44308,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 1260
-    Top = 208
+    Top = 826
   end
   object AirgageComm: TVaComm
     Baudrate = br115200
@@ -44203,7 +44327,7 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 1368
-    Top = 160
+    Top = 778
   end
   object LangCombo: TColumnComboEditLink
     Tag = 0
@@ -44234,7 +44358,7 @@ object frmMain: TfrmMain
     LookupColumn = 0
     LookupIncr = False
     Left = 1260
-    Top = 16
+    Top = 634
   end
   object JRKComm: TVaComm
     Baudrate = br115200
@@ -44254,11 +44378,11 @@ object frmMain: TfrmMain
     DirectWrite = True
     Version = '1.5.0.4'
     Left = 936
-    Top = 208
+    Top = 826
   end
   object PopupMenu1: TPopupMenu
     Left = 1368
-    Top = 112
+    Top = 730
   end
   object TMPComm: TVaComm
     Baudrate = br115200
@@ -44278,7 +44402,7 @@ object frmMain: TfrmMain
     OnRxChar = TMPCommRxChar
     Version = '1.5.0.4'
     Left = 1152
-    Top = 256
+    Top = 874
   end
   object Dimensions: TMyQuery
     SQLDelete.Strings = (
@@ -44290,11 +44414,18 @@ object frmMain: TfrmMain
     AutoCalcFields = False
     FetchAll = False
     Left = 1044
-    Top = 112
+    Top = 730
   end
   object timerTest: TTimer
     OnTimer = timerTestTimer
     Left = 1260
-    Top = 160
+    Top = 778
+  end
+  object tmrRotationTimer: TVrTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = tmrRotationTimerTimer
+    Left = 1260
+    Top = 874
   end
 end

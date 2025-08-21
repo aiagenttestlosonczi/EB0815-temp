@@ -14127,7 +14127,8 @@ end;
 
 function TfrmMain.isRoughnessDone(): boolean;		//PM-25-0030
 begin
-   result := roughnessDone;
+  if SJ220VanBox.Checked then result := roughnessDone
+  else result := true;
 end;
 
 function TfrmMain.isMeasDone(): boolean;		//PM-25-0030
