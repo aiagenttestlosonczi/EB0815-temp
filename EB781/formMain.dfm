@@ -27183,7 +27183,7 @@ object frmMain: TfrmMain
               Visible = False
               OnClick = CsakAjtoZarvaClick
             end
-            object InditasCsak_dbvel: TCheckBox
+            object cbForbidStartWithoutWp: TCheckBox
               Left = 29
               Top = 115
               Width = 256
@@ -27198,7 +27198,7 @@ object frmMain: TfrmMain
               ParentFont = False
               State = cbChecked
               TabOrder = 3
-              OnClick = InditasCsak_dbvelClick
+              OnClick = cbForbidStartWithoutWpClick
             end
             object MintakerekPozicio: TCheckBox
               Left = 29

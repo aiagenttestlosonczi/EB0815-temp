@@ -309,7 +309,7 @@ type
     NaploLIMIT: TEdit;
     Label6: TLabel;
     EtalonID: TEdit;
-    InditasCsak_dbvel: TCheckBox;
+    cbForbidStartWithoutWp: TCheckBox;
     HNSSor: TEdit;
     Label2: TLabel;
     Label18: TLabel;
@@ -1060,7 +1060,7 @@ type
     procedure _LoadRPar(Sender: TObject);
 
     procedure ZoldGClick(Sender: TObject);
-    procedure InditasCsak_dbvelClick(Sender: TObject);
+    procedure cbForbidStartWithoutWpClick(Sender: TObject);
     procedure CsakAjtoZarvaClick(Sender: TObject);
 
     procedure Mment(Sender: TObject);
@@ -5544,7 +5544,7 @@ begin
 
     KeziS := VTM_File.ReadInteger('Valtozok', 'KeziMeres', 0);
 
-    InditasCsak_dbvel.checked := VTM_File.Readbool('Valtozok', 'InditasCsak_dbvel', true);
+    cbForbidStartWithoutWp.checked := VTM_File.Readbool('Valtozok', 'InditasCsak_dbvel', true);
     CsakAjtoZarva.checked := VTM_File.Readbool('Valtozok', 'Ajtozarva', true);
 
     KodkezelesVan.checked := VTM_File.readbool('Valtozok', 'KodkezelesVan', false);
@@ -9383,11 +9383,11 @@ begin
   VTM_File.Writebool('Valtozok', 'KodkezelesVan', KodkezelesVan.checked);
 end;
 
-procedure TfrmMain.InditasCsak_dbvelClick(Sender: TObject);
+procedure TfrmMain.cbForbidStartWithoutWpClick(Sender: TObject);
 begin
   if init then
     exit;
-  VTM_File.Writebool('Valtozok', 'InditasCsak_dbvel', InditasCsak_dbvel.checked);
+  VTM_File.Writebool('Valtozok', 'InditasCsak_dbvel', cbForbidStartWithoutWp.checked);
 end;
 
 procedure TfrmMain.CsakAjtoZarvaClick(Sender: TObject);
@@ -14048,7 +14048,7 @@ end;
 
 function TfrmMain.isWPinPosition: boolean;		//PM-25-0030
 begin
-  if InditasCsak_dbvel.Checked then  result := PLCInp(I_darabUlek)
+  if cbForbidStartWithoutWp.Checked then  result := PLCInp(I_darabUlek)
   else result := True;
 end;
 
