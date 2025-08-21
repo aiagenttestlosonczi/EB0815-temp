@@ -1430,6 +1430,7 @@ type
     procedure testToTitle(text: string);           //PM-25-0024
     procedure test(value: string);                 //PM-25-0024
     function isCalibNeeded(): Boolean;             //PM-25-0024
+    function isAirSupplyAboveMin(): boolean;      //PM-25-0030
     function isCalibNeededSoon(): Boolean;                    //PM-25-0024
     procedure sendCalibNeededToRobot();                    //PM-25-0024
     procedure calResultReset();                     //PM-25-0024
@@ -10508,7 +10509,8 @@ begin
       else
         NyomasPanel.Color := Piros;
 
-      AirSupplyPanel.Visible := (BlinkCnt > 4) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
+        AirSupplyPanel.Visible := (BlinkCnt > 4) and not isAirSupplyAboveMin(); // PM-25-0030
+//      AirSupplyPanel.Visible := (BlinkCnt > 4) and PLCOut(O_LevegoBE); //     PLCOut(O_LevegoBE);
 
       if AirSupplyPanel.Visible and Robotmod then
       begin
@@ -13065,6 +13067,11 @@ begin
     result := false;
 end;
 
+function TfrmMain.isAirSupplyAboveMin(): boolean;      //PM-25-0030
+begin
+  result := StrToFloat(NyomasTabla.Cells[2,1]) >= StrToFloat(NyomasTabla.Cells[3,1]);
+end;
+
 function TfrmMain.isCalibNeededSoon(): Boolean;                    //PM-25-0024
 begin
   Result := Kozel_a_kalib;
@@ -13481,7 +13488,7 @@ begin
       begin
         if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
-            if isMachineBased() then setMseq(3020);
+            if isMachineBased() then begin setMseq(0); exit; end;
 
             SetUzenet('3000. Alapra álláshoz nyomj STOP-ot!', clBlack);  //<---Üzenet lépésről
             setOutsWritten(true);
@@ -13493,6 +13500,7 @@ begin
       begin
         if(isStepConditionOk(3020)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
+            if isMachineBased() then begin setMseq(0); exit; end;
             SetUzenet('3020. Alapra állás: Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             LedRefresh('STOP');
             Tisztitas_KI();
@@ -14047,7 +14055,7 @@ end;
 
 function TfrmMain.isMachineBased(): boolean;		//PM-25-0030
 begin
-    Result := isWpOUT() and isStockOPEN() and isRotationInPosition() and not ispushDownActive();
+    Result := isWpOUT() and isStockOPEN() and isRotationInPosition() and not ispushDownActive() and isAirSupplyAboveMin();
 end;
 
 function TfrmMain.isWPinPosition: boolean;		//PM-25-0030

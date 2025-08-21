@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabmeres
+    ActivePage = Tabsensor
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
