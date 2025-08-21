@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = TabAtall
+    ActivePage = Tabmeres
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -22622,7 +22622,7 @@ object frmMain: TfrmMain
             Top = 24
             Width = 1794
             Height = 339
-            ActivePage = tabEditTabla
+            ActivePage = Szerviz2
             ActiveFont.Charset = DEFAULT_CHARSET
             ActiveFont.Color = clWhite
             ActiveFont.Height = -11
@@ -23535,7 +23535,7 @@ object frmMain: TfrmMain
               end
               object Button66: TButton
                 Left = 7
-                Top = 187
+                Top = 185
                 Width = 87
                 Height = 20
                 Caption = '!!!Kalibr'#225'lva!!!'

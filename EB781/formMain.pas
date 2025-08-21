@@ -1464,6 +1464,7 @@ type
     procedure resetCalNotOkToRobot();          //PM-25-0030
     procedure resetAllResultsToRobot();          //PM-25-0030
 
+
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
 
@@ -13286,7 +13287,7 @@ begin
       begin
         if(isStepConditionOk(130)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('130. Mérés STOP', clBlack);  //<---Üzenet lépésről
+            SetUzenet('130. Mérés/Kalibrálás STOP', clBlack);  //<---Üzenet lépésről
             stopMeas();
             setOutsWritten(true);
             setMseq(140);
@@ -13315,7 +13316,8 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            if SJ220VanBox.checked then setMseq(160)
+            test(BoolToStr(isCalibNeeded()));
+            if SJ220VanBox.checked and not isCalibNeeded() then setMseq(160)
               else setMseq(170);
             exit;
           end;
@@ -13902,7 +13904,7 @@ begin
           Kalibralva;
           SetUzenet(MSS('M0104', M0104), Zold);  //Mérőállomás kalibrálva.';
           M_Timer := GetTickCount + 3000;
-//          k_seq := 0;
+          k_seq := 0;
           exit;
         end
         else
@@ -14129,7 +14131,7 @@ end;
 
 function TfrmMain.isRoughnessDone(): boolean;		//PM-25-0030
 begin
-  if SJ220VanBox.Checked then result := roughnessDone
+  if SJ220VanBox.Checked and not isCalibNeeded() then result := roughnessDone
   else result := true;
 end;
 
@@ -14541,6 +14543,7 @@ procedure TfrmMain.resetCalNotOkToRobot();          //PM-25-0030
 begin
   ResetR2(RI_CalNOK);
 end;
+
 
 procedure TfrmMain.resetAllResultsToRobot();          //PM-25-0030
 begin
