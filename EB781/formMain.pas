@@ -13493,6 +13493,7 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3020. Alapra állás: Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             LedRefresh('STOP');
+            Tisztitas_KI();
             FFBe();
             Levego_BE();
             HosszElhuzas_BE();
