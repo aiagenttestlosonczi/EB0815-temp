@@ -13315,7 +13315,8 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            setMseq(160);
+            if SJ220VanBox.checked then setMseq(160)
+              else setMseq(170);
             exit;
           end;
       end;
