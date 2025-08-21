@@ -9467,7 +9467,7 @@ begin
   PLC_OutPut.OutBits := 0;
   FFKi();
   resetReadyToRobot();
-  PLC_reset(O_Vilagitas);
+//  PLC_reset(O_Vilagitas);
    //Vilagítás bit
 //  if lblFF.Visible then
 //    FFKi();    //FF KI bit
