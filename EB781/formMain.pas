@@ -1548,6 +1548,7 @@ function strToFloatP(s: string): Real;
 
 
 var
+  partPresentStatus: Boolean = false;           //PM-25-0030
   possibleToStart : boolean = false;            //PM-25-0030
   rCalibRequest: boolean = false;               //PM-25-0030
   prevMotorPos: boolean;                        //PM-25-0030
@@ -13018,6 +13019,7 @@ begin
       exit;
     end;
 
+//---Alkatrész kivétel ellenörzése------------------------------------------------------------
 
 //---Váltás robot és manuális mód közt--------------------------------------------------------
   if (isMachineWaitingForPart()) then    //Ha a gép üzemkész és várakozik mérésre vagy kalibrálásra.
@@ -13430,11 +13432,25 @@ begin
       begin
         if(isStepConditionOk(230)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('230. Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
+            SetUzenet('230. Mérés kész. Alkatrész kivehető', clBlack);  //<---Üzenet lépésről
             FFKi();
             setOutsWritten(true);
-            setMseq(0);
+            setMseq(240);
             exit;
+          end;
+      end;
+
+    240:   //240.LÉPÉS: Alkatrész kivételre vár
+      begin
+      if(isStepConditionOk(240)) then
+          begin                 //kimenetek vezérlése a lépésnek megfelelően
+            SetUzenet('240. Alkatrész kivéve', clBlack);  //<---Üzenet lépésről
+            DMC := '';
+            DMC_OK := false;
+            lblDMC.Caption := 'no code';
+            E_Betolt(Sender);
+            setOutsWritten(true);
+            setMseq(0);
           end;
       end;
 
@@ -14570,7 +14586,6 @@ begin
   Result := PLCInp(I_darabUlek);
 end;
 
-
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
   if isjumpToNextStep() then begin Result := true; exit; end;
@@ -14606,6 +14621,7 @@ begin
     210:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
     220:  begin Result :=  isEmOK();                                                                                    exit; end;
     230:  begin Result :=  isEmOK();                                                                                    exit; end;
+    240:  begin Result :=  isEmOK() and not isWPinPosition();                                                           exit; end;
 
     //Érdesség kalibrálás lépések:
     2000: begin Result := isEmOK() and isMachineBased() and isWpOUT() and isStockOPEN() and isRCalibRequested();        exit; end;
