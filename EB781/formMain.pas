@@ -13377,7 +13377,8 @@ begin
       begin
         if(isStepConditionOk(200)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('200. Várakozás', clBlack);  //<---Üzenet lépésről
+            SetUzenet('200. Darab letolára várakozás', clBlack);  //<---Üzenet lépésről
+            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
             setOutsWritten(true);
             setMseq(210);
             exit;
@@ -13560,7 +13561,7 @@ begin
       begin
         if(isStepConditionOk(3070)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            Sleep(2000);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
             setOutsWritten(true);
             setMseq(3080);
             exit;
