@@ -23288,7 +23288,7 @@ object frmMain: TfrmMain
                   Left = 100
                   Top = 20
                   Width = 70
-                  Height = 25
+                  Height = 20
                   Caption = 'mx'
                   TabOrder = 13
                   OnClick = btnMxPauseClick

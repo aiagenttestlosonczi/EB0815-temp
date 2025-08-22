@@ -2497,10 +2497,10 @@ var
 begin
   try
     case k_seq of
-      0: s := StringReplace(S, 'ciklus_start', 'Mérés',[rfReplaceAll, rfIgnoreCase]);
-      1: s := StringReplace(S, 'ciklus_start', 'Kalibrálás',[rfReplaceAll, rfIgnoreCase]);
-      2: s := StringReplace(S, 'ciklus_start', 'Alsóminta mérés',[rfReplaceAll, rfIgnoreCase]);
-      3: s := StringReplace(S, 'ciklus_start', 'Felsőminta mérés',[rfReplaceAll, rfIgnoreCase]);
+      0: s := StringReplace(S, '-ciklusDesc-', 'Alkatrész mérés',[rfReplaceAll, rfIgnoreCase]);
+      1: s := StringReplace(S, '-ciklusDesc-', 'Kalibrálás',[rfReplaceAll, rfIgnoreCase]);
+      2: s := StringReplace(S, '-ciklusDesc-', 'Alsóminta mérés',[rfReplaceAll, rfIgnoreCase]);
+      3: s := StringReplace(S, '-ciklusDesc-', 'Felsőminta mérés',[rfReplaceAll, rfIgnoreCase]);
     end;
     if bkColor = clWhite then bkColor := lblUzenet.Color;
                                
@@ -13150,6 +13150,8 @@ end;
 procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
 var
   i: integer;
+  resultColor : TColor;
+  result: string;
 begin
   case getMseq() of
     10:   //10.LÉPÉS: Kézi üzem - START
@@ -13166,7 +13168,7 @@ begin
           end
         else
           begin
-            SetUzenet('ciklus_start előtt olvasson kódot', clBlack);
+            SetUzenet('-ciklusDesc- előtt olvasson kódot', clBlack);
             btnCodeRead.Enabled := true;
             if isStepConditionOk(10) then
               begin
@@ -13355,7 +13357,7 @@ begin
       begin
         if(isStepConditionOk(120)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('120. Mérés/Kalibrálás', clBlack);  //<---Üzenet lépésről
+            SetUzenet('120. -ciklusDesc-', clBlack);  //<---Üzenet lépésről
             startMeas();
             setOutsWritten(true);
             setMseq(130);
@@ -13500,7 +13502,12 @@ begin
       begin
         if(isStepConditionOk(230)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('230. Mérés kész. Alkatrész kivehető', clBlack);  //<---Üzenet lépésről
+            if MPiros = 0 then
+              if MSarga = 0 then begin resultColor := clGreen; result := 'OK' end
+                else begin resultColor := clYellow; result := 'OK' end
+            else begin resultColor := clRed; result := 'Not OK' end;
+
+            SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
             FFKi();
             setOutsWritten(true);
             setMseq(240);
@@ -13516,7 +13523,7 @@ begin
             DMC := '';
             DMC_OK := false;
             lblDMC.Caption := 'no code';
-            E_Betolt(Sender);
+//            E_Betolt(Sender);
             setOutsWritten(true);
             setMseq(0);
           end;
