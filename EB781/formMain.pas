@@ -14321,7 +14321,6 @@ begin
       lblDMC.caption := 'no code';
       DMC := '';
       SetUzenet(' Nincs érvényes kód!', clYellow);
-      ShowMessage('itt');
       setMseq(3000);
       Uzenet_seq := -1;
       Assert(NDebug, '>>');
