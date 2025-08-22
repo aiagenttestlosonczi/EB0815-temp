@@ -14320,7 +14320,7 @@ begin
       stopCodeReading(nil);
       lblDMC.caption := 'no code';
       DMC := '';
-      SetUzenet(' Nincs érvénes kód!', clYellow);
+      SetUzenet(' Nincs érvényes kód!', clYellow);
       ShowMessage('itt');
       setMseq(3000);
       Uzenet_seq := -1;
@@ -14351,7 +14351,7 @@ begin
           edtManCode.Text := '';
           Uzenet_seq := -1;
           MessTimer := GetTickCount + 3000; // 2014.01.24.
-          exit;
+//          exit;
         end;
       Assert(NDebug, '>>');        //van kód
                         //exit;
