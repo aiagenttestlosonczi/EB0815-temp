@@ -2502,6 +2502,9 @@ begin
       2: s := StringReplace(S, '-ciklusDesc-', 'Alsóminta mérés',[rfReplaceAll, rfIgnoreCase]);
       3: s := StringReplace(S, '-ciklusDesc-', 'Felsőminta mérés',[rfReplaceAll, rfIgnoreCase]);
     end;
+
+
+
     if bkColor = clWhite then bkColor := lblUzenet.Color;
                                
     SaveMess(nil);
@@ -12646,10 +12649,11 @@ end;
 
 procedure TfrmMain.btnRCalibStartClick(Sender: TObject);
 begin
-  if stopRequest then exit;
-  if startRequest then exit;
+//  if stopRequest then exit;
+//  if startRequest then exit;
 
   rCalibRequest:=true;
+  SetUzenet('Érdességmérő kalibrálás', clBlack);
 
 end;
 
@@ -13075,6 +13079,8 @@ begin
   case getMseq() of
     10..1000:
       PLC_Proc_Measure(Sender);
+    2000..2999:
+      PLC_Proc_RoughnessCalib();
     3000..4000:
       PLC_Proc_ShutDown();
   end;
@@ -13165,17 +13171,29 @@ begin
           begin
             SetUzenet('Vegye ki az alkatrészt a gépből és olvasson kódot.', clBlack);
             btnCodeRead.Enabled := false;
+            btnRCalibStart.Enabled := true;
             setCodeReadReqest(false);
             clearDMC();
+            if isRCalibRequested() then
+              begin
+                setOutsWritten(true);
+                btnRCalibStart.Enabled := false;
+                setMseq(2000);
+                exit;
+              end;
             exit;
           end
         else
           begin
             SetUzenet('-ciklusDesc- előtt olvasson kódot', clBlack);
             btnCodeRead.Enabled := true;
+            btnRCalibStart.Enabled := false;
+
+
             if isStepConditionOk(10) then
               begin
                 setOutsWritten(true);
+                btnRCalibStart.Enabled := false;
                 setMseq(11);
                 exit;
               end;
@@ -13205,10 +13223,12 @@ begin
                 SetUzenet(lblDMC.Caption + ' jelű darabra vár', clBlack);
                 btnCodeRead.Enabled := true;
                 disableStart();
+
+                 //Ha új kódot akar olvasni a user
                 if isCodeReadRequested() then begin setMseq(10); setCodeReadReqest(true); exit; end;
               end;
 
-            //Ha új kódot akar olvasni a user
+
 
 
             //Mérés start ha minden stimmel
@@ -13548,7 +13568,7 @@ end;
 procedure TfrmMain.enableStart();                  //PM-25-0030
 begin
   btnStart.Enabled := true;
-  btnRCalibStart.Enabled := true;
+//  btnRCalibStart.Enabled := true;
   possibleToStart := true;
 end;
 
@@ -13556,7 +13576,7 @@ end;
 procedure TfrmMain.disableStart();                 //PM-25-0030
 begin
   btnStart.Enabled := false;
-  btnRCalibStart.Enabled := false;
+//  btnRCalibStart.Enabled := false;
   possibleToStart := false;
 end;
 
@@ -13597,6 +13617,7 @@ begin
             FFKi();
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
+            btnRCalibStart.Enabled := false;
             stopMeas();
             exit;
           end
@@ -14240,6 +14261,7 @@ function TfrmMain.isRCalibRequested(): boolean;		//PM-25-0030
 begin
   //ToDo: Robottól érdesség calib requested
   result := rCalibRequest;
+  rCalibRequest := false;
 
 end;
 
@@ -14726,16 +14748,14 @@ begin
     240:  begin Result :=  isEmOK() and not isWPinPosition();                                                           exit; end;
 
     //Érdesség kalibrálás lépések:
-    2000: begin Result := isEmOK() and isMachineBased() and isWpOUT() and isStockOPEN() and isRCalibRequested();        exit; end;
+    2000: begin Result := isEmOK() and isMachineBased() and isWpOUT() and isStockOPEN();                                exit; end;
     2010: begin Result := isEmOK();                                                                                     exit; end;
     2020: begin Result := isEmOK();                                                                                     exit; end;
     2030: begin Result := isEmOK();                                                                                     exit; end;
-    2040: begin Result := isEmOK();                                                                                     exit; end;
+    2040: begin Result := isEmOK() and isStockCLOSED();                                                                 exit; end;
     2050: begin Result := isEmOK();                                                                                     exit; end;
-    2060: begin Result := isEmOK();                                                                                     exit; end;
-    2070: begin Result := isEmOK();                                                                                     exit; end;
-    3010: begin Result := isEmOK();                                                                                     exit; end;
-
+    2060: begin Result := isEmOK() and isWpIN();                                                                                     exit; end;
+ 
     //Alapra állás lépések:
     3000: begin Result := isEmOK();                                                                                     exit; end;
     3020: begin Result := isEmOK();                                                                                     exit; end;
