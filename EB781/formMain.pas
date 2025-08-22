@@ -13099,7 +13099,7 @@ begin
     exit;
   end;
 
-  if (KalibralniMost <= Now) or (Kalibralni <= 0) then
+  if (k_seq = 0) and ((KalibralniMost <= Now) or (Kalibralni <= 0)) then
     Result := true
   else
     result := false;
@@ -13153,7 +13153,10 @@ var
   resultColor : TColor;
   result: string;
 begin
+//  if NewMSeq then test(IntToStr(k_seq));
   case getMseq() of
+
+
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
         if isItNewMseq() then FFKi();
@@ -13426,10 +13429,20 @@ begin
             SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
             Darab_KI();
             setOutsWritten(true);
-            setMseq(180);
+            setMseq(171);
             exit;
           end;
       end;
+   171: //171: pozícira forgás munkadarabbal együtt
+    begin
+        if(isStepConditionOk(171)) then
+        begin
+          if not isRotationInPosition() then begin btnMotorToNextPosClick(nil); Sleep(500) end;
+          setOutsWritten(true);
+          setMseq(180);
+          exit;
+        end;
+    end;
 
 
     180:   //180.LÉPÉS: Kézi üzem - Csúcs nyit
@@ -13508,10 +13521,10 @@ begin
             else begin resultColor := clRed; result := 'Not OK' end;
 
             SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
+            setMseq(240);
             FFKi();
             setOutsWritten(true);
-            setMseq(240);
-            exit;
+
           end;
       end;
 
@@ -13991,14 +14004,14 @@ begin
           calResult.status := 'calibrated';
           if (AlsoMintaEllenorzes.Checked) then
           begin
-//            k_seq := 2;
+            k_seq := 2;
             calResult.status := 'notValidated';
             exit;
           end;
 
           if (FelsoMintaEllenorzes.Checked) then
           begin
-//            k_seq := 3;
+            k_seq := 3;
             calResult.status := 'notValidated';
             exit;
           end;
@@ -14039,7 +14052,7 @@ begin
             Kalibralva; // ha
             SetUzenet(MSS('M0201', M0201), Zold);     // kalibrálva, validálva
             M_Timer := GetTickCount + 3000;
-//            k_seq := 0;
+            k_seq := 0;
             calResult.status := 'calibratedAndValidatedByMin';
             exit;
           end
@@ -14090,7 +14103,7 @@ begin
           calResult.status := 'calibratedAndValidatedByMinMax';
           SetUzenet(MSS('M0201', M0201), Zold);     // kalibrálva, validálva
           M_Timer := GetTickCount + 2000;
-//          k_seq := 0;
+          k_seq := 0;
           exit;
         end;
 
@@ -14704,7 +14717,8 @@ begin
     150:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     160:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     170:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isRoughnessDone();                             exit; end;
-    180:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                  exit; end;
+    171:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                   exit; end;
+    180:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED() and isRotationInPosition();                                                  exit; end;
     190:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
     200:  begin Result :=  isEmOK();                                                                                    exit; end;
     210:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;

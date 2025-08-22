@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabmeres
+    ActivePage = Tabsensor
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -19277,8 +19277,8 @@ object frmMain: TfrmMain
         OnClick = nagyito1Click
       end
       object ServiceControll: TAdvPageControl
-        Left = 3
-        Top = 575
+        Left = 5
+        Top = 572
         Width = 701
         Height = 314
         ActivePage = ControllPage1
