@@ -13422,7 +13422,7 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            if SJ220VanBox.checked and not isCalibNeeded() then setMseq(160)
+            if (SJ220VanBox.checked and (k_seq = 0)) then setMseq(160)
               else setMseq(170);
             exit;
           end;
@@ -14267,7 +14267,7 @@ end;
 
 function TfrmMain.isRoughnessDone(): boolean;		//PM-25-0030
 begin
-  if SJ220VanBox.Checked and not isCalibNeeded() then result := roughnessDone
+  if (SJ220VanBox.Checked and (k_seq = 0)) then result := roughnessDone
   else result := true;
 end;
 
