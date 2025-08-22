@@ -13225,7 +13225,7 @@ begin
                 disableStart();
 
                  //Ha új kódot akar olvasni a user
-                if isCodeReadRequested() then begin setMseq(10); setCodeReadReqest(true); exit; end;
+                if isCodeReadRequested() then begin setMseq(10); clearDMC(); setCodeReadReqest(true); exit; end;
               end;
 
 
