@@ -6451,6 +6451,10 @@ end;
 
 procedure TfrmMain.btnCodeReadClick(Sender: TObject);
 begin
+  DMC := '';
+  DMC_OK := false;
+  lblDMC.Caption := 'no code';
+  SRCodeTimer := 0;
   setCodeReadReqest(true);
 end;
 
@@ -7628,7 +7632,7 @@ begin
     Akt_jelszo := '0630';
   end;
 
-  FFBe(); ////
+  //FFBe(); ////
   btnFFBE.Enabled := false;
   btnFFKI.Enabled := false;
 
@@ -7716,6 +7720,7 @@ begin
 
   edtUser.Text := d_tabla.Cells[0, dolg];
   lblDolgozo.Caption := edtUser.Text;
+  setMseq(3000);
 end;
 
 function TfrmMain.VesszoToPont(s: AnsiString): AnsiString;
@@ -13147,7 +13152,7 @@ begin
 
         if isStepConditionOk(10) then
         begin
-          SetUzenet('Kódolvasás...', clBlack);
+//          SetUzenet('Kódolvasás...', clBlack);
           setOutsWritten(true);
           setMseq(11);
           exit;
@@ -13157,7 +13162,11 @@ begin
 
     11:
       begin
-        if not isCodeOK then codeReading()
+        if not isCodeOK() then
+          begin
+            SetUzenet('Kódolvasás...', clBlack);
+            codeReading();
+          end
         else
           begin
             if isWpInMachine() then
