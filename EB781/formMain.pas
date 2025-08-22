@@ -1433,7 +1433,8 @@ type
     function isCalibNeeded(): Boolean;             //PM-25-0024
     function isAirSupplyAboveMin(): boolean;      //PM-25-0030
     function isCalibNeededSoon(): Boolean;                    //PM-25-0024
-    procedure sendCalibNeededToRobot();                    //PM-25-0024
+    procedure setCalibNeededToRobot();                    //PM-25-0030
+    procedure resetCalibNeededToRobot();                    //PM-25-0030
     procedure calResultReset();                     //PM-25-0024
     function isCalibrationOK(): boolean;            //PM-25-0024
     procedure PLC_Proc_Measure(Sender: TObject);            //PM-25-0024
@@ -1445,6 +1446,7 @@ type
     procedure enableStart();                  //PM-25-0030
     procedure disableStart();                 //PM-25-0030
     procedure PLC_Proc_RoughnessCalib();      //PM-25-0030
+    procedure sendResultsToRobot(resultStr: String);           //PM-25-0030
 
     procedure setReadyToRobot();               //PM-25-0030
     procedure resetReadyToRobot();             //PM-25-0030
@@ -1456,6 +1458,8 @@ type
     procedure resetCalNeededToRobot();         //PM-25-0030
     procedure setDmcNokToRobot();              //PM-25-0030
     procedure resetDmcNokToRobot();            //PM-25-0030
+    procedure setDmcOkToRobot();              //PM-25-0030
+    procedure resetDmcOkToRobot();            //PM-25-0030
     procedure setWpOkToRobot();                //PM-25-0030
     procedure resetWpOkToRobot();              //PM-25-0030
     procedure setWpNotOkToRobot();             //PM-25-0030
@@ -1566,6 +1570,7 @@ var
   NewMSeq: boolean;
   outsWritten: boolean;
   jumpToNextStep: boolean;                      //PM-25-0030
+  calibCycle: boolean;                          //PM-25-0030
 
   //------IO-k--------------------------PM-25-0017----------
   //PLC, Robot inputok változói
@@ -1965,17 +1970,18 @@ var
   I_StartCodeRead: integer;  //PM-25-0030
 
   //EB-0796-Robot bemenetek
-  RO_1: integer;       //PM-25-0030
-  RO_2: integer;       //PM-25-0030
-  RO_3: integer;       //PM-25-0030
-  RO_4: integer;       //PM-25-0030
-  RO_5: integer;       //PM-25-0030
+  RO_DoorClosed: integer;       //PM-25-0030
+  RO_StartMeas_1: integer;       //PM-25-0030
+  RO_StartMeas_2: integer;       //PM-25-0030
+  RO_StartCalib: integer;       //PM-25-0030
+  RO_StartDmcRead: integer;       //PM-25-0030
 
   //EB-0796-Robot kimenetek
   RI_READY: Integer;       //PM-25-0030
   RI_BUSY: integer;       //PM-25-0030
-  RI_WpPresent: integer;       //PM-25-0030
+  RI_WpNotPresent: integer;       //PM-25-0030
   RI_CalNEEDED: integer;       //PM-25-0030
+  RI_DmcOK: integer;       //PM-25-0030
   RI_DmcNOK: integer;       //PM-25-0030
   RI_WpOK: integer;       //PM-25-0030
   RI_WpNOK: integer;       //PM-25-0030
@@ -5371,15 +5377,15 @@ begin
     I_StopG	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StopG', '999')));
 
     //----ROBOT_Outputs-------------------------------------------------------------------------------------
-    RO_1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_1', '999')));
-    RO_2 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_2', '999')));
-    RO_3 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_3', '999')));
-    RO_4 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_4', '999')));
-    RO_5 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_5', '999')));
+    RO_DoorClosed := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_DoorClosed', '999')));
+    RO_StartMeas_1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_StartMeas_1', '999')));
+    RO_StartCalib := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_StartCalib', '999')));
+    RO_StartDmcRead := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_StartDmcRead', '999')));
+//    RO_5 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_5', '999')));
 
     //----ROBOT_Inputs-------------------------------------------------------------------------------------
     RI_BUSY := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_BUSY', '999')));
-    RI_WpPresent := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpPresent', '999')));
+    RI_WpNotPresent := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpNotPresent', '999')));
     RI_CalNEEDED := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalNEEDED', '999')));
     RI_DmcNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_DmcNOK', '999')));
     RI_WpOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpOK', '999')));
@@ -13050,6 +13056,7 @@ begin
 //---Stop gomb ell----------------------------------------------------------------------------
   if isStopRequested() then
     begin
+      if RobotMod then resetReadyToRobot();
       stopRequested();
       exit;
     end;
@@ -13069,9 +13076,14 @@ begin
 //---Folyamatos jelek kezelés robot módban--------------------------------------------------------
   if RobotMod then
     begin
-      if isCalibNeededSoon() then sendCalibNeededToRobot();
+      if isCalibNeededSoon() then setCalibNeededToRobot() else  resetCalNeededToRobot();
       if not isWpInMachine() then resetAllResultsToRobot();
-      if isMachineWaitingForPart() then resetBusyToRobot() else setBusyToRobot();
+      if isMachineWaitingForPart() then
+        if isWPinPosition() then setPartPresentToRobot()
+          else resetPartPresentToRobot();
+      if not isAirSupplyAboveMin then begin resetReadyToRobot(); exit; end;
+
+//    if isMachineWaitingForPart() then resetBusyToRobot() else setBusyToRobot();
       setReadyToRobot();
     end;
 
@@ -13121,11 +13133,14 @@ begin
   Result := Kozel_a_kalib;
 end;
 
-procedure TfrmMain.sendCalibNeededToRobot();                    //PM-25-0024
+procedure TfrmMain.setCalibNeededToRobot();                    //PM-25-0024
 begin
-//ToDo: Robot felé kalib kell
-//  if RobotMod then
-//    SetR2(RI_CalNEEDED);
+   SetR2(RI_CalNEEDED);
+end;
+
+procedure TfrmMain.resetCalibNeededToRobot();                    //PM-25-0024
+begin
+   resetR2(RI_CalNEEDED);
 end;
 
 procedure TfrmMain.calResultReset();                     //PM-25-0024
@@ -13236,6 +13251,10 @@ begin
               begin                 //kimenetek vezérlése a lépésnek megfelelően
                 SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
                 LedRefresh('START');
+
+                if k_seq = 0 then calibCycle := false
+                  else calibCycle := true;
+
                 FFBe();
                 Levego_BE();
                 setOutsWritten(true);
@@ -13540,6 +13559,8 @@ begin
                 else begin resultColor := clYellow; result := 'OK' end
             else begin resultColor := clRed; result := 'Not OK' end;
 
+            if RobotMod then sendResultsToRobot(result);
+
             SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
             setMseq(240);
             FFKi();
@@ -13556,6 +13577,7 @@ begin
             DMC := '';
             DMC_OK := false;
             lblDMC.Caption := 'no code';
+
 //            E_Betolt(Sender);
             setOutsWritten(true);
             setMseq(0);
@@ -13563,6 +13585,42 @@ begin
       end;
 
   end;
+end;
+
+procedure TfrmMain.sendResultsToRobot(resultStr : string);                 //PM-25-0030
+begin
+
+  if resultStr = 'Not OK' then
+    begin
+      if not calibCycle then
+        begin
+          resetWpOkToRobot();
+          setWpNotOkToRobot();
+        end
+      else
+        begin
+          resetCalOkToRobot();
+          setCalNotOkToRobot();
+          resetWpOkToRobot();
+          setWpNotOkToRobot();
+        end;
+    end
+  else
+    begin
+      if not calibCycle then
+        begin
+          resetWpNotOkToRobot();
+          setWpOkToRobot();
+        end
+      else
+        begin
+          setCalOkToRobot();
+          resetCalNotOkToRobot();
+          setWpOkToRobot();
+          resetWpNotOkToRobot();
+        end;
+    end;
+
 end;
 
 procedure TfrmMain.enableStart();                  //PM-25-0030
@@ -14152,7 +14210,8 @@ end;
 
 procedure TfrmMain.switchMode();     //PM-25-0024
 begin
-  //ToDo: switch robot mod
+  if Robot2Inp(RO_DoorClosed) then  RobotUzemBe(nil)
+  else RobotUzemKi(nil);
 
 end;
 
@@ -14250,10 +14309,13 @@ end;
 
 function TfrmMain.isStartRequested(): boolean;		//PM-25-0030
 begin
-  if PLCInp(I_StartG1) then begin selCNC(1); Result := true; exit; end;
-//  if PLCInp(I_StartG2) then begin selCNC(2); Result := true; exit; end;
-
-  Result := startRequest;
+  if RobotMod then
+    case k_seq of
+      0: Result := Robot2Inp(RO_StartMeas_1);
+      1..3: Result := Robot2Inp(RO_StartCalib);
+    end
+  else if PLCInp(I_StartG1) then begin selCNC(1); Result := true; exit; end
+    else  Result := startRequest;
   startRequest := false;
 end;
 
@@ -14301,8 +14363,13 @@ end;
 
 function TfrmMain.isCodeReadRequested(): Boolean;                        //PM-25-0030
 begin
-  result := (codeReadRequest or PLCInp(I_StartCodeRead));
-  setCodeReadReqest(false);
+  if RobotMod then result := Robot2Inp(RO_StartDmcRead)
+    else
+      begin
+        result := (codeReadRequest or PLCInp(I_StartCodeRead));
+        setCodeReadReqest(false);
+      end;
+
 end;
 
 
@@ -14343,7 +14410,12 @@ begin
       lblDMC.caption := 'no code';
       DMC := '';
       SetUzenet(' Nincs érvényes kód!', clYellow);
-      setMseq(3000);
+      if not RobotMod then setMseq(3000)
+        else
+          begin
+            setDmcNokToRobot();
+            resetDmcOkToRobot();
+          end;
       Uzenet_seq := -1;
       Assert(NDebug, '>>');
       exit;
@@ -14361,6 +14433,11 @@ begin
           lblDMC.Caption := DMC;
           SetUzenet(' Érvényes kód!', clYellow);
           Uzenet_seq := -1;
+          if RobotMod then
+              begin
+                setDmcNokToRobot();
+                resetDmcOkToRobot();
+              end;
         end
       else
         begin
@@ -14399,6 +14476,11 @@ begin
           MSG_DLG('x', '    Hibás etalon DMC:' + DMC, mtError);
           Assert(NDebug, '>>');
           setMseq(0);
+          if RobotMod then
+              begin
+                setDmcNokToRobot();
+                resetDmcOkToRobot();
+              end;
           exit;
         end;
       2:
@@ -14407,6 +14489,11 @@ begin
           MSG_DLG('x', '    Hibás Min. Validáló DMC:' + DMC, mtError);
           Assert(NDebug, '>>');
           setMseq(0);
+          if RobotMod then
+              begin
+                setDmcNokToRobot();
+                resetDmcOkToRobot();
+              end;
           exit;
         end;
       3:
@@ -14415,6 +14502,11 @@ begin
           MSG_DLG('x', '    Hibás Max. Validáló DMC:' + DMC, mtError);
           Assert(NDebug, '>>');
           setMseq(0);
+          if RobotMod then
+              begin
+                setDmcNokToRobot();
+                resetDmcOkToRobot();
+              end;
           exit;
         end;
     end;
@@ -14613,12 +14705,12 @@ end;
 
 procedure TfrmMain.setPartPresentToRobot();         //PM-25-0030
 begin
-  setR2(RI_WpPresent);
+  resetR2(RI_WpNotPresent);
 end;
 
 procedure TfrmMain.resetPartPresentToRobot();       //PM-25-0030
 begin
-  resetR2(RI_WpPresent);
+  setR2(RI_WpNotPresent);
 end;
 
 procedure TfrmMain.setCalNeededToRobot();           //PM-25-0030
@@ -14639,6 +14731,16 @@ end;
 procedure TfrmMain.resetDmcNokToRobot();            //PM-25-0030
 begin
   resetR2(RI_DmcNOK);
+end;
+
+procedure TfrmMain.setDmcOkToRobot();              //PM-25-0030
+begin
+  setR2(RI_DmcOK);
+end;
+
+procedure TfrmMain.resetDmcOkToRobot();            //PM-25-0030
+begin
+  resetR2(RI_DmcOK);
 end;
 
 procedure TfrmMain.setWpOkToRobot();                //PM-25-0030
@@ -14671,7 +14773,7 @@ end;
 
 procedure TfrmMain.resetCalOkToRobot();             //PM-25-0030
 begin
-  ResetR2(RI_CalNOK);
+  ResetR2(RI_CalOK);
 end;
 
 procedure TfrmMain.setCalNotOkToRobot();            //PM-25-0030
@@ -14691,8 +14793,9 @@ begin
   resetWpOkToRobot();
   resetWpNotOkToRobot();
   resetCalOkToRobot();
-  resetCalNotOkToRobot();
+//  resetCalNotOkToRobot();
   resetDmcNokToRobot();
+  resetDmcOkToRobot();
 end;
 
 procedure TfrmMain.clearDMC();                       //PM-25-0030
