@@ -1464,7 +1464,7 @@ type
     procedure setCalNotOkToRobot();            //PM-25-0030
     procedure resetCalNotOkToRobot();          //PM-25-0030
     procedure resetAllResultsToRobot();          //PM-25-0030
-
+    procedure clearDMC();                       //PM-25-0030
 
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
@@ -1958,8 +1958,9 @@ var
   I_darabUlek: integer;       //PM-25-0030
   I_EmOK: integer;       //PM-25-0030
   I_StartG1: integer;       //PM-25-0030
-  I_StartG2: integer;       //PM-25-0030
+  I_StartG2: integer;       //PM-25-0030    //EB-0976-ban végül kódolvasásra lett cserélve
   I_StopG: integer;       //PM-25-0030
+  I_StartCodeRead: integer;  //PM-25-0030
 
   //EB-0796-Robot bemenetek
   RO_1: integer;       //PM-25-0030
@@ -5355,7 +5356,7 @@ begin
     I_darabUlek := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_darabUlek', '999')));
     I_EmOK  := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_EmOK', '999')));
     I_StartG1	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StartG1', '999')));
-    I_StartG2	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StartG2', '999')));
+    I_StartCodeRead	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StartCodeRead', '999')));
     I_StopG	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StopG', '999')));
 
     //----ROBOT_Outputs-------------------------------------------------------------------------------------
@@ -6451,10 +6452,11 @@ end;
 
 procedure TfrmMain.btnCodeReadClick(Sender: TObject);
 begin
-  DMC := '';
-  DMC_OK := false;
-  lblDMC.Caption := 'no code';
-  SRCodeTimer := 0;
+//  DMC := '';
+//  DMC_OK := false;
+//  lblDMC.Caption := 'no code';
+//  SRCodeTimer := 0;
+  clearDMC();
   setCodeReadReqest(true);
 end;
 
@@ -12790,7 +12792,7 @@ begin
   metrixAddVarName(metrixInVarNames,'I_darabUlek');
   metrixAddVarName(metrixInVarNames,'I_EmOK');
   metrixAddVarName(metrixInVarNames,'I_StartG1');
-  metrixAddVarName(metrixInVarNames,'I_StartG2');
+  metrixAddVarName(metrixInVarNames,'I_StartCodeRead');
   metrixAddVarName(metrixInVarNames,'I_StopG');
 
   //Robot  //PM-25-0030
@@ -12827,7 +12829,7 @@ begin
   //Robot            //PM-25-0030
   metrixAddVarName(metrixOutVarNames,'RO_DoorClosed');
   metrixAddVarName(metrixOutVarNames,'RO_StartMeas_1');
-  metrixAddVarName(metrixOutVarNames,'RO_StartMeas_2');
+  metrixAddVarName(metrixOutVarNames,'RO_StartCodeRead');
   metrixAddVarName(metrixOutVarNames,'RO_StartCalib');
 
 end;
@@ -13143,21 +13145,21 @@ begin
           begin
             SetUzenet('Vegye ki az alkatrészt a gépből és olvasson kódot.', clBlack);
             btnCodeRead.Enabled := false;
+            setCodeReadReqest(false);
+            clearDMC();
+            exit;
           end
         else
           begin
             SetUzenet('Mérés előtt olvasson kódot', clBlack);
             btnCodeRead.Enabled := true;
+            if isStepConditionOk(10) then
+              begin
+                setOutsWritten(true);
+                setMseq(11);
+                exit;
+              end;
           end;
-
-        if isStepConditionOk(10) then
-        begin
-//          SetUzenet('Kódolvasás...', clBlack);
-          setOutsWritten(true);
-          setMseq(11);
-          exit;
-        end;
-
       end;
 
     11:
@@ -13165,24 +13167,33 @@ begin
         if not isCodeOK() then
           begin
             SetUzenet('Kódolvasás...', clBlack);
+            btnCodeRead.Enabled := false;
             codeReading();
+
+            exit;
           end
         else
           begin
             if isWpInMachine() then
               begin
                 SetUzenet('Startra vár', clBlack);
+                btnCodeRead.Enabled := false;
                 enableStart();
               end
             else
               begin
                 SetUzenet(lblDMC.Caption + ' jelű darabra vár', clBlack);
+                btnCodeRead.Enabled := true;
                 disableStart();
+                if isCodeReadRequested() then begin setMseq(10); setCodeReadReqest(true); exit; end;
               end;
 
+            //Ha új kódot akar olvasni a user
+
+
+            //Mérés start ha minden stimmel
             if(isStepConditionOk(11)) then
               begin                 //kimenetek vezérlése a lépésnek megfelelően
-
                 SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
                 LedRefresh('START');
                 FFBe();
@@ -14183,7 +14194,7 @@ end;
 function TfrmMain.isStartRequested(): boolean;		//PM-25-0030
 begin
   if PLCInp(I_StartG1) then begin selCNC(1); Result := true; exit; end;
-  if PLCInp(I_StartG2) then begin selCNC(2); Result := true; exit; end;
+//  if PLCInp(I_StartG2) then begin selCNC(2); Result := true; exit; end;
 
   Result := startRequest;
   startRequest := false;
@@ -14232,7 +14243,7 @@ end;
 
 function TfrmMain.isCodeReadRequested(): Boolean;                        //PM-25-0030
 begin
-  result := codeReadRequest;
+  result := (codeReadRequest or PLCInp(I_StartCodeRead));
   setCodeReadReqest(false);
 end;
 
@@ -14245,7 +14256,6 @@ begin
     SRCodeTimer := 0;
 
   Mankod := Length(edtManCode.Text) > 0;
-
   if SRCodeTimer > 1 then
     Dec(SRCodeTimer);
 
@@ -14275,6 +14285,7 @@ begin
       lblDMC.caption := 'no code';
       DMC := '';
       SetUzenet(' Nincs érvénes kód!', clYellow);
+      ShowMessage('itt');
       setMseq(3000);
       Uzenet_seq := -1;
       Assert(NDebug, '>>');
@@ -14625,6 +14636,14 @@ begin
   resetCalOkToRobot();
   resetCalNotOkToRobot();
   resetDmcNokToRobot();
+end;
+
+procedure TfrmMain.clearDMC();                       //PM-25-0030
+begin
+  DMC := '';
+  DMC_OK := false;
+  lblDMC.Caption := 'no code';
+  SRCodeTimer := 0;
 end;
 
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030
