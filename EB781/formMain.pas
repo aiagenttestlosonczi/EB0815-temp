@@ -815,7 +815,8 @@ type
     pnl_Meas_btns: TAdvPanel;
     checkBoxok: TAdvTabSheet;
     edtBr: TEdit;
-    edtSnr: TEdit;                             //PM-25-0024
+    edtSnr: TEdit;
+    btnMxPause: TButton;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1494,7 +1495,8 @@ type
     procedure tmrRotationTimerTimer(Sender: TObject);
     procedure btnNextStepClick(Sender: TObject);
     procedure btnCodeReadClick(Sender: TObject);
-    procedure setCodeReadReqest(b: boolean);    //PM-25-0030
+    procedure setCodeReadReqest(b: boolean);
+    procedure btnMxPauseClick(Sender: TObject);    //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -2494,6 +2496,12 @@ var
   originalColor : TColor;
 begin
   try
+    case k_seq of
+      0: s := StringReplace(S, 'ciklus_start', 'Mérés',[rfReplaceAll, rfIgnoreCase]);
+      1: s := StringReplace(S, 'ciklus_start', 'Kalibrálás',[rfReplaceAll, rfIgnoreCase]);
+      2: s := StringReplace(S, 'ciklus_start', 'Alsóminta mérés',[rfReplaceAll, rfIgnoreCase]);
+      3: s := StringReplace(S, 'ciklus_start', 'Felsőminta mérés',[rfReplaceAll, rfIgnoreCase]);
+    end;
     if bkColor = clWhite then bkColor := lblUzenet.Color;
                                
     SaveMess(nil);
@@ -7553,6 +7561,11 @@ procedure TfrmMain.btnMouseLeave(Sender: TObject);
 begin
   with Sender as TPanel do
     Color := clMouseLeave;
+end;
+
+procedure TfrmMain.btnMxPauseClick(Sender: TObject);
+begin
+  btnMxPause.Caption := label3.Caption;
 end;
 
 procedure TfrmMain.OKClick(Sender: TObject);
@@ -13045,6 +13058,8 @@ begin
       if cbAutoLogout.Checked then CheckAutoLogout(nil);
       switchMode();
       if (getMseq() = 0) then setMseq(10);  //Robot és manuális mód is 10-es lépéssel indul
+      if isCalibNeeded() then kalkov(nil);
+
     end;
 
 //---Folyamatos jelek kezelés robot módban--------------------------------------------------------
@@ -13151,7 +13166,7 @@ begin
           end
         else
           begin
-            SetUzenet('Mérés előtt olvasson kódot', clBlack);
+            SetUzenet('ciklus_start előtt olvasson kódot', clBlack);
             btnCodeRead.Enabled := true;
             if isStepConditionOk(10) then
               begin
@@ -13562,6 +13577,7 @@ begin
             FFKi();
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
+            stopMeas();
             exit;
           end
       end;
