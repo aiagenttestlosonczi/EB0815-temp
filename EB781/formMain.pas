@@ -1470,6 +1470,8 @@ type
     procedure resetCalNotOkToRobot();          //PM-25-0030
     procedure resetAllResultsToRobot();          //PM-25-0030
     procedure clearDMC();                       //PM-25-0030
+    procedure setCycleType(i: integer);          //PM-25-0030
+    function getJudgement() : string;           //PM-25-0030
 
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
@@ -1571,6 +1573,7 @@ var
   outsWritten: boolean;
   jumpToNextStep: boolean;                      //PM-25-0030
   calibCycle: boolean;                          //PM-25-0030
+  cycleType: string = 'n.a';                            //PM-25-0030
 
   //------IO-k--------------------------PM-25-0017----------
   //PLC, Robot inputok változói
@@ -13169,6 +13172,7 @@ var
   result: string;
 begin
 //  if NewMSeq then test(IntToStr(k_seq));
+
   case getMseq() of
 
 
@@ -13245,10 +13249,7 @@ begin
               begin                 //kimenetek vezérlése a lépésnek megfelelően
                 SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
                 LedRefresh('START');
-
-                if k_seq = 0 then calibCycle := false
-                  else calibCycle := true;
-
+                setCycletype(k_seq);
                 FFBe();
                 Levego_BE();
                 setOutsWritten(true);
@@ -13548,12 +13549,13 @@ begin
       begin
         if(isStepConditionOk(230)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            if MPiros = 0 then
-              if MSarga = 0 then begin resultColor := clGreen; result := 'OK' end
-                else begin resultColor := clYellow; result := 'OK' end
-            else begin resultColor := clRed; result := 'Not OK' end;
+
+            result := getJudgement();
 
             if RobotMod then sendResultsToRobot(result);
+
+            if result = 'Ok' then resultColor := clGreen
+              else resultColor := clRed;
 
             SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
             setMseq(240);
@@ -14057,7 +14059,7 @@ begin
             dmcNotokToRobot();
 
           s := MSS('M0107', M0107) + EtalonID.Text;  //ezt használd:
-          MSG_DLG('x', s, mtError);
+          if not RobotMod then MSG_DLG('x', s, mtError);    //PM-25-0030
           etabla.Refresh;
           exit;
 
@@ -14099,7 +14101,7 @@ begin
           KalibNaplo('NOk');      //Kalib., ell. OK'
           calResultReset();
           calResult.status := 'calibrationFailed';
-          MSG_DLG('M0106', M0106, mtError);         //Kalibrálás a nagy eltérés miatt nem engedélyezett.'+#13+' Próbálj újra kalibrálni!!'
+          if not RobotMod then MSG_DLG('M0106', M0106, mtError);         //Kalibrálás a nagy eltérés miatt nem engedélyezett.'+#13+' Próbálj újra kalibrálni!!'
           etabla.Refresh;
           exit;
         end;
@@ -14303,6 +14305,7 @@ end;
 
 function TfrmMain.isStartRequested(): boolean;		//PM-25-0030
 begin
+
   if RobotMod then
     case k_seq of
       0: Result := Robot2Inp(RO_StartMeas_1);
@@ -14799,6 +14802,49 @@ begin
   lblDMC.Caption := 'no code';
   SRCodeTimer := 0;
 end;
+
+procedure TfrmMain.setCycleType(i: integer);          //PM-25-0030
+begin
+  case k_seq of
+    0:  setCycleType('Meas');
+    1:  setCycleType('Calib');
+    2:  setCycleType('MinValid');
+    3:  setCycleType('MaxValid');
+  end;
+
+  if k_seq = 0 then calibCycle := false
+    else calibCycle := true;
+
+end;
+
+function TfrmMain.getJudgement() : string;           //PM-25-0030
+begin
+  if cycleType = 'Meas' then
+    begin
+      if MPiros = 0 then result := 'Ok'
+        else Result := 'Not Ok';
+      exit;
+    end;
+  if cycleType = 'Calib' then
+    begin
+      if calResult.calib then Result := 'Ok'
+        else Result := 'Not Ok';
+      exit;
+    end;
+  if cycleType = 'MinValid' then
+    begin
+      if calResult.min then Result := 'Ok'
+        else Result := 'Not Ok';
+      exit;
+    end;
+  if cycleType = 'MaxValid' then
+    begin
+      if calResult.max then Result := 'Ok'
+        else Result := 'Not Ok';
+      exit;
+    end;
+end;
+
 
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030
 begin
