@@ -19313,10 +19313,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object GroupBox9: TAdvGroupBox
             Left = 3
             Top = 4
@@ -19872,10 +19868,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 237
             Top = 208
@@ -19977,10 +19969,6 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 12
             Top = 23
@@ -22664,10 +22652,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object MernokBox: TAdvGroupBox
                 Left = 3
                 Top = 3
@@ -23319,10 +23303,6 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Label11: TLabel
                 Left = 5
                 Top = 226
@@ -27094,10 +27074,6 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 16
             Top = 3
@@ -29856,10 +29832,6 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 19

@@ -832,7 +832,7 @@ type
 
     procedure PLC_Proc(Sender: TObject);
     function isWpInMachine(): Boolean;      //PM-25-0030
-
+    procedure resetAllRobotOutputs(); //PM-25-0030
 
     procedure KezimeresD18(Start: Boolean);
 
@@ -13078,7 +13078,8 @@ begin
 
 //    if isMachineWaitingForPart() then resetBusyToRobot() else setBusyToRobot();
       setReadyToRobot();
-    end;
+    end
+  else resetAllRobotOutputs();
 
 //----Mozgás/Mérés/Kalibrálás lépések végrehajtása--------------------------------------------
   case getMseq() of
@@ -14802,6 +14803,11 @@ end;
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030
 begin
   Result := PLCInp(I_darabUlek);
+end;
+
+procedure TfrmMain.resetAllRobotOutputs(); //PM-25-0030
+begin
+  ROut.RIO := 0;
 end;
 
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030

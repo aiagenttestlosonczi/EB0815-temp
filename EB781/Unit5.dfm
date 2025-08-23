@@ -893,7 +893,7 @@ object Form5: TForm5
       Top = 17
       Width = 106
       Height = 19
-      Caption = 'Input szimul'#225'l'#225's'
+      Caption = 'direkt vez'#233'rl'#233's'
       DoubleBuffered = False
       ParentDoubleBuffered = False
       TabOrder = 3
@@ -980,7 +980,7 @@ object Form5: TForm5
     object RobotOUT_ON: TCheckListBox
       Tag = -1
       Left = 5
-      Top = 316
+      Top = 315
       Width = 21
       Height = 242
       OnClickCheck = RobotOUT_ONClick
@@ -1158,7 +1158,7 @@ object Form5: TForm5
       Top = 16
       Width = 130
       Height = 18
-      Caption = 'Input szimul'#225'l'#225's'
+      Caption = 'direkt vez'#233'rl'#233's'
       DoubleBuffered = False
       ParentDoubleBuffered = False
       TabOrder = 3

@@ -263,7 +263,7 @@ end;
 procedure TForm5.btnIoSettingsClick(Sender: TObject);
 begin
   fromIoLayout.setMetrixVars(frmMain.getMetrixInVarNames, frmMain.getMetrixOutVarNames);
-
+  fromIoLayout.btnReadFromFileClick(nil);
   fromIoLayout.Visible := True;
 end;
 
@@ -400,9 +400,9 @@ begin
         nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
         robotInNames[nr] := robotInNames[nr] + keys[i];
       end;
-
     Robot_Input_Box.Items.Clear;
     for i := 0 to Length(robotInNames) - 1 do Robot_Input_Box.Items.Add(robotInNames[i]);
+
     Robot_Input_Box.Header[0] := true;
 
     //[ROBOT_Outputs-ertek]--------------------------------------
@@ -688,12 +688,14 @@ procedure TForm5.RobotIN_OFFClick(Sender: TObject);
 begin
   R2IN_OFF(nil);
   R2IN_ON(nil);
+
 end;
 
 procedure TForm5.RobotIN_ONClick(Sender: TObject);
 begin
   R2IN_ON(nil);
   R2IN_OFF(nil);
+
 end;
 
 
@@ -752,12 +754,14 @@ procedure TForm5.RobotOUT_OFFClick(Sender: TObject);
 begin
  R2OUT_OFF(nil);
  R2OUT_ON(nil);
+
 end;
 
 procedure TForm5.RobotOUT_ONClick(Sender: TObject);
 begin
   R2OUT_ON(nil);
   R2OUT_OFF(nil);
+
 end;
 
 procedure TForm5.R2OUT_ON(Sender: TObject);
