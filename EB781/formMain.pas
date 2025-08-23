@@ -1472,6 +1472,7 @@ type
     procedure clearDMC();                       //PM-25-0030
     procedure setCycleType(i: integer);          //PM-25-0030
     function getJudgement() : string;           //PM-25-0030
+    procedure setBackKseq(cycleType: string);           //PM-25-0030
 
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
@@ -13251,6 +13252,7 @@ begin
                 SetUzenet('10. START', clBlack);  //<---Üzenet lépésről
                 LedRefresh('START');
                 setCycletype(k_seq);
+                startRequest := false;
                 FFBe();
                 Levego_BE();
                 setOutsWritten(true);
@@ -13567,9 +13569,25 @@ begin
 
     240:   //240.LÉPÉS: Alkatrész kivételre vár
       begin
+      if isWPinPosition() then
+      begin
+        btnStart.Enabled:=true;
+        btnStart.Caption:='Ismétel';
+        if isStartRequested() then
+          begin
+            setBackKseq(cycleType);
+            setMseq(11);
+            startRequest:= true;
+            setOutsWritten(true);
+          end;
+      end;
+
+
       if(isStepConditionOk(240)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('240. Alkatrész kivéve', clBlack);  //<---Üzenet lépésről
+            btnStart.Enabled:=false;
+            btnStart.Caption:='START';
             DMC := '';
             DMC_OK := false;
             lblDMC.Caption := 'no code';
@@ -14842,6 +14860,14 @@ begin
         else Result := 'Not Ok';
       exit;
     end;
+end;
+
+procedure TfrmMain.setBackKseq(cycleType: string);           //PM-25-0030
+begin
+  if cycleType = 'Meas' then begin k_seq := 0; exit; end;
+  if cycleType = 'Calib' then begin k_seq := 1; exit; end;
+  if cycleType = 'MinValid' then begin k_seq := 2; exit; end;
+  if cycleType = 'MaxValid' then begin k_seq := 3; exit; end;
 end;
 
 
