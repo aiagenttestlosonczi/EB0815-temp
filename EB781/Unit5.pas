@@ -400,9 +400,9 @@ begin
         nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
         robotInNames[nr] := robotInNames[nr] + keys[i];
       end;
-
     Robot_Input_Box.Items.Clear;
     for i := 0 to Length(robotInNames) - 1 do Robot_Input_Box.Items.Add(robotInNames[i]);
+
     Robot_Input_Box.Header[0] := true;
 
     //[ROBOT_Outputs-ertek]--------------------------------------

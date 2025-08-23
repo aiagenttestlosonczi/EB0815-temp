@@ -3229,7 +3229,9 @@ begin
   PathPanel.Left := w;
 
   StatusPanel.Width := w + PathPanel.Width + 5;
+
   StatusPanel.Left := St2Panel.Left - StatusPanel.Width;
+
 end;
 
 procedure TfrmMain.SetStatusWidth(sender: TPanel; var w: integer);
@@ -3294,7 +3296,8 @@ begin
   if PathPanel.Visible and (PathPanel.Color = Piros) then
     inc(result);
 
-  StatusPanel.Visible := (result > 0) or KapcsNOK.Visible;
+//  StatusPanel.Visible := (result > 0) or KapcsNOK.Visible;
+//StatusPanel.Visible := TRUE;
 
 end;
 
@@ -5377,17 +5380,19 @@ begin
     I_StopG	 := StrToInt((iniFile.ReadString('PLC_Inputs-ertek', 'I_StopG', '999')));
 
     //----ROBOT_Outputs-------------------------------------------------------------------------------------
-    RO_DoorClosed := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_DoorClosed', '999')));
-    RO_StartMeas_1 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_StartMeas_1', '999')));
-    RO_StartCalib := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_StartCalib', '999')));
-    RO_StartDmcRead := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_StartDmcRead', '999')));
+    RO_DoorClosed := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek', 'RO_DoorClosed', '999')));
+    RO_StartMeas_1 := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek', 'RO_StartMeas_1', '999')));
+    RO_StartCalib := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek', 'RO_StartCalib', '999')));
+    RO_StartDmcRead := StrToInt((iniFile.ReadString('ROBOT_Outputs-ertek', 'RO_StartDmcRead', '999')));
 //    RO_5 := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RO_5', '999')));
 
     //----ROBOT_Inputs-------------------------------------------------------------------------------------
+    RI_READY := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_READY', '999')));
     RI_BUSY := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_BUSY', '999')));
     RI_WpNotPresent := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpNotPresent', '999')));
     RI_CalNEEDED := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalNEEDED', '999')));
     RI_DmcNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_DmcNOK', '999')));
+    RI_DmcOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_DmcOK', '999')));
     RI_WpOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpOK', '999')));
     RI_WpNOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_WpNOK', '999')));
     RI_CalOK := StrToInt((iniFile.ReadString('ROBOT_Inputs-ertek', 'RI_CalOK', '999')));
@@ -5845,7 +5850,7 @@ begin
 
 
   SetupStatusPanel;
-  StatusPanel.visible := false;
+//  StatusPanel.visible := false;
 
   DevMode.Visible := DevMode.Checked;
   DevelopBox.Visible := DevMode.Checked;
@@ -11604,122 +11609,107 @@ end;
 
 procedure TfrmMain.Robot;
 var
-  r, c, Rcnt, Tcnt: integer;
-  p, RobotTemp, RITemp: UINT64;   //
-  Rx10, RefOut, RefIn: boolean;
+  c, Tcnt: integer;
+  p, RITemp, ROTemp: UINT64;
+  Rx10: boolean;
+  TempROut: Robot_puffer;
 begin
-  (*
-  if not  cbRobotRun.Checked then   exit;
 
-    Rx10:=false;
+  if not cbRobotRun.Checked then
+    exit;
 
-    RobotComm.CTS;       //port ellenőrzés
-    if not( Robotcomm.active and (GetLastError=0))  then  RobotPanel.Color:=Piros// Robot
-        else begin
-          c:=Robotcomm.ReadBufUsed;
-          Rx10:=(c =10);
-          if Rx10 then
-            try
-              Robotcomm.ReadBuf(RIn.CMD[0],10);
-              RobotPanel.Caption:='Rob'+ TikTak;
-            except;end
-            else RobotComm.Readbuf(s[1],999); //szemet
-          end;
+  Rx10 := false;
+
+  RobotComm.CTS;       //port ellenőrzés
+  if not (Robotcomm.active and (GetLastError = 0)) then
+    RobotPanel.Color := Piros
+  else
+  begin
+    c := Robotcomm.ReadBufUsed;
+    Rx10 := (c = 10);
+    if Rx10 then
+    try
+      Robotcomm.ReadBuf(RIn.CMD[0], 10);
+      RobotPanel.Caption := 'Rob' + TikTak;
+    except
+      ;
+    end
+    else
+      RobotComm.Readbuf(s[1], 999); //szemet
+  end;
 
 ///////////////////////////////////
 
 
-    if not Rx10 then           //nincs bejövő akkor szimulátor
-        begin
-          RIn.RIO:=0;
-        end;
+  if not Rx10 then
+    RIn.RIO := 0;       //nincs bejövő akkor szimulátor
 
-       if  form5.Visible and (form5.Robot_Direct_Input.checked=true)  then
-        try
+   // if PLCInp(I_darabUlek) then SetR2(RO_darabUlek)else ResetR2(RO_darabUlek); //R19 mérendő db ülék
+//    if PLCInp(I_EtalonUlek) then SetR2(RO_EtalonUlek)else ResetR2(RO_EtalonUlek); //R19 etalon ülék
+//    if PLCInp(I_ValminUlek) then SetR2(RO_ValminUlek)else ResetR2(RO_ValminUlek); //R19 Val_min ülék
+//    if PLCInp(I_ValmaxUlek) then SetR2(RO_ValmaxUlek)else ResetR2(RO_ValmaxUlek); //R19 Val_max ülék
 
-            RITemp:=0;
-            p:=1;
-            for c:=1 to Form5.R2SimBox.Items.Count-1 do
-                  begin
-                    if Form5.R2SimBox.Checked[c] then RITemp:= RITemp or p;
-                    p:=p shl 1;
-                  end;
-            RIn.RIO:=RIn.RIO or RITemp;
-        finally end;
+   //Prepae & write output---------
+  ROTemp := ROut.RIO;
+  if form5.Robot_Direct_Input.checked then
+    RIn.RIO := (RIn.RIO or Form5.ROBOTIN_SON) and Form5.ROBOTIN_SOFF;
+  if form5.Robot_Direct_out.checked then
+    ROTemp := (ROTemp or Form5.ROBOTOUT_SON) and Form5.ROBOTOUT_SOFF;
 
+  if (Form5.Visible) then
+  begin
+         //Robot input kijelzése
+    if not (RInLast = RIn.RIO) then
+    try
+      RInLast := RIn.RIO;
+      c := Form5.Robot_Input_box.Items.Count - 1;
+      if c > 64 then
+        c := 64;
+      p := RInLast;
 
+      for c := 1 to c do
+      begin
+        Form5.Robot_Input_box.Checked[c] := odd(p);
+        p := p shr 1;
+      end;
+    except
+      ;
+    end;
 
-   //write output---------
-
-   if not form5.Robot_Dircet_out.checked  then
-      TRY
-            if PLCInp(I_darabUlek) then SetR2(RO_darabUlek)else ResetR2(RO_darabUlek); //R19 mérendő db ülék
-            if PLCInp(I_EtalonUlek) then SetR2(RO_EtalonUlek)else ResetR2(RO_EtalonUlek); //R19 etalon ülék
-            if PLCInp(I_ValminUlek) then SetR2(RO_ValminUlek)else ResetR2(RO_ValminUlek); //R19 Val_min ülék
-            if PLCInp(I_ValmaxUlek) then SetR2(RO_ValmaxUlek)else ResetR2(RO_ValmaxUlek); //R19 Val_max ülék
-        EXCEPT;END
-      else
-        try
-          c:=Form5.GetRobotOutClick;
-          if ( c > 0) then
-            begin
-              begin
-              if Form5.Robot_Out_box.Checked[c] then begin SetR2(c)  ; end
-                                                else begin ResetR2(c); end;
-              end;
-              RefOut:=true;
-              end;
-        except;end;
-
-
-
-     //write robot IO
-     if not(RobotPanel.Color=Piros) then
-          begin
-            Rout.CMD:='RO';
-            Tcnt:=Robotcomm.WriteBuf(ROut.CMD[0],10);
-
-            if Rx10 then RobotPanel.Color:=Zold
-                    else RobotPanel.Color:=Sarga;
-
-          end;
+         //Robot kimenetek  kijelzése
+    if not (ROutLast = ROTemp) then
+    try
+      ROutLast := ROTemp;
+      p := ROTemp;
+      c := Form5.Robot_Out_box.Items.Count - 1;
+      if c > 64 then
+        c := 64;
+      for c := 1 to c do
+      begin
+        Form5.Robot_Out_box.Checked[c] := odd(p);
+        p := p shr 1;
+      end;
+    except
+      ;
+    end;
+  end;
 
 
-     ////////////////////////////////////
-     //Robot input kijelzése
 
-     if (Form5.Visible) and not (RInLast=RIn.RIO) then
-                    begin
-                       RInLast:=RIn.RIO;
-                        c:=Form5.Robot_Input_box.Items.Count-1;
-                        if c>64 then c:=64;
-                        p:= RInLast;
+      //write robot IO
+  if not (RobotPanel.Color = Piros) then
+  begin
+    TempROut.CMD := 'RO';
+    TempROut.RIO := ROTemp;
 
-                        for c:=1 to c do
-                            begin
-                                Form5.Robot_Input_box.Checked[c]:=odd(p);
-                                p:=p shr 1;
-                            end;
-                    end;
+    Tcnt := Robotcomm.WriteBuf(TempROut.CMD[0], 10);
 
-     ////////////////////////////////////
-     //Robot kimenetek  kijelzése
-     if form5.Visible and not form5.Robot_Dircet_out.Checked and (not (ROutLast=ROut.RIO) or RefOut )  then
-            try
-                ROutLast:=ROut.RIO;
-                begin
-                        c:=Form5.Robot_Out_box.Items.Count-1;
-                        if c>64 then c:=64;
-                        p:= ROutLast;//[1];
+    if Rx10 then
+      RobotPanel.Color := Zold
+    else
+      RobotPanel.Color := Sarga;
+  end;
 
-                        for c:=1 to c do
-                            begin
-                                Form5.Robot_Out_box.Checked[c]:=odd(p);
-                                p:=p shr 1;
-                            end;
-                    end;
-            except;end;
-   *)
 end;
 
 procedure TfrmMain.RobotengedelyezveSetup(Sender: TObject);
@@ -11758,11 +11748,13 @@ begin
   else
     CloseRobot(Sender);
 
-  if init then
-    exit;
+  if init then  exit;
+
 
   VTM_File.Writebool('Valtozok', 'RobotEngedelyezve', RobotEngedelyezve.checked);
+
   SetupStatusPanel;
+
 end;
 
 function TfrmMain.DispHist(var D, T: real; Digit: integer): string;       //D és mm s mm.00
@@ -13033,6 +13025,7 @@ var
 
 begin
   if not progSetupDone then exit;
+
 
   //LedRefresh();
 //---1. Vész stop ellenörzés------------------------------------------------------------------
