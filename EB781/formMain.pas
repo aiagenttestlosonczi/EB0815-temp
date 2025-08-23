@@ -6865,6 +6865,7 @@ begin
         begin                               //ellenőrzés ha minden adat kitöltve (mért -minta)> tűrés akkor hibás érték
           try
             DeltaKorr := strToFloatP(etabla.Cells[20, xs]);  // max aut korr
+            if DeltaKorr = 0 then continue;
 
             if not FTForm.KaliTest(xs, DeltaKorr) then
             begin
@@ -13551,7 +13552,6 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
 
             result := getJudgement();
-
             if RobotMod then sendResultsToRobot(result);
 
             if result = 'Ok' then resultColor := clGreen
@@ -13585,8 +13585,7 @@ end;
 
 procedure TfrmMain.sendResultsToRobot(resultStr : string);                 //PM-25-0030
 begin
-
-  if resultStr = 'Not OK' then
+  if resultStr <> 'Ok' then
     begin
       if not calibCycle then
         begin
@@ -14806,10 +14805,10 @@ end;
 procedure TfrmMain.setCycleType(i: integer);          //PM-25-0030
 begin
   case k_seq of
-    0:  setCycleType('Meas');
-    1:  setCycleType('Calib');
-    2:  setCycleType('MinValid');
-    3:  setCycleType('MaxValid');
+    0:  cycleType := 'Meas';
+    1:  cycleType := 'Calib';
+    2:  cycleType := 'MinValid';
+    3:  cycleType := 'MaxValid';
   end;
 
   if k_seq = 0 then calibCycle := false
