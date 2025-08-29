@@ -1473,6 +1473,7 @@ type
     procedure setCycleType(i: integer);          //PM-25-0030
     function getJudgement() : string;           //PM-25-0030
     procedure setBackKseq(cycleType: string);           //PM-25-0030
+    function isStartableWithoutPart(): boolean;   //PM-25-0030
 
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
@@ -13227,7 +13228,7 @@ begin
           end
         else
           begin
-            if isWpInMachine() then
+            if isWPinPosition() or isStartableWithoutPart() then
               begin
                 SetUzenet('Startra vár', clBlack);
                 btnCodeRead.Enabled := false;
@@ -14245,10 +14246,7 @@ end;
 
 function TfrmMain.isWPinPosition: boolean;		//PM-25-0030
 begin
-  if robotmod then result := PLCInp(I_darabUlek)
-    else if cbForbidStartWithoutWp.Checked then  result := PLCInp(I_darabUlek)
-            else result := True;
-
+  Result := PLCInp(I_darabUlek);
 end;
 
 function TfrmMain.isWpOUT(): boolean;		//PM-25-0030
@@ -14858,6 +14856,11 @@ begin
   if cycleType = 'MaxValid' then begin k_seq := 3; exit; end;
 end;
 
+function TfrmMain.isStartableWithoutPart(): boolean;   //PM-25-0030
+begin
+  Result := not cbForbidStartWithoutWp.Checked;
+end;
+
 
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030
 begin
@@ -14882,15 +14885,15 @@ begin
   case stepNr of
     //Mérés/Kalibrálás lépések:
     10:   begin Result :=  isEmOK() and not isWpInMachine() and isCodeReadRequested();                                  exit; end;
-    11:   begin Result :=  isEmOK() and isWpInMachine() and isStartRequested() and isCodeOK();                          exit; end;
+    11:   begin Result :=  isEmOK() and (isWPinPosition() or isStartableWithoutPart()) and isStartRequested() and isCodeOK();                          exit; end;
     20:   begin Result :=  isEmOK();                                                                                    exit; end;
     30:   begin Result :=  isEmOK() and isWpOUT() and isStockOPEN() and isRotationInPosition() and isCodeOK();          exit; end;
-    40:   begin Result :=  isEmOK() and isMachineBased() and isWPinPosition;                                            exit; end;
-    50:   begin Result :=  isEmOK() and isWPinPosition();                                                               exit; end;
-    60:   begin Result :=  isEmOK() and isWPinPosition();                                                               exit; end;
-    70:   begin Result :=  isEmOK() and isWPinPosition();                                                               exit; end;
-    80:   begin Result :=  isEmOK() and isWPinPosition and isStockCLOSED();                                             exit; end;
-    90:   begin Result :=  isEmOK() and isWPinPosition and isStockCLOSED();                                             exit; end;
+    40:   begin Result :=  isEmOK() and isMachineBased() and (isWPinPosition or isStartableWithoutPart());                                            exit; end;
+    50:   begin Result :=  isEmOK() and (isWPinPosition or isStartableWithoutPart());                                                               exit; end;
+    60:   begin Result :=  isEmOK() and (isWPinPosition or isStartableWithoutPart());                                                               exit; end;
+    70:   begin Result :=  isEmOK() and (isWPinPosition or isStartableWithoutPart());                                                               exit; end;
+    80:   begin Result :=  isEmOK() and (isWPinPosition or isStartableWithoutPart()) and isStockCLOSED();                                             exit; end;
+    90:   begin Result :=  isEmOK() and (isWPinPosition or isStartableWithoutPart()) and isStockCLOSED();                                             exit; end;
     100:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     110:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     120:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
@@ -14902,7 +14905,7 @@ begin
     171:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                  exit; end;
     180:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED() and isRotationInPosition();                                                  exit; end;
     190:  begin Result :=  isEmOK() and isWpOUT();                                                                      exit; end;
-//    200:  begin Result :=  isEmOK();                                                                                    exit; end;
+//    200:  begin Result :=  isEmOK();                                                                                      exit; end;
     210:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
     220:  begin Result :=  isEmOK();                                                                                    exit; end;
     230:  begin Result :=  isEmOK();                                                                                    exit; end;
