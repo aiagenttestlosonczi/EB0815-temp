@@ -13482,12 +13482,12 @@ begin
     end;
 
 
-    180:   //180.LÉPÉS: Kézi üzem - Csúcs nyit
+    180:   //180.LÉPÉS: Kézi üzem - Letolás be
       begin
         if(isStepConditionOk(180)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('180. Csúcs nyit', clBlack);  //<---Üzenet lépésről
-            Csucs_Nyit();
+            SetUzenet('180. Letolás be', clBlack);  //<---Üzenet lépésről
+            Letolas_BE();
             setOutsWritten(true);
             setMseq(190);
             exit;
@@ -13499,27 +13499,13 @@ begin
       begin
         if(isStepConditionOk(190)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('190. Munkadarab űlékre', clBlack);  //<---Üzenet lépésről
-            Letolas_BE();
-            setOutsWritten(true);
-            setMseq(200);
-            exit;
-          end;
-      end;
-
-
-    200:   //200.LÉPÉS: Kézi üzem - Várakozás
-      begin
-        if(isStepConditionOk(200)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('200. Darab letolára várakozás', clBlack);  //<---Üzenet lépésről
-            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+            SetUzenet('190. Csúcs nyit', clBlack);  //<---Üzenet lépésről
+            Csucs_Nyit();
             setOutsWritten(true);
             setMseq(210);
             exit;
           end;
       end;
-
 
     210:   //210.LÉPÉS: Kézi üzem - MD. letoló vissza
       begin
@@ -14911,10 +14897,10 @@ begin
     150:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     160:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     170:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isRoughnessDone();                             exit; end;
-    171:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                   exit; end;
+    171:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                  exit; end;
     180:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED() and isRotationInPosition();                                                  exit; end;
-    190:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
-    200:  begin Result :=  isEmOK();                                                                                    exit; end;
+    190:  begin Result :=  isEmOK() and isWpOUT();                                                                      exit; end;
+//    200:  begin Result :=  isEmOK();                                                                                    exit; end;
     210:  begin Result :=  isEmOK() and isWpOUT() and isStockOPEN();                                                    exit; end;
     220:  begin Result :=  isEmOK();                                                                                    exit; end;
     230:  begin Result :=  isEmOK();                                                                                    exit; end;
