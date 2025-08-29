@@ -801,7 +801,6 @@ type
     lbLogOutTimes: TListBox;           //PM-25-0021
     btnAddLogOutTime: TColorButton;    //PM-25-0021
     btnRemLogOutTime: TColorButton;
-    btnTESZT: TButton;
     btnStockCleanOn: TButton;
     btnStockCleanOFF: TButton;
     btnCodeRead: TAdvToolButton;
@@ -816,7 +815,9 @@ type
     checkBoxok: TAdvTabSheet;
     edtBr: TEdit;
     edtSnr: TEdit;
-    btnMxPause: TButton;                             //PM-25-0024
+    btnMxPause: TButton;
+    btnTESZT: TButton;
+    rgMeasUntil: TRadioGroup;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1504,7 +1505,8 @@ type
     procedure btnNextStepClick(Sender: TObject);
     procedure btnCodeReadClick(Sender: TObject);
     procedure setCodeReadReqest(b: boolean);
-    procedure btnMxPauseClick(Sender: TObject);    //PM-25-0030
+    procedure btnMxPauseClick(Sender: TObject);
+    procedure rgMeasUntilClick(Sender: TObject);    //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -5549,6 +5551,7 @@ begin
     AutoRestart.checked := VTM_File.readbool('Valtozok', 'AutRestart', false);
     TouchEn.Checked := VTM_File.Readbool('Valtozok', 'TouchEn', true);
     WatchDog.checked := VTM_File.Readbool('Valtozok', 'MIdoFelugyelet', true);
+    rgMeasUntil.ItemIndex := VTM_File.ReadInteger('Valtozok', 'MeresKeszHa',0);
     MintakerekPozicio.checked := VTM_File.Readbool('Valtozok', 'MintakerekFelugyelet', false);
     NincsFogutes.checked := VTM_File.Readbool('Valtozok', 'NincsFogutes', false);
     NincsZegerFigyeles.checked := VTM_File.Readbool('Valtozok', 'NincsZegerFigyeles', false);
@@ -8873,7 +8876,8 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  LastCheckedHour:= -1;
+  showmessage(IntToStr(rgMeasUntil.ItemIndex));
+  showmessage(rgMeasUntil.Items[rgMeasUntil.ItemIndex]);
 end;
 
 
@@ -13400,6 +13404,7 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('120. -ciklusDesc-', clBlack);  //<---Üzenet lépésről
             startMeas();
+            if isRotationInPosition() then sleep(200); //Ha még nem forgott le a motor a jeladórol akkor várunk kicsit
             setOutsWritten(true);
             setMseq(130);
             exit;
@@ -14755,6 +14760,11 @@ begin
   resetR2(RI_WpOK);
 end;
 
+procedure TfrmMain.rgMeasUntilClick(Sender: TObject);
+begin
+  VTM_File.WriteInteger('Valtozok', 'MeresKeszHa', rgMeasUntil.ItemIndex);
+end;
+
 procedure TfrmMain.setWpNotOkToRobot();             //PM-25-0030
 begin
   setR2(RI_WpNOK);
@@ -14879,9 +14889,7 @@ begin
 
   Result := false;
 
-
   if outsWritten then exit;
-
 
   case stepNr of
     //Mérés/Kalibrálás lépések:
