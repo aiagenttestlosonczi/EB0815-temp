@@ -768,6 +768,10 @@ object frmMain: TfrmMain
       TextColor = 12490615
       OnEnter = TabbelepShow
       OnShow = TabbelepShow
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       DesignSize = (
         1404
         892)
@@ -17175,6 +17179,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object GroupBox10: TAdvGroupBox
         Left = -2
         Top = 3
@@ -18384,6 +18392,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object Button37: TButton
         Left = 671
         Top = 325
@@ -19313,6 +19325,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object GroupBox9: TAdvGroupBox
             Left = 3
             Top = 4
@@ -19868,6 +19884,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object DMC3: TLabel
             Left = 237
             Top = 208
@@ -19969,6 +19989,10 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = PLCOUTTabShow
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object cbPLCDirect: TCheckBox
             Left = 12
             Top = 23
@@ -20605,6 +20629,10 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnEnter = TabmeresEnter
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       DesignSize = (
         1404
         892)
@@ -21611,8 +21639,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -1781
-          Width = 0
+          Top = -1873
+          Width = -23
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21631,6 +21659,8 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
+          ExplicitTop = -1850
+          ExplicitWidth = 0
           object EtalonDiagram: TImage
             Left = 14
             Top = 23
@@ -22651,6 +22681,10 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
+              ExplicitLeft = 0
+              ExplicitTop = 0
+              ExplicitWidth = 0
+              ExplicitHeight = 0
               object MernokBox: TAdvGroupBox
                 Left = 3
                 Top = 3
@@ -22798,6 +22832,10 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
+              ExplicitLeft = 0
+              ExplicitTop = 0
+              ExplicitWidth = 0
+              ExplicitHeight = 0
               object Panel3: TPanel
                 Left = 0
                 Top = 0
@@ -23302,6 +23340,10 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
+              ExplicitLeft = 0
+              ExplicitTop = 0
+              ExplicitWidth = 0
+              ExplicitHeight = 0
               object Label11: TLabel
                 Left = 5
                 Top = 226
@@ -23567,6 +23609,10 @@ object frmMain: TfrmMain
               TabColor = 4797474
               TabColorTo = clNone
               TextColor = 12490615
+              ExplicitLeft = 0
+              ExplicitTop = 0
+              ExplicitWidth = 0
+              ExplicitHeight = 0
               DesignSize = (
                 1786
                 306)
@@ -24369,6 +24415,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object SPanel: TPanel
         Left = 0
         Top = 0
@@ -24553,6 +24603,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object PageControl2: TAdvPageControl
         Left = 0
         Top = 0
@@ -24589,6 +24643,10 @@ object frmMain: TfrmMain
           TabColorTo = clNone
           TextColor = 12490615
           OnShow = TabSheet2Show
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           DesignSize = (
             1396
             863)
@@ -25254,6 +25312,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object GroupBox2: TAdvGroupBox
             Left = 9
             Top = 3
@@ -27072,8 +27134,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 12
+          ExplicitLeft = 0
           ExplicitTop = 28
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object AdvGroupBox1: TAdvGroupBox
             Left = 16
             Top = 3
@@ -27438,7 +27502,7 @@ object frmMain: TfrmMain
               Left = 709
               Top = 8
               Width = 350
-              Height = 212
+              Height = 218
               Caption = 'Meter Config'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clInfoBk
@@ -27448,10 +27512,10 @@ object frmMain: TfrmMain
               ParentFont = False
               TabOrder = 18
               object edtMeterKey: TValueListEditor
-                Left = 18
+                Left = 17
                 Top = 18
                 Width = 224
-                Height = 188
+                Height = 194
                 FixedCols = 1
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clBlack
@@ -27467,12 +27531,14 @@ object frmMain: TfrmMain
                   'Tooth_Sensor_Cnt=1'
                   'MtablaRowHigh=26'
                   'MtablaFontSize=11'
-                  'MertPontokSzama=100')
+                  'MertPontokSzama=100'
+                  'MeresSzamoltElig=2')
                 TabOrder = 0
                 ColWidths = (
                   150
                   68)
                 RowHeights = (
+                  18
                   18
                   18
                   18
@@ -27773,7 +27839,7 @@ object frmMain: TfrmMain
             end
             object btnTESZT: TButton
               Left = 896
-              Top = 324
+              Top = 347
               Width = 80
               Height = 27
               Caption = 'btnTESZT'
@@ -27782,8 +27848,8 @@ object frmMain: TfrmMain
               OnClick = btnTESZTClick
             end
             object rgMeasUntil: TRadioGroup
-              Left = 708
-              Top = 227
+              Left = 709
+              Top = 226
               Width = 299
               Height = 75
               Caption = 'M'#233'rt pont r'#246'gz'#237't'#233's'
@@ -27811,6 +27877,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           inline FOG1: TFOG21
             Left = 0
             Top = 0
@@ -28854,6 +28924,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           inline FOG2: TFOG21
             Left = 0
             Top = 0
@@ -29880,6 +29954,10 @@ object frmMain: TfrmMain
       TabColorTo = clNone
       TextColor = 12490615
       OnExit = d_ment
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object D_tabla: TAdvStringGrid
         Tag = 1
         Left = 19
@@ -30052,6 +30130,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object Label12: TLabel
         Left = 391
         Top = 417
@@ -40997,8 +41079,8 @@ object frmMain: TfrmMain
     object TouchKey: TAdvTouchKeyboard
       Left = 8
       Top = 76
-      Width = 432
-      Height = 549
+      Width = 160
+      Height = 200
       Margins.Left = 5
       Margins.Bottom = 5
       Align = alClient
@@ -41337,7 +41419,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 279
+      Width = 271
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41753,7 +41835,7 @@ object frmMain: TfrmMain
     Left = 124
     Top = 682
     Bitmap = {
-      494C0101040094007C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C0101040094008C0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

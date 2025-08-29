@@ -58,7 +58,6 @@ uses
   Splash := TSplash.Create(nil) ; Splash.Show; Splash.Update;
 
 
-
   Application.CreateForm(TfrmMain, frmMain);
   Application.CreateForm(TFTForm, FTForm);
   Application.CreateForm(TForm5, Form5);

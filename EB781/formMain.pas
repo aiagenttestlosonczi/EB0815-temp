@@ -1400,6 +1400,9 @@ type
     function isRCalibRequested(): boolean;		  //PM-25-0030
     function isRoughnessDone(): boolean;		    //PM-25-0030
     function isMeasDone(): boolean;		          //PM-25-0030
+    procedure startToWatchRotPozEdge();           //PM-25-0030
+    function isRotPozEdge(edgeType : string): boolean;           //PM-25-0030
+    function getMeasUntilConditionAsInt():integer;       //PM-25-0030
     function isStopRequested(): boolean;		    //PM-25-0030
 
     function isCodeReadRequested(): Boolean;                        //PM-25-0030
@@ -1578,6 +1581,8 @@ var
   jumpToNextStep: boolean;                      //PM-25-0030
   calibCycle: boolean;                          //PM-25-0030
   cycleType: string = 'n.a';                            //PM-25-0030
+  prevRotPosStatus: boolean;                      //PM-25-0030
+  edgeCounter : integer = 0;                    //PM-25-0030
 
   //------IO-k--------------------------PM-25-0017----------
   //PLC, Robot inputok változói
@@ -5422,6 +5427,7 @@ var
   ds: char;
   AChar: AnsiChar;
 begin
+  test(IntToStr(edgeCounter));
   setMseq(3000);
   setAutoLogoutParameters();  //PM-25-0021
   setPlcVariables();
@@ -8956,9 +8962,15 @@ begin
   except
   end;
   try           //PM-25-0030
-    p := VTM_File.ReadInteger('MPars', 'P8', 100);      //Mtabla font size
+    p := VTM_File.ReadInteger('MPars', 'P8', 100);      //Mtabla merendo pontok szama
     edtMeterKey.Cells[1, 8] := IntToStr(p);
     mx_meresszam := p;
+  except
+  end;
+  try           //PM-25-0030
+    p := VTM_File.ReadInteger('MPars', 'P9', 2);      //Mtabla font merendo elek szama
+    edtMeterKey.Cells[1, 9] := IntToStr(p);
+
   except
   end;
 
@@ -13404,7 +13416,8 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('120. -ciklusDesc-', clBlack);  //<---Üzenet lépésről
             startMeas();
-            if isRotationInPosition() then sleep(200); //Ha még nem forgott le a motor a jeladórol akkor várunk kicsit
+            if getMeasUntilConditionAsInt() = 0 then startToWatchRotPozEdge();
+
             setOutsWritten(true);
             setMseq(130);
             exit;
@@ -13940,6 +13953,7 @@ begin
 //Tapintó adatok csak addig kerülnek át az r_puff-ba amíg Mx<Mx_meresszam
 //Mx automatikusan inkrementálódik minden tapintó oolvasásnál, de HS<>1-gyel
 //biztosan elkerülhető az r_puff akaratlan írása.
+
   mxTemp := mx;
   HS := 1;
 end;
@@ -14340,9 +14354,56 @@ begin
 end;
 
 function TfrmMain.isMeasDone(): boolean;		//PM-25-0030
+var
+  condition : integer;
 begin
-  result := Mx >= Mx_meresszam;
+  condition := rgMeasUntil.ItemIndex;
+  case condition of
+    0: result := isRotPozEdge('DOWN');
+    1: result := Mx >= Mx_meresszam;
+  end;
+
+
 end;
+
+procedure TfrmMain.startToWatchRotPozEdge();           //PM-25-0030
+begin
+  prevRotPosStatus := isRotationInPosition();
+end;
+
+function TfrmMain.isRotPozEdge(edgeType : string): boolean;           //PM-25-0030
+var
+  currentStatus : boolean;
+  maxEdgeCount : integer;
+begin
+  currentStatus := isRotationInPosition();
+  maxEdgeCount := StrToInt(edtMeterKey.cells[1,9]);
+
+  if edgeType = 'DOWN' then
+    if prevRotPosStatus and not currentStatus then Inc(edgeCounter);
+
+  if edgeType = 'UP' then
+    if not prevRotPosStatus and currentStatus then Inc(edgeCounter);
+
+  prevRotPosStatus := currentStatus;
+
+  if edgeCounter >= maxEdgeCount then
+    begin
+      result := true;
+      edgeCounter := 0;
+    end
+  else result := false;
+
+end;
+
+function TfrmMain.getMeasUntilConditionAsInt():integer;       //PM-25-0030
+begin
+//Motor pozicio lefutó éléig -> 0
+//Fent beállított pontszámig -> 1
+
+  result := rgMeasUntil.ItemIndex;
+end;
+
 
 function TfrmMain.isStopRequested(): boolean;		//PM-25-0030
 begin
