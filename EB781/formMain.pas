@@ -14245,8 +14245,10 @@ end;
 
 function TfrmMain.isWPinPosition: boolean;		//PM-25-0030
 begin
-  if cbForbidStartWithoutWp.Checked then  result := PLCInp(I_darabUlek)
-  else result := True;
+  if robotmod then result := PLCInp(I_darabUlek)
+    else if cbForbidStartWithoutWp.Checked then  result := PLCInp(I_darabUlek)
+            else result := True;
+
 end;
 
 function TfrmMain.isWpOUT(): boolean;		//PM-25-0030
