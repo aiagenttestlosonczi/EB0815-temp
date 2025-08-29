@@ -1,6 +1,6 @@
 
  Start         Length     Name                   Class
- 0001:00401000 00332414H .text                   CODE
+ 0001:00401000 00332394H .text                   CODE
  0002:00734000 00004598H .itext                  ICODE
  0003:00739000 00013158H .data                   DATA
  0004:0074D000 0018D0FCH .bss                    BSS
@@ -278,10 +278,10 @@ Detailed map of segments
  0001:002F6304 000017C7 C=CODE     S=.text    G=(none)   M=SHDocVw  ACBP=A9
  0001:002F7ACC 000001D1 C=CODE     S=.text    G=(none)   M=WebHelp  ACBP=A9
  0001:002F7CA0 00000252 C=CODE     S=.text    G=(none)   M=Unit9    ACBP=A9
- 0001:002F7EF4 000395C1 C=CODE     S=.text    G=(none)   M=formMain ACBP=A9
- 0001:003314B8 00000384 C=CODE     S=.text    G=(none)   M=Unit1    ACBP=A9
- 0001:0033183C 000001B8 C=CODE     S=.text    G=(none)   M=SPlashUnit ACBP=A9
- 0001:003319F4 00000A20 C=CODE     S=.text    G=(none)   M=METRIX_EB078100 ACBP=A9
+ 0001:002F7EF4 00039541 C=CODE     S=.text    G=(none)   M=formMain ACBP=A9
+ 0001:00331438 00000384 C=CODE     S=.text    G=(none)   M=Unit1    ACBP=A9
+ 0001:003317BC 000001B8 C=CODE     S=.text    G=(none)   M=SPlashUnit ACBP=A9
+ 0001:00331974 00000A20 C=CODE     S=.text    G=(none)   M=METRIX_EB078100 ACBP=A9
  0002:00000000 000000AE C=ICODE    S=.itext   G=(none)   M=System   ACBP=A9
  0002:000000B0 00000011 C=ICODE    S=.itext   G=(none)   M=Windows  ACBP=A9
  0002:000000C4 00000094 C=ICODE    S=.itext   G=(none)   M=SysUtils ACBP=A9
@@ -10026,7 +10026,7 @@ Detailed map of segments
  0003:000121AC       formMain.FFKikapcsolva
  0003:0001220C       formMain.FHiba
  0001:00300340       formMain.FileNow
- 0001:00331274       formMain.Finalization
+ 0001:003311F4       formMain.Finalization
  0003:000121CC       formMain.FlagLeft
  0004:0018A328       formMain.FogErrCnt
  0003:000121E4       formMain.FOG_sen0
@@ -10368,7 +10368,7 @@ Detailed map of segments
  0001:00327D04       formMain.TfrmMain.chkLicence
  0001:0031BBE0       formMain.TfrmMain.chkLogClick
  0001:0032A124       formMain.TfrmMain.ChmCalculatorClick
- 0001:00330560       formMain.TfrmMain.clearDMC
+ 0001:00330524       formMain.TfrmMain.clearDMC
  0001:0031ECFC       formMain.TfrmMain.ClearMotorCnt
  0001:002FECB4       formMain.TfrmMain.clickElhuzasteszt
  0001:00312094       formMain.TfrmMain.CloseAirgege
@@ -10379,7 +10379,7 @@ Detailed map of segments
  0001:00321F44       formMain.TfrmMain.CloseSJ220
  0001:00318D9C       formMain.TfrmMain.Clrd
  0001:00318F40       formMain.TfrmMain.CntTeszt
- 0001:0032F3E8       formMain.TfrmMain.codeReading
+ 0001:0032F3AC       formMain.TfrmMain.codeReading
  0001:0031BC28       formMain.TfrmMain.CommNaploClick
  0001:003043B0       formMain.TfrmMain.ConnectSQL
  0001:00304AE0       formMain.TfrmMain.ConnectSQLDisconnect
@@ -10391,10 +10391,10 @@ Detailed map of segments
  0001:00304B00       formMain.TfrmMain.CreateLogTable_t16
  0001:00305338       formMain.TfrmMain.CRelativeClick
  0001:0031E9A0       formMain.TfrmMain.CsakAjtoZarvaClick
- 0001:0032FC38       formMain.TfrmMain.Csucs_Nyit
- 0001:0032FC10       formMain.TfrmMain.Csucs_Zar
- 0001:0032FC60       formMain.TfrmMain.Darab_BE
- 0001:0032FC88       formMain.TfrmMain.Darab_KI
+ 0001:0032FBFC       formMain.TfrmMain.Csucs_Nyit
+ 0001:0032FBD4       formMain.TfrmMain.Csucs_Zar
+ 0001:0032FC24       formMain.TfrmMain.Darab_BE
+ 0001:0032FC4C       formMain.TfrmMain.Darab_KI
  0001:0031A26C       formMain.TfrmMain.datMentes
  0001:002FEDF8       formMain.TfrmMain.debugListMseq
  0001:0030382C       formMain.TfrmMain.DeleteTabla
@@ -10402,11 +10402,11 @@ Detailed map of segments
  0001:00303918       formMain.TfrmMain.DevModeClick
  0001:003188B4       formMain.TfrmMain.diagram
  0001:003187BC       formMain.TfrmMain.diagramSPV
- 0001:0032CF94       formMain.TfrmMain.disableStart
+ 0001:0032CF58       formMain.TfrmMain.disableStart
  0001:00326B88       formMain.TfrmMain.DispHist
  0001:00326F90       formMain.TfrmMain.DMCKellClick
- 0001:0032EFA8       formMain.TfrmMain.dmcNotokToRobot
- 0001:0032EF64       formMain.TfrmMain.dmcOkToRobot
+ 0001:0032EF6C       formMain.TfrmMain.dmcNotokToRobot
+ 0001:0032EF28       formMain.TfrmMain.dmcOkToRobot
  0001:00309398       formMain.TfrmMain.DMC_Replace
  0001:00318B60       formMain.TfrmMain.Dot
  0001:00318CBC       formMain.TfrmMain.DTorles
@@ -10437,7 +10437,7 @@ Detailed map of segments
  0001:00329CC0       formMain.TfrmMain.edtTestKodMouseUp
  0001:003138F4       formMain.TfrmMain.EgySor19
  0001:002FE784       formMain.TfrmMain.ElhuzasTest
- 0001:0032CF70       formMain.TfrmMain.enableStart
+ 0001:0032CF34       formMain.TfrmMain.enableStart
  0001:00313948       formMain.TfrmMain.EntertoTab
  0001:003272C0       formMain.TfrmMain.ErdessegC1
  0001:003272DC       formMain.TfrmMain.ErdessegC2
@@ -10457,32 +10457,32 @@ Detailed map of segments
  0001:0031FDEC       formMain.TfrmMain.etalon_meres
  0001:0031C9F8       formMain.TfrmMain.etelonEllclk
  0001:003101F8       formMain.TfrmMain.EtoltPrb
- 0001:0032DC54       formMain.TfrmMain.evaluateMeas
+ 0001:0032DC18       formMain.TfrmMain.evaluateMeas
  0001:003109CC       formMain.TfrmMain.E_Betolt
  0001:00316AF8       formMain.TfrmMain.e_mentes
  0001:003111B8       formMain.TfrmMain.E_Tablasortorles
  0001:00314924       formMain.TfrmMain.e_tolt2022
  0001:00302A5C       formMain.TfrmMain.fejlec
- 0001:0032FE90       formMain.TfrmMain.FFBe
- 0001:0032FEB0       formMain.TfrmMain.FFKi
+ 0001:0032FE54       formMain.TfrmMain.FFBe
+ 0001:0032FE74       formMain.TfrmMain.FFKi
  0001:00319C6C       formMain.TfrmMain.FileNameCheck
  0001:00319CB4       formMain.TfrmMain.FindLNG
  0001:00312110       formMain.TfrmMain.FOG1Openlick
  0001:00312508       formMain.TfrmMain.FOG2Openlick
  0001:00322024       formMain.TfrmMain.FOGProc
  0001:002FF890       formMain.TfrmMain.FOGSenTablaInit
- 0001:0032FCB0       formMain.TfrmMain.Forgas_START
- 0001:0032FCC4       formMain.TfrmMain.Forgas_STOP
+ 0001:0032FC74       formMain.TfrmMain.Forgas_START
+ 0001:0032FC88       formMain.TfrmMain.Forgas_STOP
  0001:00317228       formMain.TfrmMain.FormClose
  0001:0031A020       formMain.TfrmMain.formcloseQuery
  0001:0030C738       formMain.TfrmMain.FormCreate
  0001:0030FD08       formMain.TfrmMain.FormResize
  0001:002FF79C       formMain.TfrmMain.FormsInit
- 0001:003306A4       formMain.TfrmMain.getJudgement
+ 0001:00330668       formMain.TfrmMain.getJudgement
  0001:0032B4B0       formMain.TfrmMain.getMetrixInVarNames
  0001:0032B4D8       formMain.TfrmMain.getMetrixOutVarNames
- 0001:0032CFD0       formMain.TfrmMain.getMseq
- 0001:0032D000       formMain.TfrmMain.getOutsWritten
+ 0001:0032CF94       formMain.TfrmMain.getMseq
+ 0001:0032CFC4       formMain.TfrmMain.getOutsWritten
  0001:003060F0       formMain.TfrmMain.HNSSaveIni
  0001:0031ADA8       formMain.TfrmMain.HosszElhuzas_BE
  0001:0031ADC0       formMain.TfrmMain.HosszElhuzas_KI
@@ -10494,30 +10494,30 @@ Detailed map of segments
  0001:0032B9E8       formMain.TfrmMain.isCalibNeeded
  0001:0032BAD8       formMain.TfrmMain.isCalibNeededSoon
  0001:0032BC4C       formMain.TfrmMain.isCalibrationOK
- 0001:0032F374       formMain.TfrmMain.isCodeOK
- 0001:0032F38C       formMain.TfrmMain.isCodeReadRequested
- 0001:0032F178       formMain.TfrmMain.isEmergency
- 0001:0032F154       formMain.TfrmMain.isEmOK
+ 0001:0032F338       formMain.TfrmMain.isCodeOK
+ 0001:0032F350       formMain.TfrmMain.isCodeReadRequested
+ 0001:0032F13C       formMain.TfrmMain.isEmergency
+ 0001:0032F118       formMain.TfrmMain.isEmOK
  0001:0032B6B0       formMain.TfrmMain.isItNewMseq
- 0001:0032EF88       formMain.TfrmMain.isjumpToNextStep
- 0001:0032EFB4       formMain.TfrmMain.isMachineBased
+ 0001:0032EF4C       formMain.TfrmMain.isjumpToNextStep
+ 0001:0032EF78       formMain.TfrmMain.isMachineBased
  0001:0032B6EC       formMain.TfrmMain.isMachineWaitingForPart
- 0001:0032F310       formMain.TfrmMain.isMeasDone
- 0001:0032FE6C       formMain.TfrmMain.ispushDownActive
- 0001:0032F2B4       formMain.TfrmMain.isRCalibRequested
+ 0001:0032F2D4       formMain.TfrmMain.isMeasDone
+ 0001:0032FE30       formMain.TfrmMain.ispushDownActive
+ 0001:0032F278       formMain.TfrmMain.isRCalibRequested
  0001:00327440       formMain.TfrmMain.isRMeasNeeded
- 0001:0032F130       formMain.TfrmMain.isRotationInPosition
- 0001:0032F2D4       formMain.TfrmMain.isRoughnessDone
- 0001:00330954       formMain.TfrmMain.isStartableWithoutPart
- 0001:0032F230       formMain.TfrmMain.isStartRequested
- 0001:003309C0       formMain.TfrmMain.isStepConditionOk
- 0001:0032F0F0       formMain.TfrmMain.isStockCLOSED
- 0001:0032F0B0       formMain.TfrmMain.isStockOPEN
- 0001:0032F330       formMain.TfrmMain.isStopRequested
- 0001:0032F070       formMain.TfrmMain.isWpIN
- 0001:0033097C       formMain.TfrmMain.isWpInMachine
- 0001:0032F00C       formMain.TfrmMain.isWPinPosition
- 0001:0032F030       formMain.TfrmMain.isWpOUT
+ 0001:0032F0F4       formMain.TfrmMain.isRotationInPosition
+ 0001:0032F298       formMain.TfrmMain.isRoughnessDone
+ 0001:00330918       formMain.TfrmMain.isStartableWithoutPart
+ 0001:0032F1F4       formMain.TfrmMain.isStartRequested
+ 0001:00330984       formMain.TfrmMain.isStepConditionOk
+ 0001:0032F0B4       formMain.TfrmMain.isStockCLOSED
+ 0001:0032F074       formMain.TfrmMain.isStockOPEN
+ 0001:0032F2F4       formMain.TfrmMain.isStopRequested
+ 0001:0032F034       formMain.TfrmMain.isWpIN
+ 0001:00330940       formMain.TfrmMain.isWpInMachine
+ 0001:0032EFD0       formMain.TfrmMain.isWPinPosition
+ 0001:0032EFF4       formMain.TfrmMain.isWpOUT
  0001:00312E7C       formMain.TfrmMain.JRKclose
  0001:0031291C       formMain.TfrmMain.JRKOpenlick
  0001:0031DED8       formMain.TfrmMain.KalibgyakExit
@@ -10540,18 +10540,18 @@ Detailed map of segments
  0001:0031C040       formMain.TfrmMain.KodVegExit
  0001:00313EC8       formMain.TfrmMain.kteszt_AF
  0001:0031ECAC       formMain.TfrmMain.Label54Click
- 0001:00330054       formMain.TfrmMain.LedOFF
- 0001:0032FF00       formMain.TfrmMain.LedRefresh
+ 0001:00330018       formMain.TfrmMain.LedOFF
+ 0001:0032FEC4       formMain.TfrmMain.LedRefresh
  0001:0032B620       formMain.TfrmMain.LedStart_1_BE
  0001:0032B638       formMain.TfrmMain.LedStart_1_KI
  0001:0032B650       formMain.TfrmMain.LedStart_2_BE
  0001:0032B668       formMain.TfrmMain.LedStart_2_KI
  0001:0032B680       formMain.TfrmMain.LedSTOP_BE
  0001:0032B698       formMain.TfrmMain.LedSTOP_KI
- 0001:0032FE54       formMain.TfrmMain.Letolas_BE
- 0001:0032FE3C       formMain.TfrmMain.Letolas_KI
- 0001:0032FED0       formMain.TfrmMain.Levego_BE
- 0001:0032FEE8       formMain.TfrmMain.Levego_KI
+ 0001:0032FE18       formMain.TfrmMain.Letolas_BE
+ 0001:0032FE00       formMain.TfrmMain.Letolas_KI
+ 0001:0032FE94       formMain.TfrmMain.Levego_BE
+ 0001:0032FEAC       formMain.TfrmMain.Levego_KI
  0001:003287C4       formMain.TfrmMain.Lftofile
  0001:003089E0       formMain.TfrmMain.LoadAktTend
  0001:00307E64       formMain.TfrmMain.LoadEtalLog
@@ -10643,8 +10643,8 @@ Detailed map of segments
  0001:0030A970       formMain.TfrmMain.PLC_INPOL
  0001:0032B720       formMain.TfrmMain.PLC_Proc
  0001:0032BCA8       formMain.TfrmMain.PLC_Proc_Measure
- 0001:0032D7E8       formMain.TfrmMain.PLC_Proc_RoughnessCalib
- 0001:0032D018       formMain.TfrmMain.PLC_Proc_ShutDown
+ 0001:0032D7AC       formMain.TfrmMain.PLC_Proc_RoughnessCalib
+ 0001:0032CFDC       formMain.TfrmMain.PLC_Proc_ShutDown
  0001:003065B0       formMain.TfrmMain.PLC_Reset
  0001:00306588       formMain.TfrmMain.PLC_set
  0001:00306780       formMain.TfrmMain.pl_TopMouseDown
@@ -10668,20 +10668,20 @@ Detailed map of segments
  0001:0032A2EC       formMain.TfrmMain.RefressMSS
  0001:00302980       formMain.TfrmMain.RemoveFonts
  0001:0031ED68       formMain.TfrmMain.resetAllOutpts
- 0001:0033052C       formMain.TfrmMain.resetAllResultsToRobot
- 0001:003309A0       formMain.TfrmMain.resetAllRobotOutputs
- 0001:00330354       formMain.TfrmMain.resetBusyToRobot
+ 0001:003304F0       formMain.TfrmMain.resetAllResultsToRobot
+ 0001:00330964       formMain.TfrmMain.resetAllRobotOutputs
+ 0001:00330318       formMain.TfrmMain.resetBusyToRobot
  0001:0032BB08       formMain.TfrmMain.resetCalibNeededToRobot
- 0001:003303B4       formMain.TfrmMain.resetCalNeededToRobot
- 0001:00330514       formMain.TfrmMain.resetCalNotOkToRobot
- 0001:003304D4       formMain.TfrmMain.resetCalOkToRobot
- 0001:003303E4       formMain.TfrmMain.resetDmcNokToRobot
- 0001:00330414       formMain.TfrmMain.resetDmcOkToRobot
- 0001:00330384       formMain.TfrmMain.resetPartPresentToRobot
+ 0001:00330378       formMain.TfrmMain.resetCalNeededToRobot
+ 0001:003304D8       formMain.TfrmMain.resetCalNotOkToRobot
+ 0001:00330498       formMain.TfrmMain.resetCalOkToRobot
+ 0001:003303A8       formMain.TfrmMain.resetDmcNokToRobot
+ 0001:003303D8       formMain.TfrmMain.resetDmcOkToRobot
+ 0001:00330348       formMain.TfrmMain.resetPartPresentToRobot
  0001:00307310       formMain.TfrmMain.ResetR2
- 0001:00330324       formMain.TfrmMain.resetReadyToRobot
- 0001:00330494       formMain.TfrmMain.resetWpNotOkToRobot
- 0001:00330454       formMain.TfrmMain.resetWpOkToRobot
+ 0001:003302E8       formMain.TfrmMain.resetReadyToRobot
+ 0001:00330458       formMain.TfrmMain.resetWpNotOkToRobot
+ 0001:00330418       formMain.TfrmMain.resetWpOkToRobot
  0001:00326548       formMain.TfrmMain.Robot
  0001:00307274       formMain.TfrmMain.Robot2Inp
  0001:003269E0       formMain.TfrmMain.RobotengedelyezveSetup
@@ -10701,40 +10701,40 @@ Detailed map of segments
  0001:00308678       formMain.TfrmMain.SavePLCIO
  0001:003089B4       formMain.TfrmMain.SavePLCIObtn
  0001:0031EDE4       formMain.TfrmMain.SelCNC
- 0001:0032CE90       formMain.TfrmMain.sendResultsToRobot
+ 0001:0032CE54       formMain.TfrmMain.sendResultsToRobot
  0001:002FE0D8       formMain.TfrmMain.setAutoLogoutParameters
- 0001:00330838       formMain.TfrmMain.setBackKseq
- 0001:0033033C       formMain.TfrmMain.setBusyToRobot
+ 0001:003307FC       formMain.TfrmMain.setBackKseq
+ 0001:00330300       formMain.TfrmMain.setBusyToRobot
  0001:0032BAF0       formMain.TfrmMain.setCalibNeededToRobot
- 0001:0033039C       formMain.TfrmMain.setCalNeededToRobot
- 0001:003304EC       formMain.TfrmMain.setCalNotOkToRobot
- 0001:003304AC       formMain.TfrmMain.setCalOkToRobot
+ 0001:00330360       formMain.TfrmMain.setCalNeededToRobot
+ 0001:003304B0       formMain.TfrmMain.setCalNotOkToRobot
+ 0001:00330470       formMain.TfrmMain.setCalOkToRobot
  0001:00312E04       formMain.TfrmMain.setCodeReadReqest
- 0001:003305B4       formMain.TfrmMain.setCycleType
- 0001:003303CC       formMain.TfrmMain.setDmcNokToRobot
- 0001:003303FC       formMain.TfrmMain.setDmcOkToRobot
+ 0001:00330578       formMain.TfrmMain.setCycleType
+ 0001:00330390       formMain.TfrmMain.setDmcNokToRobot
+ 0001:003303C0       formMain.TfrmMain.setDmcOkToRobot
  0001:002FF294       formMain.TfrmMain.SetETablaCW
- 0001:0032EF70       formMain.TfrmMain.setjumpToNextStep
+ 0001:0032EF34       formMain.TfrmMain.setjumpToNextStep
  0001:0032AB9C       formMain.TfrmMain.setMetrixInVarNames
  0001:0032AFD4       formMain.TfrmMain.setMetrixOutVarNames
  0001:0031BAA8       formMain.TfrmMain.SetMotorSpeed
- 0001:0032CFB8       formMain.TfrmMain.setMseq
+ 0001:0032CF7C       formMain.TfrmMain.setMseq
  0001:002FE000       formMain.TfrmMain.SetOEM
- 0001:0032CFE8       formMain.TfrmMain.setOutsWritten
- 0001:0033036C       formMain.TfrmMain.setPartPresentToRobot
+ 0001:0032CFAC       formMain.TfrmMain.setOutsWritten
+ 0001:00330330       formMain.TfrmMain.setPartPresentToRobot
  0001:0032B478       formMain.TfrmMain.setPlcInPortCount
  0001:0032B494       formMain.TfrmMain.setPlcOutPortCount
  0001:0032AB68       formMain.TfrmMain.setPlcVariables
  0001:003072C4       formMain.TfrmMain.SetR2
- 0001:0033030C       formMain.TfrmMain.setReadyToRobot
+ 0001:003302D0       formMain.TfrmMain.setReadyToRobot
  0001:00302318       formMain.TfrmMain.SetStatusWidth
  0001:002FEED4       formMain.TfrmMain.SetTComp
  0001:002FF270       formMain.TfrmMain.settempClk
  0001:003021E4       formMain.TfrmMain.SetupStatusPanel
  0001:002FFC94       formMain.TfrmMain.SetUserLang
  0001:002FF94C       formMain.TfrmMain.SetUzenet
- 0001:0033046C       formMain.TfrmMain.setWpNotOkToRobot
- 0001:0033042C       formMain.TfrmMain.setWpOkToRobot
+ 0001:00330430       formMain.TfrmMain.setWpNotOkToRobot
+ 0001:003303F0       formMain.TfrmMain.setWpOkToRobot
  0001:0032A7FC       formMain.TfrmMain.Set_EtalonTemp
  0001:00315624       formMain.TfrmMain.set_F0mz
  0001:0032A880       formMain.TfrmMain.Set_PartTemp
@@ -10753,16 +10753,16 @@ Detailed map of segments
  0001:0031E130       formMain.TfrmMain.SQLEngClick
  0001:00308D40       formMain.TfrmMain.SQLGetDate
  0001:00303D40       formMain.TfrmMain.STablaGetCellColor
- 0001:0032DC18       formMain.TfrmMain.startMeas
- 0001:0032FCD8       formMain.TfrmMain.StartSJ220
+ 0001:0032DBDC       formMain.TfrmMain.startMeas
+ 0001:0032FC9C       formMain.TfrmMain.StartSJ220
  0001:00309580       formMain.TfrmMain.StartSR600
  0001:002FE758       formMain.TfrmMain.StesztClick
  0001:00308FF4       formMain.TfrmMain.stopCodeReader
  0001:003097D0       formMain.TfrmMain.stopCodeReading
- 0001:0032DC34       formMain.TfrmMain.stopMeas
+ 0001:0032DBF8       formMain.TfrmMain.stopMeas
  0001:0032B99C       formMain.TfrmMain.stopRequested
  0001:0031BDA8       formMain.TfrmMain.SvillogClick
- 0001:0032EF30       formMain.TfrmMain.switchMode
+ 0001:0032EEF4       formMain.TfrmMain.switchMode
  0001:00302EB8       formMain.TfrmMain.SxSTabla
  0001:0032059C       formMain.TfrmMain.Sx_null
  0001:00314E80       formMain.TfrmMain.Szamitas
@@ -10770,8 +10770,8 @@ Detailed map of segments
  0001:003151E0       formMain.TfrmMain.SzenTeszt
  0001:003139A0       formMain.TfrmMain.SzenzorElhuzva
  0001:003139F0       formMain.TfrmMain.SzenzorKitolva
- 0001:0032FE0C       formMain.TfrmMain.SzenzorLazitas_BE
- 0001:0032FE24       formMain.TfrmMain.SzenzorLazitas_KI
+ 0001:0032FDD0       formMain.TfrmMain.SzenzorLazitas_BE
+ 0001:0032FDE8       formMain.TfrmMain.SzenzorLazitas_KI
  0001:0031EA24       formMain.TfrmMain.szFelugyeletclick
  0001:0032858C       formMain.TfrmMain.s_be
  0001:0032876C       formMain.TfrmMain.S_beallSelectCell
@@ -10789,9 +10789,9 @@ Detailed map of segments
  0001:0031ADD8       formMain.TfrmMain.TEMPGyakClr
  0001:0031F594       formMain.TfrmMain.tendencia
  0001:0031FC1C       formMain.TfrmMain.tendShift
- 0001:003300D8       formMain.TfrmMain.test
+ 0001:0033009C       formMain.TfrmMain.test
  0001:0031FF00       formMain.TfrmMain.Testkm
- 0001:0033019C       formMain.TfrmMain.testToTitle
+ 0001:00330160       formMain.TfrmMain.testToTitle
  0001:00320A30       formMain.TfrmMain.Timer3Timer
  0001:00320A84       formMain.TfrmMain.timerTestTimer
  0001:0032B530       formMain.TfrmMain.Tisztitas_BE
@@ -14715,7 +14715,7 @@ Detailed map of segments
  0001:0000AA4C       Messages.SendGetStructMessage
  0001:0000AA34       Messages.SendStructMessage
  0001:0000A9D8       Messages.SendTextMessage
- 0001:003319F4       METRIX_EB078100.Finalization
+ 0001:00331974       METRIX_EB078100.Finalization
  0002:0000431C       METRIX_EB078100.METRIX_EB078100
  0004:0000569C       MTSCall..1
  0004:00005698       MTSCall.DtcGetTransactionManagerEx
@@ -16682,7 +16682,7 @@ Detailed map of segments
  0001:00052E7C       ShlObj.SHCreateItemFromParsingName
  0004:00005060       ShlObj.Shell32Lib
  0004:00005064       ShlObj._SHCreateItemFromParsingName
- 0001:0033183C       SPlashUnit..TSplash
+ 0001:003317BC       SPlashUnit..TSplash
  0004:0018D0F8       SPlashUnit.Splash
  0004:00005378       SqlTimSt..1
  0001:00156010       SqlTimSt..TSQLTimeStampData
@@ -18510,10 +18510,10 @@ Detailed map of segments
  0001:00025068       TypInfo.TPublishableVariantType.SetProperty
  0002:00000214       TypInfo.TypInfo
  0001:000251E4       TypInfo.UTF8SameText
- 0001:003314B8       Unit1..Tdialog
+ 0001:00331438       Unit1..Tdialog
  0004:0018D0F4       Unit1.dialog
- 0001:00331704       Unit1.Tdialog.brszamKeyPress
- 0001:003317D0       Unit1.Tdialog.FormActivate
+ 0001:00331684       Unit1.Tdialog.brszamKeyPress
+ 0001:00331750       Unit1.Tdialog.FormActivate
  0001:002B1058       Unit2..TNagyito_ablak
  0004:000067DC       Unit2.Nagyito_ablak
  0001:002B121C       Unit2.TNagyito_ablak.FormResize
@@ -37759,95 +37759,95 @@ Detailed map of segments
  0001:0032BB20       formMain.TfrmMain.calResultReset
  0001:0032BC4C       formMain.TfrmMain.isCalibrationOK
  0001:0032BCA8       formMain.TfrmMain.PLC_Proc_Measure
- 0001:0032CE90       formMain.TfrmMain.sendResultsToRobot
- 0001:0032CF70       formMain.TfrmMain.enableStart
- 0001:0032CF94       formMain.TfrmMain.disableStart
- 0001:0032CFB8       formMain.TfrmMain.setMseq
- 0001:0032CFD0       formMain.TfrmMain.getMseq
- 0001:0032CFE8       formMain.TfrmMain.setOutsWritten
- 0001:0032D000       formMain.TfrmMain.getOutsWritten
- 0001:0032D018       formMain.TfrmMain.PLC_Proc_ShutDown
- 0001:0032D7E8       formMain.TfrmMain.PLC_Proc_RoughnessCalib
- 0001:0032DC18       formMain.TfrmMain.startMeas
- 0001:0032DC34       formMain.TfrmMain.stopMeas
- 0001:0032DC54       formMain.TfrmMain.evaluateMeas
- 0001:0032EF30       formMain.TfrmMain.switchMode
- 0001:0032EF64       formMain.TfrmMain.dmcOkToRobot
- 0001:0032EF70       formMain.TfrmMain.setjumpToNextStep
- 0001:0032EF88       formMain.TfrmMain.isjumpToNextStep
- 0001:0032EFA8       formMain.TfrmMain.dmcNotokToRobot
- 0001:0032EFB4       formMain.TfrmMain.isMachineBased
- 0001:0032F00C       formMain.TfrmMain.isWPinPosition
- 0001:0032F030       formMain.TfrmMain.isWpOUT
- 0001:0032F070       formMain.TfrmMain.isWpIN
- 0001:0032F0B0       formMain.TfrmMain.isStockOPEN
- 0001:0032F0F0       formMain.TfrmMain.isStockCLOSED
- 0001:0032F130       formMain.TfrmMain.isRotationInPosition
- 0001:0032F154       formMain.TfrmMain.isEmOK
- 0001:0032F178       formMain.TfrmMain.isEmergency
- 0001:0032F230       formMain.TfrmMain.isStartRequested
- 0001:0032F2B4       formMain.TfrmMain.isRCalibRequested
- 0001:0032F2D4       formMain.TfrmMain.isRoughnessDone
- 0001:0032F310       formMain.TfrmMain.isMeasDone
- 0001:0032F330       formMain.TfrmMain.isStopRequested
- 0001:0032F374       formMain.TfrmMain.isCodeOK
- 0001:0032F38C       formMain.TfrmMain.isCodeReadRequested
- 0001:0032F3E8       formMain.TfrmMain.codeReading
- 0001:0032FC10       formMain.TfrmMain.Csucs_Zar
- 0001:0032FC38       formMain.TfrmMain.Csucs_Nyit
- 0001:0032FC60       formMain.TfrmMain.Darab_BE
- 0001:0032FC88       formMain.TfrmMain.Darab_KI
- 0001:0032FCB0       formMain.TfrmMain.Forgas_START
- 0001:0032FCC4       formMain.TfrmMain.Forgas_STOP
- 0001:0032FCD8       formMain.TfrmMain.StartSJ220
- 0001:0032FE0C       formMain.TfrmMain.SzenzorLazitas_BE
- 0001:0032FE24       formMain.TfrmMain.SzenzorLazitas_KI
- 0001:0032FE3C       formMain.TfrmMain.Letolas_KI
- 0001:0032FE54       formMain.TfrmMain.Letolas_BE
- 0001:0032FE6C       formMain.TfrmMain.ispushDownActive
- 0001:0032FE90       formMain.TfrmMain.FFBe
- 0001:0032FEB0       formMain.TfrmMain.FFKi
- 0001:0032FED0       formMain.TfrmMain.Levego_BE
- 0001:0032FEE8       formMain.TfrmMain.Levego_KI
- 0001:0032FF00       formMain.TfrmMain.LedRefresh
- 0001:00330054       formMain.TfrmMain.LedOFF
- 0001:003300D8       formMain.TfrmMain.test
- 0001:0033019C       formMain.TfrmMain.testToTitle
- 0001:0033030C       formMain.TfrmMain.setReadyToRobot
- 0001:00330324       formMain.TfrmMain.resetReadyToRobot
- 0001:0033033C       formMain.TfrmMain.setBusyToRobot
- 0001:00330354       formMain.TfrmMain.resetBusyToRobot
- 0001:0033036C       formMain.TfrmMain.setPartPresentToRobot
- 0001:00330384       formMain.TfrmMain.resetPartPresentToRobot
- 0001:0033039C       formMain.TfrmMain.setCalNeededToRobot
- 0001:003303B4       formMain.TfrmMain.resetCalNeededToRobot
- 0001:003303CC       formMain.TfrmMain.setDmcNokToRobot
- 0001:003303E4       formMain.TfrmMain.resetDmcNokToRobot
- 0001:003303FC       formMain.TfrmMain.setDmcOkToRobot
- 0001:00330414       formMain.TfrmMain.resetDmcOkToRobot
- 0001:0033042C       formMain.TfrmMain.setWpOkToRobot
- 0001:00330454       formMain.TfrmMain.resetWpOkToRobot
- 0001:0033046C       formMain.TfrmMain.setWpNotOkToRobot
- 0001:00330494       formMain.TfrmMain.resetWpNotOkToRobot
- 0001:003304AC       formMain.TfrmMain.setCalOkToRobot
- 0001:003304D4       formMain.TfrmMain.resetCalOkToRobot
- 0001:003304EC       formMain.TfrmMain.setCalNotOkToRobot
- 0001:00330514       formMain.TfrmMain.resetCalNotOkToRobot
- 0001:0033052C       formMain.TfrmMain.resetAllResultsToRobot
- 0001:00330560       formMain.TfrmMain.clearDMC
- 0001:003305B4       formMain.TfrmMain.setCycleType
- 0001:003306A4       formMain.TfrmMain.getJudgement
- 0001:00330838       formMain.TfrmMain.setBackKseq
- 0001:00330954       formMain.TfrmMain.isStartableWithoutPart
- 0001:0033097C       formMain.TfrmMain.isWpInMachine
- 0001:003309A0       formMain.TfrmMain.resetAllRobotOutputs
- 0001:003309C0       formMain.TfrmMain.isStepConditionOk
- 0001:00331274       formMain.Finalization
- 0001:003314B8       Unit1..Tdialog
- 0001:00331704       Unit1.Tdialog.brszamKeyPress
- 0001:003317D0       Unit1.Tdialog.FormActivate
- 0001:0033183C       SPlashUnit..TSplash
- 0001:003319F4       METRIX_EB078100.Finalization
+ 0001:0032CE54       formMain.TfrmMain.sendResultsToRobot
+ 0001:0032CF34       formMain.TfrmMain.enableStart
+ 0001:0032CF58       formMain.TfrmMain.disableStart
+ 0001:0032CF7C       formMain.TfrmMain.setMseq
+ 0001:0032CF94       formMain.TfrmMain.getMseq
+ 0001:0032CFAC       formMain.TfrmMain.setOutsWritten
+ 0001:0032CFC4       formMain.TfrmMain.getOutsWritten
+ 0001:0032CFDC       formMain.TfrmMain.PLC_Proc_ShutDown
+ 0001:0032D7AC       formMain.TfrmMain.PLC_Proc_RoughnessCalib
+ 0001:0032DBDC       formMain.TfrmMain.startMeas
+ 0001:0032DBF8       formMain.TfrmMain.stopMeas
+ 0001:0032DC18       formMain.TfrmMain.evaluateMeas
+ 0001:0032EEF4       formMain.TfrmMain.switchMode
+ 0001:0032EF28       formMain.TfrmMain.dmcOkToRobot
+ 0001:0032EF34       formMain.TfrmMain.setjumpToNextStep
+ 0001:0032EF4C       formMain.TfrmMain.isjumpToNextStep
+ 0001:0032EF6C       formMain.TfrmMain.dmcNotokToRobot
+ 0001:0032EF78       formMain.TfrmMain.isMachineBased
+ 0001:0032EFD0       formMain.TfrmMain.isWPinPosition
+ 0001:0032EFF4       formMain.TfrmMain.isWpOUT
+ 0001:0032F034       formMain.TfrmMain.isWpIN
+ 0001:0032F074       formMain.TfrmMain.isStockOPEN
+ 0001:0032F0B4       formMain.TfrmMain.isStockCLOSED
+ 0001:0032F0F4       formMain.TfrmMain.isRotationInPosition
+ 0001:0032F118       formMain.TfrmMain.isEmOK
+ 0001:0032F13C       formMain.TfrmMain.isEmergency
+ 0001:0032F1F4       formMain.TfrmMain.isStartRequested
+ 0001:0032F278       formMain.TfrmMain.isRCalibRequested
+ 0001:0032F298       formMain.TfrmMain.isRoughnessDone
+ 0001:0032F2D4       formMain.TfrmMain.isMeasDone
+ 0001:0032F2F4       formMain.TfrmMain.isStopRequested
+ 0001:0032F338       formMain.TfrmMain.isCodeOK
+ 0001:0032F350       formMain.TfrmMain.isCodeReadRequested
+ 0001:0032F3AC       formMain.TfrmMain.codeReading
+ 0001:0032FBD4       formMain.TfrmMain.Csucs_Zar
+ 0001:0032FBFC       formMain.TfrmMain.Csucs_Nyit
+ 0001:0032FC24       formMain.TfrmMain.Darab_BE
+ 0001:0032FC4C       formMain.TfrmMain.Darab_KI
+ 0001:0032FC74       formMain.TfrmMain.Forgas_START
+ 0001:0032FC88       formMain.TfrmMain.Forgas_STOP
+ 0001:0032FC9C       formMain.TfrmMain.StartSJ220
+ 0001:0032FDD0       formMain.TfrmMain.SzenzorLazitas_BE
+ 0001:0032FDE8       formMain.TfrmMain.SzenzorLazitas_KI
+ 0001:0032FE00       formMain.TfrmMain.Letolas_KI
+ 0001:0032FE18       formMain.TfrmMain.Letolas_BE
+ 0001:0032FE30       formMain.TfrmMain.ispushDownActive
+ 0001:0032FE54       formMain.TfrmMain.FFBe
+ 0001:0032FE74       formMain.TfrmMain.FFKi
+ 0001:0032FE94       formMain.TfrmMain.Levego_BE
+ 0001:0032FEAC       formMain.TfrmMain.Levego_KI
+ 0001:0032FEC4       formMain.TfrmMain.LedRefresh
+ 0001:00330018       formMain.TfrmMain.LedOFF
+ 0001:0033009C       formMain.TfrmMain.test
+ 0001:00330160       formMain.TfrmMain.testToTitle
+ 0001:003302D0       formMain.TfrmMain.setReadyToRobot
+ 0001:003302E8       formMain.TfrmMain.resetReadyToRobot
+ 0001:00330300       formMain.TfrmMain.setBusyToRobot
+ 0001:00330318       formMain.TfrmMain.resetBusyToRobot
+ 0001:00330330       formMain.TfrmMain.setPartPresentToRobot
+ 0001:00330348       formMain.TfrmMain.resetPartPresentToRobot
+ 0001:00330360       formMain.TfrmMain.setCalNeededToRobot
+ 0001:00330378       formMain.TfrmMain.resetCalNeededToRobot
+ 0001:00330390       formMain.TfrmMain.setDmcNokToRobot
+ 0001:003303A8       formMain.TfrmMain.resetDmcNokToRobot
+ 0001:003303C0       formMain.TfrmMain.setDmcOkToRobot
+ 0001:003303D8       formMain.TfrmMain.resetDmcOkToRobot
+ 0001:003303F0       formMain.TfrmMain.setWpOkToRobot
+ 0001:00330418       formMain.TfrmMain.resetWpOkToRobot
+ 0001:00330430       formMain.TfrmMain.setWpNotOkToRobot
+ 0001:00330458       formMain.TfrmMain.resetWpNotOkToRobot
+ 0001:00330470       formMain.TfrmMain.setCalOkToRobot
+ 0001:00330498       formMain.TfrmMain.resetCalOkToRobot
+ 0001:003304B0       formMain.TfrmMain.setCalNotOkToRobot
+ 0001:003304D8       formMain.TfrmMain.resetCalNotOkToRobot
+ 0001:003304F0       formMain.TfrmMain.resetAllResultsToRobot
+ 0001:00330524       formMain.TfrmMain.clearDMC
+ 0001:00330578       formMain.TfrmMain.setCycleType
+ 0001:00330668       formMain.TfrmMain.getJudgement
+ 0001:003307FC       formMain.TfrmMain.setBackKseq
+ 0001:00330918       formMain.TfrmMain.isStartableWithoutPart
+ 0001:00330940       formMain.TfrmMain.isWpInMachine
+ 0001:00330964       formMain.TfrmMain.resetAllRobotOutputs
+ 0001:00330984       formMain.TfrmMain.isStepConditionOk
+ 0001:003311F4       formMain.Finalization
+ 0001:00331438       Unit1..Tdialog
+ 0001:00331684       Unit1.Tdialog.brszamKeyPress
+ 0001:00331750       Unit1.Tdialog.FormActivate
+ 0001:003317BC       SPlashUnit..TSplash
+ 0001:00331974       METRIX_EB078100.Finalization
  0002:00000000       System.System
  0002:000000B0       Windows.Windows
  0002:000000C4       SysUtils.SysUtils
@@ -52125,247 +52125,245 @@ Line numbers for formMain(formMain.pas) segment .text
  13155 0001:0032BB99 13156 0001:0032BBA8 13157 0001:0032BBBD 13159 0001:0032BBCC
  13162 0001:0032BC4C 13163 0001:0032BC55 13164 0001:0032BC5D 13165 0001:0032BC7B
  13166 0001:0032BC7F 13167 0001:0032BC9D 13169 0001:0032BCA1 13176 0001:0032BCA8
- 13179 0001:0032BCCD 13184 0001:0032BDF3 13186 0001:0032BE07 13188 0001:0032BE13
- 13189 0001:0032BE22 13190 0001:0032BE32 13191 0001:0032BE42 13192 0001:0032BE4C
- 13193 0001:0032BE54 13195 0001:0032BE64 13196 0001:0032BE6E 13197 0001:0032BE7E
- 13198 0001:0032BE8B 13204 0001:0032BE90 13205 0001:0032BE9F 13206 0001:0032BEAF
- 13209 0001:0032BEBF 13211 0001:0032BED4 13212 0001:0032BEDE 13213 0001:0032BEEE
- 13214 0001:0032BEFB 13221 0001:0032BF00 13223 0001:0032BF0C 13224 0001:0032BF1B
- 13225 0001:0032BF2B 13227 0001:0032BF33 13231 0001:0032BF38 13233 0001:0032BF50
- 13234 0001:0032BF5F 13235 0001:0032BF6F 13239 0001:0032BF79 13240 0001:0032BFA4
- 13241 0001:0032BFB4 13244 0001:0032BFBC 13251 0001:0032BFEC 13253 0001:0032C001
- 13254 0001:0032C010 13255 0001:0032C01D 13256 0001:0032C02B 13257 0001:0032C032
- 13258 0001:0032C03A 13259 0001:0032C042 13260 0001:0032C04C 13261 0001:0032C054
- 13262 0001:0032C061 13281 0001:0032C066 13283 0001:0032C07B 13284 0001:0032C08A
- 13285 0001:0032C094 13286 0001:0032C0A1 13294 0001:0032C0A6 13296 0001:0032C0BB
- 13297 0001:0032C0CA 13298 0001:0032C0D4 13299 0001:0032C0E1 13307 0001:0032C0E6
- 13309 0001:0032C0FB 13310 0001:0032C10A 13311 0001:0032C112 13312 0001:0032C11C
- 13313 0001:0032C129 13321 0001:0032C12E 13323 0001:0032C143 13324 0001:0032C152
- 13325 0001:0032C15A 13326 0001:0032C164 13327 0001:0032C171 13334 0001:0032C176
- 13336 0001:0032C18B 13337 0001:0032C19A 13338 0001:0032C1A2 13339 0001:0032C1AC
- 13340 0001:0032C1B9 13347 0001:0032C1BE 13349 0001:0032C1D3 13350 0001:0032C1E2
- 13351 0001:0032C1EA 13352 0001:0032C1F4 13353 0001:0032C201 13360 0001:0032C206
- 13362 0001:0032C21B 13363 0001:0032C22A 13364 0001:0032C232 13365 0001:0032C23C
- 13366 0001:0032C249 13373 0001:0032C24E 13375 0001:0032C263 13376 0001:0032C272
- 13377 0001:0032C27A 13378 0001:0032C284 13379 0001:0032C291 13386 0001:0032C296
- 13388 0001:0032C2AB 13389 0001:0032C2BA 13390 0001:0032C2C2 13391 0001:0032C2CC
- 13392 0001:0032C2D9 13399 0001:0032C2DE 13401 0001:0032C2F3 13402 0001:0032C302
- 13403 0001:0032C30A 13404 0001:0032C314 13405 0001:0032C321 13412 0001:0032C326
- 13414 0001:0032C33B 13415 0001:0032C34A 13416 0001:0032C352 13417 0001:0032C35C
- 13418 0001:0032C369 13425 0001:0032C36E 13427 0001:0032C383 13428 0001:0032C392
- 13429 0001:0032C39A 13430 0001:0032C3A4 13431 0001:0032C3B1 13438 0001:0032C3B6
- 13440 0001:0032C3CB 13441 0001:0032C3DA 13442 0001:0032C3E2 13443 0001:0032C3EC
- 13444 0001:0032C41C 13445 0001:0032C429 13452 0001:0032C42E 13454 0001:0032C443
- 13455 0001:0032C452 13456 0001:0032C45A 13457 0001:0032C464 13458 0001:0032C471
- 13465 0001:0032C476 13467 0001:0032C48B 13468 0001:0032C49A 13469 0001:0032C4A2
- 13470 0001:0032C4AC 13471 0001:0032C4B9 13476 0001:0032C4BE 13478 0001:0032C4D3
- 13479 0001:0032C4F3 13480 0001:0032C4FD 13481 0001:0032C50A 13488 0001:0032C50F
- 13490 0001:0032C524 13491 0001:0032C533 13492 0001:0032C53B 13493 0001:0032C545
- 13494 0001:0032C552 13501 0001:0032C557 13503 0001:0032C56C 13504 0001:0032C57B
- 13505 0001:0032C583 13506 0001:0032C58D 13507 0001:0032C59A 13513 0001:0032C59F
- 13515 0001:0032C5B4 13516 0001:0032C5C3 13517 0001:0032C5CB 13518 0001:0032C5D5
- 13519 0001:0032C5E2 13526 0001:0032C5E7 13528 0001:0032C5FC 13529 0001:0032C60B
- 13530 0001:0032C613 13531 0001:0032C61D 13532 0001:0032C627 13533 0001:0032C634
- 13540 0001:0032C639 13543 0001:0032C64E 13544 0001:0032C659 13546 0001:0032C66D
- 13547 0001:0032C685 13549 0001:0032C68C 13550 0001:0032C6B4 13551 0001:0032C6C1
- 13552 0001:0032C6C9 13559 0001:0032C6D8 13561 0001:0032C6E4 13562 0001:0032C6F4
- 13563 0001:0032C707 13565 0001:0032C713 13566 0001:0032C721 13567 0001:0032C72E
- 13568 0001:0032C735 13573 0001:0032C73F 13575 0001:0032C750 13576 0001:0032C75F
- 13577 0001:0032C76F 13578 0001:0032C782 13579 0001:0032C78E 13580 0001:0032C795
- 13583 0001:0032C7A8 13584 0001:0032C7B2 13589 0001:0032C7BC 13592 0001:0032CE90
- 13593 0001:0032CEB2 13595 0001:0032CEC1 13597 0001:0032CECA 13598 0001:0032CED2
- 13602 0001:0032CEDC 13603 0001:0032CEE4 13604 0001:0032CEEC 13605 0001:0032CEF4
- 13610 0001:0032CEFE 13612 0001:0032CF07 13613 0001:0032CF0F 13617 0001:0032CF19
- 13618 0001:0032CF21 13619 0001:0032CF29 13620 0001:0032CF31 13624 0001:0032CF39
- 13627 0001:0032CF70 13628 0001:0032CF77 13630 0001:0032CF87 13631 0001:0032CF8E
- 13635 0001:0032CF94 13636 0001:0032CF9B 13638 0001:0032CFAB 13639 0001:0032CFB2
- 13643 0001:0032CFB8 13644 0001:0032CFC4 13645 0001:0032CFCC 13648 0001:0032CFD0
- 13649 0001:0032CFD9 13650 0001:0032CFE1 13653 0001:0032CFE8 13654 0001:0032CFF4
- 13655 0001:0032CFFC 13658 0001:0032D000 13659 0001:0032D009 13660 0001:0032D011
- 13665 0001:0032D018 13669 0001:0032D034 13672 0001:0032D0C3 13674 0001:0032D0D8
- 13675 0001:0032D0F3 13676 0001:0032D0FB 13677 0001:0032D129 13678 0001:0032D133
- 13679 0001:0032D143 13680 0001:0032D14B 13686 0001:0032D150 13688 0001:0032D165
- 13689 0001:0032D180 13690 0001:0032D18F 13691 0001:0032D19C 13692 0001:0032D1A4
- 13693 0001:0032D1AC 13694 0001:0032D1B4 13695 0001:0032D1BC 13696 0001:0032D1C6
- 13697 0001:0032D1D3 13705 0001:0032D1D8 13707 0001:0032D1ED 13708 0001:0032D1FC
- 13709 0001:0032D204 13710 0001:0032D20E 13711 0001:0032D21B 13719 0001:0032D220
- 13721 0001:0032D235 13722 0001:0032D244 13723 0001:0032D24C 13724 0001:0032D256
- 13725 0001:0032D263 13732 0001:0032D268 13734 0001:0032D27D 13735 0001:0032D28C
- 13736 0001:0032D294 13737 0001:0032D29E 13738 0001:0032D2AB 13746 0001:0032D2B0
- 13748 0001:0032D2C5 13749 0001:0032D2D4 13750 0001:0032D2DC 13751 0001:0032D2E6
- 13752 0001:0032D2F3 13759 0001:0032D2F8 13761 0001:0032D30D 13762 0001:0032D317
- 13763 0001:0032D321 13764 0001:0032D32E 13771 0001:0032D333 13773 0001:0032D348
- 13774 0001:0032D357 13775 0001:0032D35F 13776 0001:0032D369 13777 0001:0032D376
- 13784 0001:0032D37B 13786 0001:0032D390 13788 0001:0032D39C 13789 0001:0032D3AB
- 13791 0001:0032D3B3 13792 0001:0032D3BD 13793 0001:0032D3CA 13800 0001:0032D3CF
- 13802 0001:0032D3E0 13803 0001:0032D3EF 13804 0001:0032D3F7 13805 0001:0032D401
- 13806 0001:0032D40E 13813 0001:0032D410 13815 0001:0032D421 13816 0001:0032D430
- 13817 0001:0032D438 13818 0001:0032D440 13819 0001:0032D44A 13824 0001:0032D454
- 13827 0001:0032D7E8 13828 0001:0032D7EF 13831 0001:0032D840 13833 0001:0032D855
- 13834 0001:0032D864 13835 0001:0032D86E 13836 0001:0032D87B 13843 0001:0032D87E
- 13845 0001:0032D893 13846 0001:0032D8A2 13847 0001:0032D8AA 13848 0001:0032D8B4
- 13849 0001:0032D8C1 13856 0001:0032D8C4 13858 0001:0032D8D9 13859 0001:0032D8E8
- 13860 0001:0032D8F0 13861 0001:0032D8FA 13862 0001:0032D907 13869 0001:0032D90A
- 13871 0001:0032D91F 13872 0001:0032D92E 13873 0001:0032D936 13874 0001:0032D940
- 13875 0001:0032D94D 13882 0001:0032D950 13884 0001:0032D965 13885 0001:0032D974
- 13886 0001:0032D97C 13887 0001:0032D986 13888 0001:0032D993 13895 0001:0032D996
- 13897 0001:0032D9A7 13898 0001:0032D9B6 13899 0001:0032D9BE 13900 0001:0032D9C8
- 13901 0001:0032D9D5 13908 0001:0032D9D8 13910 0001:0032D9E9 13911 0001:0032D9F8
- 13912 0001:0032DA02 13919 0001:0032DA05 13922 0001:0032DC18 13926 0001:0032DC1F
- 13927 0001:0032DC26 13928 0001:0032DC30 13933 0001:0032DC34 13937 0001:0032DC3B
- 13938 0001:0032DC45 13939 0001:0032DC4F 13945 0001:0032DC54 13946 0001:0032DC7A
- 13948 0001:0032DC9E 13949 0001:0032DCA7 13951 0001:0032DCD4 13956 0001:0032DCFF
- 13959 0001:0032DD09 13960 0001:0032DD12 13961 0001:0032DD1C 13962 0001:0032DD25
- 13963 0001:0032DD2F 13964 0001:0032DD38 13966 0001:0032DD42 13967 0001:0032DD49
- 13969 0001:0032DD50 13972 0001:0032DD67 13973 0001:0032DD7F 13974 0001:0032DD97
- 13978 0001:0032DDB4 13979 0001:0032DDCC 13980 0001:0032DDE4 13984 0001:0032DDFE
- 13985 0001:0032DE16 13986 0001:0032DE2E 13991 0001:0032DE46 13995 0001:0032DE50
- 13996 0001:0032DE5D 13997 0001:0032DE6B 13999 0001:0032DE87 14002 0001:0032DE8C
- 14003 0001:0032DEAB 14007 0001:0032DED6 14010 0001:0032DEF9 14011 0001:0032DF03
- 14012 0001:0032DF11 14013 0001:0032DF21 14015 0001:0032DF2C 14016 0001:0032DF3F
- 14017 0001:0032DFA5 14015 0001:0032DFAB 14020 0001:0032DFB0 14022 0001:0032DFB8
- 14026 0001:0032E000 14028 0001:0032E008 14030 0001:0032E011 14032 0001:0032E02F
- 14033 0001:0032E03A 14035 0001:0032E06D 14037 0001:0032E08B 14039 0001:0032E0A8
- 14040 0001:0032E0B3 14045 0001:0032E0E3 14048 0001:0032E111 14054 0001:0032E11E
- 14056 0001:0032E12E 14057 0001:0032E143 14060 0001:0032E14E 14062 0001:0032E1BC
- 14063 0001:0032E1C5 14065 0001:0032E1CD 14066 0001:0032E20B 14067 0001:0032E223
- 14068 0001:0032E231 14072 0001:0032E236 14073 0001:0032E23F 14075 0001:0032E247
- 14077 0001:0032E257 14079 0001:0032E269 14081 0001:0032E276 14082 0001:0032E283
- 14083 0001:0032E28E 14084 0001:0032E29D 14086 0001:0032E2B2 14087 0001:0032E2BC
- 14088 0001:0032E2CB 14091 0001:0032E2D0 14093 0001:0032E2E5 14094 0001:0032E2EF
- 14095 0001:0032E2FE 14097 0001:0032E303 14098 0001:0032E30B 14099 0001:0032E338
- 14100 0001:0032E347 14101 0001:0032E34E 14105 0001:0032E353 14106 0001:0032E360
- 14107 0001:0032E368 14108 0001:0032E377 14109 0001:0032E39C 14110 0001:0032E3AA
- 14116 0001:0032E3AF 14118 0001:0032E41D 14119 0001:0032E428 14120 0001:0032E472
- 14121 0001:0032E481 14124 0001:0032E486 14126 0001:0032E498 14128 0001:0032E4A5
- 14129 0001:0032E4B0 14131 0001:0032E4C5 14132 0001:0032E4CD 14133 0001:0032E506
- 14134 0001:0032E515 14135 0001:0032E51C 14136 0001:0032E52B 14139 0001:0032E530
- 14140 0001:0032E53A 14143 0001:0032E53F 14145 0001:0032E561 14146 0001:0032E5B4
- 14147 0001:0032E5BB 14148 0001:0032E5CA 14150 0001:0032E5D9 14154 0001:0032E5DE
- 14155 0001:0032E617 14156 0001:0032E61E 14157 0001:0032E62D 14159 0001:0032E63C
- 14165 0001:0032E641 14167 0001:0032E6C5 14168 0001:0032E6D0 14169 0001:0032E6D7
- 14170 0001:0032E6E6 14171 0001:0032E736 14172 0001:0032E745 14175 0001:0032E74A
- 14178 0001:0032E75C 14180 0001:0032E765 14181 0001:0032E770 14182 0001:0032E778
- 14183 0001:0032E787 14184 0001:0032E7C0 14185 0001:0032E7CF 14186 0001:0032E7D6
- 14190 0001:0032E7DB 14192 0001:0032E7FD 14193 0001:0032E850 14195 0001:0032E85F
- 14196 0001:0032E86E 14199 0001:0032E870 14200 0001:0032E8A9 14201 0001:0032E8B8
- 14202 0001:0032E8BF 14209 0001:0032E8CE 14212 0001:0032EF30 14213 0001:0032EF37
- 14214 0001:0032EF56 14216 0001:0032EF60 14219 0001:0032EF64 14221 0001:0032EF6B
- 14224 0001:0032EF70 14225 0001:0032EF7C 14226 0001:0032EF84 14230 0001:0032EF88
- 14231 0001:0032EF91 14232 0001:0032EF99 14233 0001:0032EFA0 14236 0001:0032EFA8
- 14238 0001:0032EFAF 14243 0001:0032EFB4 14244 0001:0032EFBD 14245 0001:0032F002
- 14248 0001:0032F00C 14249 0001:0032F015 14250 0001:0032F026 14253 0001:0032F030
- 14254 0001:0032F039 14255 0001:0032F066 14258 0001:0032F070 14259 0001:0032F079
- 14260 0001:0032F0A6 14263 0001:0032F0B0 14264 0001:0032F0B9 14265 0001:0032F0E6
- 14268 0001:0032F0F0 14269 0001:0032F0F9 14270 0001:0032F126 14273 0001:0032F130
- 14274 0001:0032F139 14276 0001:0032F14A 14280 0001:0032F154 14281 0001:0032F15D
- 14282 0001:0032F16E 14285 0001:0032F178 14286 0001:0032F194 14289 0001:0032F1A9
- 14291 0001:0032F1BB 14295 0001:0032F1C3 14297 0001:0032F1CA 14302 0001:0032F1EF
- 14303 0001:0032F201 14305 0001:0032F207 14307 0001:0032F20B 14310 0001:0032F230
- 14312 0001:0032F239 14313 0001:0032F242 14314 0001:0032F253 14315 0001:0032F266
- 14317 0001:0032F279 14318 0001:0032F29E 14319 0001:0032F2A6 14320 0001:0032F2AD
- 14323 0001:0032F2B4 14325 0001:0032F2BD 14326 0001:0032F2C5 14328 0001:0032F2CC
- 14331 0001:0032F2D4 14332 0001:0032F2DD 14333 0001:0032F305 14334 0001:0032F309
- 14337 0001:0032F310 14338 0001:0032F319 14339 0001:0032F328 14342 0001:0032F330
- 14343 0001:0032F339 14345 0001:0032F354 14346 0001:0032F358 14350 0001:0032F361
- 14351 0001:0032F365 14355 0001:0032F36C 14360 0001:0032F374 14361 0001:0032F37D
- 14362 0001:0032F385 14365 0001:0032F38C 14366 0001:0032F395 14369 0001:0032F3B1
- 14370 0001:0032F3D5 14373 0001:0032F3DF 14379 0001:0032F3E8 14380 0001:0032F409
- 14381 0001:0032F412 14383 0001:0032F419 14384 0001:0032F44F 14385 0001:0032F458
- 14391 0001:0032F45E 14393 0001:0032F46B 14394 0001:0032F47E 14396 0001:0032F491
- 14397 0001:0032F49B 14398 0001:0032F4A2 14399 0001:0032F4AC 14400 0001:0032F4B8
- 14401 0001:0032F4D5 14402 0001:0032F503 14407 0001:0032F508 14409 0001:0032F51F
- 14410 0001:0032F529 14411 0001:0032F53C 14412 0001:0032F548 14413 0001:0032F55A
- 14416 0001:0032F572 14417 0001:0032F57A 14419 0001:0032F582 14420 0001:0032F58C
- 14421 0001:0032F5AD 14426 0001:0032F5B2 14428 0001:0032F5D8 14429 0001:0032F5E9
- 14431 0001:0032F5F8 14433 0001:0032F601 14434 0001:0032F615 14435 0001:0032F627
- 14436 0001:0032F631 14438 0001:0032F63E 14439 0001:0032F646 14444 0001:0032F653
- 14446 0001:0032F665 14447 0001:0032F683 14448 0001:0032F6A5 14449 0001:0032F6AC
- 14450 0001:0032F6BC 14451 0001:0032F6C6 14454 0001:0032F6D5 14460 0001:0032F6F2
- 14462 0001:0032F6FB 14463 0001:0032F707 14464 0001:0032F717 14470 0001:0032F734
- 14471 0001:0032F743 14472 0001:0032F760 14474 0001:0032F77B 14476 0001:0032F79F
- 14477 0001:0032F7C1 14478 0001:0032F7DE 14479 0001:0032F7E8 14481 0001:0032F7F5
- 14482 0001:0032F7FD 14484 0001:0032F805 14487 0001:0032F80A 14489 0001:0032F82E
- 14490 0001:0032F850 14491 0001:0032F86D 14492 0001:0032F877 14494 0001:0032F884
- 14495 0001:0032F88C 14497 0001:0032F894 14500 0001:0032F899 14502 0001:0032F8B9
- 14503 0001:0032F8DB 14504 0001:0032F8F8 14505 0001:0032F902 14507 0001:0032F90B
- 14508 0001:0032F913 14520 0001:0032F91B 14526 0001:0032FC10 14527 0001:0032FC17
- 14528 0001:0032FC25 14529 0001:0032FC33 14532 0001:0032FC38 14533 0001:0032FC3F
- 14534 0001:0032FC4D 14535 0001:0032FC5B 14538 0001:0032FC60 14539 0001:0032FC67
- 14540 0001:0032FC75 14541 0001:0032FC83 14544 0001:0032FC88 14545 0001:0032FC8F
- 14546 0001:0032FC9D 14547 0001:0032FCAB 14550 0001:0032FCB0 14551 0001:0032FCB7
- 14552 0001:0032FCBF 14555 0001:0032FCC4 14556 0001:0032FCCB 14557 0001:0032FCD3
- 14560 0001:0032FCD8 14561 0001:0032FCF2 14563 0001:0032FCF9 14564 0001:0032FD0C
- 14565 0001:0032FD1F 14567 0001:0032FD32 14568 0001:0032FD45 14569 0001:0032FD4C
- 14571 0001:0032FD56 14572 0001:0032FD83 14575 0001:0032FE0C 14576 0001:0032FE13
- 14577 0001:0032FE21 14581 0001:0032FE24 14582 0001:0032FE2B 14583 0001:0032FE39
- 14587 0001:0032FE3C 14588 0001:0032FE43 14589 0001:0032FE51 14592 0001:0032FE54
- 14593 0001:0032FE5B 14594 0001:0032FE69 14597 0001:0032FE6C 14598 0001:0032FE75
- 14599 0001:0032FE86 14602 0001:0032FE90 14603 0001:0032FE97 14604 0001:0032FE9E
- 14605 0001:0032FEAC 14608 0001:0032FEB0 14609 0001:0032FEB7 14610 0001:0032FEBE
- 14611 0001:0032FECC 14614 0001:0032FED0 14615 0001:0032FED7 14616 0001:0032FEE5
- 14619 0001:0032FEE8 14620 0001:0032FEEF 14621 0001:0032FEFD 14624 0001:0032FF00
- 14625 0001:0032FF22 14626 0001:0032FF2A 14628 0001:0032FF3D 14630 0001:0032FF4C
- 14631 0001:0032FF58 14634 0001:0032FF8E 14636 0001:0032FF90 14638 0001:0032FFEC
- 14641 0001:00330054 14642 0001:0033005B 14643 0001:00330069 14644 0001:00330077
- 14645 0001:00330085 14646 0001:00330099 14647 0001:003300AD 14648 0001:003300C1
- 14650 0001:003300D5 14664 0001:003300D8 14665 0001:003300FF 14667 0001:00330114
- 14668 0001:0033012F 14670 0001:00330166 14671 0001:00330171 14676 0001:0033019C
- 14677 0001:003301CC 14678 0001:00330216 14679 0001:0033024A 14680 0001:00330255
- 14682 0001:00330283 14684 0001:003302BD 14687 0001:0033030C 14688 0001:00330313
- 14689 0001:00330321 14692 0001:00330324 14693 0001:0033032B 14694 0001:00330339
- 14697 0001:0033033C 14698 0001:00330343 14699 0001:00330351 14702 0001:00330354
- 14703 0001:0033035B 14704 0001:00330369 14707 0001:0033036C 14708 0001:00330373
- 14709 0001:00330381 14712 0001:00330384 14713 0001:0033038B 14714 0001:00330399
- 14717 0001:0033039C 14718 0001:003303A3 14719 0001:003303B1 14722 0001:003303B4
- 14723 0001:003303BB 14724 0001:003303C9 14727 0001:003303CC 14728 0001:003303D3
- 14729 0001:003303E1 14732 0001:003303E4 14733 0001:003303EB 14734 0001:003303F9
- 14737 0001:003303FC 14738 0001:00330403 14739 0001:00330411 14742 0001:00330414
- 14743 0001:0033041B 14744 0001:00330429 14747 0001:0033042C 14748 0001:00330433
- 14749 0001:00330441 14750 0001:0033044F 14753 0001:00330454 14754 0001:0033045B
- 14755 0001:00330469 14758 0001:0033046C 14759 0001:00330473 14760 0001:00330481
- 14761 0001:0033048F 14764 0001:00330494 14765 0001:0033049B 14766 0001:003304A9
- 14769 0001:003304AC 14770 0001:003304B3 14771 0001:003304C1 14772 0001:003304CF
- 14775 0001:003304D4 14776 0001:003304DB 14777 0001:003304E9 14780 0001:003304EC
- 14781 0001:003304F3 14782 0001:00330501 14783 0001:0033050F 14786 0001:00330514
- 14787 0001:0033051B 14788 0001:00330529 14792 0001:0033052C 14793 0001:00330533
- 14794 0001:0033053B 14795 0001:00330543 14797 0001:0033054B 14798 0001:00330553
- 14799 0001:0033055B 14802 0001:00330560 14803 0001:00330567 14804 0001:00330573
- 14805 0001:0033057A 14806 0001:0033058D 14807 0001:00330594 14810 0001:003305B4
- 14811 0001:003305C0 14812 0001:003305D4 14813 0001:003305E5 14814 0001:003305F6
- 14815 0001:00330607 14818 0001:00330616 14819 0001:00330628 14821 0001:0033062F
- 14824 0001:003306A4 14825 0001:003306B0 14827 0001:003306C1 14828 0001:003306DC
- 14829 0001:003306E9 14831 0001:003306EE 14833 0001:003306FF 14834 0001:00330717
- 14835 0001:00330724 14837 0001:00330726 14839 0001:00330737 14840 0001:0033074F
- 14841 0001:0033075C 14843 0001:0033075E 14845 0001:0033076F 14846 0001:00330787
- 14849 0001:00330794 14852 0001:00330838 14853 0001:0033085A 14854 0001:00330872
- 14855 0001:0033088D 14856 0001:003308A8 14857 0001:003308C1 14860 0001:00330954
- 14861 0001:0033095D 14862 0001:00330973 14866 0001:0033097C 14867 0001:00330985
- 14868 0001:00330996 14871 0001:003309A0 14872 0001:003309A7 14873 0001:003309BB
- 14876 0001:003309C0 14877 0001:003309CC 14879 0001:003309E1 14882 0001:003309E5
- 14885 0001:003309F2 14887 0001:00330BEA 14888 0001:00330C1C 14889 0001:00330C66
- 14890 0001:00330C76 14891 0001:00330CC0 14892 0001:00330CFE 14893 0001:00330D30
- 14894 0001:00330D62 14895 0001:00330D94 14896 0001:00330DD2 14897 0001:00330E10
- 14898 0001:00330E42 14899 0001:00330E74 14900 0001:00330EA6 14901 0001:00330EE4
- 14902 0001:00330F16 14903 0001:00330F48 14904 0001:00330F7A 14905 0001:00330FB8
- 14906 0001:00330FEA 14907 0001:00331028 14909 0001:0033104E 14910 0001:00331080
- 14911 0001:00331090 14912 0001:003310A0 14915 0001:003310C6 14916 0001:00331104
- 14917 0001:00331114 14918 0001:00331124 14919 0001:00331134 14920 0001:0033115A
- 14921 0001:0033116A 14924 0001:00331190 14925 0001:003311A0 14926 0001:003311B0
- 14927 0001:003311C0 14928 0001:003311D0 14929 0001:003311F3 14930 0001:00331216
- 14931 0001:00331223 14932 0001:00331230 14933 0001:0033123D 14934 0001:00331260
- 14937 0001:0033126B
+ 13179 0001:0032BCCD 13184 0001:0032BDEA 13186 0001:0032BDFE 13188 0001:0032BE0A
+ 13189 0001:0032BE19 13190 0001:0032BE29 13191 0001:0032BE39 13192 0001:0032BE43
+ 13193 0001:0032BE4B 13195 0001:0032BE5B 13196 0001:0032BE65 13197 0001:0032BE75
+ 13198 0001:0032BE82 13204 0001:0032BE87 13205 0001:0032BE96 13206 0001:0032BEA6
+ 13209 0001:0032BEB6 13211 0001:0032BECB 13212 0001:0032BED5 13213 0001:0032BEE5
+ 13214 0001:0032BEF2 13221 0001:0032BEF7 13223 0001:0032BF03 13224 0001:0032BF12
+ 13225 0001:0032BF22 13227 0001:0032BF2A 13231 0001:0032BF2F 13233 0001:0032BF47
+ 13234 0001:0032BF56 13235 0001:0032BF66 13239 0001:0032BF70 13240 0001:0032BF9B
+ 13241 0001:0032BFAB 13244 0001:0032BFB3 13251 0001:0032BFE3 13253 0001:0032BFF8
+ 13254 0001:0032C007 13255 0001:0032C014 13256 0001:0032C022 13257 0001:0032C029
+ 13258 0001:0032C031 13259 0001:0032C039 13260 0001:0032C043 13261 0001:0032C04B
+ 13262 0001:0032C058 13281 0001:0032C05D 13283 0001:0032C072 13284 0001:0032C081
+ 13285 0001:0032C08B 13286 0001:0032C098 13294 0001:0032C09D 13296 0001:0032C0B2
+ 13297 0001:0032C0C1 13298 0001:0032C0CB 13299 0001:0032C0D8 13307 0001:0032C0DD
+ 13309 0001:0032C0F2 13310 0001:0032C101 13311 0001:0032C109 13312 0001:0032C113
+ 13313 0001:0032C120 13321 0001:0032C125 13323 0001:0032C13A 13324 0001:0032C149
+ 13325 0001:0032C151 13326 0001:0032C15B 13327 0001:0032C168 13334 0001:0032C16D
+ 13336 0001:0032C182 13337 0001:0032C191 13338 0001:0032C199 13339 0001:0032C1A3
+ 13340 0001:0032C1B0 13347 0001:0032C1B5 13349 0001:0032C1CA 13350 0001:0032C1D9
+ 13351 0001:0032C1E1 13352 0001:0032C1EB 13353 0001:0032C1F8 13360 0001:0032C1FD
+ 13362 0001:0032C212 13363 0001:0032C221 13364 0001:0032C229 13365 0001:0032C233
+ 13366 0001:0032C240 13373 0001:0032C245 13375 0001:0032C25A 13376 0001:0032C269
+ 13377 0001:0032C271 13378 0001:0032C27B 13379 0001:0032C288 13386 0001:0032C28D
+ 13388 0001:0032C2A2 13389 0001:0032C2B1 13390 0001:0032C2B9 13391 0001:0032C2C3
+ 13392 0001:0032C2D0 13399 0001:0032C2D5 13401 0001:0032C2EA 13402 0001:0032C2F9
+ 13403 0001:0032C301 13404 0001:0032C30B 13405 0001:0032C318 13412 0001:0032C31D
+ 13414 0001:0032C332 13415 0001:0032C341 13416 0001:0032C349 13417 0001:0032C353
+ 13418 0001:0032C360 13425 0001:0032C365 13427 0001:0032C37A 13428 0001:0032C389
+ 13429 0001:0032C391 13430 0001:0032C39B 13431 0001:0032C3A8 13438 0001:0032C3AD
+ 13440 0001:0032C3C2 13441 0001:0032C3D1 13442 0001:0032C3D9 13443 0001:0032C3E3
+ 13444 0001:0032C413 13445 0001:0032C420 13452 0001:0032C425 13454 0001:0032C43A
+ 13455 0001:0032C449 13456 0001:0032C451 13457 0001:0032C45B 13458 0001:0032C468
+ 13465 0001:0032C46D 13467 0001:0032C482 13468 0001:0032C491 13469 0001:0032C499
+ 13470 0001:0032C4B9 13471 0001:0032C4C3 13472 0001:0032C4D0 13489 0001:0032C4D5
+ 13491 0001:0032C4EA 13492 0001:0032C4F9 13493 0001:0032C501 13494 0001:0032C50B
+ 13495 0001:0032C518 13502 0001:0032C51D 13504 0001:0032C532 13505 0001:0032C541
+ 13506 0001:0032C549 13507 0001:0032C553 13508 0001:0032C560 13514 0001:0032C565
+ 13516 0001:0032C57A 13517 0001:0032C589 13518 0001:0032C591 13519 0001:0032C59B
+ 13520 0001:0032C5A8 13527 0001:0032C5AD 13529 0001:0032C5C2 13530 0001:0032C5D1
+ 13531 0001:0032C5D9 13532 0001:0032C5E3 13533 0001:0032C5ED 13534 0001:0032C5FA
+ 13541 0001:0032C5FF 13544 0001:0032C614 13545 0001:0032C61F 13547 0001:0032C633
+ 13548 0001:0032C64B 13550 0001:0032C652 13551 0001:0032C67A 13552 0001:0032C687
+ 13553 0001:0032C68F 13560 0001:0032C69E 13562 0001:0032C6AA 13563 0001:0032C6BA
+ 13564 0001:0032C6CD 13566 0001:0032C6D9 13567 0001:0032C6E7 13568 0001:0032C6F4
+ 13569 0001:0032C6FB 13574 0001:0032C705 13576 0001:0032C716 13577 0001:0032C725
+ 13578 0001:0032C735 13579 0001:0032C748 13580 0001:0032C754 13581 0001:0032C75B
+ 13584 0001:0032C76E 13585 0001:0032C778 13590 0001:0032C782 13593 0001:0032CE54
+ 13594 0001:0032CE76 13596 0001:0032CE85 13598 0001:0032CE8E 13599 0001:0032CE96
+ 13603 0001:0032CEA0 13604 0001:0032CEA8 13605 0001:0032CEB0 13606 0001:0032CEB8
+ 13611 0001:0032CEC2 13613 0001:0032CECB 13614 0001:0032CED3 13618 0001:0032CEDD
+ 13619 0001:0032CEE5 13620 0001:0032CEED 13621 0001:0032CEF5 13625 0001:0032CEFD
+ 13628 0001:0032CF34 13629 0001:0032CF3B 13631 0001:0032CF4B 13632 0001:0032CF52
+ 13636 0001:0032CF58 13637 0001:0032CF5F 13639 0001:0032CF6F 13640 0001:0032CF76
+ 13644 0001:0032CF7C 13645 0001:0032CF88 13646 0001:0032CF90 13649 0001:0032CF94
+ 13650 0001:0032CF9D 13651 0001:0032CFA5 13654 0001:0032CFAC 13655 0001:0032CFB8
+ 13656 0001:0032CFC0 13659 0001:0032CFC4 13660 0001:0032CFCD 13661 0001:0032CFD5
+ 13666 0001:0032CFDC 13670 0001:0032CFF8 13673 0001:0032D087 13675 0001:0032D09C
+ 13676 0001:0032D0B7 13677 0001:0032D0BF 13678 0001:0032D0ED 13679 0001:0032D0F7
+ 13680 0001:0032D107 13681 0001:0032D10F 13687 0001:0032D114 13689 0001:0032D129
+ 13690 0001:0032D144 13691 0001:0032D153 13692 0001:0032D160 13693 0001:0032D168
+ 13694 0001:0032D170 13695 0001:0032D178 13696 0001:0032D180 13697 0001:0032D18A
+ 13698 0001:0032D197 13706 0001:0032D19C 13708 0001:0032D1B1 13709 0001:0032D1C0
+ 13710 0001:0032D1C8 13711 0001:0032D1D2 13712 0001:0032D1DF 13720 0001:0032D1E4
+ 13722 0001:0032D1F9 13723 0001:0032D208 13724 0001:0032D210 13725 0001:0032D21A
+ 13726 0001:0032D227 13733 0001:0032D22C 13735 0001:0032D241 13736 0001:0032D250
+ 13737 0001:0032D258 13738 0001:0032D262 13739 0001:0032D26F 13747 0001:0032D274
+ 13749 0001:0032D289 13750 0001:0032D298 13751 0001:0032D2A0 13752 0001:0032D2AA
+ 13753 0001:0032D2B7 13760 0001:0032D2BC 13762 0001:0032D2D1 13763 0001:0032D2DB
+ 13764 0001:0032D2E5 13765 0001:0032D2F2 13772 0001:0032D2F7 13774 0001:0032D30C
+ 13775 0001:0032D31B 13776 0001:0032D323 13777 0001:0032D32D 13778 0001:0032D33A
+ 13785 0001:0032D33F 13787 0001:0032D354 13789 0001:0032D360 13790 0001:0032D36F
+ 13792 0001:0032D377 13793 0001:0032D381 13794 0001:0032D38E 13801 0001:0032D393
+ 13803 0001:0032D3A4 13804 0001:0032D3B3 13805 0001:0032D3BB 13806 0001:0032D3C5
+ 13807 0001:0032D3D2 13814 0001:0032D3D4 13816 0001:0032D3E5 13817 0001:0032D3F4
+ 13818 0001:0032D3FC 13819 0001:0032D404 13820 0001:0032D40E 13825 0001:0032D418
+ 13828 0001:0032D7AC 13829 0001:0032D7B3 13832 0001:0032D804 13834 0001:0032D819
+ 13835 0001:0032D828 13836 0001:0032D832 13837 0001:0032D83F 13844 0001:0032D842
+ 13846 0001:0032D857 13847 0001:0032D866 13848 0001:0032D86E 13849 0001:0032D878
+ 13850 0001:0032D885 13857 0001:0032D888 13859 0001:0032D89D 13860 0001:0032D8AC
+ 13861 0001:0032D8B4 13862 0001:0032D8BE 13863 0001:0032D8CB 13870 0001:0032D8CE
+ 13872 0001:0032D8E3 13873 0001:0032D8F2 13874 0001:0032D8FA 13875 0001:0032D904
+ 13876 0001:0032D911 13883 0001:0032D914 13885 0001:0032D929 13886 0001:0032D938
+ 13887 0001:0032D940 13888 0001:0032D94A 13889 0001:0032D957 13896 0001:0032D95A
+ 13898 0001:0032D96B 13899 0001:0032D97A 13900 0001:0032D982 13901 0001:0032D98C
+ 13902 0001:0032D999 13909 0001:0032D99C 13911 0001:0032D9AD 13912 0001:0032D9BC
+ 13913 0001:0032D9C6 13920 0001:0032D9C9 13923 0001:0032DBDC 13927 0001:0032DBE3
+ 13928 0001:0032DBEA 13929 0001:0032DBF4 13934 0001:0032DBF8 13938 0001:0032DBFF
+ 13939 0001:0032DC09 13940 0001:0032DC13 13946 0001:0032DC18 13947 0001:0032DC3E
+ 13949 0001:0032DC62 13950 0001:0032DC6B 13952 0001:0032DC98 13957 0001:0032DCC3
+ 13960 0001:0032DCCD 13961 0001:0032DCD6 13962 0001:0032DCE0 13963 0001:0032DCE9
+ 13964 0001:0032DCF3 13965 0001:0032DCFC 13967 0001:0032DD06 13968 0001:0032DD0D
+ 13970 0001:0032DD14 13973 0001:0032DD2B 13974 0001:0032DD43 13975 0001:0032DD5B
+ 13979 0001:0032DD78 13980 0001:0032DD90 13981 0001:0032DDA8 13985 0001:0032DDC2
+ 13986 0001:0032DDDA 13987 0001:0032DDF2 13992 0001:0032DE0A 13996 0001:0032DE14
+ 13997 0001:0032DE21 13998 0001:0032DE2F 14000 0001:0032DE4B 14003 0001:0032DE50
+ 14004 0001:0032DE6F 14008 0001:0032DE9A 14011 0001:0032DEBD 14012 0001:0032DEC7
+ 14013 0001:0032DED5 14014 0001:0032DEE5 14016 0001:0032DEF0 14017 0001:0032DF03
+ 14018 0001:0032DF69 14016 0001:0032DF6F 14021 0001:0032DF74 14023 0001:0032DF7C
+ 14027 0001:0032DFC4 14029 0001:0032DFCC 14031 0001:0032DFD5 14033 0001:0032DFF3
+ 14034 0001:0032DFFE 14036 0001:0032E031 14038 0001:0032E04F 14040 0001:0032E06C
+ 14041 0001:0032E077 14046 0001:0032E0A7 14049 0001:0032E0D5 14055 0001:0032E0E2
+ 14057 0001:0032E0F2 14058 0001:0032E107 14061 0001:0032E112 14063 0001:0032E180
+ 14064 0001:0032E189 14066 0001:0032E191 14067 0001:0032E1CF 14068 0001:0032E1E7
+ 14069 0001:0032E1F5 14073 0001:0032E1FA 14074 0001:0032E203 14076 0001:0032E20B
+ 14078 0001:0032E21B 14080 0001:0032E22D 14082 0001:0032E23A 14083 0001:0032E247
+ 14084 0001:0032E252 14085 0001:0032E261 14087 0001:0032E276 14088 0001:0032E280
+ 14089 0001:0032E28F 14092 0001:0032E294 14094 0001:0032E2A9 14095 0001:0032E2B3
+ 14096 0001:0032E2C2 14098 0001:0032E2C7 14099 0001:0032E2CF 14100 0001:0032E2FC
+ 14101 0001:0032E30B 14102 0001:0032E312 14106 0001:0032E317 14107 0001:0032E324
+ 14108 0001:0032E32C 14109 0001:0032E33B 14110 0001:0032E360 14111 0001:0032E36E
+ 14117 0001:0032E373 14119 0001:0032E3E1 14120 0001:0032E3EC 14121 0001:0032E436
+ 14122 0001:0032E445 14125 0001:0032E44A 14127 0001:0032E45C 14129 0001:0032E469
+ 14130 0001:0032E474 14132 0001:0032E489 14133 0001:0032E491 14134 0001:0032E4CA
+ 14135 0001:0032E4D9 14136 0001:0032E4E0 14137 0001:0032E4EF 14140 0001:0032E4F4
+ 14141 0001:0032E4FE 14144 0001:0032E503 14146 0001:0032E525 14147 0001:0032E578
+ 14148 0001:0032E57F 14149 0001:0032E58E 14151 0001:0032E59D 14155 0001:0032E5A2
+ 14156 0001:0032E5DB 14157 0001:0032E5E2 14158 0001:0032E5F1 14160 0001:0032E600
+ 14166 0001:0032E605 14168 0001:0032E689 14169 0001:0032E694 14170 0001:0032E69B
+ 14171 0001:0032E6AA 14172 0001:0032E6FA 14173 0001:0032E709 14176 0001:0032E70E
+ 14179 0001:0032E720 14181 0001:0032E729 14182 0001:0032E734 14183 0001:0032E73C
+ 14184 0001:0032E74B 14185 0001:0032E784 14186 0001:0032E793 14187 0001:0032E79A
+ 14191 0001:0032E79F 14193 0001:0032E7C1 14194 0001:0032E814 14196 0001:0032E823
+ 14197 0001:0032E832 14200 0001:0032E834 14201 0001:0032E86D 14202 0001:0032E87C
+ 14203 0001:0032E883 14210 0001:0032E892 14213 0001:0032EEF4 14214 0001:0032EEFB
+ 14215 0001:0032EF1A 14217 0001:0032EF24 14220 0001:0032EF28 14222 0001:0032EF2F
+ 14225 0001:0032EF34 14226 0001:0032EF40 14227 0001:0032EF48 14231 0001:0032EF4C
+ 14232 0001:0032EF55 14233 0001:0032EF5D 14234 0001:0032EF64 14237 0001:0032EF6C
+ 14239 0001:0032EF73 14244 0001:0032EF78 14245 0001:0032EF81 14246 0001:0032EFC6
+ 14249 0001:0032EFD0 14250 0001:0032EFD9 14251 0001:0032EFEA 14254 0001:0032EFF4
+ 14255 0001:0032EFFD 14256 0001:0032F02A 14259 0001:0032F034 14260 0001:0032F03D
+ 14261 0001:0032F06A 14264 0001:0032F074 14265 0001:0032F07D 14266 0001:0032F0AA
+ 14269 0001:0032F0B4 14270 0001:0032F0BD 14271 0001:0032F0EA 14274 0001:0032F0F4
+ 14275 0001:0032F0FD 14277 0001:0032F10E 14281 0001:0032F118 14282 0001:0032F121
+ 14283 0001:0032F132 14286 0001:0032F13C 14287 0001:0032F158 14290 0001:0032F16D
+ 14292 0001:0032F17F 14296 0001:0032F187 14298 0001:0032F18E 14303 0001:0032F1B3
+ 14304 0001:0032F1C5 14306 0001:0032F1CB 14308 0001:0032F1CF 14311 0001:0032F1F4
+ 14313 0001:0032F1FD 14314 0001:0032F206 14315 0001:0032F217 14316 0001:0032F22A
+ 14318 0001:0032F23D 14319 0001:0032F262 14320 0001:0032F26A 14321 0001:0032F271
+ 14324 0001:0032F278 14326 0001:0032F281 14327 0001:0032F289 14329 0001:0032F290
+ 14332 0001:0032F298 14333 0001:0032F2A1 14334 0001:0032F2C9 14335 0001:0032F2CD
+ 14338 0001:0032F2D4 14339 0001:0032F2DD 14340 0001:0032F2EC 14343 0001:0032F2F4
+ 14344 0001:0032F2FD 14346 0001:0032F318 14347 0001:0032F31C 14351 0001:0032F325
+ 14352 0001:0032F329 14356 0001:0032F330 14361 0001:0032F338 14362 0001:0032F341
+ 14363 0001:0032F349 14366 0001:0032F350 14367 0001:0032F359 14370 0001:0032F375
+ 14371 0001:0032F399 14374 0001:0032F3A3 14380 0001:0032F3AC 14381 0001:0032F3CD
+ 14382 0001:0032F3D6 14384 0001:0032F3DD 14385 0001:0032F413 14386 0001:0032F41C
+ 14392 0001:0032F422 14394 0001:0032F42F 14395 0001:0032F442 14397 0001:0032F455
+ 14398 0001:0032F45F 14399 0001:0032F466 14400 0001:0032F470 14401 0001:0032F47C
+ 14402 0001:0032F499 14403 0001:0032F4C7 14408 0001:0032F4CC 14410 0001:0032F4E3
+ 14411 0001:0032F4ED 14412 0001:0032F500 14413 0001:0032F50C 14414 0001:0032F51E
+ 14417 0001:0032F536 14418 0001:0032F53E 14420 0001:0032F546 14421 0001:0032F550
+ 14422 0001:0032F571 14427 0001:0032F576 14429 0001:0032F59C 14430 0001:0032F5AD
+ 14432 0001:0032F5BC 14434 0001:0032F5C5 14435 0001:0032F5D9 14436 0001:0032F5EB
+ 14437 0001:0032F5F5 14439 0001:0032F602 14440 0001:0032F60A 14445 0001:0032F617
+ 14447 0001:0032F629 14448 0001:0032F647 14449 0001:0032F669 14450 0001:0032F670
+ 14451 0001:0032F680 14452 0001:0032F68A 14455 0001:0032F699 14461 0001:0032F6B6
+ 14463 0001:0032F6BF 14464 0001:0032F6CB 14465 0001:0032F6DB 14471 0001:0032F6F8
+ 14472 0001:0032F707 14473 0001:0032F724 14475 0001:0032F73F 14477 0001:0032F763
+ 14478 0001:0032F785 14479 0001:0032F7A2 14480 0001:0032F7AC 14482 0001:0032F7B9
+ 14483 0001:0032F7C1 14485 0001:0032F7C9 14488 0001:0032F7CE 14490 0001:0032F7F2
+ 14491 0001:0032F814 14492 0001:0032F831 14493 0001:0032F83B 14495 0001:0032F848
+ 14496 0001:0032F850 14498 0001:0032F858 14501 0001:0032F85D 14503 0001:0032F87D
+ 14504 0001:0032F89F 14505 0001:0032F8BC 14506 0001:0032F8C6 14508 0001:0032F8CF
+ 14509 0001:0032F8D7 14521 0001:0032F8DF 14527 0001:0032FBD4 14528 0001:0032FBDB
+ 14529 0001:0032FBE9 14530 0001:0032FBF7 14533 0001:0032FBFC 14534 0001:0032FC03
+ 14535 0001:0032FC11 14536 0001:0032FC1F 14539 0001:0032FC24 14540 0001:0032FC2B
+ 14541 0001:0032FC39 14542 0001:0032FC47 14545 0001:0032FC4C 14546 0001:0032FC53
+ 14547 0001:0032FC61 14548 0001:0032FC6F 14551 0001:0032FC74 14552 0001:0032FC7B
+ 14553 0001:0032FC83 14556 0001:0032FC88 14557 0001:0032FC8F 14558 0001:0032FC97
+ 14561 0001:0032FC9C 14562 0001:0032FCB6 14564 0001:0032FCBD 14565 0001:0032FCD0
+ 14566 0001:0032FCE3 14568 0001:0032FCF6 14569 0001:0032FD09 14570 0001:0032FD10
+ 14572 0001:0032FD1A 14573 0001:0032FD47 14576 0001:0032FDD0 14577 0001:0032FDD7
+ 14578 0001:0032FDE5 14582 0001:0032FDE8 14583 0001:0032FDEF 14584 0001:0032FDFD
+ 14588 0001:0032FE00 14589 0001:0032FE07 14590 0001:0032FE15 14593 0001:0032FE18
+ 14594 0001:0032FE1F 14595 0001:0032FE2D 14598 0001:0032FE30 14599 0001:0032FE39
+ 14600 0001:0032FE4A 14603 0001:0032FE54 14604 0001:0032FE5B 14605 0001:0032FE62
+ 14606 0001:0032FE70 14609 0001:0032FE74 14610 0001:0032FE7B 14611 0001:0032FE82
+ 14612 0001:0032FE90 14615 0001:0032FE94 14616 0001:0032FE9B 14617 0001:0032FEA9
+ 14620 0001:0032FEAC 14621 0001:0032FEB3 14622 0001:0032FEC1 14625 0001:0032FEC4
+ 14626 0001:0032FEE6 14627 0001:0032FEEE 14629 0001:0032FF01 14631 0001:0032FF10
+ 14632 0001:0032FF1C 14635 0001:0032FF52 14637 0001:0032FF54 14639 0001:0032FFB0
+ 14642 0001:00330018 14643 0001:0033001F 14644 0001:0033002D 14645 0001:0033003B
+ 14646 0001:00330049 14647 0001:0033005D 14648 0001:00330071 14649 0001:00330085
+ 14651 0001:00330099 14665 0001:0033009C 14666 0001:003300C3 14668 0001:003300D8
+ 14669 0001:003300F3 14671 0001:0033012A 14672 0001:00330135 14677 0001:00330160
+ 14678 0001:00330190 14679 0001:003301DA 14680 0001:0033020E 14681 0001:00330219
+ 14683 0001:00330247 14685 0001:00330281 14688 0001:003302D0 14689 0001:003302D7
+ 14690 0001:003302E5 14693 0001:003302E8 14694 0001:003302EF 14695 0001:003302FD
+ 14698 0001:00330300 14699 0001:00330307 14700 0001:00330315 14703 0001:00330318
+ 14704 0001:0033031F 14705 0001:0033032D 14708 0001:00330330 14709 0001:00330337
+ 14710 0001:00330345 14713 0001:00330348 14714 0001:0033034F 14715 0001:0033035D
+ 14718 0001:00330360 14719 0001:00330367 14720 0001:00330375 14723 0001:00330378
+ 14724 0001:0033037F 14725 0001:0033038D 14728 0001:00330390 14729 0001:00330397
+ 14730 0001:003303A5 14733 0001:003303A8 14734 0001:003303AF 14735 0001:003303BD
+ 14738 0001:003303C0 14739 0001:003303C7 14740 0001:003303D5 14743 0001:003303D8
+ 14744 0001:003303DF 14745 0001:003303ED 14748 0001:003303F0 14749 0001:003303F7
+ 14750 0001:00330405 14751 0001:00330413 14754 0001:00330418 14755 0001:0033041F
+ 14756 0001:0033042D 14759 0001:00330430 14760 0001:00330437 14761 0001:00330445
+ 14762 0001:00330453 14765 0001:00330458 14766 0001:0033045F 14767 0001:0033046D
+ 14770 0001:00330470 14771 0001:00330477 14772 0001:00330485 14773 0001:00330493
+ 14776 0001:00330498 14777 0001:0033049F 14778 0001:003304AD 14781 0001:003304B0
+ 14782 0001:003304B7 14783 0001:003304C5 14784 0001:003304D3 14787 0001:003304D8
+ 14788 0001:003304DF 14789 0001:003304ED 14793 0001:003304F0 14794 0001:003304F7
+ 14795 0001:003304FF 14796 0001:00330507 14798 0001:0033050F 14799 0001:00330517
+ 14800 0001:0033051F 14803 0001:00330524 14804 0001:0033052B 14805 0001:00330537
+ 14806 0001:0033053E 14807 0001:00330551 14808 0001:00330558 14811 0001:00330578
+ 14812 0001:00330584 14813 0001:00330598 14814 0001:003305A9 14815 0001:003305BA
+ 14816 0001:003305CB 14819 0001:003305DA 14820 0001:003305EC 14822 0001:003305F3
+ 14825 0001:00330668 14826 0001:00330674 14828 0001:00330685 14829 0001:003306A0
+ 14830 0001:003306AD 14832 0001:003306B2 14834 0001:003306C3 14835 0001:003306DB
+ 14836 0001:003306E8 14838 0001:003306EA 14840 0001:003306FB 14841 0001:00330713
+ 14842 0001:00330720 14844 0001:00330722 14846 0001:00330733 14847 0001:0033074B
+ 14850 0001:00330758 14853 0001:003307FC 14854 0001:0033081E 14855 0001:00330836
+ 14856 0001:00330851 14857 0001:0033086C 14858 0001:00330885 14861 0001:00330918
+ 14862 0001:00330921 14863 0001:00330937 14867 0001:00330940 14868 0001:00330949
+ 14869 0001:0033095A 14872 0001:00330964 14873 0001:0033096B 14874 0001:0033097F
+ 14877 0001:00330984 14878 0001:00330990 14880 0001:003309A5 14883 0001:003309A9
+ 14886 0001:003309B6 14888 0001:00330B9E 14889 0001:00330BD0 14890 0001:00330C1A
+ 14891 0001:00330C2A 14892 0001:00330C74 14893 0001:00330CB2 14894 0001:00330CE4
+ 14895 0001:00330D16 14896 0001:00330D48 14897 0001:00330D86 14898 0001:00330DC4
+ 14899 0001:00330DF6 14900 0001:00330E28 14901 0001:00330E5A 14902 0001:00330E98
+ 14903 0001:00330ECA 14904 0001:00330EFC 14905 0001:00330F2E 14907 0001:00330F6C
+ 14908 0001:00330FAA 14910 0001:00330FD0 14911 0001:00331002 14912 0001:00331012
+ 14913 0001:00331022 14916 0001:00331048 14917 0001:00331086 14918 0001:00331096
+ 14919 0001:003310A6 14920 0001:003310B6 14921 0001:003310DC 14922 0001:003310EC
+ 14925 0001:00331112 14926 0001:00331122 14927 0001:00331132 14928 0001:00331142
+ 14929 0001:00331152 14930 0001:00331175 14931 0001:00331198 14932 0001:003311A5
+ 14933 0001:003311B2 14934 0001:003311BF 14935 0001:003311E2 14938 0001:003311ED
 
 Line numbers for formMain(formMain.pas) segment .itext
 
- 14939 0002:00004314
+ 14940 0002:00004314
 
 Line numbers for Unit1(Unit1.pas) segment .text
 
-    37 0001:00331704    38 0001:0033170A    39 0001:00331710    40 0001:0033172C
-    41 0001:0033173D    43 0001:00331759    47 0001:00331789    49 0001:0033178E
-    53 0001:003317D0    55 0001:003317E6    58 0001:0033180E    59 0001:0033181B
-    61 0001:0033186A
+    37 0001:00331684    38 0001:0033168A    39 0001:00331690    40 0001:003316AC
+    41 0001:003316BD    43 0001:003316D9    47 0001:00331709    49 0001:0033170E
+    53 0001:00331750    55 0001:00331766    58 0001:0033178E    59 0001:0033179B
+    61 0001:003317EA
 
 Line numbers for SPlashUnit(SPlashUnit.pas) segment .text
 

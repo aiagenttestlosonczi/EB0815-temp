@@ -13466,21 +13466,22 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
             Darab_KI();
+            if not isRotationInPosition() then begin btnMotorToNextPosClick(nil); Sleep(500) end;
             setOutsWritten(true);
-            setMseq(171);
+            setMseq(180);
             exit;
           end;
       end;
-   171: //171: pozícira forgás munkadarabbal együtt
-    begin
-        if(isStepConditionOk(171)) then
-        begin
-          if not isRotationInPosition() then begin btnMotorToNextPosClick(nil); Sleep(500) end;
-          setOutsWritten(true);
-          setMseq(180);
-          exit;
-        end;
-    end;
+//   171: //171: pozícira forgás munkadarabbal együtt
+//    begin
+//        if(isStepConditionOk(171)) then
+//        begin
+//          if not isRotationInPosition() then begin btnMotorToNextPosClick(nil); Sleep(500) end;
+//          setOutsWritten(true);
+//          setMseq(180);
+//          exit;
+//        end;
+//    end;
 
 
     180:   //180.LÉPÉS: Kézi üzem - Letolás be
@@ -14902,7 +14903,7 @@ begin
     150:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     160:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     170:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isRoughnessDone();                             exit; end;
-    171:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                  exit; end;
+//    171:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED();                                                  exit; end;
     180:  begin Result :=  isEmOK() and isWpOUT() and isStockCLOSED() and isRotationInPosition();                                                  exit; end;
     190:  begin Result :=  isEmOK() and isWpOUT();                                                                      exit; end;
 //    200:  begin Result :=  isEmOK();                                                                                      exit; end;
