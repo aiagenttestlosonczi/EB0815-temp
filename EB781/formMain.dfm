@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = TabAtall
+    ActivePage = Tabmeres
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -21570,7 +21570,7 @@ object frmMain: TfrmMain
         SelectionTextColor = clHighlightText
         ShowSelection = False
         DesignSize = (
-          1205
+          1224
           717)
         ColWidths = (
           100
@@ -21612,7 +21612,7 @@ object frmMain: TfrmMain
         object EtalonPanel: TAdvGroupBox
           Left = 5
           Top = -1965
-          Width = 0
+          Width = 19
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21631,6 +21631,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
+          ExplicitWidth = 0
           object EtalonDiagram: TImage
             Left = 14
             Top = 23

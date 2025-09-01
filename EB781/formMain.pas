@@ -2792,9 +2792,9 @@ begin
   FTForm.formulas[9, 2] := 'Rz';
   FTForm.formulas[9, 3] := 'RMax';
 
-  FTForm.formulas[10, 1] := formatFloat('0.000', RaTemp * 1000);
-  FTForm.formulas[10, 2] := formatFloat('0.000', RzTemp * 1000);
-  FTForm.formulas[10, 3] := formatFloat('0.000', RMaxTemp * 1000);
+  FTForm.formulas[10, 1] := formatFloat('0.000', RaTemp);
+  FTForm.formulas[10, 2] := formatFloat('0.000', RzTemp);
+  FTForm.formulas[10, 3] := formatFloat('0.000', RMaxTemp);
 
   if Sender = btnCopyRz then
     FTForm.Eval;
@@ -7236,7 +7236,7 @@ begin
 //     end else  FTForm.formulas[10,5]:='0';   //nincs hőkompenzálás
 //    /////////////////////////////////////////////////////
 
-
+  CopyRz(nil);
   CopyNomEtalon(nil); // etalon vagy etalon+korr
 
 
@@ -8133,7 +8133,7 @@ begin
                                  // filewrite(fh,head[1],length(head));
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
-
+                          //ToDo: fejléc generálás és beszúrás
                           fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
                           filewrite(fh,head[1],length(head));
                         end else
@@ -13081,12 +13081,13 @@ begin
 //---Váltás robot és manuális mód közt--------------------------------------------------------
   if (isMachineWaitingForPart()) then    //Ha a gép üzemkész és várakozik mérésre vagy kalibrálásra.
     begin
+      if not isWpInMachine()then btnRCalibStart.Enabled := true else btnRCalibStart.Enabled := false;
       if cbAutoLogout.Checked then CheckAutoLogout(nil);
       switchMode();
       if (getMseq() = 0) then setMseq(10);  //Robot és manuális mód is 10-es lépéssel indul
       if isCalibNeeded() then kalkov(nil);
 
-    end;
+    end else btnRCalibStart.Enabled := false;
 
 //---Folyamatos jelek kezelés robot módban--------------------------------------------------------
   if RobotMod then
@@ -13199,33 +13200,33 @@ begin
       begin
         if isItNewMseq() then FFKi();
 
+        if isRCalibRequested() then
+              begin
+                setOutsWritten(true);
+                setMseq(2000);
+                exit;
+              end;
+
         if isWPinPosition() then
           begin
             SetUzenet('Vegye ki az alkatrészt a gépből és olvasson kódot.', clBlack);
             btnCodeRead.Enabled := false;
-            btnRCalibStart.Enabled := true;
+
             setCodeReadReqest(false);
             clearDMC();
-            if isRCalibRequested() then
-              begin
-                setOutsWritten(true);
-                btnRCalibStart.Enabled := false;
-                setMseq(2000);
-                exit;
-              end;
+
             exit;
           end
         else
           begin
             SetUzenet('-ciklusDesc- előtt olvasson kódot', clBlack);
             btnCodeRead.Enabled := true;
-            btnRCalibStart.Enabled := false;
+
 
 
             if isStepConditionOk(10) then
               begin
                 setOutsWritten(true);
-                btnRCalibStart.Enabled := false;
                 setMseq(11);
                 exit;
               end;
@@ -13694,7 +13695,6 @@ begin
             FFKi();
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
-            btnRCalibStart.Enabled := false;
             stopMeas();
             exit;
           end
@@ -14942,9 +14942,9 @@ begin
 
     //Érdesség kalibrálás lépések:
     2000: begin Result := isEmOK() and isMachineBased() and isWpOUT() and isStockOPEN();                                exit; end;
-    2010: begin Result := isEmOK();                                                                                     exit; end;
-    2020: begin Result := isEmOK();                                                                                     exit; end;
-    2030: begin Result := isEmOK();                                                                                     exit; end;
+    2010: begin Result := isEmOK() and not isWpInMachine();                                                                                     exit; end;
+    2020: begin Result := isEmOK() and not isWpInMachine();                                                                                     exit; end;
+    2030: begin Result := isEmOK() and not isWpInMachine();                                                                                     exit; end;
 
     //Alapra állás lépések:
     3000: begin Result := isEmOK();                                                                                     exit; end;
