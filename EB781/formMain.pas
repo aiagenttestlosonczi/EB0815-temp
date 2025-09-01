@@ -1401,7 +1401,9 @@ type
     function isRoughnessDone(): boolean;		    //PM-25-0030
     function isMeasDone(): boolean;		          //PM-25-0030
     procedure startToWatchRotPozEdge();           //PM-25-0030
-    function isRotPozEdge(edgeType : string): boolean;           //PM-25-0030
+    function isRotReachedMin(): boolean;           //PM-25-0030
+    function isRotReachedMax(): boolean;           //PM-25-0030
+    procedure countRotPozEdge(edgeType : string);           //PM-25-0030
     function getMeasUntilConditionAsInt():integer;       //PM-25-0030
     function isStopRequested(): boolean;		    //PM-25-0030
 
@@ -1566,6 +1568,8 @@ function strToFloatP(s: string): Real;
 
 
 var
+  startEdgeForMeas: integer;                    //PM-25-0030
+  numberOfEdgesToMeas: integer;                  //PM-25-0030
   partPresentStatus: Boolean = false;           //PM-25-0030
   possibleToStart : boolean = false;            //PM-25-0030
   rCalibRequest: boolean = false;               //PM-25-0030
@@ -8968,9 +8972,15 @@ begin
   except
   end;
   try           //PM-25-0030
-    p := VTM_File.ReadInteger('MPars', 'P9', 2);      //Mtabla font merendo elek szama
+    p := VTM_File.ReadInteger('MPars', 'P9', 1);      //Mtabla merendo fordulatok szama
     edtMeterKey.Cells[1, 9] := IntToStr(p);
-
+    numberOfEdgesToMeas := p;
+  except
+  end;
+  try           //PM-25-0030
+    p := VTM_File.ReadInteger('MPars', 'P10', 2);      //Mtabla meres start ennyi lefuto el utan
+    edtMeterKey.Cells[1, 10] := IntToStr(p);
+    startEdgeForMeas := p;
   except
   end;
 
@@ -13403,6 +13413,7 @@ begin
         if(isStepConditionOk(110)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('110. Motor forgatás', clBlack);  //<---Üzenet lépésről
+            startToWatchRotPozEdge();
             Forgas_START();
             setOutsWritten(true);
             setMseq(120);
@@ -13413,11 +13424,12 @@ begin
 
     120:   //120.LÉPÉS: Kézi üzem - Mérés/Kalibrálás
       begin
+        countRotPozEdge('DOWN');
         if(isStepConditionOk(120)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('120. -ciklusDesc-', clBlack);  //<---Üzenet lépésről
             startMeas();
-            if getMeasUntilConditionAsInt() = 0 then startToWatchRotPozEdge();
+
 
             setOutsWritten(true);
             setMseq(130);
@@ -13428,6 +13440,7 @@ begin
 
     130:   //130.LÉPÉS: Kézi üzem - Mérés STOP
       begin
+        countRotPozEdge('DOWN');
         if(isStepConditionOk(130)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('130. Mérés/Kalibrálás STOP', clBlack);  //<---Üzenet lépésről
@@ -13739,6 +13752,7 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3040. Alapra állás: Alkatrész ki', clBlack);  //<---Üzenet lépésről
             Darab_KI();
+            if not isRotationInPosition() then btnMotorToNextPosClick(nil);
             setOutsWritten(true);
             setMseq(3050);
             exit;
@@ -13750,8 +13764,9 @@ begin
       begin
         if(isStepConditionOk(3050)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('3050. Alapra állás: Csúcs nyit', clBlack);  //<---Üzenet lépésről
-            Csucs_Nyit();
+            SetUzenet('3050. Alapra állás: Letolás be', clBlack);  //<---Üzenet lépésről
+
+            Letolas_BE();
             setOutsWritten(true);
             setMseq(3060);
             exit;
@@ -13765,24 +13780,24 @@ begin
         if(isStepConditionOk(3060)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3060. Alapra állás: Alkatrészt letol...(várakozás)', clBlack);  //<---Üzenet lépésről
-            Letolas_BE();
-            setOutsWritten(true);
-            setMseq(3070);
-            exit;
-          end
-      end;
-
-
-    3070:   //3070.LÉPÉS: Kézi üzem - Vár
-      begin
-        if(isStepConditionOk(3070)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+            Csucs_Nyit();
             setOutsWritten(true);
             setMseq(3080);
             exit;
           end
       end;
+
+
+//    3070:   //3070.LÉPÉS: Kézi üzem - Vár
+//      begin
+//        if(isStepConditionOk(3070)) then
+//          begin                 //kimenetek vezérlése a lépésnek megfelelően
+//            Sleep(500);    //ToDo: Kitesztelni mennyi ideig kell a letolást vezérelni.
+//            setOutsWritten(true);
+//            setMseq(3080);
+//            exit;
+//          end
+//      end;
 
 
     3080:   //3080.LÉPÉS: Kézi üzem - Alkatrész letolás ki
@@ -13792,39 +13807,39 @@ begin
             SetUzenet('3080. Alapra állás: Alkatrész letolás ki', clBlack);  //<---Üzenet lépésről
             Letolas_KI();
             setOutsWritten(true);
-            setMseq(3090);
-            exit;
-          end
-      end;
-
-
-    3090:   //3090.LÉPÉS: Kézi üzem - Forgás alapra
-      begin
-        if(isStepConditionOk(3090)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            if not isRotationInPosition then
-            begin
-              SetUzenet('3090. Alapra állás: Forgás alapra', clBlack);  //<---Üzenet lépésről
-              Forgas_START();
-            end;
-            setOutsWritten(true);
-            setMseq(3100);
-            exit;
-          end
-      end;
-
-
-    3100:   //3100.LÉPÉS: Kézi üzem - Forgás stop
-      begin
-        if(isStepConditionOk(3100)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('3100. Alapra állás: Forgás stop', clBlack);  //<---Üzenet lépésről
-            Forgas_STOP();
-            setOutsWritten(true);
             setMseq(3110);
             exit;
           end
       end;
+
+
+//    3090:   //3090.LÉPÉS: Kézi üzem - Forgás alapra
+//      begin
+//        if(isStepConditionOk(3090)) then
+//          begin                 //kimenetek vezérlése a lépésnek megfelelően
+//            if not isRotationInPosition then
+//            begin
+//              SetUzenet('3090. Alapra állás: Forgás alapra', clBlack);  //<---Üzenet lépésről
+//              Forgas_START();
+//            end;
+//            setOutsWritten(true);
+//            setMseq(3100);
+//            exit;
+//          end
+//      end;
+//
+//
+//    3100:   //3100.LÉPÉS: Kézi üzem - Forgás stop
+//      begin
+//        if(isStepConditionOk(3100)) then
+//          begin                 //kimenetek vezérlése a lépésnek megfelelően
+//            SetUzenet('3100. Alapra állás: Forgás stop', clBlack);  //<---Üzenet lépésről
+//            Forgas_STOP();
+//            setOutsWritten(true);
+//            setMseq(3110);
+//            exit;
+//          end
+//      end;
 
 
     3110:   //3110.LÉPÉS: Kézi üzem - Fényfüggöny ki
@@ -14318,7 +14333,7 @@ var
 begin
   condition := rgMeasUntil.ItemIndex;
   case condition of
-    0: result := isRotPozEdge('DOWN');
+    0: result := isRotReachedMax();
     1: result := Mx >= Mx_meresszam;
   end;
 
@@ -14327,25 +14342,20 @@ end;
 
 procedure TfrmMain.startToWatchRotPozEdge();           //PM-25-0030
 begin
+  edgeCounter := 0;
   prevRotPosStatus := isRotationInPosition();
 end;
 
-function TfrmMain.isRotPozEdge(edgeType : string): boolean;           //PM-25-0030
+function TfrmMain.isRotReachedMin(): boolean;           //PM-25-0030
+begin
+  Result  := edgeCounter = startEdgeForMeas;
+end;
+
+function TfrmMain.isRotReachedMax(): boolean;           //PM-25-0030
 var
-  currentStatus : boolean;
   maxEdgeCount : integer;
 begin
-  currentStatus := isRotationInPosition();
-  maxEdgeCount := StrToInt(edtMeterKey.cells[1,9]);
-
-  if edgeType = 'DOWN' then
-    if prevRotPosStatus and not currentStatus then Inc(edgeCounter);
-
-  if edgeType = 'UP' then
-    if not prevRotPosStatus and currentStatus then Inc(edgeCounter);
-
-  prevRotPosStatus := currentStatus;
-
+  maxEdgeCount := startEdgeForMeas + numberOfEdgesToMeas;
   if edgeCounter >= maxEdgeCount then
     begin
       result := true;
@@ -14354,6 +14364,22 @@ begin
   else result := false;
 
 end;
+
+procedure TfrmMain.countRotPozEdge(edgeType : string);           //PM-25-0030
+var
+  currentStatus : boolean;
+  maxEdgeCount : integer;
+begin
+  currentStatus := isRotationInPosition();
+  if edgeType = 'DOWN' then
+    if prevRotPosStatus and not currentStatus then Inc(edgeCounter);
+
+  if edgeType = 'UP' then
+    if not prevRotPosStatus and currentStatus then Inc(edgeCounter);
+
+  prevRotPosStatus := currentStatus;
+end;
+
 
 function TfrmMain.getMeasUntilConditionAsInt():integer;       //PM-25-0030
 begin
@@ -14925,7 +14951,7 @@ begin
     90:   begin Result :=  isEmOK() and (isWPinPosition or isStartableWithoutPart()) and isStockCLOSED();                                             exit; end;
     100:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     110:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
-    120:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
+    120:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isRotReachedMin();                                                   exit; end;
     130:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED() and isMeasDone();                                  exit; end;
     140:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
     150:  begin Result :=  isEmOK() and isWpIN() and isStockCLOSED();                                                   exit; end;
@@ -14951,12 +14977,12 @@ begin
     3020: begin Result := isEmOK();                                                                                     exit; end;
     3030: begin Result := isEmOK();                                                                                     exit; end;
     3040: begin Result := isEmOK();                                                                                     exit; end;
-    3050: begin Result := isEmOK() and isWpOUT();                                                                       exit; end;
-    3060: begin Result := isEmOK() and isStockOPEN();                                                                   exit; end;
-    3070: begin Result := isEmOK();                                                                                     exit; end;
-    3080: begin Result := isEmOK();                                                                                     exit; end;
-    3090: begin Result := isEmOK();                                                                                     exit; end;
-    3100: begin Result := isEmOK() and isRotationInPosition();                                                          exit; end;
+    3050: begin Result := isEmOK() and isWpOUT() and isRotationInPosition();                                                                       exit; end;
+    3060: begin Result := isEmOK() and isWpOUT() and isRotationInPosition();                                                                   exit; end;
+//    3070: begin Result := isEmOK();                                                                                     exit; end;
+    3080: begin Result := isEmOK() and isStockOPEN();                                                                                     exit; end;
+//    3090: begin Result := isEmOK();                                                                                     exit; end;
+//    3100: begin Result := isEmOK() and isRotationInPosition();                                                          exit; end;
     3110: begin Result := isEmOK();                                                                                     exit; end;
   end;
 
