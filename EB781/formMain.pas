@@ -13874,8 +13874,8 @@ begin
       begin
         if(isStepConditionOk(2020)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('2020. Csúcstisztítás BE', clBlack);  //<---Üzenet lépésről
-            Tisztitas_BE();
+            SetUzenet('2020. Munkadarab BE', clBlack);  //<---Üzenet lépésről
+            Darab_BE();
             setOutsWritten(true);
             setMseq(2030);
             exit;
@@ -13887,52 +13887,11 @@ begin
       begin
         if(isStepConditionOk(2030)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('2030. Csúcs zár', clBlack);  //<---Üzenet lépésről
-            Csucs_Zar();
-            setOutsWritten(true);
-            setMseq(2040);
-            exit;
-          end;
-      end;
-
-
-    2040:   //2040.LÉPÉS: Kézi üzem - Csúcsfurat tisztítás KI
-      begin
-        if(isStepConditionOk(2040)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('2040. Csúcsfurat tisztítás KI', clBlack);  //<---Üzenet lépésről
-            Tisztitas_KI();
-            setOutsWritten(true);
-            setMseq(2050);
-            exit;
-          end;
-      end;
-
-
-    2050:   //2050.LÉPÉS: Kézi üzem - Munkadarab BE
-      begin
-        if(isStepConditionOk(2050)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('2050. Munkadarab BE', clBlack);  //<---Üzenet lépésről
-            Darab_BE();
-            setOutsWritten(true);
-            setMseq(2060);
-            exit;
-          end;
-      end;
-
-
-    2060:   //2060.LÉPÉS: Kézi üzem - Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot
-      begin
-        if(isStepConditionOk(2060)) then
-          begin                 //kimenetek vezérlése a lépésnek megfelelően
-            SetUzenet('2060. Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot', clBlack);  //<---Üzenet lépésről
+            SetUzenet('2030. Várakozás: Végezze el az érdességmérő kalibrálását majd nyomjon STOP-ot', clBlack);  //<---Üzenet lépésről
             setOutsWritten(true);
             exit;
           end;
       end;
-
-
 
   end;
 end;
@@ -14986,10 +14945,7 @@ begin
     2010: begin Result := isEmOK();                                                                                     exit; end;
     2020: begin Result := isEmOK();                                                                                     exit; end;
     2030: begin Result := isEmOK();                                                                                     exit; end;
-    2040: begin Result := isEmOK() and isStockCLOSED();                                                                 exit; end;
-    2050: begin Result := isEmOK();                                                                                     exit; end;
-    2060: begin Result := isEmOK() and isWpIN();                                                                                     exit; end;
- 
+
     //Alapra állás lépések:
     3000: begin Result := isEmOK();                                                                                     exit; end;
     3020: begin Result := isEmOK();                                                                                     exit; end;
