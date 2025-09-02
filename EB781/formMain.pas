@@ -510,7 +510,6 @@ type
     btnTablaMent: TPanel;
     btnSavePLCIO: TPanel;
     btnInsertRow: TPanel;
-    btnDeleteRow: TPanel;
     PRGVerzio: TLabel;
     btnSelejtTorles: TPanel;
     DolgMentes: TPanel;
@@ -823,7 +822,14 @@ type
     lblSTDecimalMark: TLabel;
     cbDateFormat: TComboBox;
     cbTimeFormat: TComboBox;
-    cbDecimalMark: TComboBox;                             //PM-25-0024
+    cbDecimalMark: TComboBox;
+    btnDeleteRow: TPanel;
+    pnlUpdateHeaderInOutFile: TPanel;
+    cbSeparateManAndAuto: TCheckBox;
+    cbFileNameWithDate: TCheckBox;
+    cbFileNameWithOperation: TCheckBox;
+    rgPlacePnIn: TRadioGroup;
+    btnSaveRes: TButton;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -865,6 +871,8 @@ type
     procedure mert_mentesMind(Sender: TObject);
     function changeDecimalMark(s: string): string;  //PM-25-0030
     function getDateAndTimeFormat(): String;      //PM-25-0030
+    function getFileName(): string;            //PM-25-0030
+    function getFilePaths(): TstringArray;      //PM-25-0030
     procedure crdef(c: Tcursor);
     procedure etablaGetCellColor(Sender: TObject; ARow, ACol: Integer; AState: TGridDrawState; ABrush: TBrush; AFont: TFont);
 
@@ -1519,7 +1527,9 @@ type
     procedure btnCodeReadClick(Sender: TObject);
     procedure setCodeReadReqest(b: boolean);
     procedure btnMxPauseClick(Sender: TObject);
-    procedure rgMeasUntilClick(Sender: TObject);    //PM-25-0030
+    procedure rgMeasUntilClick(Sender: TObject);
+    procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
+    procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -3009,6 +3019,11 @@ begin
     PanelWait.Visible := false;
     frmMain.Enabled := true;
   end;
+end;
+
+procedure TfrmMain.btnSaveResClick(Sender: TObject);
+begin
+  mert_mentesMind(nil);
 end;
 
 procedure TfrmMain.btnSetMseqClick(Sender: TObject);
@@ -5642,6 +5657,10 @@ begin
     cbDateFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'DatumFormatum',0);
     cbTimeFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'IdoFormatum',0);
     cbDecimalMark.ItemIndex := VTM_File.ReadInteger('Valtozok', 'Tizedesjel',0);
+    cbFileNameWithDate.Checked := VTM_File.readbool('Valtozok', 'DatumFajlNevbe', false);
+    cbSeparateManAndAuto.Checked :=VTM_File.readbool('Valtozok', 'AutomatManualKulon', false);
+    cbFileNameWithOperation.Checked :=VTM_File.readbool('Valtozok', 'OperacioFajlNevbe', false);
+    rgPlacePnIn.ItemIndex := VTM_File.ReadInteger('Valtozok', 'rajzszamHelye',0);
 
     EditSQLTime.text := VTM_File.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
     SQLEng.Checked := VTM_File.ReadBool('Valtozok', 'SQLEngedelyezve', false);
@@ -8060,6 +8079,58 @@ end;
 
 
 
+function TfrmMain.getFilePaths(): TStringArray;      //PM-25-0030
+var
+  paths : TstringArray;
+  pn: string;
+begin
+
+  SetLength(paths,4);
+  if rgPlacePnIn.ItemIndex = 0 then pn := lblPN.Caption + '\' else pn := '';
+  if MNaplo2.Checked then paths[0] :=  Ment2.text + pn else paths[0] := '';
+  if MNaplo3.Checked then paths[1] :=  Ment3.text + pn else paths[1] := '';
+  if MNaplo4.Checked then paths[2] :=  Ment4.text + pn else paths[2] := '';
+  if (not MNaplo2.Checked) and (not MNaplo3.Checked) and (not MNaplo4.Checked) then paths[3] := eleresi_ut + 'DATA\' + pn
+    else paths[3] := '';
+
+
+  result := paths;
+
+end;
+
+function TfrmMain.getFileName(): string;            //PM-25-0030
+var
+  fileName, temp : string;
+begin
+        fileName := '';
+        temp := '';
+        if cbFileNameWithOperation.Checked then fileName:=HNSOperacio.text;
+
+        if rgPlacePnIn.ItemIndex = 1 then
+          begin
+            if fileName <> '' then fileName := fileName + '_';
+            fileName := fileName + lblPN.caption;
+          end;
+
+        if cbFileNameWithDate.checked then
+         begin
+          if fileName <> '' then fileName := fileName + '_';
+          dateTimeToString(temp,'yyyymmdd', now);
+          fileName := fileName + temp;
+         end;
+
+        if cbSeparateManAndAuto.checked then
+        begin
+          if fileName <> '' then fileName := fileName + '_';
+          if cbService.Checked and cbService.visible then fileName := fileName + 'manual'
+            else  fileName := fileName + 'automat';
+        end;
+
+        if fileName = '' then fileName := 'results';
+
+        result := fileName + '.txt';
+end;
+
 function TfrmMain.getDateAndTimeFormat(): String;      //PM-25-0030
 var
   selectedDateFormat, selectedTimeFormat : string;
@@ -8108,6 +8179,7 @@ end;
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
   PFName,FName,FName1:string;
+  FilePathList : TStringArray;
   head,meret:ansistring;
   fh,i:integer;
   tempColor:TColor;
@@ -8124,9 +8196,7 @@ begin
         dateTimeToString(TempSt,getDateAndTimeFormat(),MeresDt) ;
 
         //BrSn:=Audi2D;
-//        Audi2D:=ReplaceStr(Audi2D,'/','-');
         Audi2D:=ReplaceStr(Audi2D,'-','/');
-
 
         head:=TempSt+';'+Audi2D+';'+HNSgep1.Text+';';
 
@@ -8145,8 +8215,6 @@ begin
                 meret:=meret+ ';';                    //PM-25-0029
               end;
 
-//        meret:= AnsiReplaceStr(meret,',','.');
-
         meret:= changeDecimalMark(meret);     //PM-25-0030
 
         if NotOk then  head:=head+'1;'
@@ -8157,36 +8225,18 @@ begin
         if not DirectoryExists(lblPN.Caption+'/') then mkdir(lblPN.Caption+'/');
 //        if not DirectoryExists(eleresi_ut+Label13.Caption) then mkdir(eleresi_ut+Label13.Caption);
 
-        MeresDt:=now;
-        dateTimeToString(FName,'yyymmdd',MeresDt) ;
-        FName:=HNSOperacio.text+FName;
+        FName := getFileName();
 
- //       {$IFDEF  PPM_TOWER}
-        FName:='automat';
-        if cbService.Checked and cbService.Visible then   FName:='manual';
- //        {$endif}
+        SetLength(FilePathList,4);
 
+        FilePathList := getFilePaths();
 
-
-
-
-
-
-        for i := 1 to 6 do
+        for i := 0 to 3 do
           begin
-              PFName:='';
-              case i of
-                1: PFName:=eleresi_ut+FName;            //PPM ment aut/manu
-                2: PFName:=eleresi_ut+'DATA\'+FName;    //mindig ment
-                3: PFName:=eleresi_ut+lblPN.Caption+'\'+FName;
-                4: if MNaplo2.Checked   then PFName:=Ment2.text+FName;
-                5: if MNaplo3.Checked   then PFName:=Ment3.text+FName;
-                6: if MNaplo4.Checked   then PFName:=Ment4.text+FName;
-               end;
-
-             if Length(PFName)>1 then
+             if Length(FilePathList[i])>1 then
                   try
-                      PFName:=PFName+'.txt';
+
+                      PFName:=FilePathList[i]+FName;;
                       if   DirectoryExists(ExtractFileDir(PFName))then
                         begin
                           if not fileexists(PFName)
@@ -8195,7 +8245,6 @@ begin
                                  // filewrite(fh,head[1],length(head));
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
-                          //ToDo: fejléc generálás és beszúrás
                           fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
                           filewrite(fh,head[1],length(head));
                         end else
@@ -8210,7 +8259,7 @@ begin
 
 
 
-       //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van. Tesztelni kell majd
+       //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van.
        if MySQL_Eng.Checked and ((not cbService.Checked) or cbLpmsysAtServiceMeas.Checked) then
           begin
                tempSt:= pnl_Meas_MsgPanel.Caption;
@@ -8738,6 +8787,21 @@ end;
 procedure TfrmMain.PageControl1Change(Sender: TObject);
 begin
   Kbd_Panel.Visible := false;
+end;
+
+procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);
+var
+  fileName, filePath : string;
+begin
+//fs
+  dateTimeToString(fileName,'yyyymmdd',MeresDt) ;
+  {$IFDEF  PPM_TOWER}
+    FName:=FName+'_automat';
+    if cbService.Checked and cbService.Visible then   FName:= FName + '_manual';
+  {$endif}
+
+  filePath:=HNSOperacio.text+fileName;
+
 end;
 
 procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
@@ -9500,6 +9564,10 @@ begin
   VTM_File.writeInteger('Valtozok', 'DatumFormatum', cbDateFormat.ItemIndex);
   VTM_File.writeInteger('Valtozok', 'IdoFormatum', cbTimeFormat.ItemIndex);
   VTM_File.writeInteger('Valtozok', 'Tizedesjel', cbDecimalMark.ItemIndex);
+  VTM_File.writeBool('Valtozok', 'AutomatManualKulon', cbSeparateManAndAuto.checked);
+  VTM_File.writeBool('Valtozok', 'DatumFajlNevbe', cbFileNameWithDate.checked);
+  VTM_File.writeBool('Valtozok', 'OperacioFajlNevbe', cbFileNameWithOperation.checked);
+  VTM_File.writeInteger('Valtozok', 'rajzszamHelye', rgPlacePnIn.ItemIndex);
 
   SetupStatusPanel;
 end;
