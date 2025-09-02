@@ -5439,7 +5439,6 @@ var
   ds: char;
   AChar: AnsiChar;
 begin
-  test(IntToStr(edgeCounter));
   setMseq(3000);
   setAutoLogoutParameters();  //PM-25-0021
   setPlcVariables();
@@ -8078,9 +8077,9 @@ begin
 
   if ContainsText(selectedTimeFormat,'óó') then
   begin
-    selectedTimeFormat := ReplaceStr(selectedDateFormat,'mm','ss');
-    selectedTimeFormat := ReplaceStr(selectedDateFormat,'pp','mm');
-    selectedTimeFormat := ReplaceStr(selectedDateFormat,'óó','hh');
+    selectedTimeFormat := ReplaceStr(selectedTimeFormat,'mm','ss');
+    selectedTimeFormat := ReplaceStr(selectedTimeFormat,'pp','mm');
+    selectedTimeFormat := ReplaceStr(selectedTimeFormat,'óó','hh');
   end;
 
   result :=  selectedDateFormat +';' + selectedTimeFormat;
@@ -8090,13 +8089,18 @@ end;
 //Mért értékek mentése
 function TfrmMain.changeDecimalMark(s: string): string;  //PM-25-0030
 var
-  selectedDecimalMark: AnsiChar;
+  selectedDecimalMark: string;
 begin
-  selectedDecimalMark := AnsiChar(cbDecimalMark.Items[cbDecimalMark.ItemIndex][1]);
-  if ContainsStr(s,'.') and cbDecimalMark.Items[cbDecimalMark.ItemIndex] <> '.' then
-     begin Result := AnsiReplaceStr(s,'.',selectedDecimalMark); exit; end;
+  selectedDecimalMark := cbDecimalMark.Items[cbDecimalMark.ItemIndex][1];
+  if ContainsStr(s,'.') and (selectedDecimalMark = '.') then //ha az van benne ami kell
+    begin Result := s; exit; end;                            //akkor csak simán visszatér az eredetivel
+  if ContainsStr(s,',') and (selectedDecimalMark = ',') then //ha az van benne ami kell
+    begin Result := s; exit; end;                            //akkor csak simán visszatér az eredetivel
 
-  if ContainsStr(s,',') and cbDecimalMark.Items[cbDecimalMark.ItemIndex] <> ',' then
+  if not ContainsStr(s,'.') and (selectedDecimalMark = '.') then
+     begin Result := AnsiReplaceStr(s,',',selectedDecimalMark); exit; end;
+
+  if not ContainsStr(s,',') and (selectedDecimalMark = ',') then
      begin Result := AnsiReplaceStr(s,'.',selectedDecimalMark); exit; end;
 
 end;
@@ -8142,6 +8146,7 @@ begin
               end;
 
 //        meret:= AnsiReplaceStr(meret,',','.');
+
         meret:= changeDecimalMark(meret);     //PM-25-0030
 
         if NotOk then  head:=head+'1;'
