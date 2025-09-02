@@ -31,7 +31,7 @@ uses
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
   ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
-  ZipForge, DateUtils,
+  ZipForge, DateUtils,IP_StrHandler,
   //CryptingIni,
   TWCam, AdvDateTimePicker, AdvEdit;
 
@@ -863,6 +863,7 @@ type
 
     procedure TabmeresEnter(Sender: TObject);
     procedure mert_mentesMind(Sender: TObject);
+    function getDateAndTimeFormat(): String;      //PM-25-0030
     procedure crdef(c: Tcursor);
     procedure etablaGetCellColor(Sender: TObject; ARow, ACol: Integer; AState: TGridDrawState; ABrush: TBrush; AFont: TFont);
 
@@ -5640,7 +5641,7 @@ begin
     MNaplo4.checked := VTM_File.readbool('Valtozok', 'MeresNaplo4', false);
     cbDateFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'DatumFormatum',0);
     cbTimeFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'IdoFormatum',0);
-    cbDecimalMark.ItemIndex := VTM_File.ReadInteger('Valtozok', 'Tiedesjel',0);
+    cbDecimalMark.ItemIndex := VTM_File.ReadInteger('Valtozok', 'Tizedesjel',0);
 
     EditSQLTime.text := VTM_File.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
     SQLEng.Checked := VTM_File.ReadBool('Valtozok', 'SQLEngedelyezve', false);
@@ -8058,6 +8059,33 @@ begin
 end;
 
 
+
+function TfrmMain.getDateAndTimeFormat(): String;      //PM-25-0030
+var
+  selectedDateFormat, selectedTimeFormat : string;
+
+begin
+  selectedDateFormat := cbDateFormat.Items[cbDateFormat.ItemIndex];
+  selectedTimeFormat := cbTimeFormat.Items[cbTimeFormat.Itemindex];
+
+  if ContainsText(selectedDateFormat, 'ÉÉÉÉ') then
+  begin
+    selectedDateFormat := ReplaceStr(selectedDateFormat,'ÉÉÉÉ','yyyy');
+    selectedDateFormat := ReplaceStr(selectedDateFormat,'HH','mm');
+    selectedDateFormat := ReplaceStr(selectedDateFormat,'NN','dd');
+  end;
+
+  if ContainsText(selectedTimeFormat,'óó') then
+  begin
+    selectedTimeFormat := ReplaceStr(selectedDateFormat,'mm','ss');
+    selectedTimeFormat := ReplaceStr(selectedDateFormat,'pp','mm');
+    selectedTimeFormat := ReplaceStr(selectedDateFormat,'őő','hh');
+  end;
+
+  result :=  selectedDateFormat +';' + selectedTimeFormat;
+
+end;
+
 //Mért értékek mentése
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
@@ -8074,7 +8102,8 @@ begin
 
         NotOk:=false;
         MeresDt:=now;
-        dateTimeToString(TempSt,'dd.mm.yyyy;hh:mm:ss',MeresDt) ;
+        //dateTimeToString(TempSt,'dd.mm.yyyy;hh:mm:ss',MeresDt) ;
+        dateTimeToString(TempSt,getDateAndTimeFormat(),MeresDt) ;
 
         //BrSn:=Audi2D;
 //        Audi2D:=ReplaceStr(Audi2D,'/','-');
@@ -9450,7 +9479,7 @@ begin
   VTM_File.writebool('Valtozok', 'MeresNaplo4', MNaplo4.checked);
   VTM_File.writeInteger('Valtozok', 'DatumFormatum', cbDateFormat.ItemIndex);
   VTM_File.writeInteger('Valtozok', 'IdoFormatum', cbTimeFormat.ItemIndex);
-  VTM_File.writeInteger('Valtozok', 'Tiedesjel', cbDecimalMark.ItemIndex);
+  VTM_File.writeInteger('Valtozok', 'Tizedesjel', cbDecimalMark.ItemIndex);
 
   SetupStatusPanel;
 end;
