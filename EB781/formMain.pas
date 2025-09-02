@@ -8079,7 +8079,7 @@ begin
   begin
     selectedTimeFormat := ReplaceStr(selectedDateFormat,'mm','ss');
     selectedTimeFormat := ReplaceStr(selectedDateFormat,'pp','mm');
-    selectedTimeFormat := ReplaceStr(selectedDateFormat,'őő','hh');
+    selectedTimeFormat := ReplaceStr(selectedDateFormat,'óó','hh');
   end;
 
   result :=  selectedDateFormat +';' + selectedTimeFormat;
