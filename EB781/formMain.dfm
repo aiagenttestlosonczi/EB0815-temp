@@ -21639,8 +21639,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -2264
-          Width = -73
+          Top = -2310
+          Width = -119
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -23084,7 +23084,7 @@ object frmMain: TfrmMain
                   Font.Name = 'Tahoma'
                   Font.Pitch = fpFixed
                   Font.Style = []
-                  ItemHeight = 0
+                  ItemHeight = 19
                   ParentFont = False
                   TabOrder = 3
                   Text = '1 S1'
@@ -24603,6 +24603,10 @@ object frmMain: TfrmMain
       TabColor = 4797474
       TabColorTo = clNone
       TextColor = 12490615
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object PageControl2: TAdvPageControl
         Left = 0
         Top = 0
@@ -25308,6 +25312,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           object GroupBox2: TAdvGroupBox
             Left = 9
             Top = 3
@@ -27956,6 +27964,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           inline FOG1: TFOG21
             Left = 0
             Top = 0
@@ -28537,7 +28549,6 @@ object frmMain: TfrmMain
                       Top = 163
                       Width = 48
                       Font.Height = -12
-                      ItemHeight = 0
                       ExplicitLeft = 11
                       ExplicitTop = 163
                       ExplicitWidth = 48
@@ -29000,6 +29011,10 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
+          ExplicitLeft = 0
+          ExplicitTop = 0
+          ExplicitWidth = 0
+          ExplicitHeight = 0
           inline FOG2: TFOG21
             Left = 0
             Top = 0
@@ -29570,7 +29585,6 @@ object frmMain: TfrmMain
                       Top = 163
                       Width = 48
                       Font.Height = -12
-                      ItemHeight = 0
                       ExplicitLeft = 11
                       ExplicitTop = 163
                       ExplicitWidth = 48
@@ -41152,8 +41166,8 @@ object frmMain: TfrmMain
     object TouchKey: TAdvTouchKeyboard
       Left = 8
       Top = 76
-      Width = 432
-      Height = 549
+      Width = 160
+      Height = 200
       Margins.Left = 5
       Margins.Bottom = 5
       Align = alClient
@@ -41492,7 +41506,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 237
+      Width = 233
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41908,7 +41922,7 @@ object frmMain: TfrmMain
     Left = 1152
     Top = 778
     Bitmap = {
-      494C010104009400D00B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400D80B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

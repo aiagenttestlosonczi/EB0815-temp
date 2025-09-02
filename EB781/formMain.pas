@@ -863,6 +863,7 @@ type
 
     procedure TabmeresEnter(Sender: TObject);
     procedure mert_mentesMind(Sender: TObject);
+    function changeDecimalMark(s: string): string;  //PM-25-0030
     function getDateAndTimeFormat(): String;      //PM-25-0030
     procedure crdef(c: Tcursor);
     procedure etablaGetCellColor(Sender: TObject; ARow, ACol: Integer; AState: TGridDrawState; ABrush: TBrush; AFont: TFont);
@@ -8087,6 +8088,19 @@ begin
 end;
 
 //Mért értékek mentése
+function TfrmMain.changeDecimalMark(s: string): string;  //PM-25-0030
+var
+  selectedDecimalMark: AnsiChar;
+begin
+  selectedDecimalMark := AnsiChar(cbDecimalMark.Items[cbDecimalMark.ItemIndex][1]);
+  if ContainsStr(s,'.') and cbDecimalMark.Items[cbDecimalMark.ItemIndex] <> '.' then
+     begin Result := AnsiReplaceStr(s,'.',selectedDecimalMark); exit; end;
+
+  if ContainsStr(s,',') and cbDecimalMark.Items[cbDecimalMark.ItemIndex] <> ',' then
+     begin Result := AnsiReplaceStr(s,'.',selectedDecimalMark); exit; end;
+
+end;
+
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
   PFName,FName,FName1:string;
@@ -8127,7 +8141,8 @@ begin
                 meret:=meret+ ';';                    //PM-25-0029
               end;
 
-        meret:= AnsiReplaceStr(meret,',','.');
+//        meret:= AnsiReplaceStr(meret,',','.');
+        meret:= changeDecimalMark(meret);     //PM-25-0030
 
         if NotOk then  head:=head+'1;'
                  else  head:=head+'0;';
