@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabsensor
+    ActivePage = TabAtall
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -21639,8 +21639,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -2149
-          Width = -92
+          Top = -2218
+          Width = -27
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21659,7 +21659,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitTop = -2057
+          ExplicitTop = -2172
           ExplicitWidth = 0
           object EtalonDiagram: TImage
             Left = 14
@@ -22651,7 +22651,7 @@ object frmMain: TfrmMain
             Top = 24
             Width = 1794
             Height = 339
-            ActivePage = Szerviz
+            ActivePage = tabEditTabla
             ActiveFont.Charset = DEFAULT_CHARSET
             ActiveFont.Color = clWhite
             ActiveFont.Height = -11
@@ -24612,7 +24612,7 @@ object frmMain: TfrmMain
         Top = 0
         Width = 1404
         Height = 892
-        ActivePage = OEMSetup
+        ActivePage = TabSheet1
         ActiveFont.Charset = DEFAULT_CHARSET
         ActiveFont.Color = clWhite
         ActiveFont.Height = -11
@@ -25312,7 +25312,7 @@ object frmMain: TfrmMain
           TabColor = 4797474
           TabColorTo = clNone
           TextColor = 12490615
-          ExplicitLeft = 0
+          ExplicitLeft = 2
           ExplicitTop = 0
           ExplicitWidth = 0
           ExplicitHeight = 0
@@ -25938,6 +25938,7 @@ object frmMain: TfrmMain
               Font.Style = []
               ParentFont = False
               TabOrder = 13
+              Visible = False
               OnClick = cbKodtrimClick
             end
             object edtKodStart: TEdit
@@ -25988,6 +25989,7 @@ object frmMain: TfrmMain
               ParentCtl3D = True
               ParentFont = False
               TabOrder = 16
+              Visible = False
               object Label86: TLabel
                 Left = 134
                 Top = 19
@@ -26332,7 +26334,7 @@ object frmMain: TfrmMain
           end
           object SQLIdoGroup: TAdvGroupBox
             Left = 9
-            Top = 593
+            Top = 650
             Width = 1045
             Height = 94
             BorderColor = clBlack
@@ -26539,10 +26541,10 @@ object frmMain: TfrmMain
             end
           end
           object GroupBox6: TAdvGroupBox
-            Left = 9
-            Top = 490
+            Left = 8
+            Top = 487
             Width = 1045
-            Height = 106
+            Height = 165
             BorderColor = clBlack
             Caption = 'Ment'#233's '#250'tvonalak (xxx\)'
             Font.Charset = DEFAULT_CHARSET
@@ -26553,10 +26555,31 @@ object frmMain: TfrmMain
             ParentCtl3D = True
             ParentFont = False
             TabOrder = 3
+            object lblSTDateFormat: TLabel
+              Left = 34
+              Top = 111
+              Width = 119
+              Height = 18
+              Caption = 'D'#225'tum form'#225'tum:'
+            end
+            object lblSTDTimeFormat: TLabel
+              Left = 349
+              Top = 111
+              Width = 97
+              Height = 18
+              Caption = 'Id'#337' form'#225'tum:'
+            end
+            object lblSTDecimalMark: TLabel
+              Left = 679
+              Top = 111
+              Width = 69
+              Height = 18
+              Caption = 'Tizedesjel:'
+            end
             object Ment2: TEdit
               Left = 172
               Top = 17
-              Width = 778
+              Width = 865
               Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -26568,8 +26591,8 @@ object frmMain: TfrmMain
               Text = 'Ment2'
             end
             object Button33: TButton
-              Left = 955
-              Top = 40
+              Left = 967
+              Top = 130
               Width = 69
               Height = 27
               Caption = ' ment'#233's'
@@ -26580,7 +26603,7 @@ object frmMain: TfrmMain
             object Ment4: TEdit
               Left = 172
               Top = 75
-              Width = 778
+              Width = 865
               Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -26595,7 +26618,7 @@ object frmMain: TfrmMain
             object Ment3: TEdit
               Left = 172
               Top = 46
-              Width = 778
+              Width = 865
               Height = 22
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -26632,6 +26655,68 @@ object frmMain: TfrmMain
               Height = 19
               Caption = 'M'#233'r'#233'snapl'#243'3:'
               TabOrder = 6
+            end
+            object cbDateFormat: TComboBox
+              Left = 159
+              Top = 111
+              Width = 145
+              Height = 26
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlack
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ItemHeight = 18
+              ItemIndex = 0
+              ParentFont = False
+              TabOrder = 7
+              Text = 'NN.HH.'#201#201#201#201
+              Items.Strings = (
+                'NN.HH.'#201#201#201#201
+                'NN-HH-'#201#201#201#201
+                #201#201#201#201'.HH.NN'
+                #201#201#201#201'-HH-NN'
+                'HH.NN.'#201#201#201#201
+                'HH-NN-'#201#201#201#201)
+            end
+            object cbTimeFormat: TComboBox
+              Left = 460
+              Top = 111
+              Width = 145
+              Height = 26
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlack
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ItemHeight = 18
+              ItemIndex = 0
+              ParentFont = False
+              TabOrder = 8
+              Text = #243#243':pp:mm'
+              Items.Strings = (
+                #243#243':pp:mm'
+                #243#243'.pp.mm'
+                #243#243'-pp-mm')
+            end
+            object cbDecimalMark: TComboBox
+              Left = 754
+              Top = 111
+              Width = 86
+              Height = 26
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlack
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ItemHeight = 18
+              ItemIndex = 0
+              ParentFont = False
+              TabOrder = 9
+              Text = ','
+              Items.Strings = (
+                ','
+                '.')
             end
           end
           object GroupBox8: TAdvGroupBox
@@ -41421,7 +41506,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 247
+      Width = 241
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41581,21 +41666,21 @@ object frmMain: TfrmMain
     DefaultExt = 'ETA'
     Filter = 'Etalon file (*.ETA)|*.ETA|excel file (*.xls)|*.xls'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoReadOnlyReturn, ofEnableSizing]
-    Left = 16
-    Top = 778
+    Left = 1152
+    Top = 826
   end
   object Timer3: TTimer
     Enabled = False
     Interval = 1500
     OnTimer = Timer3Timer
-    Left = 232
-    Top = 778
+    Left = 1368
+    Top = 826
   end
   object SaveDialog1: TSaveDialog
     DefaultExt = 'txt'
     Filter = '*.txt'
-    Left = 124
-    Top = 778
+    Left = 1260
+    Top = 826
   end
   object IdIcmpClient1: TIdIcmpClient
     ReceiveTimeout = 500
@@ -41603,15 +41688,15 @@ object frmMain: TfrmMain
     ProtocolIPv6 = 58
     IPVersion = Id_IPv4
     PacketSize = 100
-    Left = 16
-    Top = 682
+    Left = 1044
+    Top = 778
   end
   object VrTimer1: TVrTimer
     Enabled = False
     Interval = 5000
     TimerType = ttSystem
     OnTimer = PingLPMSys
-    Left = 16
+    Left = 828
     Top = 922
   end
   object ADOConn: TADOConnection
@@ -41622,8 +41707,8 @@ object frmMain: TfrmMain
     Provider = 'SQLOLEDB'
     AfterConnect = ADOConnAfterConnect
     AfterDisconnect = ADOConnAfterDisconnect
-    Left = 16
-    Top = 634
+    Left = 504
+    Top = 778
   end
   object Query: TADOQuery
     Connection = ADOConn
@@ -41641,13 +41726,13 @@ object frmMain: TfrmMain
     SQL.Strings = (
       'select GETDATE()'
       '')
-    Left = 124
-    Top = 634
+    Left = 612
+    Top = 778
   end
   object DataSource: TDataSource
     DataSet = Query
-    Left = 448
-    Top = 634
+    Left = 936
+    Top = 778
   end
   object SR600: TVaComm
     AutoOpen = True
@@ -41667,7 +41752,7 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 10
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 124
+    Left = 1368
     Top = 874
   end
   object JogCombo: TColumnComboEditLink
@@ -41695,8 +41780,8 @@ object frmMain: TfrmMain
       '3.p.m'#233'rn'#246'k')
     LookupColumn = 0
     LookupIncr = False
-    Left = 232
-    Top = 634
+    Left = 720
+    Top = 778
   end
   object TX_Timer: TVrTimer
     Enabled = False
@@ -41704,31 +41789,31 @@ object frmMain: TfrmMain
     TimerType = ttSystem
     Priority = tpTimeCritical
     OnTimer = TXStartM
-    Left = 448
-    Top = 874
+    Left = 720
+    Top = 922
   end
   object OpenDialog3: TOpenDialog
     DefaultExt = 'dat'
     Filter = 'szenzor dat|*V20.dat'
     Options = [ofReadOnly, ofHideReadOnly, ofEnableSizing]
-    Left = 340
-    Top = 730
+    Left = 936
+    Top = 826
   end
   object OpenDialog2: TOpenDialog
     DefaultExt = 'S20'
     Filter = 'Adat file (*.dat)|*.dat|'#246'sszes|*.*'
     Options = [ofReadOnly, ofFileMustExist, ofEnableSizing]
-    Left = 232
-    Top = 730
+    Left = 828
+    Top = 826
   end
   object MyCommand1: TMyCommand
-    Left = 232
-    Top = 682
+    Left = 1260
+    Top = 778
   end
   object DSAudi1: TMyDataSource
     DataSet = AudiLog1
-    Left = 448
-    Top = 682
+    Left = 504
+    Top = 826
   end
   object PLCComm: TVaComm
     Baudrate = br115200
@@ -41746,8 +41831,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 20
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 232
-    Top = 826
+    Left = 936
+    Top = 874
   end
   object LVDTComm: TVaComm
     Baudrate = br115200
@@ -41766,8 +41851,8 @@ object frmMain: TfrmMain
     WritePriority = tpTimeCritical
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 124
-    Top = 826
+    Left = 828
+    Top = 874
   end
   object AudiConnection: TMyConnection
     Database = 'Audi'
@@ -41777,8 +41862,8 @@ object frmMain: TfrmMain
     Username = 'root'
     Server = 'localhost'
     LoginPrompt = False
-    Left = 340
-    Top = 682
+    Left = 1368
+    Top = 778
   end
   object AudiLog1: TMyQuery
     Connection = AudiConnection
@@ -41787,8 +41872,8 @@ object frmMain: TfrmMain
     FetchRows = 200
     AutoCalcFields = False
     FetchAll = False
-    Left = 16
-    Top = 730
+    Left = 612
+    Top = 826
   end
   object RobotComm: TVaComm
     Baudrate = br115200
@@ -41806,8 +41891,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 40
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 448
-    Top = 826
+    Left = 1152
+    Top = 874
   end
   object SJ220: TVaComm
     Baudrate = br38400
@@ -41826,7 +41911,7 @@ object frmMain: TfrmMain
     WritePriority = tpNormal
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 16
+    Left = 1260
     Top = 874
   end
   object RobotImages: TImageList
@@ -41834,10 +41919,10 @@ object frmMain: TfrmMain
     Masked = False
     ShareImages = True
     Width = 50
-    Left = 124
-    Top = 682
+    Left = 1152
+    Top = 778
     Bitmap = {
-      494C010104009400BC0B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400C80B32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -44447,8 +44532,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 20
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 340
-    Top = 826
+    Left = 1044
+    Top = 874
   end
   object AirgageComm: TVaComm
     Baudrate = br115200
@@ -44466,8 +44551,8 @@ object frmMain: TfrmMain
     Buffers.WriteTimeout = 20
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 448
-    Top = 778
+    Left = 612
+    Top = 874
   end
   object LangCombo: TColumnComboEditLink
     Tag = 0
@@ -44497,8 +44582,8 @@ object frmMain: TfrmMain
       'Chinese')
     LookupColumn = 0
     LookupIncr = False
-    Left = 340
-    Top = 634
+    Left = 828
+    Top = 778
   end
   object JRKComm: TVaComm
     Baudrate = br115200
@@ -44517,12 +44602,12 @@ object frmMain: TfrmMain
     WritePriority = tpTimeCritical
     DirectWrite = True
     Version = '1.5.0.4'
-    Left = 16
-    Top = 826
+    Left = 720
+    Top = 874
   end
   object PopupMenu1: TPopupMenu
-    Left = 448
-    Top = 730
+    Left = 1044
+    Top = 826
   end
   object TMPComm: TVaComm
     Baudrate = br115200
@@ -44541,8 +44626,8 @@ object frmMain: TfrmMain
     DirectWrite = True
     OnRxChar = TMPCommRxChar
     Version = '1.5.0.4'
-    Left = 232
-    Top = 874
+    Left = 504
+    Top = 922
   end
   object Dimensions: TMyQuery
     SQLDelete.Strings = (
@@ -44553,19 +44638,19 @@ object frmMain: TfrmMain
     FetchRows = 200
     AutoCalcFields = False
     FetchAll = False
-    Left = 124
-    Top = 730
+    Left = 720
+    Top = 826
   end
   object timerTest: TTimer
     OnTimer = timerTestTimer
-    Left = 340
-    Top = 778
+    Left = 504
+    Top = 874
   end
   object tmrRotationTimer: TVrTimer
     Enabled = False
     Interval = 100
     OnTimer = tmrRotationTimerTimer
-    Left = 340
-    Top = 874
+    Left = 612
+    Top = 922
   end
 end

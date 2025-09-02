@@ -817,7 +817,13 @@ type
     edtSnr: TEdit;
     btnMxPause: TButton;
     btnTESZT: TButton;
-    rgMeasUntil: TRadioGroup;                             //PM-25-0024
+    rgMeasUntil: TRadioGroup;
+    lblSTDateFormat: TLabel;
+    lblSTDTimeFormat: TLabel;
+    lblSTDecimalMark: TLabel;
+    cbDateFormat: TComboBox;
+    cbTimeFormat: TComboBox;
+    cbDecimalMark: TComboBox;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -5632,6 +5638,9 @@ begin
     MNaplo2.checked := VTM_File.readbool('Valtozok', 'MeresNaplo2', false);
     MNaplo3.checked := VTM_File.readbool('Valtozok', 'MeresNaplo3', false);
     MNaplo4.checked := VTM_File.readbool('Valtozok', 'MeresNaplo4', false);
+    cbDateFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'DatumFormatum',0);
+    cbTimeFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'IdoFormatum',0);
+    cbDecimalMark.ItemIndex := VTM_File.ReadInteger('Valtozok', 'Tiedesjel',0);
 
     EditSQLTime.text := VTM_File.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
     SQLEng.Checked := VTM_File.ReadBool('Valtozok', 'SQLEngedelyezve', false);
@@ -9439,6 +9448,9 @@ begin
   VTM_File.writebool('Valtozok', 'MeresNaplo2', MNaplo2.checked);
   VTM_File.writebool('Valtozok', 'MeresNaplo3', MNaplo3.checked);
   VTM_File.writebool('Valtozok', 'MeresNaplo4', MNaplo4.checked);
+  VTM_File.writeInteger('Valtozok', 'DatumFormatum', cbDateFormat.ItemIndex);
+  VTM_File.writeInteger('Valtozok', 'IdoFormatum', cbTimeFormat.ItemIndex);
+  VTM_File.writeInteger('Valtozok', 'Tiedesjel', cbDecimalMark.ItemIndex);
 
   SetupStatusPanel;
 end;
