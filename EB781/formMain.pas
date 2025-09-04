@@ -846,6 +846,7 @@ type
     procedure PLC_Proc(Sender: TObject);
     function isWpInMachine(): Boolean;      //PM-25-0030
     procedure resetAllRobotOutputs(); //PM-25-0030
+    procedure FFCheck(stepNr: integer); //PM-25-0030
 
     procedure KezimeresD18(Start: Boolean);
 
@@ -7634,7 +7635,7 @@ procedure TfrmMain.OKClick(Sender: TObject);
 var
   j, x: integer;
 begin
-
+  FFKikapcsolva := false;
   chkLicence;
 
   FTForm.Dec4.Checked := Negytizedes.checked;
@@ -12183,12 +12184,13 @@ end;
 
 procedure TfrmMain.btnFFBEClick(Sender: TObject);
 begin
-  FFBe();
+  FFKikapcsolva := false;
+
 end;
 
 procedure TfrmMain.btnFFKIClick(Sender: TObject);
 begin
-  FFKi();
+  FFKikapcsolva := true;
 end;
 
 procedure TfrmMain.btnHosszElhuzasBEClick(Sender: TObject);
@@ -13243,6 +13245,10 @@ begin
     end
   else resetAllRobotOutputs();
 
+ //FF Check
+  FFCheck(getMseq());
+
+
 //----Mozgás/Mérés/Kalibrálás lépések végrehajtása--------------------------------------------
   case getMseq() of
     10..1000:
@@ -13337,7 +13343,7 @@ begin
 
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-        if isItNewMseq() then FFKi();
+//        if isItNewMseq() then FFKi();     ToDo: torolni ha nem kell
 
         if isRCalibRequested() then
               begin
@@ -13410,7 +13416,6 @@ begin
                 LedRefresh('START');
                 setCycletype(k_seq);
                 startRequest := false;
-                FFBe();
                 Levego_BE();
                 setOutsWritten(true);
                 disableStart();
@@ -13419,18 +13424,6 @@ begin
               end;
           end;
       end;
-
-//    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
-//      begin
-//        if(isStepConditionOk(20)) then
-//          begin                 //kimenetek vezérlése a lépésnek megfelelően
-//            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-//            setMseq(30);
-//            exit;
-//          end
-//
-//      end;
-
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
@@ -13710,7 +13703,7 @@ begin
 
             SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
             setMseq(240);
-            FFKi();
+
             setOutsWritten(true);
 
           end;
@@ -13834,7 +13827,7 @@ begin
         if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
             if isMachineBased() then begin setMseq(0); exit; end;
-            FFKi();
+
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
             stopMeas();
@@ -13976,7 +13969,6 @@ begin
         if(isStepConditionOk(3110)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3110. Alapra állás: Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-            FFKi();
             LedOFF();
             setOutsWritten(true);
             setMseq(0);
@@ -14781,13 +14773,13 @@ end;
 
 procedure TfrmMain.FFBe();        //PM-25-0030
 begin
-  FFKikapcsolva := false;
-  PLC_ReSet(O_FF); //FFki  //3
+  if FFKikapcsolva then   PLC_Set(O_FF) //FFki  //3
+    else  PLC_reSet(O_FF); //FFki  //3
+
 end;
 
 procedure TfrmMain.FFKi();        //PM-25-0030
 begin
-  FFKikapcsolva := true;
   PLC_Set(O_FF); //FFki  //3
 end;
 
@@ -15057,6 +15049,19 @@ procedure TfrmMain.resetAllRobotOutputs(); //PM-25-0030
 begin
   ROut.RIO := 0;
 end;
+
+
+procedure TfrmMain.FFCheck(stepNr: integer); //PM-25-0030
+begin
+  if FFKikapcsolva then  begin FFki(); exit; end;
+
+  case stepNr of
+    10, 11, 240,3000: FFki();
+    else FFbe();
+  end;
+
+end;
+
 
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
