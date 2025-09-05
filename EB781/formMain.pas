@@ -8082,10 +8082,12 @@ end;
 
 function TfrmMain.getFilePaths(): TStringArray;      //PM-25-0030
 var
+  i : integer;
   paths : TstringArray;
   pn: string;
 begin
 
+  //Mappa utak generálása
   SetLength(paths,4);
   if rgPlacePnIn.ItemIndex = 0 then pn := lblPN.Caption + '\' else pn := '';
   if MNaplo2.Checked then paths[0] :=  Ment2.text + pn else paths[0] := '';
@@ -8094,6 +8096,12 @@ begin
   if (not MNaplo2.Checked) and (not MNaplo3.Checked) and (not MNaplo4.Checked) then paths[3] := eleresi_ut + 'DATA\' + pn
     else paths[3] := '';
 
+  //Mappák létrehozása ha kell
+  for i := 0 to Length(paths) - 1 do
+    begin
+       if Length(paths[i]) <= 2 then continue;
+       if not DirectoryExists(paths[i]) then ForceDirectories(paths[i]);
+    end;
 
   result := paths;
 
@@ -8222,9 +8230,6 @@ begin
                  else  head:=head+'0;';
 
         head:=head+meret+#13+#10;
-
-        if not DirectoryExists(lblPN.Caption+'/') then mkdir(lblPN.Caption+'/');
-//        if not DirectoryExists(eleresi_ut+Label13.Caption) then mkdir(eleresi_ut+Label13.Caption);
 
         FName := getFileName();
 

@@ -31,7 +31,7 @@ uses
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
   ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
-  ZipForge, DateUtils,
+  ZipForge, DateUtils,IP_StrHandler,
   //CryptingIni,
   TWCam, AdvDateTimePicker, AdvEdit;
 
@@ -510,7 +510,6 @@ type
     btnTablaMent: TPanel;
     btnSavePLCIO: TPanel;
     btnInsertRow: TPanel;
-    btnDeleteRow: TPanel;
     PRGVerzio: TLabel;
     btnSelejtTorles: TPanel;
     DolgMentes: TPanel;
@@ -817,7 +816,20 @@ type
     edtSnr: TEdit;
     btnMxPause: TButton;
     btnTESZT: TButton;
-    rgMeasUntil: TRadioGroup;                             //PM-25-0024
+    rgMeasUntil: TRadioGroup;
+    lblSTDateFormat: TLabel;
+    lblSTDTimeFormat: TLabel;
+    lblSTDecimalMark: TLabel;
+    cbDateFormat: TComboBox;
+    cbTimeFormat: TComboBox;
+    cbDecimalMark: TComboBox;
+    btnDeleteRow: TPanel;
+    pnlUpdateHeaderInOutFile: TPanel;
+    cbSeparateManAndAuto: TCheckBox;
+    cbFileNameWithDate: TCheckBox;
+    cbFileNameWithOperation: TCheckBox;
+    rgPlacePnIn: TRadioGroup;
+    btnSaveRes: TButton;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -834,6 +846,7 @@ type
     procedure PLC_Proc(Sender: TObject);
     function isWpInMachine(): Boolean;      //PM-25-0030
     procedure resetAllRobotOutputs(); //PM-25-0030
+    procedure FFCheck(stepNr: integer); //PM-25-0030
 
     procedure KezimeresD18(Start: Boolean);
 
@@ -857,6 +870,10 @@ type
 
     procedure TabmeresEnter(Sender: TObject);
     procedure mert_mentesMind(Sender: TObject);
+    function changeDecimalMark(s: string): string;  //PM-25-0030
+    function getDateAndTimeFormat(): String;      //PM-25-0030
+    function getFileName(): string;            //PM-25-0030
+    function getFilePaths(): TstringArray;      //PM-25-0030
     procedure crdef(c: Tcursor);
     procedure etablaGetCellColor(Sender: TObject; ARow, ACol: Integer; AState: TGridDrawState; ABrush: TBrush; AFont: TFont);
 
@@ -1511,7 +1528,9 @@ type
     procedure btnCodeReadClick(Sender: TObject);
     procedure setCodeReadReqest(b: boolean);
     procedure btnMxPauseClick(Sender: TObject);
-    procedure rgMeasUntilClick(Sender: TObject);    //PM-25-0030
+    procedure rgMeasUntilClick(Sender: TObject);
+    procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
+    procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -3001,6 +3020,11 @@ begin
     PanelWait.Visible := false;
     frmMain.Enabled := true;
   end;
+end;
+
+procedure TfrmMain.btnSaveResClick(Sender: TObject);
+begin
+  mert_mentesMind(nil);
 end;
 
 procedure TfrmMain.btnSetMseqClick(Sender: TObject);
@@ -5431,7 +5455,6 @@ var
   ds: char;
   AChar: AnsiChar;
 begin
-  test(IntToStr(edgeCounter));
   setMseq(3000);
   setAutoLogoutParameters();  //PM-25-0021
   setPlcVariables();
@@ -5632,6 +5655,13 @@ begin
     MNaplo2.checked := VTM_File.readbool('Valtozok', 'MeresNaplo2', false);
     MNaplo3.checked := VTM_File.readbool('Valtozok', 'MeresNaplo3', false);
     MNaplo4.checked := VTM_File.readbool('Valtozok', 'MeresNaplo4', false);
+    cbDateFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'DatumFormatum',0);
+    cbTimeFormat.ItemIndex := VTM_File.ReadInteger('Valtozok', 'IdoFormatum',0);
+    cbDecimalMark.ItemIndex := VTM_File.ReadInteger('Valtozok', 'Tizedesjel',0);
+    cbFileNameWithDate.Checked := VTM_File.readbool('Valtozok', 'DatumFajlNevbe', false);
+    cbSeparateManAndAuto.Checked :=VTM_File.readbool('Valtozok', 'AutomatManualKulon', false);
+    cbFileNameWithOperation.Checked :=VTM_File.readbool('Valtozok', 'OperacioFajlNevbe', false);
+    rgPlacePnIn.ItemIndex := VTM_File.ReadInteger('Valtozok', 'rajzszamHelye',0);
 
     EditSQLTime.text := VTM_File.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
     SQLEng.Checked := VTM_File.ReadBool('Valtozok', 'SQLEngedelyezve', false);
@@ -7605,7 +7635,7 @@ procedure TfrmMain.OKClick(Sender: TObject);
 var
   j, x: integer;
 begin
-
+  FFKikapcsolva := false;
   chkLicence;
 
   FTForm.Dec4.Checked := Negytizedes.checked;
@@ -8049,10 +8079,118 @@ begin
 end;
 
 
+
+function TfrmMain.getFilePaths(): TStringArray;      //PM-25-0030
+var
+  i : integer;
+  paths : TstringArray;
+  pn: string;
+begin
+
+  //Mappa utak generálása
+  SetLength(paths,4);
+  if rgPlacePnIn.ItemIndex = 0 then pn := lblPN.Caption + '\' else pn := '';
+  if MNaplo2.Checked then paths[0] :=  Ment2.text + pn else paths[0] := '';
+  if MNaplo3.Checked then paths[1] :=  Ment3.text + pn else paths[1] := '';
+  if MNaplo4.Checked then paths[2] :=  Ment4.text + pn else paths[2] := '';
+  if (not MNaplo2.Checked) and (not MNaplo3.Checked) and (not MNaplo4.Checked) then paths[3] := eleresi_ut + 'DATA\' + pn
+    else paths[3] := '';
+
+  //Mappák létrehozása ha kell
+  for i := 0 to Length(paths) - 1 do
+    begin
+       if Length(paths[i]) <= 2 then continue;
+        showmessage(paths[i] + inttostr(Length(paths[0])));
+       if not DirectoryExists(paths[i]) then mkdir(paths[i]);
+       showmessage('ok');
+    end;
+
+  result := paths;
+
+end;
+
+function TfrmMain.getFileName(): string;            //PM-25-0030
+var
+  fileName, temp : string;
+begin
+        fileName := '';
+        temp := '';
+        if cbFileNameWithOperation.Checked then fileName:=HNSOperacio.text;
+
+        if rgPlacePnIn.ItemIndex = 1 then
+          begin
+            if fileName <> '' then fileName := fileName + '_';
+            fileName := fileName + lblPN.caption;
+          end;
+
+        if cbFileNameWithDate.checked then
+         begin
+          if fileName <> '' then fileName := fileName + '_';
+          dateTimeToString(temp,'yyyymmdd', now);
+          fileName := fileName + temp;
+         end;
+
+        if cbSeparateManAndAuto.checked then
+        begin
+          if fileName <> '' then fileName := fileName + '_';
+          if cbService.Checked and cbService.visible then fileName := fileName + 'manual'
+            else  fileName := fileName + 'automat';
+        end;
+
+        if fileName = '' then fileName := 'results';
+
+        result := fileName + '.txt';
+end;
+
+function TfrmMain.getDateAndTimeFormat(): String;      //PM-25-0030
+var
+  selectedDateFormat, selectedTimeFormat : string;
+
+begin
+  selectedDateFormat := cbDateFormat.Items[cbDateFormat.ItemIndex];
+  selectedTimeFormat := cbTimeFormat.Items[cbTimeFormat.Itemindex];
+
+  if ContainsText(selectedDateFormat, 'ÉÉÉÉ') then
+  begin
+    selectedDateFormat := ReplaceStr(selectedDateFormat,'ÉÉÉÉ','yyyy');
+    selectedDateFormat := ReplaceStr(selectedDateFormat,'HH','mm');
+    selectedDateFormat := ReplaceStr(selectedDateFormat,'NN','dd');
+  end;
+
+  if ContainsText(selectedTimeFormat,'óó') then
+  begin
+    selectedTimeFormat := ReplaceStr(selectedTimeFormat,'mm','ss');
+    selectedTimeFormat := ReplaceStr(selectedTimeFormat,'pp','mm');
+    selectedTimeFormat := ReplaceStr(selectedTimeFormat,'óó','hh');
+  end;
+
+  result :=  selectedDateFormat +';' + selectedTimeFormat;
+
+end;
+
 //Mért értékek mentése
+function TfrmMain.changeDecimalMark(s: string): string;  //PM-25-0030
+var
+  selectedDecimalMark: string;
+begin
+  selectedDecimalMark := cbDecimalMark.Items[cbDecimalMark.ItemIndex][1];
+  if ContainsStr(s,'.') and (selectedDecimalMark = '.') then //ha az van benne ami kell
+    begin Result := s; exit; end;                            //akkor csak simán visszatér az eredetivel
+  if ContainsStr(s,',') and (selectedDecimalMark = ',') then //ha az van benne ami kell
+    begin Result := s; exit; end;                            //akkor csak simán visszatér az eredetivel
+
+  if not ContainsStr(s,'.') and (selectedDecimalMark = '.') then
+     begin Result := AnsiReplaceStr(s,',',selectedDecimalMark); exit; end;
+
+  if not ContainsStr(s,',') and (selectedDecimalMark = ',') then
+     begin Result := AnsiReplaceStr(s,'.',selectedDecimalMark); exit; end;
+
+end;
+
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
   PFName,FName,FName1:string;
+  FilePathList : TStringArray;
   head,meret:ansistring;
   fh,i:integer;
   tempColor:TColor;
@@ -8065,12 +8203,11 @@ begin
 
         NotOk:=false;
         MeresDt:=now;
-        dateTimeToString(TempSt,'dd.mm.yyyy;hh:mm:ss',MeresDt) ;
+        //dateTimeToString(TempSt,'dd.mm.yyyy;hh:mm:ss',MeresDt) ;
+        dateTimeToString(TempSt,getDateAndTimeFormat(),MeresDt) ;
 
         //BrSn:=Audi2D;
-//        Audi2D:=ReplaceStr(Audi2D,'/','-');
         Audi2D:=ReplaceStr(Audi2D,'-','/');
-
 
         head:=TempSt+';'+Audi2D+';'+HNSgep1.Text+';';
 
@@ -8089,46 +8226,25 @@ begin
                 meret:=meret+ ';';                    //PM-25-0029
               end;
 
-        meret:= AnsiReplaceStr(meret,',','.');
+        meret:= changeDecimalMark(meret);     //PM-25-0030
 
         if NotOk then  head:=head+'1;'
                  else  head:=head+'0;';
 
         head:=head+meret+#13+#10;
 
-        if not DirectoryExists(lblPN.Caption+'/') then mkdir(lblPN.Caption+'/');
-//        if not DirectoryExists(eleresi_ut+Label13.Caption) then mkdir(eleresi_ut+Label13.Caption);
+        FName := getFileName();
 
-        MeresDt:=now;
-        dateTimeToString(FName,'yyymmdd',MeresDt) ;
-        FName:=HNSOperacio.text+FName;
+        SetLength(FilePathList,4);
 
- //       {$IFDEF  PPM_TOWER}
-        FName:='automat';
-        if cbService.Checked and cbService.Visible then   FName:='manual';
- //        {$endif}
+        FilePathList := getFilePaths();
 
-
-
-
-
-
-
-        for i := 1 to 6 do
+        for i := 0 to 3 do
           begin
-              PFName:='';
-              case i of
-                1: PFName:=eleresi_ut+FName;            //PPM ment aut/manu
-                2: PFName:=eleresi_ut+'DATA\'+FName;    //mindig ment
-                3: PFName:=eleresi_ut+lblPN.Caption+'\'+FName;
-                4: if MNaplo2.Checked   then PFName:=Ment2.text+FName;
-                5: if MNaplo3.Checked   then PFName:=Ment3.text+FName;
-                6: if MNaplo4.Checked   then PFName:=Ment4.text+FName;
-               end;
-
-             if Length(PFName)>1 then
+             if Length(FilePathList[i])>1 then
                   try
-                      PFName:=PFName+'.txt';
+
+                      PFName:=FilePathList[i]+FName;;
                       if   DirectoryExists(ExtractFileDir(PFName))then
                         begin
                           if not fileexists(PFName)
@@ -8137,7 +8253,6 @@ begin
                                  // filewrite(fh,head[1],length(head));
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
-                          //ToDo: fejléc generálás és beszúrás
                           fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
                           filewrite(fh,head[1],length(head));
                         end else
@@ -8152,7 +8267,7 @@ begin
 
 
 
-       //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van. Tesztelni kell majd
+       //LPMsys feltöltés csak ha engedélyezve van és szervízmódban is engedélyezve van.
        if MySQL_Eng.Checked and ((not cbService.Checked) or cbLpmsysAtServiceMeas.Checked) then
           begin
                tempSt:= pnl_Meas_MsgPanel.Caption;
@@ -8680,6 +8795,21 @@ end;
 procedure TfrmMain.PageControl1Change(Sender: TObject);
 begin
   Kbd_Panel.Visible := false;
+end;
+
+procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);
+var
+  fileName, filePath : string;
+begin
+//fs
+  dateTimeToString(fileName,'yyyymmdd',MeresDt) ;
+  {$IFDEF  PPM_TOWER}
+    FName:=FName+'_automat';
+    if cbService.Checked and cbService.Visible then   FName:= FName + '_manual';
+  {$endif}
+
+  filePath:=HNSOperacio.text+fileName;
+
 end;
 
 procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
@@ -9439,6 +9569,13 @@ begin
   VTM_File.writebool('Valtozok', 'MeresNaplo2', MNaplo2.checked);
   VTM_File.writebool('Valtozok', 'MeresNaplo3', MNaplo3.checked);
   VTM_File.writebool('Valtozok', 'MeresNaplo4', MNaplo4.checked);
+  VTM_File.writeInteger('Valtozok', 'DatumFormatum', cbDateFormat.ItemIndex);
+  VTM_File.writeInteger('Valtozok', 'IdoFormatum', cbTimeFormat.ItemIndex);
+  VTM_File.writeInteger('Valtozok', 'Tizedesjel', cbDecimalMark.ItemIndex);
+  VTM_File.writeBool('Valtozok', 'AutomatManualKulon', cbSeparateManAndAuto.checked);
+  VTM_File.writeBool('Valtozok', 'DatumFajlNevbe', cbFileNameWithDate.checked);
+  VTM_File.writeBool('Valtozok', 'OperacioFajlNevbe', cbFileNameWithOperation.checked);
+  VTM_File.writeInteger('Valtozok', 'rajzszamHelye', rgPlacePnIn.ItemIndex);
 
   SetupStatusPanel;
 end;
@@ -12054,12 +12191,13 @@ end;
 
 procedure TfrmMain.btnFFBEClick(Sender: TObject);
 begin
-  FFBe();
+  FFKikapcsolva := false;
+
 end;
 
 procedure TfrmMain.btnFFKIClick(Sender: TObject);
 begin
-  FFKi();
+  FFKikapcsolva := true;
 end;
 
 procedure TfrmMain.btnHosszElhuzasBEClick(Sender: TObject);
@@ -13114,6 +13252,10 @@ begin
     end
   else resetAllRobotOutputs();
 
+ //FF Check
+  FFCheck(getMseq());
+
+
 //----Mozgás/Mérés/Kalibrálás lépések végrehajtása--------------------------------------------
   case getMseq() of
     10..1000:
@@ -13208,7 +13350,7 @@ begin
 
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-        if isItNewMseq() then FFKi();
+//        if isItNewMseq() then FFKi();     ToDo: torolni ha nem kell
 
         if isRCalibRequested() then
               begin
@@ -13281,7 +13423,6 @@ begin
                 LedRefresh('START');
                 setCycletype(k_seq);
                 startRequest := false;
-                FFBe();
                 Levego_BE();
                 setOutsWritten(true);
                 disableStart();
@@ -13290,18 +13431,6 @@ begin
               end;
           end;
       end;
-
-//    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
-//      begin
-//        if(isStepConditionOk(20)) then
-//          begin                 //kimenetek vezérlése a lépésnek megfelelően
-//            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-//            setMseq(30);
-//            exit;
-//          end
-//
-//      end;
-
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
@@ -13581,7 +13710,7 @@ begin
 
             SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
             setMseq(240);
-            FFKi();
+
             setOutsWritten(true);
 
           end;
@@ -13705,7 +13834,7 @@ begin
         if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
             if isMachineBased() then begin setMseq(0); exit; end;
-            FFKi();
+
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
             stopMeas();
@@ -13752,7 +13881,7 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3040. Alapra állás: Alkatrész ki', clBlack);  //<---Üzenet lépésről
             Darab_KI();
-            if not isRotationInPosition() then btnMotorToNextPosClick();
+            if not isRotationInPosition() then btnMotorToNextPosClick(nil);
             setOutsWritten(true);
             setMseq(3050);
             exit;
@@ -13847,7 +13976,6 @@ begin
         if(isStepConditionOk(3110)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3110. Alapra állás: Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-            FFKi();
             LedOFF();
             setOutsWritten(true);
             setMseq(0);
@@ -14652,13 +14780,13 @@ end;
 
 procedure TfrmMain.FFBe();        //PM-25-0030
 begin
-  FFKikapcsolva := false;
-  PLC_ReSet(O_FF); //FFki  //3
+  if FFKikapcsolva then   PLC_Set(O_FF) //FFki  //3
+    else  PLC_reSet(O_FF); //FFki  //3
+
 end;
 
 procedure TfrmMain.FFKi();        //PM-25-0030
 begin
-  FFKikapcsolva := true;
   PLC_Set(O_FF); //FFki  //3
 end;
 
@@ -14929,6 +15057,19 @@ begin
   ROut.RIO := 0;
 end;
 
+
+procedure TfrmMain.FFCheck(stepNr: integer); //PM-25-0030
+begin
+  if FFKikapcsolva then  begin FFki(); exit; end;
+
+  case stepNr of
+    10, 11, 240,3000: FFki();
+    else FFbe();
+  end;
+
+end;
+
+
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
   if isjumpToNextStep() then begin Result := true; exit; end;
@@ -14979,10 +15120,10 @@ begin
     3040: begin Result := isEmOK();                                                                                     exit; end;
     3050: begin Result := isEmOK() and isWpOUT() and isRotationInPosition();                                                                       exit; end;
     3060: begin Result := isEmOK() and isWpOUT() and isRotationInPosition();                                                                   exit; end;
-    3070: begin Result := isEmOK();                                                                                     exit; end;
-    3080: begin Result := isEmOK();                                                                                     exit; end;
-    3090: begin Result := isEmOK();                                                                                     exit; end;
-    3100: begin Result := isEmOK() and isRotationInPosition();                                                          exit; end;
+//    3070: begin Result := isEmOK();                                                                                     exit; end;
+    3080: begin Result := isEmOK() and isStockOPEN();                                                                                     exit; end;
+//    3090: begin Result := isEmOK();                                                                                     exit; end;
+//    3100: begin Result := isEmOK() and isRotationInPosition();                                                          exit; end;
     3110: begin Result := isEmOK();                                                                                     exit; end;
   end;
 
