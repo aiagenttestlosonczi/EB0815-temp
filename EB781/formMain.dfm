@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = TabAtall
+    ActivePage = Tabmeres
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -21639,8 +21639,8 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -3000
-          Width = -23
+          Top = -3115
+          Width = -50
           Height = 206
           BorderColor = clCream
           Transparent = False
@@ -21659,7 +21659,7 @@ object frmMain: TfrmMain
           ParentFont = False
           TabOrder = 0
           Visible = False
-          ExplicitTop = -2977
+          ExplicitTop = -3046
           ExplicitWidth = 0
           object EtalonDiagram: TImage
             Left = 14
@@ -22651,7 +22651,7 @@ object frmMain: TfrmMain
             Top = 24
             Width = 1794
             Height = 339
-            ActivePage = Szerviz2
+            ActivePage = tabEditTabla
             ActiveFont.Charset = DEFAULT_CHARSET
             ActiveFont.Color = clWhite
             ActiveFont.Height = -11
@@ -24173,7 +24173,7 @@ object frmMain: TfrmMain
       end
       object pnl_Meas_TestPanel: TPanel
         Left = 3
-        Top = 531
+        Top = 525
         Width = 1053
         Height = 185
         TabOrder = 5
@@ -41571,7 +41571,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 173
+      Width = 163
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41987,7 +41987,7 @@ object frmMain: TfrmMain
     Left = 1152
     Top = 778
     Bitmap = {
-      494C010104009400500C32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400640C32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

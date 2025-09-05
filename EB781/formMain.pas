@@ -8248,7 +8248,6 @@ begin
                           if not fileexists(PFName)
                               then begin
                                   fh:= filecreate(PFName);
-                                 // filewrite(fh,head[1],length(head));
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
                           fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
@@ -8797,16 +8796,25 @@ end;
 
 procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);
 var
+  i: integer;
   fileName, filePath : string;
-begin
-//fs
-  dateTimeToString(fileName,'yyyymmdd',MeresDt) ;
-  {$IFDEF  PPM_TOWER}
-    FName:=FName+'_automat';
-    if cbService.Checked and cbService.Visible then   FName:= FName + '_manual';
-  {$endif}
+  filePathList, filesPathsToUpdate: TStringArray;
 
-  filePath:=HNSOperacio.text+fileName;
+
+begin
+   fileName := getFileName();
+
+   setLength(filePathList,4);
+   filePathList := getFilePaths();
+
+   setLength(filesPathsToUpdate, 4);
+   for i := 0 to 3 do
+    begin
+      if filePathList[i] = '' then filesPathsToUpdate[i] := 0
+        else filesPathsToUpdate[i] := filePathList[i] + fileName;
+    end;
+
+    innen kell folytatni
 
 end;
 
