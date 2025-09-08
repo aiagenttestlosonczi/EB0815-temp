@@ -30,7 +30,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections, csvHandler, // unit5,
   ZipForge, DateUtils,IP_StrHandler,
   //CryptingIni,
   TWCam, AdvDateTimePicker, AdvEdit;
@@ -1531,6 +1531,11 @@ type
     procedure rgMeasUntilClick(Sender: TObject);
     procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
     procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
+    procedure updateFileHeader(fullPath: string);   //PM-25-0030
+    function isHeaderExistInFile(fileHandler: integer): boolean;  //PM-25-0030
+    function rewriteFileHeader(currentContent: TStringArray): string;      //PM-25-0030
+    function addFileHeader(currentContent: TStringArray): string;                               //PM-25-0030
+    function getNewFileHeader():boolean;                       //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -8794,28 +8799,95 @@ begin
   Kbd_Panel.Visible := false;
 end;
 
-procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);
+procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);    //PM-25-0030
 var
   i: integer;
-  fileName, filePath : string;
+  fileName, filePath, fullPath : string;
   filePathList, filesPathsToUpdate: TStringArray;
 
 
 begin
+   //Módosítandó fájlok neveinek kigyűjtése beállításokból
    fileName := getFileName();
 
+   //Módosítandó fájlok mappáinak útja beállításokból
    setLength(filePathList,4);
    filePathList := getFilePaths();
 
+   //FullPath előállítása minden fájlkimenethez. fullPath = '' ha nincs használatban.
    setLength(filesPathsToUpdate, 4);
    for i := 0 to 3 do
     begin
-      if filePathList[i] = '' then filesPathsToUpdate[i] := 0
-        else filesPathsToUpdate[i] := filePathList[i] + fileName;
+      if filePathList[i] = '' then continue
+        else fullPath := filePathList[i] + fileName;
+
+      updateFileHeader(fullPath);
+
     end;
 
-    innen kell folytatni
+end;
 
+
+function TfrmMain.rewriteFileHeader(currentContent: TStringArray): string;      //PM-25-0030
+begin
+  //sedsd
+  currentContent[0] := getNewFileHeader();
+  result := currentContent;
+end;
+
+
+function TfrmMain.getNewFileHeader():boolean;                       //PM-25-0030
+var
+  i: integer;
+begin
+  result := 'Date;Time;PartID;CNC;Ok/Nok';
+  for i := 1 to etabla.RowCount-1 do
+    begin
+      if etabla.Cells[0,i][1] <> '!' then result := result +';' + etabla.Cells[0,i];
+
+    end;
+end;
+
+function TfrmMain.addFileHeader(currentContent: TStringArray): string;      //PM-25-0030
+var
+  i : integer;
+  newContent : TStringArray;
+begin
+  setLength(newContent, length(currentContent)+1);
+  newContent[0] := getNewFileHeader();
+  for i := 1 to length(newContent) - 1 do
+    newContent[i] := currentContent[i-1];
+
+  result := newContent;
+end;
+
+procedure TfrmMain.updateFileHeader(fullPath: string);   //PM-25-0030
+var
+  fileHandler : integer; //A kernelben lérehozott fájl objektum azonosítására
+  lines : TStringArray;
+begin
+  //Olvasásra menyit és nem zár ki mást
+  fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
+
+  //Első sor oszlopainak számolása és puffer méret beállítása
+  setLength(lines, csvHandler.rowsInFile(fileHandler));
+
+  //Első sor beolvasása pufferbe
+  lines := csvHandler.getLines(fileHandler);
+
+  if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines),fullPath)
+     else csvHandler.writeToFile(addFileHeader(lines),fullPath);
+
+end;
+
+
+
+function TfrmMain.isHeaderExistInFile(fileHandler: integer): boolean; //PM-25-0030
+var
+  line : TStringArray;
+begin
+  line := csvHandler.getLine(fileHandler, 0);
+  result := line[1] = 'D';
 end;
 
 procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
@@ -8824,6 +8896,7 @@ begin
 end;
 
 procedure TfrmMain.datMentes(Sender: TObject);
+//ToDo: ezt majd meg kell nézni
 var
   fi: file;
   fh, h: integer;
