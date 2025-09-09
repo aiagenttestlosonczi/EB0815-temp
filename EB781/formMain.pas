@@ -1531,11 +1531,11 @@ type
     procedure rgMeasUntilClick(Sender: TObject);
     procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
     procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
-    procedure updateFileHeader(fullPath: string);   //PM-25-0030
+    procedure updateFileHeader(path, fileName: string);   //PM-25-0030
     function isHeaderExistInFile(fileHandler: integer): boolean;  //PM-25-0030
-    function rewriteFileHeader(currentContent: TStringArray): string;      //PM-25-0030
-    function addFileHeader(currentContent: TStringArray): string;                               //PM-25-0030
-    function getNewFileHeader():boolean;                       //PM-25-0030
+    function rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+    function addFileHeader(currentContent: TStringArray): TStringArray;                               //PM-25-0030
+    function getNewFileHeader():string;                       //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -8818,17 +8818,18 @@ begin
    setLength(filesPathsToUpdate, 4);
    for i := 0 to 3 do
     begin
+
       if filePathList[i] = '' then continue
         else fullPath := filePathList[i] + fileName;
 
-      updateFileHeader(fullPath);
+      updateFileHeader(filePathList[i], fileName);
 
     end;
 
 end;
 
 
-function TfrmMain.rewriteFileHeader(currentContent: TStringArray): string;      //PM-25-0030
+function TfrmMain.rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
 begin
   //sedsd
   currentContent[0] := getNewFileHeader();
@@ -8836,38 +8837,50 @@ begin
 end;
 
 
-function TfrmMain.getNewFileHeader():boolean;                       //PM-25-0030
+function TfrmMain.getNewFileHeader():string;                       //PM-25-0030
 var
   i: integer;
+  hdr : string;
 begin
-  result := 'Date;Time;PartID;CNC;Ok/Nok';
+  hdr := 'Date;Time;PartID;CNC;Ok/Nok';
   for i := 1 to etabla.RowCount-1 do
     begin
-      if etabla.Cells[0,i][1] <> '!' then result := result +';' + etabla.Cells[0,i];
+      if length(etabla.Cells[0,i]) = 0 then continue;
 
+      if (etabla.Cells[0,i][1] <> '!') and (length(etabla.Cells[0,i])<>0)  then hdr := hdr +';' + etabla.Cells[0,i];
     end;
+
+  result := hdr;
 end;
 
-function TfrmMain.addFileHeader(currentContent: TStringArray): string;      //PM-25-0030
+function TfrmMain.addFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
 var
   i : integer;
   newContent : TStringArray;
 begin
+
   setLength(newContent, length(currentContent)+1);
+
   newContent[0] := getNewFileHeader();
+
   for i := 1 to length(newContent) - 1 do
-    newContent[i] := currentContent[i-1];
+    begin
+
+      newContent[i] := currentContent[i-1];
+    end;
 
   result := newContent;
+
 end;
 
-procedure TfrmMain.updateFileHeader(fullPath: string);   //PM-25-0030
+procedure TfrmMain.updateFileHeader(path, fileName: string);   //PM-25-0030
 var
   fileHandler : integer; //A kernelben lérehozott fájl objektum azonosítására
   lines : TStringArray;
 begin
+
   //Olvasásra menyit és nem zár ki mást
-  fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
+  fileHandler := fileOpen(path + fileName, fmOpenRead or fmShareDenyNone);
 
   //Első sor oszlopainak számolása és puffer méret beállítása
   setLength(lines, csvHandler.rowsInFile(fileHandler));
@@ -8875,8 +8888,9 @@ begin
   //Első sor beolvasása pufferbe
   lines := csvHandler.getLines(fileHandler);
 
-  if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines),fullPath)
-     else csvHandler.writeToFile(addFileHeader(lines),fullPath);
+
+  if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName)
+     else csvHandler.writeToFile(addFileHeader(lines), path, fileName);
 
 end;
 
