@@ -1498,6 +1498,7 @@ type
     procedure setBackKseq(cycleType: string);           //PM-25-0030
     function isStartableWithoutPart(): boolean;   //PM-25-0030
 
+
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
 
@@ -2823,6 +2824,10 @@ begin
   FTForm.formulas[10, 1] := formatFloat('0.000', RaTemp);
   FTForm.formulas[10, 2] := formatFloat('0.000', RzTemp);
   FTForm.formulas[10, 3] := formatFloat('0.000', RMaxTemp);
+
+  RaTemp := 0;
+  RzTemp := 0;
+  RMaxTemp := 0;
 
   if Sender = btnCopyRz then
     FTForm.Eval;
@@ -5307,6 +5312,11 @@ begin
             lblRz.Caption := 'Rmax:' + formatFloat('0.000', RmaxTemp);
             SJStatus := 0;
             roughnessDone := true;
+            case AktCNC of
+              1: RzOk1 := true;
+              2: RzOk2 := true;
+              3: RzOk3 := true;
+            end;
           end;      //000
         end;         //ok
 
@@ -6853,7 +6863,7 @@ begin
         VTM_File.WriteInteger('Valtozok', 'ValidMaxdbCnt', ValidMaxdbCnt);  //
       end;
 
-      if SJ220VanBox.Checked then
+      if (SJ220VanBox.Checked) and (btnStart.Caption = 'START') then
         case AktCNC of
           1:
             if (ErdessegdbCnt1 >= 0) then
@@ -13449,6 +13459,7 @@ begin
 
 end;
 
+
 procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
 var
   i: integer;
@@ -13713,7 +13724,7 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            if (SJ220VanBox.checked and (k_seq = 0)) then setMseq(160)
+            if (SJ220VanBox.checked and (k_seq = 0) and isRMeasNeeded()) then setMseq(160)
               else setMseq(170);
             exit;
           end;
@@ -14199,6 +14210,7 @@ begin
 
     RzOk1 := false;
     RzOk2 := false;
+    RzOk3 := false;
 
     case AktCNC of
       1:
@@ -14545,7 +14557,11 @@ begin
 
   if RobotMod then
     case k_seq of
-      0: Result := Robot2Inp(RO_StartMeas_1);
+      0:
+        begin
+            Result := Robot2Inp(RO_StartMeas_1);
+            if result then selCnC(1);         
+        end;
       1..3: Result := Robot2Inp(RO_StartCalib);
     end
   else if PLCInp(I_StartG1) then begin selCNC(1); Result := true; exit; end
@@ -15157,6 +15173,7 @@ function TfrmMain.isStartableWithoutPart(): boolean;   //PM-25-0030
 begin
   Result := not cbForbidStartWithoutWp.Checked;
 end;
+
 
 
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030

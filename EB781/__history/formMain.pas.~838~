@@ -30,7 +30,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections, csvHandler, // unit5,
   ZipForge, DateUtils,IP_StrHandler,
   //CryptingIni,
   TWCam, AdvDateTimePicker, AdvEdit;
@@ -828,7 +828,8 @@ type
     cbSeparateManAndAuto: TCheckBox;
     cbFileNameWithDate: TCheckBox;
     cbFileNameWithOperation: TCheckBox;
-    rgPlacePnIn: TRadioGroup;                             //PM-25-0024
+    rgPlacePnIn: TRadioGroup;
+    btnSaveRes: TButton;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -845,6 +846,7 @@ type
     procedure PLC_Proc(Sender: TObject);
     function isWpInMachine(): Boolean;      //PM-25-0030
     procedure resetAllRobotOutputs(); //PM-25-0030
+    procedure FFCheck(stepNr: integer); //PM-25-0030
 
     procedure KezimeresD18(Start: Boolean);
 
@@ -871,7 +873,7 @@ type
     function changeDecimalMark(s: string): string;  //PM-25-0030
     function getDateAndTimeFormat(): String;      //PM-25-0030
     function getFileName(): string;            //PM-25-0030
-    function getFilePaths(): TStringList;      //PM-25-0030
+    function getFilePaths(): TstringArray;      //PM-25-0030
     procedure crdef(c: Tcursor);
     procedure etablaGetCellColor(Sender: TObject; ARow, ACol: Integer; AState: TGridDrawState; ABrush: TBrush; AFont: TFont);
 
@@ -1496,6 +1498,7 @@ type
     procedure setBackKseq(cycleType: string);           //PM-25-0030
     function isStartableWithoutPart(): boolean;   //PM-25-0030
 
+
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
 
@@ -1527,7 +1530,13 @@ type
     procedure setCodeReadReqest(b: boolean);
     procedure btnMxPauseClick(Sender: TObject);
     procedure rgMeasUntilClick(Sender: TObject);
-    procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);    //PM-25-0030
+    procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
+    procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
+    procedure updateFileHeader(path, fileName: string);   //PM-25-0030
+    function isHeaderExistInFile(fileHandler: integer): boolean;  //PM-25-0030
+    function rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+    function addFileHeader(currentContent: TStringArray): TStringArray;                               //PM-25-0030
+    function getNewFileHeader():string;                       //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -2816,6 +2825,10 @@ begin
   FTForm.formulas[10, 2] := formatFloat('0.000', RzTemp);
   FTForm.formulas[10, 3] := formatFloat('0.000', RMaxTemp);
 
+  RaTemp := 0;
+  RzTemp := 0;
+  RMaxTemp := 0;
+
   if Sender = btnCopyRz then
     FTForm.Eval;
 end;
@@ -3017,6 +3030,11 @@ begin
     PanelWait.Visible := false;
     frmMain.Enabled := true;
   end;
+end;
+
+procedure TfrmMain.btnSaveResClick(Sender: TObject);
+begin
+  mert_mentesMind(nil);
 end;
 
 procedure TfrmMain.btnSetMseqClick(Sender: TObject);
@@ -5294,6 +5312,11 @@ begin
             lblRz.Caption := 'Rmax:' + formatFloat('0.000', RmaxTemp);
             SJStatus := 0;
             roughnessDone := true;
+            case AktCNC of
+              1: RzOk1 := true;
+              2: RzOk2 := true;
+              3: RzOk3 := true;
+            end;
           end;      //000
         end;         //ok
 
@@ -5653,6 +5676,7 @@ begin
     cbFileNameWithDate.Checked := VTM_File.readbool('Valtozok', 'DatumFajlNevbe', false);
     cbSeparateManAndAuto.Checked :=VTM_File.readbool('Valtozok', 'AutomatManualKulon', false);
     cbFileNameWithOperation.Checked :=VTM_File.readbool('Valtozok', 'OperacioFajlNevbe', false);
+    rgPlacePnIn.ItemIndex := VTM_File.ReadInteger('Valtozok', 'rajzszamHelye',0);
 
     EditSQLTime.text := VTM_File.ReadString('Valtozok', 'SQLConnect', 'Password=zspswd;User ID=zsuser;Data Source=spc');  // nem kell #    //13.11.15.
     SQLEng.Checked := VTM_File.ReadBool('Valtozok', 'SQLEngedelyezve', false);
@@ -7626,7 +7650,7 @@ procedure TfrmMain.OKClick(Sender: TObject);
 var
   j, x: integer;
 begin
-
+  FFKikapcsolva := false;
   chkLicence;
 
   FTForm.Dec4.Checked := Negytizedes.checked;
@@ -8071,18 +8095,28 @@ end;
 
 
 
-function TfrmMain.getFilePaths(): TStringList;      //PM-25-0030
+function TfrmMain.getFilePaths(): TStringArray;      //PM-25-0030
 var
-  paths : TStringList;
+  i : integer;
+  paths : TstringArray;
   pn: string;
 begin
-//  SetLength(paths,4);
+
+  //Mappa utak generálása
+  SetLength(paths,4);
   if rgPlacePnIn.ItemIndex = 0 then pn := lblPN.Caption + '\' else pn := '';
   if MNaplo2.Checked then paths[0] :=  Ment2.text + pn else paths[0] := '';
   if MNaplo3.Checked then paths[1] :=  Ment3.text + pn else paths[1] := '';
   if MNaplo4.Checked then paths[2] :=  Ment4.text + pn else paths[2] := '';
   if (not MNaplo2.Checked) and (not MNaplo3.Checked) and (not MNaplo4.Checked) then paths[3] := eleresi_ut + 'DATA\' + pn
     else paths[3] := '';
+
+  //Mappák létrehozása ha kell
+  for i := 0 to Length(paths) - 1 do
+    begin
+       if Length(paths[i]) <= 2 then continue;
+       if not DirectoryExists(paths[i]) then ForceDirectories(paths[i]);
+    end;
 
   result := paths;
 
@@ -8099,7 +8133,7 @@ begin
         if rgPlacePnIn.ItemIndex = 1 then
           begin
             if fileName <> '' then fileName := fileName + '_';
-            fileName := fileName + temp;
+            fileName := fileName + lblPN.caption;
           end;
 
         if cbFileNameWithDate.checked then
@@ -8169,7 +8203,7 @@ end;
 procedure TfrmMain.mert_mentesMind(Sender: TObject);
 var
   PFName,FName,FName1:string;
-  FilePathList : TStringList;
+  FilePathList : TStringArray;
   head,meret:ansistring;
   fh,i:integer;
   tempColor:TColor;
@@ -8212,25 +8246,23 @@ begin
 
         head:=head+meret+#13+#10;
 
-        if not DirectoryExists(lblPN.Caption+'/') then mkdir(lblPN.Caption+'/');
-//        if not DirectoryExists(eleresi_ut+Label13.Caption) then mkdir(eleresi_ut+Label13.Caption);
-
         FName := getFileName();
 
-//        SetLength(FilePathList,4);
+        SetLength(FilePathList,4);
+
         FilePathList := getFilePaths();
 
         for i := 0 to 3 do
           begin
              if Length(FilePathList[i])>1 then
                   try
+
                       PFName:=FilePathList[i]+FName;;
                       if   DirectoryExists(ExtractFileDir(PFName))then
                         begin
                           if not fileexists(PFName)
                               then begin
                                   fh:= filecreate(PFName);
-                                 // filewrite(fh,head[1],length(head));
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
                           fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
@@ -8777,19 +8809,128 @@ begin
   Kbd_Panel.Visible := false;
 end;
 
-procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);
+procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);    //PM-25-0030
 var
-  fileName, filePath : string;
+  i: integer;
+  fileName, filePath, fullPath : string;
+  filePathList, filesPathsToUpdate: TStringArray;
+
+
 begin
-//fs
-  dateTimeToString(fileName,'yyyymmdd',MeresDt) ;
-  {$IFDEF  PPM_TOWER}
-    FName:=FName+'_automat';
-    if cbService.Checked and cbService.Visible then   FName:= FName + '_manual';
-  {$endif}
+   //Módosítandó fájlok neveinek kigyűjtése beállításokból
+   fileName := getFileName();
 
-  filePath:=HNSOperacio.text+fileName;
+   //Módosítandó fájlok mappáinak útja beállításokból
+   setLength(filePathList,4);
+   filePathList := getFilePaths();
 
+   //FullPath előállítása minden fájlkimenethez. fullPath = '' ha nincs használatban.
+   setLength(filesPathsToUpdate, 4);
+   for i := 0 to 3 do
+    begin
+
+      if filePathList[i] = '' then continue
+        else fullPath := filePathList[i] + fileName;
+
+
+      updateFileHeader(filePathList[i], fileName);
+
+    end;
+
+end;
+
+
+function TfrmMain.rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+begin
+  currentContent[0] := getNewFileHeader();
+  result := currentContent;
+end;
+
+
+function TfrmMain.getNewFileHeader():string;                       //PM-25-0030
+var
+  i: integer;
+  hdr : string;
+begin
+  hdr := 'Date;Time;PartID;CNC;Ok/Nok';
+  for i := 1 to etabla.RowCount-1 do
+    begin
+      if length(etabla.Cells[0,i]) = 0 then continue;
+
+      if (etabla.Cells[0,i][1] <> '!') and (length(etabla.Cells[0,i])<>0)  then hdr := hdr +';' + etabla.Cells[0,i];
+    end;
+
+  result := hdr;
+end;
+
+function TfrmMain.addFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+var
+  i : integer;
+  newContent : TStringArray;
+begin
+  if (length(currentcontent)= 1) and (currentContent[0] = '') then
+    begin
+      setLength(newContent, 1);
+      newContent[0] := getNewFileHeader();
+    end
+  else
+    begin
+      setLength(newContent, length(currentContent)+1);
+      newContent[0] := getNewFileHeader();
+      for i := 1 to length(newContent) - 1 do  newContent[i] := currentContent[i-1];
+    end;
+  showmessage('header hossz: ' + inttostr(length(newContent)));
+  result := newContent;
+
+end;
+
+procedure TfrmMain.updateFileHeader(path, fileName: string);   //PM-25-0030
+var
+  fileHandler : integer; //A kernelben lérehozott fájl objektum azonosítására
+  lines : TStringArray;
+  fullPath : string;
+begin
+  fullPath := path + fileName;
+
+  if not fileexists(fullPath) then
+    begin
+      fileHandler := filecreate(fullPath)
+    end
+  else
+    begin
+     //Olvasásra megnyit és nem zár ki mást
+      fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
+    end;
+
+  //Első sor oszlopainak számolása és puffer méret beállítása
+  setLength(lines, csvHandler.rowsInFile(fileHandler));
+
+  //Első sor beolvasása pufferbe
+  lines := csvHandler.getLines(fileHandler);
+
+  FileClose(fileHandler);
+
+  if lines[0][1] = 'D' then
+    begin
+      showmessage('1');
+      csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName);
+    end
+     else
+      begin
+        showmessage('2');
+        csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+      end;
+
+end;
+
+
+
+function TfrmMain.isHeaderExistInFile(fileHandler: integer): boolean; //PM-25-0030
+var
+  line : TStringArray;
+begin
+  line := csvHandler.getLine(fileHandler, 0);
+  result := line[1] = 'D';
 end;
 
 procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
@@ -8798,6 +8939,7 @@ begin
 end;
 
 procedure TfrmMain.datMentes(Sender: TObject);
+//ToDo: ezt majd meg kell nézni
 var
   fi: file;
   fh, h: integer;
@@ -9555,6 +9697,7 @@ begin
   VTM_File.writeBool('Valtozok', 'AutomatManualKulon', cbSeparateManAndAuto.checked);
   VTM_File.writeBool('Valtozok', 'DatumFajlNevbe', cbFileNameWithDate.checked);
   VTM_File.writeBool('Valtozok', 'OperacioFajlNevbe', cbFileNameWithOperation.checked);
+  VTM_File.writeInteger('Valtozok', 'rajzszamHelye', rgPlacePnIn.ItemIndex);
 
   SetupStatusPanel;
 end;
@@ -12170,12 +12313,13 @@ end;
 
 procedure TfrmMain.btnFFBEClick(Sender: TObject);
 begin
-  FFBe();
+  FFKikapcsolva := false;
+
 end;
 
 procedure TfrmMain.btnFFKIClick(Sender: TObject);
 begin
-  FFKi();
+  FFKikapcsolva := true;
 end;
 
 procedure TfrmMain.btnHosszElhuzasBEClick(Sender: TObject);
@@ -13230,6 +13374,10 @@ begin
     end
   else resetAllRobotOutputs();
 
+ //FF Check
+  FFCheck(getMseq());
+
+
 //----Mozgás/Mérés/Kalibrálás lépések végrehajtása--------------------------------------------
   case getMseq() of
     10..1000:
@@ -13311,6 +13459,7 @@ begin
 
 end;
 
+
 procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
 var
   i: integer;
@@ -13324,7 +13473,7 @@ begin
 
     10:   //10.LÉPÉS: Kézi üzem - START
       begin
-        if isItNewMseq() then FFKi();
+//        if isItNewMseq() then FFKi();     ToDo: torolni ha nem kell
 
         if isRCalibRequested() then
               begin
@@ -13397,7 +13546,6 @@ begin
                 LedRefresh('START');
                 setCycletype(k_seq);
                 startRequest := false;
-                FFBe();
                 Levego_BE();
                 setOutsWritten(true);
                 disableStart();
@@ -13406,18 +13554,6 @@ begin
               end;
           end;
       end;
-
-//    20:   //20.LÉPÉS: Kézi üzem - Kódolvasás
-//      begin
-//        if(isStepConditionOk(20)) then
-//          begin                 //kimenetek vezérlése a lépésnek megfelelően
-//            SetUzenet('20. Kódolvasás', clBlack);  //<---Üzenet lépésről
-//            setMseq(30);
-//            exit;
-//          end
-//
-//      end;
-
 
     30:   //30.LÉPÉS: Kézi üzem - Indítási feltételek ellenörzése
       begin
@@ -13588,7 +13724,7 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            if (SJ220VanBox.checked and (k_seq = 0)) then setMseq(160)
+            if (SJ220VanBox.checked and (k_seq = 0) and isRMeasNeeded()) then setMseq(160)
               else setMseq(170);
             exit;
           end;
@@ -13697,7 +13833,7 @@ begin
 
             SetUzenet('230. Kész. Minősítés: ' + result +  '. Alkatrész kivehető', resultColor);  //<---Üzenet lépésről
             setMseq(240);
-            FFKi();
+
             setOutsWritten(true);
 
           end;
@@ -13821,7 +13957,7 @@ begin
         if(isStepConditionOk(3000)) then
           begin  //STOP-gomb automatikusan átrakja m_seq=3020-ba.
             if isMachineBased() then begin setMseq(0); exit; end;
-            FFKi();
+
             SetUzenet(lblUzenet.caption +  'Alapra álláshoz nyomj STOP-ot!', clWhite);  //<---Üzenet lépésről
             setOutsWritten(true);
             stopMeas();
@@ -13963,7 +14099,6 @@ begin
         if(isStepConditionOk(3110)) then
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('3110. Alapra állás: Fényfüggöny ki', clBlack);  //<---Üzenet lépésről
-            FFKi();
             LedOFF();
             setOutsWritten(true);
             setMseq(0);
@@ -14075,6 +14210,7 @@ begin
 
     RzOk1 := false;
     RzOk2 := false;
+    RzOk3 := false;
 
     case AktCNC of
       1:
@@ -14421,7 +14557,11 @@ begin
 
   if RobotMod then
     case k_seq of
-      0: Result := Robot2Inp(RO_StartMeas_1);
+      0:
+        begin
+            Result := Robot2Inp(RO_StartMeas_1);
+            if result then selCnC(1);         
+        end;
       1..3: Result := Robot2Inp(RO_StartCalib);
     end
   else if PLCInp(I_StartG1) then begin selCNC(1); Result := true; exit; end
@@ -14768,13 +14908,13 @@ end;
 
 procedure TfrmMain.FFBe();        //PM-25-0030
 begin
-  FFKikapcsolva := false;
-  PLC_ReSet(O_FF); //FFki  //3
+  if FFKikapcsolva then   PLC_Set(O_FF) //FFki  //3
+    else  PLC_reSet(O_FF); //FFki  //3
+
 end;
 
 procedure TfrmMain.FFKi();        //PM-25-0030
 begin
-  FFKikapcsolva := true;
   PLC_Set(O_FF); //FFki  //3
 end;
 
@@ -15035,6 +15175,7 @@ begin
 end;
 
 
+
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030
 begin
   Result := PLCInp(I_darabUlek);
@@ -15044,6 +15185,19 @@ procedure TfrmMain.resetAllRobotOutputs(); //PM-25-0030
 begin
   ROut.RIO := 0;
 end;
+
+
+procedure TfrmMain.FFCheck(stepNr: integer); //PM-25-0030
+begin
+  if FFKikapcsolva then  begin FFki(); exit; end;
+
+  case stepNr of
+    10, 11, 240,3000: FFki();
+    else FFbe();
+  end;
+
+end;
+
 
 function TfrmMain.isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
 begin
