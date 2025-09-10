@@ -8879,7 +8879,7 @@ begin
       newContent[0] := getNewFileHeader();
       for i := 1 to length(newContent) - 1 do  newContent[i] := currentContent[i-1];
     end;
-  showmessage('header hossz: ' + inttostr(length(newContent)));
+
   result := newContent;
 
 end;
@@ -8909,17 +8909,13 @@ begin
   lines := csvHandler.getLines(fileHandler);
 
   FileClose(fileHandler);
-
-  if lines[0][1] = 'D' then
+  if length(lines[0])<>0 then
     begin
-      showmessage('1');
-      csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName);
+      if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName)
+        else csvHandler.writeToFile(addFileHeader(lines), path, fileName);
     end
-     else
-      begin
-        showmessage('2');
-        csvHandler.writeToFile(addFileHeader(lines), path, fileName);
-      end;
+  else csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+
 
 end;
 
@@ -9138,8 +9134,7 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  showmessage(IntToStr(rgMeasUntil.ItemIndex));
-  showmessage(rgMeasUntil.Items[rgMeasUntil.ItemIndex]);
+
 end;
 
 
