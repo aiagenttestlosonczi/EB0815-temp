@@ -8822,6 +8822,7 @@ begin
       if filePathList[i] = '' then continue
         else fullPath := filePathList[i] + fileName;
 
+
       updateFileHeader(filePathList[i], fileName);
 
     end;
@@ -8832,8 +8833,10 @@ end;
 function TfrmMain.rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
 begin
   //sedsd
+
   currentContent[0] := getNewFileHeader();
   result := currentContent;
+
 end;
 
 
@@ -8877,10 +8880,19 @@ procedure TfrmMain.updateFileHeader(path, fileName: string);   //PM-25-0030
 var
   fileHandler : integer; //A kernelben lérehozott fájl objektum azonosítására
   lines : TStringArray;
+  fullPath : string;
 begin
+  fullPath := path + fileName;
 
-  //Olvasásra menyit és nem zár ki mást
-  fileHandler := fileOpen(path + fileName, fmOpenRead or fmShareDenyNone);
+  if not fileexists(fullPath) then
+    begin
+    fileHandler := filecreate(fullPath)
+    end
+  else
+    begin
+    //Olvasásra megnyit és nem zár ki mást
+    fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
+    end;
 
   //Első sor oszlopainak számolása és puffer méret beállítása
   setLength(lines, csvHandler.rowsInFile(fileHandler));
@@ -8888,9 +8900,18 @@ begin
   //Első sor beolvasása pufferbe
   lines := csvHandler.getLines(fileHandler);
 
+  FileClose(fileHandler);
 
-  if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName)
-     else csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+  if lines[0][1] = 'D' then
+    begin
+      showmessage('1');
+      csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName);
+    end
+     else
+      begin
+        showmessage('2');
+        csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+      end;
 
 end;
 

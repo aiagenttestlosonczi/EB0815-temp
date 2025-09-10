@@ -20,8 +20,9 @@ var
   contentString: string;
   sAnsi: AnsiString;
 begin
+  result := false;
   try
-
+      showmessage(inttostr(length(content[i])));
       contentString := '';
       for i := 0 to length(content) - 1 do
         begin
@@ -30,7 +31,7 @@ begin
           contentString := contentstring + content[i] + #10#13;
         end;
       copy(contentString,0,(length(contentString)-1));
-      showmessage(contentstring);
+
       fullPath := path + fileName;
       result := true;
       if not DirectoryExists(path) then ForceDirectories(path);
@@ -44,9 +45,10 @@ begin
                           sAnsi := AnsiString(contentString);   // konvertálás ANSI-ba
                           fileseek(fh,0,0);  //append Fájl végétõl visszalép 0 byte-ot és onnan kezdi, tehát a végérõl.
                           filewrite(fh,sAnsi[1],length(sAnsi));
-                        end else
-  except
-      result := false;
+                        end;
+      result := true;
+  finally
+      FileClose(fh)
   end;
 end;
 
