@@ -8832,11 +8832,8 @@ end;
 
 function TfrmMain.rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
 begin
-  //sedsd
-
   currentContent[0] := getNewFileHeader();
   result := currentContent;
-
 end;
 
 
@@ -8861,17 +8858,18 @@ var
   i : integer;
   newContent : TStringArray;
 begin
-
-  setLength(newContent, length(currentContent)+1);
-
-  newContent[0] := getNewFileHeader();
-
-  for i := 1 to length(newContent) - 1 do
+  if (length(currentcontent)= 1) and (currentContent[0] = '') then
     begin
-
-      newContent[i] := currentContent[i-1];
+      setLength(newContent, 1);
+      newContent[0] := getNewFileHeader();
+    end
+  else
+    begin
+      setLength(newContent, length(currentContent)+1);
+      newContent[0] := getNewFileHeader();
+      for i := 1 to length(newContent) - 1 do  newContent[i] := currentContent[i-1];
     end;
-
+  showmessage('header hossz: ' + inttostr(length(newContent)));
   result := newContent;
 
 end;
@@ -8886,12 +8884,12 @@ begin
 
   if not fileexists(fullPath) then
     begin
-    fileHandler := filecreate(fullPath)
+      fileHandler := filecreate(fullPath)
     end
   else
     begin
-    //Olvasásra megnyit és nem zár ki mást
-    fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
+     //Olvasásra megnyit és nem zár ki mást
+      fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
     end;
 
   //Első sor oszlopainak számolása és puffer méret beállítása

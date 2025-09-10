@@ -17,14 +17,20 @@ function writeToFile(content: TSTringArray; path, fileName: String): boolean;
 var
   fullPath : string;
   i, fh: integer;
-  contentString: string;
+  contentString: AnsiString;
+  sAnsi: AnsiString;
 begin
+  result := false;
   try
+      showmessage('content hossz: ' + inttostr(length(content)));
       contentString := '';
-      for i := 0 to length(contentString) - 1 do
+      for i := 0 to length(content) - 1 do
         begin
-          contentString := contentstring + content[i] + ';'
+          if content[i] = #10#13 then continue;
+
+          contentString := contentstring + content[i] + #10#13;
         end;
+      showmessage(content);
       copy(contentString,0,(length(contentString)-1));
 
       fullPath := path + fileName;
@@ -37,12 +43,17 @@ begin
                                   fh:= filecreate(fullPath);
                               end
                               else  fh:=fileopen(fullPath,fmopenWrite or fmShareDenyNone);
+                          sAnsi := AnsiString(contentString);   // konvertálás ANSI-ba
                           fileseek(fh,0,0);  //append Fájl végétõl visszalép 0 byte-ot és onnan kezdi, tehát a végérõl.
-                          filewrite(fh,contentString,length(contentString));
-                        end else
-  except
-      result := false;
+                          filewrite(fh,sAnsi[1],length(sAnsi));
+                          FileClose(fh);
+                        end;
+      result := true;
+  finally;
+      FileClose(fh);
   end;
+
+
 end;
 
 
@@ -70,14 +81,21 @@ begin
 
   if (lineCntr <> 0) then
     begin
-         showmessage('tobb sor');
+
       inc(lineCntr);
       SetLength(lines, lineCntr);
-      fillChar(lines, sizeOf(lines),'');
+
+      //fillChar(lines, sizeOf(lines),'');
+
       lineNr := 0;
-      for i := 0 to Length(fileContent)-1  do
+      for i := 1 to Length(fileContent)  do
         begin
-          if fileContent[i] <> #10 then lines[lineNr] := lines[lineNr] + fileContent[i]
+
+          if fileContent[i] <> #10 then
+          begin
+
+            lines[lineNr] := lines[lineNr] + fileContent[i];
+          end
             else inc(lineNr);
 
         end;

@@ -17,21 +17,21 @@ function writeToFile(content: TSTringArray; path, fileName: String): boolean;
 var
   fullPath : string;
   i, fh: integer;
-  contentString: string;
+  contentString: AnsiString;
   sAnsi: AnsiString;
 begin
   result := false;
   try
-      showmessage(inttostr(length(content[i])));
+
       contentString := '';
       for i := 0 to length(content) - 1 do
         begin
-          if content[i] = #10#13 then continue;
-
-          contentString := contentstring + content[i] + #10#13;
+          if length(content[i]) > 1 then
+            begin
+              contentString := contentstring + content[i] + #13#10;
+            end;
         end;
       copy(contentString,0,(length(contentString)-1));
-
       fullPath := path + fileName;
       result := true;
       if not DirectoryExists(path) then ForceDirectories(path);
@@ -45,11 +45,14 @@ begin
                           sAnsi := AnsiString(contentString);   // konvertálás ANSI-ba
                           fileseek(fh,0,0);  //append Fájl végétõl visszalép 0 byte-ot és onnan kezdi, tehát a végérõl.
                           filewrite(fh,sAnsi[1],length(sAnsi));
+                          FileClose(fh);
                         end;
       result := true;
-  finally
-      FileClose(fh)
+  finally;
+      FileClose(fh);
   end;
+
+
 end;
 
 
@@ -71,26 +74,27 @@ begin
 
     //if (bytesRead <> 1) then exit;
     fileContent := fileContent + char;
-    if char = #10 then inc(lineCntr);
+    if char = #13 then inc(lineCntr);
 
   until (bytesRead <> 1); //Fájl vége
-
+     showmessage('lnrcntr: ' + inttostr(linecntr));      //itt még jó
   if (lineCntr <> 0) then
     begin
 
-      inc(lineCntr);
+      //inc(lineCntr);
       SetLength(lines, lineCntr);
 
-      //fillChar(lines, sizeOf(lines),'');
+     // fillChar(lines, length(lines),'');
 
       lineNr := 0;
-      for i := 1 to Length(fileContent)  do
+      for i := 1 to Length(fileContent)-1  do
         begin
 
-          if fileContent[i] <> #10 then
+          if fileContent[i] <> #13 then
           begin
 
             lines[lineNr] := lines[lineNr] + fileContent[i];
+
           end
             else inc(lineNr);
 

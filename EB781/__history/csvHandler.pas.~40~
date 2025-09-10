@@ -17,20 +17,22 @@ function writeToFile(content: TSTringArray; path, fileName: String): boolean;
 var
   fullPath : string;
   i, fh: integer;
-  contentString: string;
+  contentString: AnsiString;
   sAnsi: AnsiString;
 begin
+  result := false;
   try
-
+      showmessage('content hossz: ' + inttostr(length(content)));
       contentString := '';
       for i := 0 to length(content) - 1 do
         begin
-          if content[i] = #10#13 then continue;
+          if content[i] = #10 then continue;
 
           contentString := contentstring + content[i] + #10#13;
         end;
+      showmessage(contentString);
       copy(contentString,0,(length(contentString)-1));
-      showmessage(contentstring);
+
       fullPath := path + fileName;
       result := true;
       if not DirectoryExists(path) then ForceDirectories(path);
@@ -44,10 +46,14 @@ begin
                           sAnsi := AnsiString(contentString);   // konvertálás ANSI-ba
                           fileseek(fh,0,0);  //append Fájl végétõl visszalép 0 byte-ot és onnan kezdi, tehát a végérõl.
                           filewrite(fh,sAnsi[1],length(sAnsi));
-                        end else
-  except
-      result := false;
+                          FileClose(fh);
+                        end;
+      result := true;
+  finally;
+      FileClose(fh);
   end;
+
+
 end;
 
 
