@@ -8888,43 +8888,28 @@ end;
 procedure TfrmMain.updateFileHeader(path, fileName: string);   //PM-25-0030
 var
   fileHandler : integer; //A kernelben lérehozott fájl objektum azonosítására
-  lines : TStringArray;
+  lines : TStringList;
   fullPath : string;
 begin
   fullPath := path + fileName;
-
+  lines := TstringList.Create();
   if not fileexists(fullPath) then
     begin
-      fileHandler := filecreate(fullPath)
-    end
-  else
-    begin
-     //Olvasásra megnyit és nem zár ki mást
-      fileHandler := fileOpen(fullPath, fmOpenRead or fmShareDenyNone);
+      fileHandler := filecreate(fullPath);
+      fileClose(fileHandler);
     end;
-
-  //Első sor oszlopainak számolása és puffer méret beállítása
-  setLength(lines, csvHandler.rowsInFile(fileHandler));
-
-  //Első sor beolvasása pufferbe
-  lines := csvHandler.getLines(fileHandler);
-
-  FileClose(fileHandler);
-  if length(lines[0])<>0 then
+     showmessage('itt');
+  lines.LoadFromFile(fullPath);
+     showmessage('ott');
+  if lines.Count <> 0 then
     begin
-      if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName)
-        else
-          begin
-              showmessage('B: ' + inttostr(length(lines)));
-              csvHandler.writeToFile(addFileHeader(lines), path, fileName);
-          end;
+      if lines[0][1] = 'D' then lines[0] := getNewFileHeader()
+        else lines.Insert(0,getNewFileHeader());
     end
-  else
-    begin
-      showmessage('A: ' + inttostr(length(lines)));
-      csvHandler.writeToFile(addFileHeader(lines), path, fileName);
-    end;
+  else lines.Insert(0,getNewFileHeader());
 
+  lines.SaveToFile(fullPath);
+  lines.Free;
 end;
 
 
