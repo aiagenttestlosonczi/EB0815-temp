@@ -1,0 +1,40 @@
+begin
+//EB-0796-00 Shaft Link 0019045
+
+//D66,95 utes
+SensorV(34, (S3-S4)/2);  //B bazis uteshez
+SensorV(78, (S7-S8)/2);  //A bazis uteshez
+SensorV(10, S1-(0.1542*V34-1.1542*V78));  //V10 D66.95 utes A-B
+
+//
+
+
+end
+
+//2022.09.21 METRIX LVDT-s készülék
+//S1..S8 induktív
+//Sx, Sy fogütés opto szenzor 
+//virtuális szenzorok képzése (Vx)
+//Rsz:000713003184 Absorber HUB
+//LPFilterV(2,0,0.86,2);  //2. fokú LP
+// ütések 0.75 1.fokú LP
+//
+//ContFilterV(7, 0, 5 ,-0.02);     //V7,0,Ablak,Küszöb /Max-küszöb= horony/
+   //pl: 20um-es horony kiszûrése (küszöb = -0.020) 
+   //pl: 20um-es borda kiszûrése (küszöb = +0.020) 
+
+//----teszt
+//SensorV(9,S9);                        // V9 = S9  átmérõhöz
+//ContFilterV(9, 0, 8, -0.02);     //horony kiszûrése V9
+
+//SensorV(10,S10);                        // V10 = S10  átmérõhöz
+//ContFilterV(10, 0, 8, -0.02);     //horony kiszûrése V10
+
+//**********************************************************
+
+//SensorV(20,S9-S10);                        // próbaV10 = S10  átmérõhöz
+//SensorV(21,S5-S6);                        // próbaV10 = S10  átmérõhöz
+//SensorV(22,S11-S12);                        // próbaV10 = S10  átmérõhöz
+
+
+end

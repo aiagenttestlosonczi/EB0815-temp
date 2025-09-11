@@ -2,12 +2,12 @@ object Form5: TForm5
   Left = 0
   Top = 0
   Caption = 'PLC In-/Outputs'
-  ClientHeight = 560
-  ClientWidth = 1184
+  ClientHeight = 603
+  ClientWidth = 1275
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -12
   Font.Name = 'Tahoma'
   Font.Style = []
   FormStyle = fsStayOnTop
@@ -719,21 +719,21 @@ object Form5: TForm5
   Position = poMainFormCenter
   OnClose = FormClose
   OnCreate = FormCreate
-  PixelsPerInch = 96
-  TextHeight = 13
+  PixelsPerInch = 106
+  TextHeight = 14
   object Label9: TLabel
-    Left = 8
-    Top = 8
-    Width = 95
-    Height = 13
+    Left = 9
+    Top = 9
+    Width = 110
+    Height = 14
     Caption = 'OUT puts from PLC:'
   end
   object PLCO: TStringGrid
     Tag = 2
-    Left = 8
-    Top = 27
-    Width = 217
-    Height = 369
+    Left = 9
+    Top = 29
+    Width = 233
+    Height = 397
     TabStop = False
     ColCount = 2
     DefaultColWidth = 150
@@ -742,7 +742,7 @@ object Form5: TForm5
     FixedRows = 0
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
-    Font.Height = -11
+    Font.Height = -12
     Font.Name = 'Tahoma'
     Font.Style = []
     Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine]
@@ -772,19 +772,19 @@ object Form5: TForm5
       20)
   end
   object Button1: TButton
-    Left = 150
-    Top = 417
-    Width = 75
-    Height = 25
+    Left = 162
+    Top = 449
+    Width = 80
+    Height = 27
     Caption = 'bez'#225'r'
     TabOrder = 1
     OnClick = Button1Click
   end
   object OP80Grp: TGroupBox
-    Left = 80
-    Top = 628
-    Width = 185
-    Height = 58
+    Left = 86
+    Top = 676
+    Width = 199
+    Height = 63
     ParentCustomHint = False
     BiDiMode = bdLeftToRight
     Caption = 'OP80'
@@ -793,7 +793,7 @@ object Form5: TForm5
     DoubleBuffered = False
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
-    Font.Height = -11
+    Font.Height = -12
     Font.Name = 'Tahoma'
     Font.Style = []
     ParentBackground = False
@@ -807,24 +807,24 @@ object Form5: TForm5
     TabOrder = 2
     Visible = False
     object Label3: TLabel
-      Left = 8
-      Top = 15
-      Width = 60
-      Height = 13
+      Left = 9
+      Top = 16
+      Width = 65
+      Height = 14
       Caption = 'fogsz'#225'ml'#225'l'#243':'
     end
     object lblCnt: TLabel
-      Left = 74
-      Top = 10
-      Width = 39
-      Height = 21
+      Left = 80
+      Top = 11
+      Width = 42
+      Height = 22
       Alignment = taRightJustify
       AutoSize = False
       Caption = '0'
       Color = clSkyBlue
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -16
+      Font.Height = -18
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
       ParentColor = False
@@ -833,17 +833,17 @@ object Form5: TForm5
     end
   end
   object Robot_IO_Box: TGroupBox
-    Left = 776
-    Top = 8
-    Width = 240
-    Height = 553
+    Left = 836
+    Top = 9
+    Width = 258
+    Height = 595
     Caption = 'Robot I/O'
     TabOrder = 3
     object Robot_Direct_out: TCheckBox
       Left = 5
-      Top = 270
-      Width = 138
-      Height = 17
+      Top = 291
+      Width = 149
+      Height = 18
       Caption = 'direkt vez'#233'rl'#233's'
       DoubleBuffered = False
       ParentDoubleBuffered = False
@@ -851,49 +851,49 @@ object Form5: TForm5
       OnClick = Robot_Direct_outClick
     end
     object Robot_Out_box: TCheckListBox
-      Left = 55
-      Top = 293
-      Width = 155
-      Height = 229
+      Left = 59
+      Top = 316
+      Width = 167
+      Height = 246
       Color = clInfoBk
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clSkyBlue
-      ItemHeight = 13
+      ItemHeight = 14
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 1
     end
     object Robot_Input_box: TCheckListBox
-      Left = 55
-      Top = 39
-      Width = 155
-      Height = 225
+      Left = 59
+      Top = 42
+      Width = 167
+      Height = 242
       Color = clMenuBar
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clYellow
-      ItemHeight = 13
+      ItemHeight = 14
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 2
     end
     object Robot_Direct_Input: TCheckBox
       Left = 5
-      Top = 16
-      Width = 98
-      Height = 17
-      Caption = 'Input szimul'#225'l'#225's'
+      Top = 17
+      Width = 106
+      Height = 19
+      Caption = 'direkt vez'#233'rl'#233's'
       DoubleBuffered = False
       ParentDoubleBuffered = False
       TabOrder = 3
@@ -902,20 +902,20 @@ object Form5: TForm5
     object RobotIN_ON: TCheckListBox
       Tag = -1
       Left = 5
-      Top = 39
-      Width = 19
-      Height = 225
+      Top = 42
+      Width = 21
+      Height = 242
       OnClickCheck = RobotIN_ONClick
       Color = clMoneyGreen
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -940,21 +940,21 @@ object Form5: TForm5
     end
     object RobotIN_OFF: TCheckListBox
       Tag = -1
-      Left = 30
-      Top = 39
-      Width = 19
-      Height = 225
+      Left = 32
+      Top = 42
+      Width = 21
+      Height = 242
       OnClickCheck = RobotIN_OFFClick
       Color = 12703487
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -980,20 +980,20 @@ object Form5: TForm5
     object RobotOUT_ON: TCheckListBox
       Tag = -1
       Left = 5
-      Top = 293
-      Width = 19
-      Height = 225
+      Top = 315
+      Width = 21
+      Height = 242
       OnClickCheck = RobotOUT_ONClick
       Color = clMoneyGreen
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -1018,21 +1018,21 @@ object Form5: TForm5
     end
     object RobotOUT_OFF: TCheckListBox
       Tag = -1
-      Left = 30
-      Top = 293
-      Width = 19
-      Height = 225
+      Left = 32
+      Top = 316
+      Width = 21
+      Height = 242
       OnClickCheck = RobotOUT_OFFClick
       Color = 12703487
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -1057,58 +1057,58 @@ object Form5: TForm5
     end
   end
   object GroupBox1: TGroupBox
-    Left = 231
-    Top = 8
-    Width = 530
-    Height = 553
+    Left = 249
+    Top = 9
+    Width = 571
+    Height = 595
     Caption = 'PLC I/O'
     TabOrder = 4
     object Label8: TLabel
-      Left = 221
-      Top = 342
-      Width = 59
-      Height = 13
+      Left = 238
+      Top = 368
+      Width = 66
+      Height = 14
       Caption = 'Teljes '#225'ram:'
     end
     object Label7: TLabel
-      Left = 238
-      Top = 303
-      Width = 42
-      Height = 13
+      Left = 256
+      Top = 326
+      Width = 46
+      Height = 14
       Caption = 'Nyom'#225's:'
       Visible = False
     end
     object Label87: TLabel
-      Left = 226
-      Top = 378
-      Width = 54
-      Height = 13
+      Left = 243
+      Top = 407
+      Width = 62
+      Height = 14
       Caption = 'PartTemp.:'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'Tahoma'
       Font.Style = []
       ParentFont = False
     end
     object Label10: TLabel
-      Left = 226
-      Top = 421
-      Width = 54
-      Height = 13
+      Left = 243
+      Top = 453
+      Width = 62
+      Height = 14
       Caption = 'Motor cnt.:'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'Tahoma'
       Font.Style = []
       ParentFont = False
     end
     object PLC_Direct_Out: TCheckBox
-      Left = 219
-      Top = 15
-      Width = 99
-      Height = 17
+      Left = 236
+      Top = 16
+      Width = 106
+      Height = 18
       Caption = 'direkt vez'#233'rl'#233's'
       DoubleBuffered = False
       ParentDoubleBuffered = False
@@ -1116,73 +1116,73 @@ object Form5: TForm5
       OnClick = PLC_Direct_OutClick
     end
     object PLC_Out_Box: TCheckListBox
-      Left = 271
-      Top = 38
-      Width = 131
-      Height = 249
+      Left = 292
+      Top = 41
+      Width = 141
+      Height = 268
       Color = clInfoBk
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clSkyBlue
-      ItemHeight = 13
+      ItemHeight = 14
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 1
     end
     object PLC_Input_box: TCheckListBox
-      Left = 58
-      Top = 37
-      Width = 155
-      Height = 437
+      Left = 62
+      Top = 40
+      Width = 167
+      Height = 470
       Color = clMenuBar
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clYellow
-      ItemHeight = 13
+      ItemHeight = 14
       ParentDoubleBuffered = False
       ParentFont = False
       TabOrder = 2
     end
     object PLC_Direct_Input: TCheckBox
-      Left = 7
-      Top = 15
-      Width = 121
-      Height = 17
-      Caption = 'Input szimul'#225'l'#225's'
+      Left = 8
+      Top = 16
+      Width = 130
+      Height = 18
+      Caption = 'direkt vez'#233'rl'#233's'
       DoubleBuffered = False
       ParentDoubleBuffered = False
       TabOrder = 3
       OnClick = PLC_Direct_InputClick
     end
     object PLCExtended: TPanel
-      Left = 408
-      Top = 37
-      Width = 118
-      Height = 513
+      Left = 439
+      Top = 40
+      Width = 127
+      Height = 552
       BevelInner = bvLowered
       TabOrder = 4
       object Label2: TLabel
-        Left = 14
-        Top = 10
-        Width = 37
-        Height = 13
+        Left = 15
+        Top = 11
+        Width = 41
+        Height = 14
         Caption = 'Anal'#243'g:'
       end
       object Label5: TLabel
-        Left = 17
-        Top = 331
-        Width = 42
-        Height = 105
+        Left = 18
+        Top = 356
+        Width = 46
+        Height = 114
         AutoSize = False
         Caption = '0_RUN 1_Ready 2_Error 3_Index 4_ILast 5_I0 6_Dir 7_Enabled'
         Color = clInfoBk
@@ -1191,24 +1191,24 @@ object Form5: TForm5
         WordWrap = True
       end
       object Label6: TLabel
-        Left = 17
-        Top = 156
-        Width = 42
-        Height = 13
+        Left = 18
+        Top = 168
+        Width = 48
+        Height = 14
         Caption = 'Stepper:'
       end
       object Label1: TLabel
-        Left = 22
-        Top = 447
-        Width = 81
-        Height = 13
+        Left = 24
+        Top = 481
+        Width = 92
+        Height = 14
         Caption = 'Stepper akt.pos:'
       end
       object lblIndexHiba: TLabel
-        Left = 10
-        Top = 485
-        Width = 93
-        Height = 15
+        Left = 11
+        Top = 522
+        Width = 100
+        Height = 16
         Alignment = taCenter
         AutoSize = False
         Caption = 'Index hiba'
@@ -1218,11 +1218,11 @@ object Form5: TForm5
       end
       object STAPos: TLabel
         AlignWithMargins = True
-        Left = 13
-        Top = 466
-        Width = 90
-        Height = 13
-        Margins.Right = 10
+        Left = 14
+        Top = 502
+        Width = 97
+        Height = 14
+        Margins.Right = 11
         Alignment = taRightJustify
         AutoSize = False
         Caption = '0000'
@@ -1232,10 +1232,10 @@ object Form5: TForm5
       end
       object AnalogIN: TStringGrid
         Tag = 2
-        Left = 15
-        Top = 24
-        Width = 98
-        Height = 120
+        Left = 16
+        Top = 26
+        Width = 106
+        Height = 129
         TabStop = False
         ColCount = 2
         DefaultColWidth = 35
@@ -1247,10 +1247,10 @@ object Form5: TForm5
       end
       object MotorST: TStringGrid
         Tag = 2
-        Left = 15
-        Top = 175
-        Width = 98
-        Height = 150
+        Left = 16
+        Top = 188
+        Width = 106
+        Height = 162
         TabStop = False
         ColCount = 2
         DefaultColWidth = 35
@@ -1262,19 +1262,19 @@ object Form5: TForm5
       end
     end
     object MinMax: TButton
-      Left = 328
-      Top = 517
-      Width = 25
-      Height = 25
+      Left = 353
+      Top = 557
+      Width = 27
+      Height = 27
       Caption = '<>'
       TabOrder = 5
       OnClick = MinMaxClick
     end
     object Panel1: TPanel
-      Left = 286
-      Top = 332
-      Width = 106
-      Height = 33
+      Left = 308
+      Top = 358
+      Width = 114
+      Height = 35
       BevelInner = bvLowered
       Color = clMoneyGreen
       ParentBackground = False
@@ -1283,8 +1283,8 @@ object Form5: TForm5
         AlignWithMargins = True
         Left = 3
         Top = 5
-        Width = 98
-        Height = 23
+        Width = 106
+        Height = 25
         Margins.Left = 1
         Align = alClient
         Alignment = taRightJustify
@@ -1293,22 +1293,19 @@ object Form5: TForm5
         Color = clMoneyGreen
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -16
+        Font.Height = -18
         Font.Name = 'Siemens'
         Font.Style = []
         ParentColor = False
         ParentFont = False
         Transparent = False
-        ExplicitLeft = 12
-        ExplicitWidth = 85
-        ExplicitHeight = 26
       end
     end
     object Panel2: TPanel
-      Left = 286
-      Top = 293
-      Width = 106
-      Height = 33
+      Left = 308
+      Top = 316
+      Width = 114
+      Height = 35
       BevelInner = bvLowered
       Color = 16777088
       ParentBackground = False
@@ -1318,8 +1315,8 @@ object Form5: TForm5
         AlignWithMargins = True
         Left = 3
         Top = 5
-        Width = 98
-        Height = 23
+        Width = 106
+        Height = 25
         Margins.Left = 1
         Align = alClient
         Alignment = taRightJustify
@@ -1328,21 +1325,19 @@ object Form5: TForm5
         Color = 16777088
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -16
+        Font.Height = -18
         Font.Name = 'Siemens'
         Font.Style = []
         ParentColor = False
         ParentFont = False
         Transparent = False
-        ExplicitLeft = 8
-        ExplicitWidth = 93
       end
     end
     object Panel12: TPanel
-      Left = 286
-      Top = 371
-      Width = 106
-      Height = 33
+      Left = 308
+      Top = 400
+      Width = 114
+      Height = 35
       BevelInner = bvLowered
       Color = clMoneyGreen
       ParentBackground = False
@@ -1351,8 +1346,8 @@ object Form5: TForm5
         AlignWithMargins = True
         Left = 3
         Top = 5
-        Width = 98
-        Height = 23
+        Width = 106
+        Height = 25
         Margins.Left = 1
         Align = alClient
         Alignment = taRightJustify
@@ -1361,34 +1356,31 @@ object Form5: TForm5
         Color = clMoneyGreen
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -16
+        Font.Height = -18
         Font.Name = 'Siemens'
         Font.Style = []
         ParentColor = False
         ParentFont = False
         Transparent = False
-        ExplicitLeft = 8
-        ExplicitWidth = 105
-        ExplicitHeight = 30
       end
     end
     object PLCIN_ON: TCheckListBox
       Tag = -1
       Left = 6
-      Top = 35
-      Width = 19
-      Height = 436
+      Top = 38
+      Width = 21
+      Height = 469
       OnClickCheck = PLCIN_ONClick
       Color = clMoneyGreen
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -1429,21 +1421,21 @@ object Form5: TForm5
     end
     object PLCIN_OFF: TCheckListBox
       Tag = -1
-      Left = 33
-      Top = 38
-      Width = 19
-      Height = 436
+      Left = 36
+      Top = 41
+      Width = 20
+      Height = 469
       OnClickCheck = PLCIN_OFFClick
       Color = 12703487
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -1483,23 +1475,23 @@ object Form5: TForm5
       TabOrder = 10
     end
     object GroupBox2: TGroupBox
-      Left = 7
-      Top = 480
-      Width = 296
-      Height = 62
+      Left = 8
+      Top = 517
+      Width = 318
+      Height = 67
       Caption = 'PLC IO /1..24/'
       TabOrder = 11
       object Label13: TLabel
-        Left = 25
-        Top = 20
-        Width = 250
-        Height = 13
+        Left = 27
+        Top = 22
+        Width = 269
+        Height = 14
         AutoSize = False
         Caption = 'IN:'
         Color = 15391952
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clGreen
-        Font.Height = -11
+        Font.Height = -12
         Font.Name = 'System'
         Font.Pitch = fpFixed
         Font.Style = []
@@ -1508,16 +1500,16 @@ object Form5: TForm5
         Transparent = False
       end
       object Label14: TLabel
-        Left = 25
-        Top = 39
-        Width = 250
-        Height = 13
+        Left = 27
+        Top = 42
+        Width = 269
+        Height = 14
         AutoSize = False
         Caption = 'OUT:'
         Color = 15391952
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clRed
-        Font.Height = -11
+        Font.Height = -12
         Font.Name = 'System'
         Font.Pitch = fpFixed
         Font.Style = []
@@ -1528,21 +1520,21 @@ object Form5: TForm5
     end
     object PLCOUT_ON: TCheckListBox
       Tag = -1
-      Left = 219
-      Top = 38
-      Width = 19
-      Height = 249
+      Left = 236
+      Top = 41
+      Width = 20
+      Height = 268
       OnClickCheck = PLCOUT_ONClick
       Color = clMoneyGreen
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -1567,21 +1559,21 @@ object Form5: TForm5
     end
     object PLCOUT_OFF: TCheckListBox
       Tag = -1
-      Left = 244
-      Top = 38
-      Width = 19
-      Height = 249
+      Left = 263
+      Top = 41
+      Width = 20
+      Height = 268
       OnClickCheck = PLCOUT_OFFClick
       Color = 12703487
       DoubleBuffered = False
       Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -11
+      Font.Height = -12
       Font.Name = 'MS Shell Dlg 2'
       Font.Style = []
       HeaderBackgroundColor = clBtnFace
-      ItemHeight = 13
+      ItemHeight = 14
       Items.Strings = (
         ''
         ''
@@ -1605,10 +1597,10 @@ object Form5: TForm5
       TabOrder = 13
     end
     object Panel3: TPanel
-      Left = 286
-      Top = 414
-      Width = 106
-      Height = 33
+      Left = 308
+      Top = 446
+      Width = 114
+      Height = 35
       BevelInner = bvLowered
       Color = clMoneyGreen
       ParentBackground = False
@@ -1617,10 +1609,10 @@ object Form5: TForm5
         AlignWithMargins = True
         Left = 3
         Top = 5
-        Width = 64
-        Height = 23
+        Width = 69
+        Height = 25
         Margins.Left = 1
-        Margins.Right = 37
+        Margins.Right = 40
         Align = alClient
         Alignment = taRightJustify
         AutoSize = False
@@ -1628,57 +1620,54 @@ object Form5: TForm5
         Color = clMoneyGreen
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -16
+        Font.Height = -18
         Font.Name = 'Siemens'
         Font.Style = []
         ParentColor = False
         ParentFont = False
         Transparent = False
         OnDblClick = lblMotorCntDblClick
-        ExplicitLeft = 8
-        ExplicitWidth = 105
-        ExplicitHeight = 30
       end
     end
   end
   object DMC_Box: TGroupBox
-    Left = 9
-    Top = 490
-    Width = 217
-    Height = 61
+    Left = 10
+    Top = 528
+    Width = 233
+    Height = 65
     Caption = 'DMC_teszt '
     TabOrder = 5
     Visible = False
     object Label4: TLabel
-      Left = 14
-      Top = 13
-      Width = 46
-      Height = 13
+      Left = 15
+      Top = 14
+      Width = 52
+      Height = 14
       Caption = 'DMC k'#243'd:'
     end
     object DMC: TEdit
-      Left = 14
-      Top = 32
-      Width = 153
-      Height = 21
+      Left = 15
+      Top = 34
+      Width = 165
+      Height = 22
       TabOrder = 0
       Text = 'EB-0427-50'
     end
     object DMC_Send: TButton
-      Left = 173
-      Top = 37
-      Width = 41
-      Height = 17
+      Left = 186
+      Top = 40
+      Width = 44
+      Height = 18
       Caption = 'olvas'
       TabOrder = 1
       OnClick = DMCSimulator
     end
   end
   object btnIoSettings: TButton
-    Left = 150
-    Top = 448
-    Width = 75
-    Height = 25
+    Left = 162
+    Top = 482
+    Width = 80
+    Height = 27
     Caption = 'IO m'#243'dos'#237't'#225's'
     TabOrder = 6
     OnClick = btnIoSettingsClick

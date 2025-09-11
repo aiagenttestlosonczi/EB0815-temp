@@ -85,7 +85,7 @@ type
     lblDist: TLabel;
     edt_m: TEdit;
     Label3: TLabel;
-    Label13: TLabel;
+    lblPN: TLabel;
     edt_fog: TEdit;
     GroupBox1: TGroupBox;
     Label4: TLabel;
@@ -153,7 +153,7 @@ type
     YSCale: TScrollBar;
     Label25: TLabel;
     X: TLabel;
-    Label26: TLabel;
+    lblDmcStatic: TLabel;
 
 
 //    procedure FormCreate(Sender: TObject);
@@ -1805,7 +1805,7 @@ end;
 procedure TFOG21.YSCaleChange(Sender: TObject);
 begin
 MYScale:= (1000-YSCale.position)/1000;
-Label26.Caption:=formatfloat('0.00',MYScale);
+lblDmcStatic.Caption:=formatfloat('0.00',MYScale);
 end;
 
 procedure TFOG21.FOGProc(Sender: TObject);

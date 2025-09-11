@@ -35,6 +35,7 @@ type
     btnInfoChange: TSpeedButton;
     strGrid: TJvStringGrid;
     tmrUIControl: TTimer;
+    btnFileInfo: TButton;
 
 
     procedure FormCreate(Sender: TObject);
@@ -63,7 +64,8 @@ type
     procedure listDevPortsClick(Sender: TObject);
     procedure btnWriteFileClick(Sender: TObject);
     procedure btnReadFromFileClick(Sender: TObject);
-
+    procedure btnFileInfoClick(Sender: TObject);
+    function GetFileLastModified(const FileName: string): TDateTime;  //PM-25-0030
 
 
   private
@@ -490,6 +492,34 @@ begin
   btnWriteFile.Enabled := true;
 end;
 
+procedure TfromIoLayout.btnFileInfoClick(Sender: TObject);
+var
+  lastMod : string;
+begin
+  lastMod := 'nincs adat';
+  if FileExists(iniPath) then lastMod := DateTimeToStr(GetFileLastModified(iniPath));
+
+  ShowMessage('Fájl:' + #13#10 + iniPath + #13#10 + #13#10 + 'Utolsó módosítás:' + #13#10 + lastMod );
+end;
+
+
+function TfromIoLayout.GetFileLastModified(const FileName: string): TDateTime;  //PM-25-0030
+var
+  SearchRec: TSearchRec;
+begin
+  if FindFirst(FileName, faAnyFile, SearchRec) = 0 then
+  begin
+    try
+      Result := FileDateToDateTime(SearchRec.Time);
+    finally
+      FindClose(SearchRec);
+    end;
+  end
+  else
+    raise Exception.CreateFmt('A fájl nem található: %s', [FileName]);
+end;
+
+
 procedure TfromIoLayout.infoEditOff();
 begin
   btnInfoChange.Down := false;
@@ -647,7 +677,7 @@ begin
 
       end;
 
-
+     btnFileInfo.Enabled := true;
 
 end;
 procedure TfromIoLayout.btnWriteFileClick(Sender: TObject);

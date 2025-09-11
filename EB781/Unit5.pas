@@ -263,7 +263,7 @@ end;
 procedure TForm5.btnIoSettingsClick(Sender: TObject);
 begin
   fromIoLayout.setMetrixVars(frmMain.getMetrixInVarNames, frmMain.getMetrixOutVarNames);
-
+  fromIoLayout.btnReadFromFileClick(nil);
   fromIoLayout.Visible := True;
 end;
 
@@ -345,12 +345,12 @@ begin
   plcOutNames[0] := 'PLC Output Def';
   for i := 1 to Length(plcOutNames) - 1 do plcOutNames[i] := 'O'+IntToStr(i)+' ';
 
-  SetLength(robotInNames,17);
-  robotInNames[0] := 'Robot IF Input Def';
+  SetLength(robotInNames,17);  //Megfordíttam a feliratokat mert nekem nem voltlogikus P.I.
+  robotInNames[0] := 'Robot Outputs';
   for i := 1 to Length(robotInNames) - 1 do robotInNames[i] := 'I'+IntToStr(i)+' ';
 
-  SetLength(robotOutNames,17);
-  robotOutNames[0] := 'Robot IF Output Def';
+  SetLength(robotOutNames,17); //Megfordíttam a feliratokat mert nekem nem voltlogikus P.I.
+  robotOutNames[0] := 'Robot Inputs';
   for i := 01 to Length(robotOutNames) - 1 do robotOutNames[i] := 'O'+IntToStr(i)+' ';
 
   try
@@ -391,7 +391,8 @@ begin
     PLC_Out_Box.Header[0] := true;
 
     //[ROBOT_Inputs-ertek]--------------------------------------
-    sectionName := 'ROBOT_Inputs-ertek';
+    sectionName := 'ROBOT_Outputs-ertek';
+//    sectionName := 'ROBOT_Inputs-ertek';
     keys := TStringList.Create();
     iniFile.ReadSection(sectionName,keys);
 
@@ -400,13 +401,14 @@ begin
         nr := StrToInt(iniFile.ReadString(sectionName,keys[i],'999'));
         robotInNames[nr] := robotInNames[nr] + keys[i];
       end;
-
     Robot_Input_Box.Items.Clear;
     for i := 0 to Length(robotInNames) - 1 do Robot_Input_Box.Items.Add(robotInNames[i]);
+
     Robot_Input_Box.Header[0] := true;
 
     //[ROBOT_Outputs-ertek]--------------------------------------
-    sectionName := 'ROBOT_Outputs-ertek';
+//    sectionName := 'ROBOT_Outputs-ertek';
+    sectionName := 'ROBOT_Inputs-ertek';
     keys := TStringList.Create();
     iniFile.ReadSection(sectionName,keys);
 
@@ -688,12 +690,14 @@ procedure TForm5.RobotIN_OFFClick(Sender: TObject);
 begin
   R2IN_OFF(nil);
   R2IN_ON(nil);
+
 end;
 
 procedure TForm5.RobotIN_ONClick(Sender: TObject);
 begin
   R2IN_ON(nil);
   R2IN_OFF(nil);
+
 end;
 
 
@@ -752,12 +756,14 @@ procedure TForm5.RobotOUT_OFFClick(Sender: TObject);
 begin
  R2OUT_OFF(nil);
  R2OUT_ON(nil);
+
 end;
 
 procedure TForm5.RobotOUT_ONClick(Sender: TObject);
 begin
   R2OUT_ON(nil);
   R2OUT_OFF(nil);
+
 end;
 
 procedure TForm5.R2OUT_ON(Sender: TObject);

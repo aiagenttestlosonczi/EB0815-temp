@@ -2,51 +2,103 @@ object DebugForm: TDebugForm
   Left = 0
   Top = 0
   Caption = 'Debug'
-  ClientHeight = 626
-  ClientWidth = 583
+  ClientHeight = 674
+  ClientWidth = 628
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -12
   Font.Name = 'Tahoma'
   Font.Style = []
   FormStyle = fsStayOnTop
   OldCreateOrder = False
-  DesignSize = (
-    583
-    626)
-  PixelsPerInch = 96
-  TextHeight = 13
+  PixelsPerInch = 106
+  TextHeight = 14
   object Memo1: TMemo
     Left = 0
-    Top = 0
-    Width = 583
-    Height = 626
+    Top = 25
+    Width = 443
+    Height = 649
     Align = alClient
+    Color = clBlack
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clLime
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
     ScrollBars = ssVertical
     TabOrder = 0
     OnDblClick = Memo1DblClick
+    ExplicitTop = 0
+    ExplicitWidth = 628
+    ExplicitHeight = 674
   end
-  object DebugActive: TCheckBox
-    Left = 515
-    Top = 2
-    Width = 68
-    Height = 17
-    Anchors = [akTop, akRight]
-    Caption = 'active'
-    Color = clYellow
-    ParentColor = False
-    TabOrder = 1
-  end
-  object cbAutoClr: TCheckBox
-    Left = 515
+  object memoMseq: TMemo
+    Left = 443
     Top = 25
-    Width = 68
-    Height = 17
-    Anchors = [akTop, akRight]
-    Caption = 'Auto CLR'
-    Color = clYellow
-    ParentColor = False
+    Width = 185
+    Height = 649
+    Align = alRight
+    Color = clBlack
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clLime
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    Lines.Strings = (
+      'memoMseq')
+    ParentFont = False
+    TabOrder = 1
+    OnDblClick = memoMseqDblClick
+    ExplicitLeft = 128
+    ExplicitTop = 312
+    ExplicitHeight = 89
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 628
+    Height = 25
+    Align = alTop
     TabOrder = 2
+    object cbAutoClr: TCheckBox
+      Left = 1
+      Top = 1
+      Width = 73
+      Height = 23
+      Align = alLeft
+      Caption = 'Auto CLR'
+      Color = clYellow
+      ParentColor = False
+      TabOrder = 0
+      ExplicitLeft = 243
+      ExplicitHeight = 18
+    end
+    object DebugActive: TCheckBox
+      Left = 74
+      Top = 1
+      Width = 73
+      Height = 23
+      Align = alLeft
+      Caption = 'active'
+      Color = clYellow
+      ParentColor = False
+      TabOrder = 1
+      ExplicitLeft = 322
+      ExplicitHeight = 18
+    end
+    object cbStopLog: TCheckBox
+      Left = 530
+      Top = 1
+      Width = 97
+      Height = 23
+      Align = alRight
+      Caption = 'cbStopLog'
+      TabOrder = 2
+      ExplicitLeft = 531
+      ExplicitTop = 2
+      ExplicitHeight = 17
+    end
   end
 end

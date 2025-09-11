@@ -8,740 +8,734 @@
   resources were bound to the produced executable.
 */
 
-#define formMain_M0165 64688
-#define formMain_M0166 64689
-#define formMain_M0167 64690
-#define formMain_M0168 64691
-#define formMain_M0169 64692
-#define formMain_M0174 64693
-#define formMain_M0177 64694
-#define formMain_M0178 64695
-#define formMain_M0179 64696
-#define formMain_M0180 64697
-#define formMain_M0183 64698
-#define formMain_M0184 64699
-#define formMain_M0187 64700
-#define formMain_M0201 64701
-#define formMain_M0131 64704
-#define formMain_M0132 64705
-#define formMain_M0133 64706
-#define formMain_M0137 64707
-#define formMain_M0138 64708
-#define formMain_M0139 64709
-#define formMain_M0144 64710
-#define formMain_M0149 64711
-#define formMain_M0150 64712
-#define formMain_M0151 64713
-#define formMain_M0156 64714
-#define formMain_M0157 64715
-#define formMain_M0158 64716
-#define formMain_M0161 64717
-#define formMain_M0163 64718
-#define formMain_M0164 64719
-#define formMain_M0099 64720
-#define formMain_M0100 64721
-#define formMain_M0101 64722
-#define formMain_M0104 64723
-#define formMain_M0105 64724
-#define formMain_M0106 64725
-#define formMain_M0107 64726
-#define formMain_M0110 64727
-#define formMain_M0111 64728
-#define formMain_M0112 64729
-#define formMain_M0115 64730
-#define formMain_M0116 64731
-#define formMain_M0117 64732
-#define formMain_M0118 64733
-#define formMain_M0119 64734
-#define formMain_M0130 64735
-#define formMain_M0055 64736
-#define formMain_M0056 64737
-#define formMain_M0057 64738
-#define formMain_M0058 64739
-#define formMain_M0059 64740
-#define formMain_M0060 64741
-#define formMain_M0061 64742
-#define formMain_M0062 64743
-#define formMain_M0063 64744
-#define formMain_M0064 64745
-#define formMain_M0065 64746
-#define formMain_M0066 64747
-#define formMain_M0067 64748
-#define formMain_M0069 64749
-#define formMain_M0096 64750
-#define formMain_M0098 64751
-#define formMain_M0025 64752
-#define formMain_M0026 64753
-#define formMain_M0030 64754
-#define formMain_M0031 64755
-#define formMain_M0041 64756
-#define formMain_M0043 64757
-#define formMain_M0044 64758
-#define formMain_M0045 64759
-#define formMain_M0046 64760
-#define formMain_M0047 64761
-#define formMain_M0049 64762
-#define formMain_M0050 64763
-#define formMain_M0051 64764
-#define formMain_M0052 64765
-#define formMain_M0053 64766
-#define formMain_M0054 64767
-#define JclResources_RsWin32Error 64768
-#define formMain_M0000 64769
-#define formMain_M0001 64770
-#define formMain_M0002 64771
-#define formMain_M0004 64772
-#define formMain_M0005 64773
-#define formMain_M0006 64774
-#define formMain_M0007 64775
-#define formMain_M0010 64776
-#define formMain_M0011 64777
-#define formMain_M0018 64778
-#define formMain_M0019 64779
-#define formMain_M0020 64780
-#define formMain_M0022 64781
-#define formMain_M0023 64782
-#define formMain_M0024 64783
-#define JclResources_RsIntelCacheDescr86 64784
-#define JclResources_RsIntelCacheDescr87 64785
-#define JclResources_RsIntelCacheDescrB0 64786
-#define JclResources_RsIntelCacheDescrB1 64787
-#define JclResources_RsIntelCacheDescrB2 64788
-#define JclResources_RsIntelCacheDescrB3 64789
-#define JclResources_RsIntelCacheDescrB4 64790
-#define JclResources_RsIntelCacheDescrBA 64791
-#define JclResources_RsIntelCacheDescrC0 64792
-#define JclResources_RsIntelCacheDescrCA 64793
-#define JclResources_RsIntelCacheDescrE4 64794
-#define JclResources_RsIntelCacheDescrF0 64795
-#define JclResources_RsIntelCacheDescrF1 64796
-#define JclResources_RsIntelCacheDescrFF 64797
-#define JclResources_RsInvalidMMFName 64798
-#define JclResources_RsInvalidMMFEmpty 64799
-#define JclResources_RsIntelCacheDescr70 64800
-#define JclResources_RsIntelCacheDescr71 64801
-#define JclResources_RsIntelCacheDescr72 64802
-#define JclResources_RsIntelCacheDescr73 64803
-#define JclResources_RsIntelCacheDescr78 64804
-#define JclResources_RsIntelCacheDescr79 64805
-#define JclResources_RsIntelCacheDescr7A 64806
-#define JclResources_RsIntelCacheDescr7B 64807
-#define JclResources_RsIntelCacheDescr7C 64808
-#define JclResources_RsIntelCacheDescr7D 64809
-#define JclResources_RsIntelCacheDescr7F 64810
-#define JclResources_RsIntelCacheDescr80 64811
-#define JclResources_RsIntelCacheDescr82 64812
-#define JclResources_RsIntelCacheDescr83 64813
-#define JclResources_RsIntelCacheDescr84 64814
-#define JclResources_RsIntelCacheDescr85 64815
-#define JclResources_RsIntelCacheDescr4F 64816
-#define JclResources_RsIntelCacheDescr50 64817
-#define JclResources_RsIntelCacheDescr51 64818
-#define JclResources_RsIntelCacheDescr52 64819
-#define JclResources_RsIntelCacheDescr55 64820
-#define JclResources_RsIntelCacheDescr56 64821
-#define JclResources_RsIntelCacheDescr57 64822
-#define JclResources_RsIntelCacheDescr59 64823
-#define JclResources_RsIntelCacheDescr5A 64824
-#define JclResources_RsIntelCacheDescr5B 64825
-#define JclResources_RsIntelCacheDescr5C 64826
-#define JclResources_RsIntelCacheDescr5D 64827
-#define JclResources_RsIntelCacheDescr60 64828
-#define JclResources_RsIntelCacheDescr66 64829
-#define JclResources_RsIntelCacheDescr67 64830
-#define JclResources_RsIntelCacheDescr68 64831
-#define JclResources_RsIntelCacheDescr3E 64832
-#define JclResources_RsIntelCacheDescr40 64833
-#define JclResources_RsIntelCacheDescr41 64834
-#define JclResources_RsIntelCacheDescr42 64835
-#define JclResources_RsIntelCacheDescr43 64836
-#define JclResources_RsIntelCacheDescr44 64837
-#define JclResources_RsIntelCacheDescr45 64838
-#define JclResources_RsIntelCacheDescr46 64839
-#define JclResources_RsIntelCacheDescr47 64840
-#define JclResources_RsIntelCacheDescr48 64841
-#define JclResources_RsIntelCacheDescr49 64842
-#define JclResources_RsIntelCacheDescr4A 64843
-#define JclResources_RsIntelCacheDescr4B 64844
-#define JclResources_RsIntelCacheDescr4C 64845
-#define JclResources_RsIntelCacheDescr4D 64846
-#define JclResources_RsIntelCacheDescr4E 64847
-#define JclResources_RsIntelCacheDescr0B 64848
-#define JclResources_RsIntelCacheDescr0C 64849
-#define JclResources_RsIntelCacheDescr0D 64850
-#define JclResources_RsIntelCacheDescr0E 64851
-#define JclResources_RsIntelCacheDescr21 64852
-#define JclResources_RsIntelCacheDescr22 64853
-#define JclResources_RsIntelCacheDescr23 64854
-#define JclResources_RsIntelCacheDescr25 64855
-#define JclResources_RsIntelCacheDescr29 64856
-#define JclResources_RsIntelCacheDescr2C 64857
-#define JclResources_RsIntelCacheDescr30 64858
-#define JclResources_RsIntelCacheDescr39 64859
-#define JclResources_RsIntelCacheDescr3A 64860
-#define JclResources_RsIntelCacheDescr3B 64861
-#define JclResources_RsIntelCacheDescr3C 64862
-#define JclResources_RsIntelCacheDescr3D 64863
-#define JvResources_RsGradientInactiveCaption 64864
-#define JvResources_RsHotLight 64865
-#define JvResources_RsMenuBar 64866
-#define JvResources_RsMenuHighlight 64867
-#define JclResources_RsEReplacementChar 64868
-#define JclResources_RsSynchCreateMutex 64869
-#define JclResources_RsIntelCacheDescr00 64870
-#define JclResources_RsIntelCacheDescr01 64871
-#define JclResources_RsIntelCacheDescr02 64872
-#define JclResources_RsIntelCacheDescr03 64873
-#define JclResources_RsIntelCacheDescr04 64874
-#define JclResources_RsIntelCacheDescr05 64875
-#define JclResources_RsIntelCacheDescr06 64876
-#define JclResources_RsIntelCacheDescr08 64877
-#define JclResources_RsIntelCacheDescr09 64878
-#define JclResources_RsIntelCacheDescr0A 64879
-#define JvResources_RsClActiveBorder 64880
-#define JvResources_RsClInactiveBorder 64881
-#define JvResources_RsClAppWorkSpace 64882
-#define JvResources_RsClHighlight 64883
-#define JvResources_RsClHighlightText 64884
-#define JvResources_RsClBtnFace 64885
-#define JvResources_RsClBtnShadow 64886
-#define JvResources_RsClGrayText 64887
-#define JvResources_RsClBtnText 64888
-#define JvResources_RsClInactiveCaptionText 64889
-#define JvResources_RsClBtnHighlight 64890
-#define JvResources_RsCl3DDkShadow 64891
-#define JvResources_RsCl3DLight 64892
-#define JvResources_RsClInfoText 64893
-#define JvResources_RsClInfoBk 64894
-#define JvResources_RsGradientActiveCaption 64895
-#define JvResources_RsClTan 64896
-#define JvResources_RsClLightYellow 64897
-#define JvResources_RsClLightGreen 64898
-#define JvResources_RsClLightTurquoise 64899
-#define JvResources_RsClPaleBlue 64900
-#define JvResources_RsClLavender 64901
-#define JvResources_RsClScrollBar 64902
-#define JvResources_RsClBackground 64903
-#define JvResources_RsClActiveCaption 64904
-#define JvResources_RsClInactiveCaption 64905
-#define JvResources_RsClMenu 64906
-#define JvResources_RsClWindow 64907
-#define JvResources_RsClWindowFrame 64908
-#define JvResources_RsClMenuText 64909
-#define JvResources_RsClWindowText 64910
-#define JvResources_RsClCaptionText 64911
-#define JvResources_RsClOrange 64912
-#define JvResources_RsClDarkYellow 64913
-#define JvResources_RsClBlueGray 64914
-#define JvResources_RsClGray50 64915
-#define JvResources_RsClLightOrange 64916
-#define JvResources_RsClSeaGreen 64917
-#define JvResources_RsClLightBlue 64918
-#define JvResources_RsClViolet 64919
-#define JvResources_RsClGray40 64920
-#define JvResources_RsClPink 64921
-#define JvResources_RsClGold 64922
-#define JvResources_RsClBrightGreen 64923
-#define JvResources_RsClTurquoise 64924
-#define JvResources_RsClPlum 64925
-#define JvResources_RsClGray25 64926
-#define JvResources_RsClRose 64927
-#define JvResources_RsClBlue 64928
-#define JvResources_RsClFuchsia 64929
-#define JvResources_RsClAqua 64930
-#define JvResources_RsClWhite 64931
-#define JvResources_RsClMoneyGreen 64932
-#define JvResources_RsClSkyBlue 64933
-#define JvResources_RsClCream 64934
-#define JvResources_RsClMedGray 64935
-#define JvResources_RsClBrown 64936
-#define JvResources_RsClOliveGreen 64937
-#define JvResources_RsClDarkGreen 64938
-#define JvResources_RsClDarkTeal 64939
-#define JvResources_RsClDarkBlue 64940
-#define JvResources_RsClIndigo 64941
-#define JvResources_RsClGray80 64942
-#define JvResources_RsClDarkRed 64943
-#define ZFDecConst_sFMT_UU 64944
-#define ZFDecConst_sFMT_XX 64945
-#define ZFDecConst_sInvalidKeySize 64946
-#define ZFDecConst_sNotInitialized 64947
-#define JvResources_RsClBlack 64948
-#define JvResources_RsClMaroon 64949
-#define JvResources_RsClGreen 64950
-#define JvResources_RsClOlive 64951
-#define JvResources_RsClNavy 64952
-#define JvResources_RsClPurple 64953
-#define JvResources_RsClTeal 64954
-#define JvResources_RsClGray 64955
-#define JvResources_RsClSilver 64956
-#define JvResources_RsClRed 64957
-#define JvResources_RsClLime 64958
-#define JvResources_RsClYellow 64959
-#define ZFConst_SPasswordPrompt 64960
-#define ZFConst_SOnRequestBlankDisk 64961
-#define ZFConst_SOnRequestFirstDisk 64962
-#define ZFConst_SOnRequestLastDisk 64963
-#define ZFConst_SOnRequestMiddleDisk 64964
-#define ZFConst_SOnDiskFull 64965
-#define ZFConst_SOnProcessFileFailure 64966
-#define ZFConst_SWrongDiskRequestLastDisk 64967
-#define ZFDecConst_sProtectionCircular 64968
-#define ZFDecConst_sStringFormatExists 64969
-#define ZFDecConst_sInvalidStringFormat 64970
-#define ZFDecConst_sInvalidFormatString 64971
-#define ZFDecConst_sFMT_COPY 64972
-#define ZFDecConst_sFMT_HEX 64973
-#define ZFDecConst_sFMT_HEXL 64974
-#define ZFDecConst_sFMT_MIME64 64975
-#define pnglang_EPNGInvalidPaletteText 64976
-#define pnglang_EPNGInvalidFileHeaderText 64977
-#define pnglang_EPNGIHDRNotFirstText 64978
-#define pnglang_EPNGSizeExceedsText 64979
-#define pnglang_EPNGUnknownPalEntryText 64980
-#define pnglang_EPNGUnknownCriticalChunkText 64981
-#define pnglang_EPNGUnknownCompressionText 64982
-#define pnglang_EPNGUnknownInterlaceText 64983
-#define pnglang_EPNGCannotAssignChunkText 64984
-#define pnglang_EPNGUnexpectedEndText 64985
-#define pnglang_EPNGNoImageDataText 64986
-#define pnglang_EPNGOutMemoryText 64987
-#define pnglang_EPNGHeaderNotPresentText 64988
-#define pnglang_EInvalidNewSize 64989
-#define ZFConst_SConfirmOverwrite 64990
-#define ZFConst_SPasswordTitle 64991
-#define MyConsts_SNoRecordToLock 64992
-#define MyConsts_SInvalidClientVersion 64993
-#define MyConsts_SCannotIntercept 64994
-#define MyConsts_STwoEmbServer 64995
-#define CRGrid_SFiltered 64996
-#define CRGrid_SFilterBar 64997
-#define CRGrid_SSearchBar 64998
-#define CRGrid_sWordWrap 64999
-#define CRGrid_SOK 65000
-#define CRGrid_SCancel 65001
-#define CRGrid_SClose 65002
-#define CRGrid_fmtModifiedWarning 65003
-#define pnglang_EPngInvalidCRCText 65004
-#define pnglang_EPNGInvalidIHDRText 65005
-#define pnglang_EPNGMissingMultipleIDATText 65006
-#define pnglang_EPNGZLIBErrorText 65007
-#define DAConsts_SInvalidParamsArray 65008
-#define DAConsts_SUnsupportedMetaDataKind 65009
-#define DAConsts_SRestrictionMustBeSet 65010
-#define DAConsts_SMDIsNotMemDataSet 65011
-#define ZLibConst_sTargetBufferTooSmall 65012
-#define ZLibConst_sError 65013
-#define DBMonitorClient_SAppStarted 65014
-#define DBMonitorClient_SAppFinished 65015
-#define MyConsts_SNoResultSet 65016
-#define MyConsts_SEServInitErr 65017
-#define MyConsts_SConnectionOpen 65018
-#define MyConsts_SOpenNextPreparedSQL 65019
-#define MyConsts_SOpenNextVsFetchAll 65020
-#define MyConsts_STimestampFieldRequired 65021
-#define MyConsts_SPrepareNotSupportedC 65022
-#define MyConsts_SPrepareNotSupportedS 65023
-#define DAConsts_SCannotChangeIsUnicode 65024
-#define DAConsts_SNoTimers 65025
-#define DAConsts_SCompressorNotLinked 65026
-#define DAConsts_SUncompressorNotLinked 65027
-#define DAConsts_SUpdateComponentCircularReferences 65028
-#define DAConsts_SUpdateComponentInvalidType 65029
-#define DAConsts_SUpdateObjectEmptySQL 65030
-#define DAConsts_SEmptySQLStatement 65031
-#define DAConsts_SInvalidBlobPosition 65032
-#define DAConsts_SNoConnectionsInTransaction 65033
-#define DAConsts_SConnectionInTransactionNotActive 65034
-#define DAConsts_SUnsupportedIsolationLevel 65035
-#define DAConsts_SIsolationLevelNotSupportedWithMTS 65036
-#define DAConsts_SReadOnlyTransactionNotSupported 65037
-#define DAConsts_SOperationNotSupported 65038
-#define DAConsts_SMultipleTransactionsNotSupported 65039
-#define DAConsts_SUpdateWrongDB 65040
-#define DAConsts_SConnectionNotDefined 65041
-#define DAConsts_SCannotConnect 65042
-#define DAConsts_SMacroNotFound 65043
-#define DAConsts_SNotInTransaction 65044
-#define DAConsts_SInTransaction 65045
-#define DAConsts_STransactionNotAssigned 65046
-#define DAConsts_SUpdateFailed 65047
-#define DAConsts_SCustomUpdateFailed 65048
-#define DAConsts_SRefreshFailed 65049
-#define DAConsts_SInvalidFetchRows 65050
-#define DAConsts_SNoCorrespondParam 65051
-#define DAConsts_SUnknownParamDataType 65052
-#define DAConsts_SRecordChanged 65053
-#define DAConsts_SStoredProcNotDefined 65054
-#define DAConsts_SMaxConnectionsReached 65055
-#define DAConsts_SCannotConvertType 65056
-#define DAConsts_SIllegalFilter 65057
-#define DAConsts_SNeedBlobType 65058
-#define DAConsts_SInvalidBlob 65059
-#define DAConsts_SBlobMustBeCached 65060
-#define DAConsts_SKeyFieldsReq 65061
-#define DAConsts_SNoKeyFields 65062
-#define DAConsts_SBadTableInfoName 65063
-#define DAConsts_SBadStatementType 65064
-#define DAConsts_SBadUpdatingTable 65065
-#define DAConsts_SKeyFieldNotFound 65066
-#define DAConsts_SInvalidUnComprBlobSize 65067
-#define DAConsts_SInvalidComprBlobSize 65068
-#define DAConsts_SInvalidComprBlobHeader 65069
-#define DAConsts_SInvalidComprBlobData 65070
-#define DAConsts_SNotCachedUpdate 65071
-#define ADOConst_SNoDetailFilter 65072
-#define ADOConst_SBookmarksRequired 65073
-#define ADOConst_SMissingCommandText 65074
-#define ADOConst_SNoResultSet 65075
-#define ADOConst_SADOCreateError 65076
-#define ADOConst_SEventsNotSupported 65077
-#define ADOConst_SUsupportedFieldType 65078
-#define ADOConst_SConnectionRequired 65079
-#define ADOConst_SCantRequery 65080
-#define ADOConst_SNoFilterOptions 65081
-#define ADOConst_SRecordsetNotOpen 65082
-#define ADOConst_sNameAttr 65083
-#define ADOConst_sValueAttr 65084
-#define DAConsts_SUnknownDataType 65085
-#define DAConsts_SDataTypeNotSupported 65086
-#define DAConsts_SFieldNotFound 65087
-#define IdResourceStrings_RSStackEHOSTDOWN 65088
-#define IdResourceStrings_RSStackEHOSTUNREACH 65089
-#define IdResourceStrings_RSStackENOTEMPTY 65090
-#define IdResourceStrings_RSStackHOST_NOT_FOUND 65091
-#define IdResourceStrings_RSStackClassUndefined 65092
-#define IdResourceStrings_RSStackAlreadyCreated 65093
-#define IdResourceStrings_RSCannotSetIPVersionWhenConnected 65094
-#define IdResourceStrings_RSInvalidServiceName 65095
-#define IdResourceStrings_RSIPv6Unavailable 65096
-#define IdResourceStrings_RSInvalidIPv6Address 65097
-#define IdResourceStrings_RSIPVersionUnsupported 65098
-#define IdResourceStrings_RSNotAllBytesSent 65099
-#define IdResourceStrings_RSPackageSizeTooBig 65100
-#define IdResourceStrings_RSSetSizeExceeded 65101
-#define IdResourceStrings_RSNoEncodingSpecified 65102
-#define ADOConst_SMissingConnection 65103
-#define IdResourceStrings_RSStackEADDRINUSE 65104
-#define IdResourceStrings_RSStackEADDRNOTAVAIL 65105
-#define IdResourceStrings_RSStackENETDOWN 65106
-#define IdResourceStrings_RSStackENETUNREACH 65107
-#define IdResourceStrings_RSStackENETRESET 65108
-#define IdResourceStrings_RSStackECONNABORTED 65109
-#define IdResourceStrings_RSStackECONNRESET 65110
-#define IdResourceStrings_RSStackENOBUFS 65111
-#define IdResourceStrings_RSStackEISCONN 65112
-#define IdResourceStrings_RSStackENOTCONN 65113
-#define IdResourceStrings_RSStackESHUTDOWN 65114
-#define IdResourceStrings_RSStackETOOMANYREFS 65115
-#define IdResourceStrings_RSStackETIMEDOUT 65116
-#define IdResourceStrings_RSStackECONNREFUSED 65117
-#define IdResourceStrings_RSStackELOOP 65118
-#define IdResourceStrings_RSStackENAMETOOLONG 65119
-#define IdResourceStrings_RSStackEFAULT 65120
-#define IdResourceStrings_RSStackEINVAL 65121
-#define IdResourceStrings_RSStackEMFILE 65122
-#define IdResourceStrings_RSStackEWOULDBLOCK 65123
-#define IdResourceStrings_RSStackEINPROGRESS 65124
-#define IdResourceStrings_RSStackEALREADY 65125
-#define IdResourceStrings_RSStackENOTSOCK 65126
-#define IdResourceStrings_RSStackEDESTADDRREQ 65127
-#define IdResourceStrings_RSStackEMSGSIZE 65128
-#define IdResourceStrings_RSStackEPROTOTYPE 65129
-#define IdResourceStrings_RSStackENOPROTOOPT 65130
-#define IdResourceStrings_RSStackEPROTONOSUPPORT 65131
-#define IdResourceStrings_RSStackESOCKTNOSUPPORT 65132
-#define IdResourceStrings_RSStackEOPNOTSUPP 65133
-#define IdResourceStrings_RSStackEPFNOSUPPORT 65134
-#define IdResourceStrings_RSStackEAFNOSUPPORT 65135
-#define VDBConsts_SDataSourceFixed 65136
-#define VDBConsts_SPropDefByLookup 65137
-#define VDBConsts_STooManyColumns 65138
-#define VDBConsts_SRemoteLogin 65139
-#define IdResourceStrings_RSWinsockCallError 65140
-#define IdResourceStrings_RSWinsockLoadError 65141
-#define IdResourceStrings_RSStatusResolving 65142
-#define IdResourceStrings_RSStatusConnecting 65143
-#define IdResourceStrings_RSStatusConnected 65144
-#define IdResourceStrings_RSStatusDisconnecting 65145
-#define IdResourceStrings_RSStatusDisconnected 65146
-#define IdResourceStrings_RSStatusText 65147
-#define IdResourceStrings_RSStackError 65148
-#define IdResourceStrings_RSStackEINTR 65149
-#define IdResourceStrings_RSStackEBADF 65150
-#define IdResourceStrings_RSStackEACCES 65151
-#define DBConsts_SInvalidBcdValue 65152
-#define DBConsts_SInvalidFormatType 65153
-#define DBConsts_SCouldNotParseTimeStamp 65154
-#define DBConsts_SInvalidSqlTimeStamp 65155
-#define VDBConsts_SFirstRecord 65156
-#define VDBConsts_SPriorRecord 65157
-#define VDBConsts_SNextRecord 65158
-#define VDBConsts_SLastRecord 65159
-#define VDBConsts_SInsertRecord 65160
-#define VDBConsts_SDeleteRecord 65161
-#define VDBConsts_SEditRecord 65162
-#define VDBConsts_SPostEdit 65163
-#define VDBConsts_SCancelEdit 65164
-#define VDBConsts_SRefreshRecord 65165
-#define VDBConsts_SDeleteRecordQuestion 65166
-#define VDBConsts_SDeleteMultipleRecordsQuestion 65167
-#define DBConsts_SNotEditing 65168
-#define DBConsts_SDataSetClosed 65169
-#define DBConsts_SDataSetEmpty 65170
-#define DBConsts_SDataSetReadOnly 65171
-#define DBConsts_SNestedDataSetClass 65172
-#define DBConsts_STextFalse 65173
-#define DBConsts_STextTrue 65174
-#define DBConsts_SParameterNotFound 65175
-#define DBConsts_SInvalidVersion 65176
-#define DBConsts_SBadFieldType 65177
-#define DBConsts_SProviderSQLNotSupported 65178
-#define DBConsts_SProviderExecuteNotSupported 65179
-#define DBConsts_SDataSetUnidirectional 65180
-#define DBConsts_SUnassignedVar 65181
-#define DBConsts_SRecordNotFound 65182
-#define DBConsts_SBcdOverflow 65183
-#define DBConsts_SInvalidFloatValue 65184
-#define DBConsts_SFieldTypeMismatch 65185
-#define DBConsts_SFieldSizeMismatch 65186
-#define DBConsts_SInvalidVarByteArray 65187
-#define DBConsts_SFieldOutOfRange 65188
-#define DBConsts_SFieldRequired 65189
-#define DBConsts_SDataSetMissing 65190
-#define DBConsts_SInvalidCalcType 65191
-#define DBConsts_SFieldReadOnly 65192
-#define DBConsts_SNoIndexForFields 65193
-#define DBConsts_SIndexNotFound 65194
-#define DBConsts_SDBDuplicateName 65195
-#define DBConsts_SCircularDataLink 65196
-#define DBConsts_SLookupInfoError 65197
-#define DBConsts_SDataSourceChange 65198
-#define DBConsts_SDataSetOpen 65199
-#define OleConst_SNoWindowHandle 65200
-#define OleConst_SInvalidLicense 65201
-#define OleConst_SNotLicensed 65202
-#define OleConst_sNoRunningObject 65203
-#define DBConsts_SInvalidFieldSize 65204
-#define DBConsts_SInvalidFieldKind 65205
-#define DBConsts_SUnknownFieldType 65206
-#define DBConsts_SFieldNameMissing 65207
-#define DBConsts_SDuplicateFieldName 65208
-#define DBConsts_SFieldNotFound 65209
-#define DBConsts_SFieldAccessError 65210
-#define DBConsts_SFieldValueError 65211
-#define DBConsts_SFieldRangeError 65212
-#define DBConsts_SBcdFieldRangeError 65213
-#define DBConsts_SInvalidIntegerValue 65214
-#define DBConsts_SInvalidBoolValue 65215
-#define ComStrs_sDateTimeMax 65216
-#define ComStrs_sDateTimeMin 65217
-#define ComStrs_sNeedAllowNone 65218
-#define ComStrs_sFailSetCalDateTime 65219
-#define ComStrs_sFailSetCalMaxSelRange 65220
-#define ComStrs_sFailSetCalMinMaxRange 65221
-#define ComStrs_sFailsetCalSelRange 65222
-#define ComConst_SOleError 65223
-#define ComConst_SNoMethod 65224
-#define ComConst_SVarNotObject 65225
-#define ComConst_STooManyParams 65226
-#define ComConst_SDCOMNotInstalled 65227
-#define JConsts_sChangeJPGSize 65228
-#define JConsts_sJPEGError 65229
-#define JConsts_sJPEGImageFile 65230
-#define OleConst_SCannotActivate 65231
-#define Consts_SXPThemesRequired 65232
-#define Consts_STaskDlgButtonCaption 65233
-#define Consts_STaskDlgRadioButtonCaption 65234
-#define Consts_SInvalidTaskDlgButtonCaption 65235
-#define ComStrs_sTabFailClear 65236
-#define ComStrs_sTabFailDelete 65237
-#define ComStrs_sTabFailRetrieve 65238
-#define ComStrs_sTabFailGetObject 65239
-#define ComStrs_sTabFailSet 65240
-#define ComStrs_sTabFailSetObject 65241
-#define ComStrs_sTabMustBeMultiLine 65242
-#define ComStrs_sRichEditInsertError 65243
-#define ComStrs_sRichEditLoadFail 65244
-#define ComStrs_sRichEditSaveFail 65245
-#define ComStrs_sPageIndexError 65246
-#define ComStrs_sInvalidComCtl32 65247
-#define Consts_SDuplicateMenus 65248
-#define Consts_SDockedCtlNeedsName 65249
-#define Consts_SDockTreeRemoveError 65250
-#define Consts_SDockZoneNotFound 65251
-#define Consts_SDockZoneHasNoCtl 65252
-#define Consts_SDockZoneVersionConflict 65253
-#define Consts_SKeyCaption 65254
-#define Consts_SValueCaption 65255
-#define Consts_SKeyConflict 65256
-#define Consts_SKeyNotFound 65257
-#define Consts_SNoColumnMoving 65258
-#define Consts_SNoEqualsInKey 65259
-#define Consts_SErrorSettingCount 65260
-#define Consts_SListBoxMustBeVirtual 65261
-#define Consts_SPageControlNotSet 65262
-#define Consts_SWindowsVistaRequired 65263
-#define Consts_SmkcLeft 65264
-#define Consts_SmkcUp 65265
-#define Consts_SmkcRight 65266
-#define Consts_SmkcDown 65267
-#define Consts_SmkcIns 65268
-#define Consts_SmkcDel 65269
-#define Consts_SmkcShift 65270
-#define Consts_SmkcCtrl 65271
-#define Consts_SmkcAlt 65272
-#define Consts_SOutOfRange 65273
-#define Consts_SInsertLineError 65274
-#define Consts_SInvalidClipFmt 65275
-#define Consts_SIconToClipboard 65276
-#define Consts_SCannotOpenClipboard 65277
-#define Consts_SInvalidMemoSize 65278
-#define Consts_SNoDefaultPrinter 65279
-#define Consts_SMsgDlgAbort 65280
-#define Consts_SMsgDlgRetry 65281
-#define Consts_SMsgDlgIgnore 65282
-#define Consts_SMsgDlgAll 65283
-#define Consts_SMsgDlgNoToAll 65284
-#define Consts_SMsgDlgYesToAll 65285
-#define Consts_SMsgDlgClose 65286
-#define Consts_SmkcBkSp 65287
-#define Consts_SmkcTab 65288
-#define Consts_SmkcEsc 65289
-#define Consts_SmkcEnter 65290
-#define Consts_SmkcSpace 65291
-#define Consts_SmkcPgUp 65292
-#define Consts_SmkcPgDn 65293
-#define Consts_SmkcEnd 65294
-#define Consts_SmkcHome 65295
-#define Consts_STooManyDeleted 65296
-#define Consts_SIndexOutOfRange 65297
-#define Consts_SFixedColTooBig 65298
-#define Consts_SFixedRowTooBig 65299
-#define Consts_SInvalidStringGridOp 65300
-#define Consts_SMaskErr 65301
-#define Consts_SMaskEditErr 65302
-#define Consts_SMsgDlgWarning 65303
-#define Consts_SMsgDlgError 65304
-#define Consts_SMsgDlgInformation 65305
-#define Consts_SMsgDlgConfirm 65306
-#define Consts_SMsgDlgYes 65307
-#define Consts_SMsgDlgNo 65308
-#define Consts_SMsgDlgOK 65309
-#define Consts_SMsgDlgCancel 65310
-#define Consts_SMsgDlgHelp 65311
-#define Consts_SOKButton 65312
-#define Consts_SCancelButton 65313
-#define Consts_SYesButton 65314
-#define Consts_SNoButton 65315
-#define Consts_SHelpButton 65316
-#define Consts_SCloseButton 65317
-#define Consts_SIgnoreButton 65318
-#define Consts_SRetryButton 65319
-#define Consts_SAbortButton 65320
-#define Consts_SAllButton 65321
-#define Consts_SCannotDragForm 65322
-#define Consts_SVMetafiles 65323
-#define Consts_SVEnhMetafiles 65324
-#define Consts_SVIcons 65325
-#define Consts_SVBitmaps 65326
-#define Consts_SGridTooLarge 65327
-#define Consts_SVisibleChanged 65328
-#define Consts_SCannotShowModal 65329
-#define Consts_SScrollBarRange 65330
-#define Consts_SPropertyOutOfRange 65331
-#define Consts_SMenuIndexError 65332
-#define Consts_SMenuReinserted 65333
-#define Consts_SMenuNotFound 65334
-#define Consts_SNoTimers 65335
-#define Consts_SNotPrinting 65336
-#define Consts_SPrinting 65337
-#define Consts_SInvalidPrinter 65338
-#define Consts_SDeviceOnPort 65339
-#define Consts_SGroupIndexTooLow 65340
-#define Consts_SNoMDIForm 65341
-#define Consts_SImageCanvasNeedsBitmap 65342
-#define Consts_SControlParentSetToSelf 65343
-#define Consts_SUnknownExtension 65344
-#define Consts_SUnknownClipboardFormat 65345
-#define Consts_SOutOfResources 65346
-#define Consts_SNoCanvasHandle 65347
-#define Consts_SInvalidImageSize 65348
-#define Consts_SInvalidImageList 65349
-#define Consts_SReplaceImage 65350
-#define Consts_SImageIndexError 65351
-#define Consts_SImageReadFail 65352
-#define Consts_SImageWriteFail 65353
-#define Consts_SWindowDCError 65354
-#define Consts_SWindowClass 65355
-#define Consts_SCannotFocus 65356
-#define Consts_SParentRequired 65357
-#define Consts_SParentGivenNotAParent 65358
-#define Consts_SMDIChildNotVisible 65359
-#define HelpIntfs_hNoContext 65360
-#define HelpIntfs_hNoContextFound 65361
-#define HelpIntfs_hNoIndex 65362
-#define HelpIntfs_hNoSearch 65363
-#define HelpIntfs_hNoTableOfContents 65364
-#define HelpIntfs_hNoTopics 65365
-#define HelpIntfs_hNothingFound 65366
-#define Consts_SInvalidTabPosition 65367
-#define Consts_SInvalidTabStyle 65368
-#define Consts_SInvalidBitmap 65369
-#define Consts_SInvalidIcon 65370
-#define Consts_SInvalidMetafile 65371
-#define Consts_SInvalidPixelFormat 65372
-#define Consts_SScanLine 65373
-#define Consts_SChangeIconSize 65374
-#define Consts_SOleGraphic 65375
-#define RTLConsts_SResNotFound 65376
-#define RTLConsts_SSeekNotImplemented 65377
-#define RTLConsts_SSortedListError 65378
-#define RTLConsts_SUnknownGroup 65379
-#define RTLConsts_SUnknownProperty 65380
-#define RTLConsts_SWriteError 65381
-#define RTLConsts_SThreadCreateError 65382
-#define RTLConsts_SThreadError 65383
-#define RTLConsts_SThreadExternalTerminate 65384
-#define RTLConsts_SThreadExternalWait 65385
-#define RTLConsts_hNoFilterViewer 65386
-#define RTLConsts_SInvalidDate 65387
-#define RTLConsts_SInvalidDateTime 65388
-#define RTLConsts_SInvalidInteger 65389
-#define RTLConsts_SInvalidTime 65390
-#define RTLConsts_STimeEncodeError 65391
-#define RTLConsts_SInvalidProperty 65392
-#define RTLConsts_SInvalidPropertyElement 65393
-#define RTLConsts_SInvalidPropertyPath 65394
-#define RTLConsts_SInvalidPropertyType 65395
-#define RTLConsts_SInvalidPropertyValue 65396
-#define RTLConsts_SInvalidRegType 65397
-#define RTLConsts_SListCapacityError 65398
-#define RTLConsts_SListCountError 65399
-#define RTLConsts_SListIndexError 65400
-#define RTLConsts_SMemoryStreamError 65401
-#define RTLConsts_SPropertyException 65402
-#define RTLConsts_SReadError 65403
-#define RTLConsts_SReadOnlyProperty 65404
-#define RTLConsts_SRegCreateFailed 65405
-#define RTLConsts_SRegGetDataFailed 65406
-#define RTLConsts_SRegSetDataFailed 65407
-#define RTLConsts_SAssignError 65408
-#define RTLConsts_SBitsIndexError 65409
-#define RTLConsts_SCantWriteResourceStreamError 65410
-#define RTLConsts_SCheckSynchronizeError 65411
-#define RTLConsts_SClassNotFound 65412
-#define RTLConsts_SDuplicateClass 65413
-#define RTLConsts_SDuplicateItem 65414
-#define RTLConsts_SDuplicateName 65415
-#define RTLConsts_SDuplicateString 65416
-#define RTLConsts_SFCreateErrorEx 65417
-#define RTLConsts_SFOpenErrorEx 65418
-#define RTLConsts_SIniFileWriteError 65419
-#define RTLConsts_SInvalidFileName 65420
-#define RTLConsts_SInvalidImage 65421
-#define RTLConsts_SInvalidMask 65422
-#define RTLConsts_SInvalidName 65423
+#define formMain_M0177 64688
+#define formMain_M0178 64689
+#define formMain_M0179 64690
+#define formMain_M0180 64691
+#define formMain_M0183 64692
+#define formMain_M0184 64693
+#define formMain_M0187 64694
+#define formMain_M0201 64695
+#define formMain_M0144 64704
+#define formMain_M0149 64705
+#define formMain_M0150 64706
+#define formMain_M0151 64707
+#define formMain_M0156 64708
+#define formMain_M0157 64709
+#define formMain_M0158 64710
+#define formMain_M0161 64711
+#define formMain_M0163 64712
+#define formMain_M0164 64713
+#define formMain_M0165 64714
+#define formMain_M0166 64715
+#define formMain_M0167 64716
+#define formMain_M0168 64717
+#define formMain_M0169 64718
+#define formMain_M0174 64719
+#define formMain_M0100 64720
+#define formMain_M0101 64721
+#define formMain_M0104 64722
+#define formMain_M0106 64723
+#define formMain_M0107 64724
+#define formMain_M0110 64725
+#define formMain_M0111 64726
+#define formMain_M0112 64727
+#define formMain_M0119 64728
+#define formMain_M0130 64729
+#define formMain_M0131 64730
+#define formMain_M0132 64731
+#define formMain_M0133 64732
+#define formMain_M0137 64733
+#define formMain_M0138 64734
+#define formMain_M0139 64735
+#define formMain_M0054 64736
+#define formMain_M0055 64737
+#define formMain_M0056 64738
+#define formMain_M0057 64739
+#define formMain_M0058 64740
+#define formMain_M0059 64741
+#define formMain_M0060 64742
+#define formMain_M0061 64743
+#define formMain_M0062 64744
+#define formMain_M0063 64745
+#define formMain_M0064 64746
+#define formMain_M0065 64747
+#define formMain_M0066 64748
+#define formMain_M0096 64749
+#define formMain_M0098 64750
+#define formMain_M0099 64751
+#define formMain_M0024 64752
+#define formMain_M0025 64753
+#define formMain_M0026 64754
+#define formMain_M0030 64755
+#define formMain_M0031 64756
+#define formMain_M0041 64757
+#define formMain_M0043 64758
+#define formMain_M0044 64759
+#define formMain_M0045 64760
+#define formMain_M0046 64761
+#define formMain_M0047 64762
+#define formMain_M0049 64763
+#define formMain_M0050 64764
+#define formMain_M0051 64765
+#define formMain_M0052 64766
+#define formMain_M0053 64767
+#define JclResources_RsInvalidMMFEmpty 64768
+#define JclResources_RsWin32Error 64769
+#define formMain_M0000 64770
+#define formMain_M0001 64771
+#define formMain_M0002 64772
+#define formMain_M0004 64773
+#define formMain_M0005 64774
+#define formMain_M0006 64775
+#define formMain_M0007 64776
+#define formMain_M0010 64777
+#define formMain_M0011 64778
+#define formMain_M0018 64779
+#define formMain_M0019 64780
+#define formMain_M0020 64781
+#define formMain_M0022 64782
+#define formMain_M0023 64783
+#define JclResources_RsIntelCacheDescr85 64784
+#define JclResources_RsIntelCacheDescr86 64785
+#define JclResources_RsIntelCacheDescr87 64786
+#define JclResources_RsIntelCacheDescrB0 64787
+#define JclResources_RsIntelCacheDescrB1 64788
+#define JclResources_RsIntelCacheDescrB2 64789
+#define JclResources_RsIntelCacheDescrB3 64790
+#define JclResources_RsIntelCacheDescrB4 64791
+#define JclResources_RsIntelCacheDescrBA 64792
+#define JclResources_RsIntelCacheDescrC0 64793
+#define JclResources_RsIntelCacheDescrCA 64794
+#define JclResources_RsIntelCacheDescrE4 64795
+#define JclResources_RsIntelCacheDescrF0 64796
+#define JclResources_RsIntelCacheDescrF1 64797
+#define JclResources_RsIntelCacheDescrFF 64798
+#define JclResources_RsInvalidMMFName 64799
+#define JclResources_RsIntelCacheDescr68 64800
+#define JclResources_RsIntelCacheDescr70 64801
+#define JclResources_RsIntelCacheDescr71 64802
+#define JclResources_RsIntelCacheDescr72 64803
+#define JclResources_RsIntelCacheDescr73 64804
+#define JclResources_RsIntelCacheDescr78 64805
+#define JclResources_RsIntelCacheDescr79 64806
+#define JclResources_RsIntelCacheDescr7A 64807
+#define JclResources_RsIntelCacheDescr7B 64808
+#define JclResources_RsIntelCacheDescr7C 64809
+#define JclResources_RsIntelCacheDescr7D 64810
+#define JclResources_RsIntelCacheDescr7F 64811
+#define JclResources_RsIntelCacheDescr80 64812
+#define JclResources_RsIntelCacheDescr82 64813
+#define JclResources_RsIntelCacheDescr83 64814
+#define JclResources_RsIntelCacheDescr84 64815
+#define JclResources_RsIntelCacheDescr4E 64816
+#define JclResources_RsIntelCacheDescr4F 64817
+#define JclResources_RsIntelCacheDescr50 64818
+#define JclResources_RsIntelCacheDescr51 64819
+#define JclResources_RsIntelCacheDescr52 64820
+#define JclResources_RsIntelCacheDescr55 64821
+#define JclResources_RsIntelCacheDescr56 64822
+#define JclResources_RsIntelCacheDescr57 64823
+#define JclResources_RsIntelCacheDescr59 64824
+#define JclResources_RsIntelCacheDescr5A 64825
+#define JclResources_RsIntelCacheDescr5B 64826
+#define JclResources_RsIntelCacheDescr5C 64827
+#define JclResources_RsIntelCacheDescr5D 64828
+#define JclResources_RsIntelCacheDescr60 64829
+#define JclResources_RsIntelCacheDescr66 64830
+#define JclResources_RsIntelCacheDescr67 64831
+#define JclResources_RsIntelCacheDescr3D 64832
+#define JclResources_RsIntelCacheDescr3E 64833
+#define JclResources_RsIntelCacheDescr40 64834
+#define JclResources_RsIntelCacheDescr41 64835
+#define JclResources_RsIntelCacheDescr42 64836
+#define JclResources_RsIntelCacheDescr43 64837
+#define JclResources_RsIntelCacheDescr44 64838
+#define JclResources_RsIntelCacheDescr45 64839
+#define JclResources_RsIntelCacheDescr46 64840
+#define JclResources_RsIntelCacheDescr47 64841
+#define JclResources_RsIntelCacheDescr48 64842
+#define JclResources_RsIntelCacheDescr49 64843
+#define JclResources_RsIntelCacheDescr4A 64844
+#define JclResources_RsIntelCacheDescr4B 64845
+#define JclResources_RsIntelCacheDescr4C 64846
+#define JclResources_RsIntelCacheDescr4D 64847
+#define JclResources_RsIntelCacheDescr0A 64848
+#define JclResources_RsIntelCacheDescr0B 64849
+#define JclResources_RsIntelCacheDescr0C 64850
+#define JclResources_RsIntelCacheDescr0D 64851
+#define JclResources_RsIntelCacheDescr0E 64852
+#define JclResources_RsIntelCacheDescr21 64853
+#define JclResources_RsIntelCacheDescr22 64854
+#define JclResources_RsIntelCacheDescr23 64855
+#define JclResources_RsIntelCacheDescr25 64856
+#define JclResources_RsIntelCacheDescr29 64857
+#define JclResources_RsIntelCacheDescr2C 64858
+#define JclResources_RsIntelCacheDescr30 64859
+#define JclResources_RsIntelCacheDescr39 64860
+#define JclResources_RsIntelCacheDescr3A 64861
+#define JclResources_RsIntelCacheDescr3B 64862
+#define JclResources_RsIntelCacheDescr3C 64863
+#define JvResources_RsGradientActiveCaption 64864
+#define JvResources_RsGradientInactiveCaption 64865
+#define JvResources_RsHotLight 64866
+#define JvResources_RsMenuBar 64867
+#define JvResources_RsMenuHighlight 64868
+#define JclResources_RsEReplacementChar 64869
+#define JclResources_RsSynchCreateMutex 64870
+#define JclResources_RsIntelCacheDescr00 64871
+#define JclResources_RsIntelCacheDescr01 64872
+#define JclResources_RsIntelCacheDescr02 64873
+#define JclResources_RsIntelCacheDescr03 64874
+#define JclResources_RsIntelCacheDescr04 64875
+#define JclResources_RsIntelCacheDescr05 64876
+#define JclResources_RsIntelCacheDescr06 64877
+#define JclResources_RsIntelCacheDescr08 64878
+#define JclResources_RsIntelCacheDescr09 64879
+#define JvResources_RsClCaptionText 64880
+#define JvResources_RsClActiveBorder 64881
+#define JvResources_RsClInactiveBorder 64882
+#define JvResources_RsClAppWorkSpace 64883
+#define JvResources_RsClHighlight 64884
+#define JvResources_RsClHighlightText 64885
+#define JvResources_RsClBtnFace 64886
+#define JvResources_RsClBtnShadow 64887
+#define JvResources_RsClGrayText 64888
+#define JvResources_RsClBtnText 64889
+#define JvResources_RsClInactiveCaptionText 64890
+#define JvResources_RsClBtnHighlight 64891
+#define JvResources_RsCl3DDkShadow 64892
+#define JvResources_RsCl3DLight 64893
+#define JvResources_RsClInfoText 64894
+#define JvResources_RsClInfoBk 64895
+#define JvResources_RsClRose 64896
+#define JvResources_RsClTan 64897
+#define JvResources_RsClLightYellow 64898
+#define JvResources_RsClLightGreen 64899
+#define JvResources_RsClLightTurquoise 64900
+#define JvResources_RsClPaleBlue 64901
+#define JvResources_RsClLavender 64902
+#define JvResources_RsClScrollBar 64903
+#define JvResources_RsClBackground 64904
+#define JvResources_RsClActiveCaption 64905
+#define JvResources_RsClInactiveCaption 64906
+#define JvResources_RsClMenu 64907
+#define JvResources_RsClWindow 64908
+#define JvResources_RsClWindowFrame 64909
+#define JvResources_RsClMenuText 64910
+#define JvResources_RsClWindowText 64911
+#define JvResources_RsClDarkRed 64912
+#define JvResources_RsClOrange 64913
+#define JvResources_RsClDarkYellow 64914
+#define JvResources_RsClBlueGray 64915
+#define JvResources_RsClGray50 64916
+#define JvResources_RsClLightOrange 64917
+#define JvResources_RsClSeaGreen 64918
+#define JvResources_RsClLightBlue 64919
+#define JvResources_RsClViolet 64920
+#define JvResources_RsClGray40 64921
+#define JvResources_RsClPink 64922
+#define JvResources_RsClGold 64923
+#define JvResources_RsClBrightGreen 64924
+#define JvResources_RsClTurquoise 64925
+#define JvResources_RsClPlum 64926
+#define JvResources_RsClGray25 64927
+#define JvResources_RsClYellow 64928
+#define JvResources_RsClBlue 64929
+#define JvResources_RsClFuchsia 64930
+#define JvResources_RsClAqua 64931
+#define JvResources_RsClWhite 64932
+#define JvResources_RsClMoneyGreen 64933
+#define JvResources_RsClSkyBlue 64934
+#define JvResources_RsClCream 64935
+#define JvResources_RsClMedGray 64936
+#define JvResources_RsClBrown 64937
+#define JvResources_RsClOliveGreen 64938
+#define JvResources_RsClDarkGreen 64939
+#define JvResources_RsClDarkTeal 64940
+#define JvResources_RsClDarkBlue 64941
+#define JvResources_RsClIndigo 64942
+#define JvResources_RsClGray80 64943
+#define ZFDecConst_sFMT_MIME64 64944
+#define ZFDecConst_sFMT_UU 64945
+#define ZFDecConst_sFMT_XX 64946
+#define ZFDecConst_sInvalidKeySize 64947
+#define ZFDecConst_sNotInitialized 64948
+#define JvResources_RsClBlack 64949
+#define JvResources_RsClMaroon 64950
+#define JvResources_RsClGreen 64951
+#define JvResources_RsClOlive 64952
+#define JvResources_RsClNavy 64953
+#define JvResources_RsClPurple 64954
+#define JvResources_RsClTeal 64955
+#define JvResources_RsClGray 64956
+#define JvResources_RsClSilver 64957
+#define JvResources_RsClRed 64958
+#define JvResources_RsClLime 64959
+#define ZFConst_SPasswordTitle 64960
+#define ZFConst_SPasswordPrompt 64961
+#define ZFConst_SOnRequestBlankDisk 64962
+#define ZFConst_SOnRequestFirstDisk 64963
+#define ZFConst_SOnRequestLastDisk 64964
+#define ZFConst_SOnRequestMiddleDisk 64965
+#define ZFConst_SOnDiskFull 64966
+#define ZFConst_SOnProcessFileFailure 64967
+#define ZFConst_SWrongDiskRequestLastDisk 64968
+#define ZFDecConst_sProtectionCircular 64969
+#define ZFDecConst_sStringFormatExists 64970
+#define ZFDecConst_sInvalidStringFormat 64971
+#define ZFDecConst_sInvalidFormatString 64972
+#define ZFDecConst_sFMT_COPY 64973
+#define ZFDecConst_sFMT_HEX 64974
+#define ZFDecConst_sFMT_HEXL 64975
+#define pnglang_EPNGZLIBErrorText 64976
+#define pnglang_EPNGInvalidPaletteText 64977
+#define pnglang_EPNGInvalidFileHeaderText 64978
+#define pnglang_EPNGIHDRNotFirstText 64979
+#define pnglang_EPNGSizeExceedsText 64980
+#define pnglang_EPNGUnknownPalEntryText 64981
+#define pnglang_EPNGUnknownCriticalChunkText 64982
+#define pnglang_EPNGUnknownCompressionText 64983
+#define pnglang_EPNGUnknownInterlaceText 64984
+#define pnglang_EPNGCannotAssignChunkText 64985
+#define pnglang_EPNGUnexpectedEndText 64986
+#define pnglang_EPNGNoImageDataText 64987
+#define pnglang_EPNGOutMemoryText 64988
+#define pnglang_EPNGHeaderNotPresentText 64989
+#define pnglang_EInvalidNewSize 64990
+#define ZFConst_SConfirmOverwrite 64991
+#define MyConsts_SPrepareNotSupportedS 64992
+#define MyConsts_SNoRecordToLock 64993
+#define MyConsts_SInvalidClientVersion 64994
+#define MyConsts_SCannotIntercept 64995
+#define MyConsts_STwoEmbServer 64996
+#define CRGrid_SFiltered 64997
+#define CRGrid_SFilterBar 64998
+#define CRGrid_SSearchBar 64999
+#define CRGrid_sWordWrap 65000
+#define CRGrid_SOK 65001
+#define CRGrid_SCancel 65002
+#define CRGrid_SClose 65003
+#define CRGrid_fmtModifiedWarning 65004
+#define pnglang_EPngInvalidCRCText 65005
+#define pnglang_EPNGInvalidIHDRText 65006
+#define pnglang_EPNGMissingMultipleIDATText 65007
+#define DAConsts_SMultipleTransactionsNotSupported 65008
+#define DAConsts_SInvalidParamsArray 65009
+#define DAConsts_SUnsupportedMetaDataKind 65010
+#define DAConsts_SRestrictionMustBeSet 65011
+#define DAConsts_SMDIsNotMemDataSet 65012
+#define ZLibConst_sTargetBufferTooSmall 65013
+#define ZLibConst_sError 65014
+#define DBMonitorClient_SAppStarted 65015
+#define DBMonitorClient_SAppFinished 65016
+#define MyConsts_SNoResultSet 65017
+#define MyConsts_SEServInitErr 65018
+#define MyConsts_SConnectionOpen 65019
+#define MyConsts_SOpenNextPreparedSQL 65020
+#define MyConsts_SOpenNextVsFetchAll 65021
+#define MyConsts_STimestampFieldRequired 65022
+#define MyConsts_SPrepareNotSupportedC 65023
+#define DAConsts_SMaxConnectionsReached 65024
+#define DAConsts_SCannotChangeIsUnicode 65025
+#define DAConsts_SNoTimers 65026
+#define DAConsts_SCompressorNotLinked 65027
+#define DAConsts_SUncompressorNotLinked 65028
+#define DAConsts_SUpdateComponentCircularReferences 65029
+#define DAConsts_SUpdateComponentInvalidType 65030
+#define DAConsts_SUpdateObjectEmptySQL 65031
+#define DAConsts_SEmptySQLStatement 65032
+#define DAConsts_SInvalidBlobPosition 65033
+#define DAConsts_SNoConnectionsInTransaction 65034
+#define DAConsts_SConnectionInTransactionNotActive 65035
+#define DAConsts_SUnsupportedIsolationLevel 65036
+#define DAConsts_SIsolationLevelNotSupportedWithMTS 65037
+#define DAConsts_SReadOnlyTransactionNotSupported 65038
+#define DAConsts_SOperationNotSupported 65039
+#define DAConsts_SNotCachedUpdate 65040
+#define DAConsts_SUpdateWrongDB 65041
+#define DAConsts_SConnectionNotDefined 65042
+#define DAConsts_SCannotConnect 65043
+#define DAConsts_SMacroNotFound 65044
+#define DAConsts_SNotInTransaction 65045
+#define DAConsts_SInTransaction 65046
+#define DAConsts_STransactionNotAssigned 65047
+#define DAConsts_SUpdateFailed 65048
+#define DAConsts_SCustomUpdateFailed 65049
+#define DAConsts_SRefreshFailed 65050
+#define DAConsts_SInvalidFetchRows 65051
+#define DAConsts_SNoCorrespondParam 65052
+#define DAConsts_SUnknownParamDataType 65053
+#define DAConsts_SRecordChanged 65054
+#define DAConsts_SStoredProcNotDefined 65055
+#define DAConsts_SFieldNotFound 65056
+#define DAConsts_SCannotConvertType 65057
+#define DAConsts_SIllegalFilter 65058
+#define DAConsts_SNeedBlobType 65059
+#define DAConsts_SInvalidBlob 65060
+#define DAConsts_SBlobMustBeCached 65061
+#define DAConsts_SKeyFieldsReq 65062
+#define DAConsts_SNoKeyFields 65063
+#define DAConsts_SBadTableInfoName 65064
+#define DAConsts_SBadStatementType 65065
+#define DAConsts_SBadUpdatingTable 65066
+#define DAConsts_SKeyFieldNotFound 65067
+#define DAConsts_SInvalidUnComprBlobSize 65068
+#define DAConsts_SInvalidComprBlobSize 65069
+#define DAConsts_SInvalidComprBlobHeader 65070
+#define DAConsts_SInvalidComprBlobData 65071
+#define ADOConst_SMissingConnection 65072
+#define ADOConst_SNoDetailFilter 65073
+#define ADOConst_SBookmarksRequired 65074
+#define ADOConst_SMissingCommandText 65075
+#define ADOConst_SNoResultSet 65076
+#define ADOConst_SADOCreateError 65077
+#define ADOConst_SEventsNotSupported 65078
+#define ADOConst_SUsupportedFieldType 65079
+#define ADOConst_SConnectionRequired 65080
+#define ADOConst_SCantRequery 65081
+#define ADOConst_SNoFilterOptions 65082
+#define ADOConst_SRecordsetNotOpen 65083
+#define ADOConst_sNameAttr 65084
+#define ADOConst_sValueAttr 65085
+#define DAConsts_SUnknownDataType 65086
+#define DAConsts_SDataTypeNotSupported 65087
+#define IdResourceStrings_RSStackENAMETOOLONG 65088
+#define IdResourceStrings_RSStackEHOSTDOWN 65089
+#define IdResourceStrings_RSStackEHOSTUNREACH 65090
+#define IdResourceStrings_RSStackENOTEMPTY 65091
+#define IdResourceStrings_RSStackHOST_NOT_FOUND 65092
+#define IdResourceStrings_RSStackClassUndefined 65093
+#define IdResourceStrings_RSStackAlreadyCreated 65094
+#define IdResourceStrings_RSCannotSetIPVersionWhenConnected 65095
+#define IdResourceStrings_RSInvalidServiceName 65096
+#define IdResourceStrings_RSIPv6Unavailable 65097
+#define IdResourceStrings_RSInvalidIPv6Address 65098
+#define IdResourceStrings_RSIPVersionUnsupported 65099
+#define IdResourceStrings_RSNotAllBytesSent 65100
+#define IdResourceStrings_RSPackageSizeTooBig 65101
+#define IdResourceStrings_RSSetSizeExceeded 65102
+#define IdResourceStrings_RSNoEncodingSpecified 65103
+#define IdResourceStrings_RSStackEAFNOSUPPORT 65104
+#define IdResourceStrings_RSStackEADDRINUSE 65105
+#define IdResourceStrings_RSStackEADDRNOTAVAIL 65106
+#define IdResourceStrings_RSStackENETDOWN 65107
+#define IdResourceStrings_RSStackENETUNREACH 65108
+#define IdResourceStrings_RSStackENETRESET 65109
+#define IdResourceStrings_RSStackECONNABORTED 65110
+#define IdResourceStrings_RSStackECONNRESET 65111
+#define IdResourceStrings_RSStackENOBUFS 65112
+#define IdResourceStrings_RSStackEISCONN 65113
+#define IdResourceStrings_RSStackENOTCONN 65114
+#define IdResourceStrings_RSStackESHUTDOWN 65115
+#define IdResourceStrings_RSStackETOOMANYREFS 65116
+#define IdResourceStrings_RSStackETIMEDOUT 65117
+#define IdResourceStrings_RSStackECONNREFUSED 65118
+#define IdResourceStrings_RSStackELOOP 65119
+#define IdResourceStrings_RSStackEACCES 65120
+#define IdResourceStrings_RSStackEFAULT 65121
+#define IdResourceStrings_RSStackEINVAL 65122
+#define IdResourceStrings_RSStackEMFILE 65123
+#define IdResourceStrings_RSStackEWOULDBLOCK 65124
+#define IdResourceStrings_RSStackEINPROGRESS 65125
+#define IdResourceStrings_RSStackEALREADY 65126
+#define IdResourceStrings_RSStackENOTSOCK 65127
+#define IdResourceStrings_RSStackEDESTADDRREQ 65128
+#define IdResourceStrings_RSStackEMSGSIZE 65129
+#define IdResourceStrings_RSStackEPROTOTYPE 65130
+#define IdResourceStrings_RSStackENOPROTOOPT 65131
+#define IdResourceStrings_RSStackEPROTONOSUPPORT 65132
+#define IdResourceStrings_RSStackESOCKTNOSUPPORT 65133
+#define IdResourceStrings_RSStackEOPNOTSUPP 65134
+#define IdResourceStrings_RSStackEPFNOSUPPORT 65135
+#define VDBConsts_SDeleteMultipleRecordsQuestion 65136
+#define VDBConsts_SDataSourceFixed 65137
+#define VDBConsts_SPropDefByLookup 65138
+#define VDBConsts_STooManyColumns 65139
+#define VDBConsts_SRemoteLogin 65140
+#define IdResourceStrings_RSWinsockCallError 65141
+#define IdResourceStrings_RSWinsockLoadError 65142
+#define IdResourceStrings_RSStatusResolving 65143
+#define IdResourceStrings_RSStatusConnecting 65144
+#define IdResourceStrings_RSStatusConnected 65145
+#define IdResourceStrings_RSStatusDisconnecting 65146
+#define IdResourceStrings_RSStatusDisconnected 65147
+#define IdResourceStrings_RSStatusText 65148
+#define IdResourceStrings_RSStackError 65149
+#define IdResourceStrings_RSStackEINTR 65150
+#define IdResourceStrings_RSStackEBADF 65151
+#define DBConsts_SBcdOverflow 65152
+#define DBConsts_SInvalidBcdValue 65153
+#define DBConsts_SInvalidFormatType 65154
+#define DBConsts_SCouldNotParseTimeStamp 65155
+#define DBConsts_SInvalidSqlTimeStamp 65156
+#define VDBConsts_SFirstRecord 65157
+#define VDBConsts_SPriorRecord 65158
+#define VDBConsts_SNextRecord 65159
+#define VDBConsts_SLastRecord 65160
+#define VDBConsts_SInsertRecord 65161
+#define VDBConsts_SDeleteRecord 65162
+#define VDBConsts_SEditRecord 65163
+#define VDBConsts_SPostEdit 65164
+#define VDBConsts_SCancelEdit 65165
+#define VDBConsts_SRefreshRecord 65166
+#define VDBConsts_SDeleteRecordQuestion 65167
+#define DBConsts_SDataSetOpen 65168
+#define DBConsts_SNotEditing 65169
+#define DBConsts_SDataSetClosed 65170
+#define DBConsts_SDataSetEmpty 65171
+#define DBConsts_SDataSetReadOnly 65172
+#define DBConsts_SNestedDataSetClass 65173
+#define DBConsts_STextFalse 65174
+#define DBConsts_STextTrue 65175
+#define DBConsts_SParameterNotFound 65176
+#define DBConsts_SInvalidVersion 65177
+#define DBConsts_SBadFieldType 65178
+#define DBConsts_SProviderSQLNotSupported 65179
+#define DBConsts_SProviderExecuteNotSupported 65180
+#define DBConsts_SDataSetUnidirectional 65181
+#define DBConsts_SUnassignedVar 65182
+#define DBConsts_SRecordNotFound 65183
+#define DBConsts_SInvalidBoolValue 65184
+#define DBConsts_SInvalidFloatValue 65185
+#define DBConsts_SFieldTypeMismatch 65186
+#define DBConsts_SFieldSizeMismatch 65187
+#define DBConsts_SInvalidVarByteArray 65188
+#define DBConsts_SFieldOutOfRange 65189
+#define DBConsts_SFieldRequired 65190
+#define DBConsts_SDataSetMissing 65191
+#define DBConsts_SInvalidCalcType 65192
+#define DBConsts_SFieldReadOnly 65193
+#define DBConsts_SNoIndexForFields 65194
+#define DBConsts_SIndexNotFound 65195
+#define DBConsts_SDBDuplicateName 65196
+#define DBConsts_SCircularDataLink 65197
+#define DBConsts_SLookupInfoError 65198
+#define DBConsts_SDataSourceChange 65199
+#define OleConst_SCannotActivate 65200
+#define OleConst_SNoWindowHandle 65201
+#define OleConst_SInvalidLicense 65202
+#define OleConst_SNotLicensed 65203
+#define OleConst_sNoRunningObject 65204
+#define DBConsts_SInvalidFieldSize 65205
+#define DBConsts_SInvalidFieldKind 65206
+#define DBConsts_SUnknownFieldType 65207
+#define DBConsts_SFieldNameMissing 65208
+#define DBConsts_SDuplicateFieldName 65209
+#define DBConsts_SFieldNotFound 65210
+#define DBConsts_SFieldAccessError 65211
+#define DBConsts_SFieldValueError 65212
+#define DBConsts_SFieldRangeError 65213
+#define DBConsts_SBcdFieldRangeError 65214
+#define DBConsts_SInvalidIntegerValue 65215
+#define ComStrs_sInvalidComCtl32 65216
+#define ComStrs_sDateTimeMax 65217
+#define ComStrs_sDateTimeMin 65218
+#define ComStrs_sNeedAllowNone 65219
+#define ComStrs_sFailSetCalDateTime 65220
+#define ComStrs_sFailSetCalMaxSelRange 65221
+#define ComStrs_sFailSetCalMinMaxRange 65222
+#define ComStrs_sFailsetCalSelRange 65223
+#define ComConst_SOleError 65224
+#define ComConst_SNoMethod 65225
+#define ComConst_SVarNotObject 65226
+#define ComConst_STooManyParams 65227
+#define ComConst_SDCOMNotInstalled 65228
+#define JConsts_sChangeJPGSize 65229
+#define JConsts_sJPEGError 65230
+#define JConsts_sJPEGImageFile 65231
+#define Consts_SWindowsVistaRequired 65232
+#define Consts_SXPThemesRequired 65233
+#define Consts_STaskDlgButtonCaption 65234
+#define Consts_STaskDlgRadioButtonCaption 65235
+#define Consts_SInvalidTaskDlgButtonCaption 65236
+#define ComStrs_sTabFailClear 65237
+#define ComStrs_sTabFailDelete 65238
+#define ComStrs_sTabFailRetrieve 65239
+#define ComStrs_sTabFailGetObject 65240
+#define ComStrs_sTabFailSet 65241
+#define ComStrs_sTabFailSetObject 65242
+#define ComStrs_sTabMustBeMultiLine 65243
+#define ComStrs_sRichEditInsertError 65244
+#define ComStrs_sRichEditLoadFail 65245
+#define ComStrs_sRichEditSaveFail 65246
+#define ComStrs_sPageIndexError 65247
+#define Consts_SNoDefaultPrinter 65248
+#define Consts_SDuplicateMenus 65249
+#define Consts_SDockedCtlNeedsName 65250
+#define Consts_SDockTreeRemoveError 65251
+#define Consts_SDockZoneNotFound 65252
+#define Consts_SDockZoneHasNoCtl 65253
+#define Consts_SDockZoneVersionConflict 65254
+#define Consts_SKeyCaption 65255
+#define Consts_SValueCaption 65256
+#define Consts_SKeyConflict 65257
+#define Consts_SKeyNotFound 65258
+#define Consts_SNoColumnMoving 65259
+#define Consts_SNoEqualsInKey 65260
+#define Consts_SErrorSettingCount 65261
+#define Consts_SListBoxMustBeVirtual 65262
+#define Consts_SPageControlNotSet 65263
+#define Consts_SmkcHome 65264
+#define Consts_SmkcLeft 65265
+#define Consts_SmkcUp 65266
+#define Consts_SmkcRight 65267
+#define Consts_SmkcDown 65268
+#define Consts_SmkcIns 65269
+#define Consts_SmkcDel 65270
+#define Consts_SmkcShift 65271
+#define Consts_SmkcCtrl 65272
+#define Consts_SmkcAlt 65273
+#define Consts_SOutOfRange 65274
+#define Consts_SInsertLineError 65275
+#define Consts_SInvalidClipFmt 65276
+#define Consts_SIconToClipboard 65277
+#define Consts_SCannotOpenClipboard 65278
+#define Consts_SInvalidMemoSize 65279
+#define Consts_SMsgDlgHelp 65280
+#define Consts_SMsgDlgAbort 65281
+#define Consts_SMsgDlgRetry 65282
+#define Consts_SMsgDlgIgnore 65283
+#define Consts_SMsgDlgAll 65284
+#define Consts_SMsgDlgNoToAll 65285
+#define Consts_SMsgDlgYesToAll 65286
+#define Consts_SMsgDlgClose 65287
+#define Consts_SmkcBkSp 65288
+#define Consts_SmkcTab 65289
+#define Consts_SmkcEsc 65290
+#define Consts_SmkcEnter 65291
+#define Consts_SmkcSpace 65292
+#define Consts_SmkcPgUp 65293
+#define Consts_SmkcPgDn 65294
+#define Consts_SmkcEnd 65295
+#define Consts_SGridTooLarge 65296
+#define Consts_STooManyDeleted 65297
+#define Consts_SIndexOutOfRange 65298
+#define Consts_SFixedColTooBig 65299
+#define Consts_SFixedRowTooBig 65300
+#define Consts_SInvalidStringGridOp 65301
+#define Consts_SMaskErr 65302
+#define Consts_SMaskEditErr 65303
+#define Consts_SMsgDlgWarning 65304
+#define Consts_SMsgDlgError 65305
+#define Consts_SMsgDlgInformation 65306
+#define Consts_SMsgDlgConfirm 65307
+#define Consts_SMsgDlgYes 65308
+#define Consts_SMsgDlgNo 65309
+#define Consts_SMsgDlgOK 65310
+#define Consts_SMsgDlgCancel 65311
+#define Consts_SControlParentSetToSelf 65312
+#define Consts_SOKButton 65313
+#define Consts_SCancelButton 65314
+#define Consts_SYesButton 65315
+#define Consts_SNoButton 65316
+#define Consts_SHelpButton 65317
+#define Consts_SCloseButton 65318
+#define Consts_SIgnoreButton 65319
+#define Consts_SRetryButton 65320
+#define Consts_SAbortButton 65321
+#define Consts_SAllButton 65322
+#define Consts_SCannotDragForm 65323
+#define Consts_SVMetafiles 65324
+#define Consts_SVEnhMetafiles 65325
+#define Consts_SVIcons 65326
+#define Consts_SVBitmaps 65327
+#define Consts_SMDIChildNotVisible 65328
+#define Consts_SVisibleChanged 65329
+#define Consts_SCannotShowModal 65330
+#define Consts_SScrollBarRange 65331
+#define Consts_SPropertyOutOfRange 65332
+#define Consts_SMenuIndexError 65333
+#define Consts_SMenuReinserted 65334
+#define Consts_SMenuNotFound 65335
+#define Consts_SNoTimers 65336
+#define Consts_SNotPrinting 65337
+#define Consts_SPrinting 65338
+#define Consts_SInvalidPrinter 65339
+#define Consts_SDeviceOnPort 65340
+#define Consts_SGroupIndexTooLow 65341
+#define Consts_SNoMDIForm 65342
+#define Consts_SImageCanvasNeedsBitmap 65343
+#define Consts_SOleGraphic 65344
+#define Consts_SUnknownExtension 65345
+#define Consts_SUnknownClipboardFormat 65346
+#define Consts_SOutOfResources 65347
+#define Consts_SNoCanvasHandle 65348
+#define Consts_SInvalidImageSize 65349
+#define Consts_SInvalidImageList 65350
+#define Consts_SReplaceImage 65351
+#define Consts_SImageIndexError 65352
+#define Consts_SImageReadFail 65353
+#define Consts_SImageWriteFail 65354
+#define Consts_SWindowDCError 65355
+#define Consts_SWindowClass 65356
+#define Consts_SCannotFocus 65357
+#define Consts_SParentRequired 65358
+#define Consts_SParentGivenNotAParent 65359
+#define RTLConsts_STimeEncodeError 65360
+#define HelpIntfs_hNoContext 65361
+#define HelpIntfs_hNoContextFound 65362
+#define HelpIntfs_hNoIndex 65363
+#define HelpIntfs_hNoSearch 65364
+#define HelpIntfs_hNoTableOfContents 65365
+#define HelpIntfs_hNoTopics 65366
+#define HelpIntfs_hNothingFound 65367
+#define Consts_SInvalidTabPosition 65368
+#define Consts_SInvalidTabStyle 65369
+#define Consts_SInvalidBitmap 65370
+#define Consts_SInvalidIcon 65371
+#define Consts_SInvalidMetafile 65372
+#define Consts_SInvalidPixelFormat 65373
+#define Consts_SScanLine 65374
+#define Consts_SChangeIconSize 65375
+#define RTLConsts_SRegSetDataFailed 65376
+#define RTLConsts_SResNotFound 65377
+#define RTLConsts_SSeekNotImplemented 65378
+#define RTLConsts_SSortedListError 65379
+#define RTLConsts_SUnknownGroup 65380
+#define RTLConsts_SUnknownProperty 65381
+#define RTLConsts_SWriteError 65382
+#define RTLConsts_SThreadCreateError 65383
+#define RTLConsts_SThreadError 65384
+#define RTLConsts_SThreadExternalTerminate 65385
+#define RTLConsts_SThreadExternalWait 65386
+#define RTLConsts_hNoFilterViewer 65387
+#define RTLConsts_SInvalidDate 65388
+#define RTLConsts_SInvalidDateTime 65389
+#define RTLConsts_SInvalidInteger 65390
+#define RTLConsts_SInvalidTime 65391
+#define RTLConsts_SInvalidName 65392
+#define RTLConsts_SInvalidProperty 65393
+#define RTLConsts_SInvalidPropertyElement 65394
+#define RTLConsts_SInvalidPropertyPath 65395
+#define RTLConsts_SInvalidPropertyType 65396
+#define RTLConsts_SInvalidPropertyValue 65397
+#define RTLConsts_SInvalidRegType 65398
+#define RTLConsts_SListCapacityError 65399
+#define RTLConsts_SListCountError 65400
+#define RTLConsts_SListIndexError 65401
+#define RTLConsts_SMemoryStreamError 65402
+#define RTLConsts_SPropertyException 65403
+#define RTLConsts_SReadError 65404
+#define RTLConsts_SReadOnlyProperty 65405
+#define RTLConsts_SRegCreateFailed 65406
+#define RTLConsts_SRegGetDataFailed 65407
+#define RTLConsts_SAncestorNotFound 65408
+#define RTLConsts_SAssignError 65409
+#define RTLConsts_SBitsIndexError 65410
+#define RTLConsts_SCantWriteResourceStreamError 65411
+#define RTLConsts_SCheckSynchronizeError 65412
+#define RTLConsts_SClassNotFound 65413
+#define RTLConsts_SDuplicateClass 65414
+#define RTLConsts_SDuplicateItem 65415
+#define RTLConsts_SDuplicateName 65416
+#define RTLConsts_SDuplicateString 65417
+#define RTLConsts_SFCreateErrorEx 65418
+#define RTLConsts_SFOpenErrorEx 65419
+#define RTLConsts_SIniFileWriteError 65420
+#define RTLConsts_SInvalidFileName 65421
+#define RTLConsts_SInvalidImage 65422
+#define RTLConsts_SInvalidMask 65423
 #define SysConst_SShortDayNameSat 65424
 #define SysConst_SLongDayNameSun 65425
 #define SysConst_SLongDayNameMon 65426
@@ -750,14 +744,14 @@
 #define SysConst_SLongDayNameThu 65429
 #define SysConst_SLongDayNameFri 65430
 #define SysConst_SLongDayNameSat 65431
-#define SysConst_SInvalidSourceArray 65432
-#define SysConst_SInvalidDestinationArray 65433
-#define SysConst_SCharIndexOutOfBounds 65434
-#define SysConst_SByteIndexOutOfBounds 65435
-#define SysConst_SInvalidCharCount 65436
-#define SysConst_SInvalidDestinationIndex 65437
-#define SysConst_SInvalidCodePage 65438
-#define RTLConsts_SAncestorNotFound 65439
+#define SysConst_SCannotCreateDir 65432
+#define SysConst_SInvalidSourceArray 65433
+#define SysConst_SInvalidDestinationArray 65434
+#define SysConst_SCharIndexOutOfBounds 65435
+#define SysConst_SByteIndexOutOfBounds 65436
+#define SysConst_SInvalidCharCount 65437
+#define SysConst_SInvalidDestinationIndex 65438
+#define SysConst_SInvalidCodePage 65439
 #define SysConst_SLongMonthNameMar 65440
 #define SysConst_SLongMonthNameApr 65441
 #define SysConst_SLongMonthNameMay 65442
@@ -856,12 +850,6 @@
 #define SysConst_SIntOverflow 65535
 STRINGTABLE
 BEGIN
-	formMain_M0165,	"open"
-	formMain_M0166,	"closed"
-	formMain_M0167,	"Kereszttapintású"
-	formMain_M0168,	"Tapintó-visszahúzású"
-	formMain_M0169,	"open OK"
-	formMain_M0174,	"Type:?"
 	formMain_M0177,	"Várakozás LPMSys-re!"
 	formMain_M0178,	"BE"
 	formMain_M0179,	"KI"
@@ -870,12 +858,6 @@ BEGIN
 	formMain_M0184,	"Hiba az kalibrációs adatok betöltésében!!!"
 	formMain_M0187,	"LPMSys konfigurációs hiba!\\n  Kevés a méretek száma (Mxx) az LPMSys táblában!\\n  Növeld meg a méretmezõk számát legalább:"
 	formMain_M0201,	" A mérõállomás kalibrálva, validálva!!"
-	formMain_M0131,	"Átállítva, de nincs mentve. Ha menteni akarod, nyomj mentés gombot!"
-	formMain_M0132,	"Felhasználó"
-	formMain_M0133,	"Jelszó"
-	formMain_M0137,	"Töltsd ki a dolgozó kódot!"
-	formMain_M0138,	"Nincs ilyen dolgozó!"
-	formMain_M0139,	"Hibás jelszó!"
 	formMain_M0144,	"Nem sikerült könytárat létrehozni!!"
 	formMain_M0149,	"Hiba az adatmentésben   !!!"
 	formMain_M0150,	"törlés??"
@@ -886,22 +868,29 @@ BEGIN
 	formMain_M0161,	"Kalibrálás"
 	formMain_M0163,	"Mentsem a dolgozó táblát?"
 	formMain_M0164,	"Törlés:"
-	formMain_M0099,	"    Munkadarab (Ok):"
+	formMain_M0165,	"open"
+	formMain_M0166,	"closed"
+	formMain_M0167,	"Kereszttapintású"
+	formMain_M0168,	"Tapintó-visszahúzású"
+	formMain_M0169,	"open OK"
+	formMain_M0174,	"Type:?"
 	formMain_M0100,	" Kalib., ell. OK"
 	formMain_M0101,	" Mérõállomás kalibrálva.\\n Validálás. Tedd be a %s alsó méret validáló darabot!!"
 	formMain_M0104,	" Mérõállomás kalibrálva."
-	formMain_M0105,	"    Hibás munkadarab. Robot STOP!!"
 	formMain_M0106,	"    Kalibrálás a nagy eltérés miatt nem engedélyezett.\\n  Próbálj újra kalibrálni!!"
 	formMain_M0107,	"    Hibás etalon DCM:"
 	formMain_M0110,	" Alsó minta validálás a nagy eltérés miatt sikertelen.\\n  Próbálj újra kalibrálni!!"
 	formMain_M0111,	"    Hibás Min. Validáló DCM:"
 	formMain_M0112,	" Felsõ minta validálás a nagy eltérés miatt sikertelen.\\n  Próbálj újra kalibrálni!!"
-	formMain_M0115,	" Várj!! Készülék alapraállítás!!"
-	formMain_M0116,	" Darab KI, motor null. pozícióba. "
-	formMain_M0117,	" Csúcs NYIT, darab letol"
-	formMain_M0118,	" Vedd ki a munkadarabot!!"
 	formMain_M0119,	"Kalib:"
 	formMain_M0130,	"Biztosan alapra állítható a szenzorfelügyelet értékei?"
+	formMain_M0131,	"Átállítva, de nincs mentve. Ha menteni akarod, nyomj mentés gombot!"
+	formMain_M0132,	"Felhasználó"
+	formMain_M0133,	"Jelszó"
+	formMain_M0137,	"Töltsd ki a dolgozó kódot!"
+	formMain_M0138,	"Nincs ilyen dolgozó!"
+	formMain_M0139,	"Hibás jelszó!"
+	formMain_M0054,	"Tûrés min."
 	formMain_M0055,	"Beav. max."
 	formMain_M0056,	"Beav. min."
 	formMain_M0057,	"Etalon"
@@ -914,10 +903,10 @@ BEGIN
 	formMain_M0064,	"tûrés +/-"
 	formMain_M0065,	"Felsõ minta"
 	formMain_M0066,	"tûrés +/-"
-	formMain_M0067,	"  Fényfüggöny vagy vészstop megszakítás miatt a mérés leállítva!"
-	formMain_M0069,	" A készülék nincs alapon (db kint, csúcs nyitva, motorpozíció null). Nyomj STOP gombot!!"
 	formMain_M0096,	"    Munkadarab (NOk):"
 	formMain_M0098,	"    Munkadarab karanténbe: DMC hiba"
+	formMain_M0099,	"    Munkadarab (Ok):"
+	formMain_M0024,	"Gép?"
 	formMain_M0025,	"Biztosan törölhetõ a selejt tábla?"
 	formMain_M0026,	"Selejt "
 	formMain_M0030,	"Az adatbázis nincs kapcsolva!"
@@ -933,7 +922,7 @@ BEGIN
 	formMain_M0051,	"Hiba a mérettábla betöltésében!!!"
 	formMain_M0052,	"Névleges"
 	formMain_M0053,	"Tûrés max."
-	formMain_M0054,	"Tûrés min."
+	JclResources_RsInvalidMMFEmpty,	"The MMF named \"%s\" cannot be created empty"
 	JclResources_RsWin32Error,	"Win32 error: %s (%u)%s%s"
 	formMain_M0000,	"???"
 	formMain_M0001,	"yyyy.mm.dd hh:mm:ss  "
@@ -949,7 +938,7 @@ BEGIN
 	formMain_M0020,	"Etalon +/-"
 	formMain_M0022,	"Robotüzem"
 	formMain_M0023,	"Operátorüzem"
-	formMain_M0024,	"Gép?"
+	JclResources_RsIntelCacheDescr85,	"2nd-level cache: 2 MBytes, 8-way associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr86,	"2nd-level cache: 512 KByte, 4-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr87,	"2nd-level cache: 1 MByte, 8-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescrB0,	"Instruction TLB: 4 KByte pages, 4-way set associative, 128 entries"
@@ -965,7 +954,7 @@ BEGIN
 	JclResources_RsIntelCacheDescrF1,	"128-Byte Prefetching"
 	JclResources_RsIntelCacheDescrFF,	"CPUID leaf 2 does not report cache descriptor information, use CPUID leaf 4 to query cache parameters"
 	JclResources_RsInvalidMMFName,	"Invalid MMF name \"%s\""
-	JclResources_RsInvalidMMFEmpty,	"The MMF named \"%s\" cannot be created empty"
+	JclResources_RsIntelCacheDescr68,	"1st-level data cache: 32 KBytes, 4-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr70,	"Trace cache: 12 K-Ops, 8-way set associative"
 	JclResources_RsIntelCacheDescr71,	"Trace cache: 16 K-Ops, 8-way set associative"
 	JclResources_RsIntelCacheDescr72,	"Trace cache: 32 K-Ops, 8-way set associative"
@@ -981,7 +970,7 @@ BEGIN
 	JclResources_RsIntelCacheDescr82,	"2nd-level cache: 256 KBytes, 8-way associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr83,	"2nd-level cache: 512 KBytes, 8-way associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr84,	"2nd-level cache: 1 MBytes, 8-way associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr85,	"2nd-level cache: 2 MBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr4E,	"2nd-level cache: 6MByte, 24-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr4F,	"Instruction TLB: 4 KByte pages, 32 Entries"
 	JclResources_RsIntelCacheDescr50,	"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 64 Entries"
 	JclResources_RsIntelCacheDescr51,	"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 128 Entries"
@@ -997,7 +986,7 @@ BEGIN
 	JclResources_RsIntelCacheDescr60,	"1st-level data cache: 16 KByte, 8-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr66,	"1st-level data cache: 8 KBytes, 4-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr67,	"1st-level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr68,	"1st-level data cache: 32 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr3D,	"2nd-level cache: 384 KBytes, 6-way set associative, sectored cache, 64-byte line size"
 	JclResources_RsIntelCacheDescr3E,	"2nd-level cache: 512 KBytes, 4-way set associative, sectored cache, 64-byte line size"
 	JclResources_RsIntelCacheDescr40,	"No 2nd-level cache or, if processor contains a valid 2nd-level cache, no 3rd-level cache"
 	JclResources_RsIntelCacheDescr41,	"2nd-level cache: 128 KBytes, 4-way set associative, 32 byte line size"
@@ -1013,7 +1002,7 @@ BEGIN
 	JclResources_RsIntelCacheDescr4B,	"3rd-level cache: 8MByte, 16-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr4C,	"3rd-level cache: 12MByte, 12-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr4D,	"3rd-level cache: 16MByte, 16-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr4E,	"2nd-level cache: 6MByte, 24-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr0A,	"1st level data cache: 8 KBytes, 2-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr0B,	"Instruction TLB: 4 MByte pages, 4-way set associative, 4 entries"
 	JclResources_RsIntelCacheDescr0C,	"1st level data cache: 16 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr0D,	"1st level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
@@ -1029,7 +1018,7 @@ BEGIN
 	JclResources_RsIntelCacheDescr3A,	"2nd-level cache: 192 KBytes, 6-way set associative, sectored cache, 64-byte line size"
 	JclResources_RsIntelCacheDescr3B,	"2nd-level cache: 128 KBytes, 2-way set associative, sectored cache, 64-byte line size"
 	JclResources_RsIntelCacheDescr3C,	"2nd-level cache: 256 KBytes, 4-way set associative, sectored cache, 64-byte line size"
-	JclResources_RsIntelCacheDescr3D,	"2nd-level cache: 384 KBytes, 6-way set associative, sectored cache, 64-byte line size"
+	JvResources_RsGradientActiveCaption,	"Gradient Active Caption"
 	JvResources_RsGradientInactiveCaption,	"Gradient Inactive Caption"
 	JvResources_RsHotLight,	"Hot Light"
 	JvResources_RsMenuBar,	"Menu Bar"
@@ -1045,7 +1034,7 @@ BEGIN
 	JclResources_RsIntelCacheDescr06,	"1st level instruction cache: 8 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr08,	"1st level instruction cache: 16 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr09,	"1st level instruction cache: 32 KBytes, 4-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr0A,	"1st level data cache: 8 KBytes, 2-way set associative, 32 byte line size"
+	JvResources_RsClCaptionText,	"Active window title bar text"
 	JvResources_RsClActiveBorder,	"Active window border"
 	JvResources_RsClInactiveBorder,	"Inactive window border"
 	JvResources_RsClAppWorkSpace,	"Application workspace"
@@ -1061,7 +1050,7 @@ BEGIN
 	JvResources_RsCl3DLight,	"Highlight 3D elements"
 	JvResources_RsClInfoText,	"Tooltip text"
 	JvResources_RsClInfoBk,	"Tooltip background"
-	JvResources_RsGradientActiveCaption,	"Gradient Active Caption"
+	JvResources_RsClRose,	"Rose"
 	JvResources_RsClTan,	"Tan"
 	JvResources_RsClLightYellow,	"Light Yellow"
 	JvResources_RsClLightGreen,	"Light Green"
@@ -1077,7 +1066,7 @@ BEGIN
 	JvResources_RsClWindowFrame,	"Window frame"
 	JvResources_RsClMenuText,	"Menu text"
 	JvResources_RsClWindowText,	"Window text"
-	JvResources_RsClCaptionText,	"Active window title bar text"
+	JvResources_RsClDarkRed,	"Dark Red"
 	JvResources_RsClOrange,	"Orange"
 	JvResources_RsClDarkYellow,	"Dark Yellow"
 	JvResources_RsClBlueGray,	"Blue Gray"
@@ -1093,7 +1082,7 @@ BEGIN
 	JvResources_RsClTurquoise,	"Turquoise"
 	JvResources_RsClPlum,	"Plum"
 	JvResources_RsClGray25,	"Gray 25%"
-	JvResources_RsClRose,	"Rose"
+	JvResources_RsClYellow,	"Yellow"
 	JvResources_RsClBlue,	"Blue"
 	JvResources_RsClFuchsia,	"Fuchsia"
 	JvResources_RsClAqua,	"Aqua"
@@ -1109,7 +1098,7 @@ BEGIN
 	JvResources_RsClDarkBlue,	"Dark Blue"
 	JvResources_RsClIndigo,	"Indigo"
 	JvResources_RsClGray80,	"Gray 80%"
-	JvResources_RsClDarkRed,	"Dark Red"
+	ZFDecConst_sFMT_MIME64,	"MIME Base 64"
 	ZFDecConst_sFMT_UU,	"UU Coding"
 	ZFDecConst_sFMT_XX,	"XX Coding"
 	ZFDecConst_sInvalidKeySize,	"Length from Encryptionkey is invalid.\r\nKeysize for %s must be to %d-%d bytes"
@@ -1125,7 +1114,7 @@ BEGIN
 	JvResources_RsClSilver,	"Silver"
 	JvResources_RsClRed,	"Red"
 	JvResources_RsClLime,	"Lime"
-	JvResources_RsClYellow,	"Yellow"
+	ZFConst_SPasswordTitle,	"Password for \"%s\""
 	ZFConst_SPasswordPrompt,	"Enter password: "
 	ZFConst_SOnRequestBlankDisk,	"Please insert a blank disk #%d"
 	ZFConst_SOnRequestFirstDisk,	"Please insert the first disk"
@@ -1141,7 +1130,7 @@ BEGIN
 	ZFDecConst_sFMT_COPY,	"copy Input to Output"
 	ZFDecConst_sFMT_HEX,	"Hexadecimal"
 	ZFDecConst_sFMT_HEXL,	"Hexadecimal lowercase"
-	ZFDecConst_sFMT_MIME64,	"MIME Base 64"
+	pnglang_EPNGZLIBErrorText,	"Could not decompress the image because it contains invalid compressed data.\r\n Description: "
 	pnglang_EPNGInvalidPaletteText,	"The \"Portable Network Graphics\" image contains an invalid palette."
 	pnglang_EPNGInvalidFileHeaderText,	"The file being readed is not a valid \"Portable Network Graphics\" image because it contains an invalid header. This file may be corruped, try obtaining it again."
 	pnglang_EPNGIHDRNotFirstText,	"This \"Portable Network Graphics\" image is not supported or it might be invalid.\r\n(IHDR chunk is not the first)"
@@ -1157,7 +1146,7 @@ BEGIN
 	pnglang_EPNGHeaderNotPresentText,	"This operation is not valid because the current image contains no valid header."
 	pnglang_EInvalidNewSize,	"The new size provided for image resizing is invalid."
 	ZFConst_SConfirmOverwrite,	"Overwrite file \"%s\" with \"%s\""
-	ZFConst_SPasswordTitle,	"Password for \"%s\""
+	MyConsts_SPrepareNotSupportedS,	"Prepare/UnPrepare is not supported by this MySQL server version"
 	MyConsts_SNoRecordToLock,	"There is no active record to lock"
 	MyConsts_SInvalidClientVersion,	"Invalid client version"
 	MyConsts_SCannotIntercept,	"Cannot intercept"
@@ -1173,7 +1162,7 @@ BEGIN
 	pnglang_EPngInvalidCRCText,	"This \"Portable Network Graphics\" image is not valid because it contains invalid pieces of data (crc error)"
 	pnglang_EPNGInvalidIHDRText,	"The \"Portable Network Graphics\" image could not be loaded because one of its main piece of data (ihdr) might be corrupted"
 	pnglang_EPNGMissingMultipleIDATText,	"This \"Portable Network Graphics\" image is invalid because it has missing image parts."
-	pnglang_EPNGZLIBErrorText,	"Could not decompress the image because it contains invalid compressed data.\r\n Description: "
+	DAConsts_SMultipleTransactionsNotSupported,	"Multiple transactions are not supported by the database"
 	DAConsts_SInvalidParamsArray,	"Invalid Params array. Valid format: <Name1>,<Value1>[,<Name2>,<Value2>[...]]"
 	DAConsts_SUnsupportedMetaDataKind,	"Unsupported metadata kind"
 	DAConsts_SRestrictionMustBeSet,	"%s restriction must be set"
@@ -1189,7 +1178,7 @@ BEGIN
 	MyConsts_SOpenNextVsFetchAll,	"OpenNext is not compatible with FetchAll = True"
 	MyConsts_STimestampFieldRequired,	"Timestamp field required"
 	MyConsts_SPrepareNotSupportedC,	"Prepare/UnPrepare is not supported by this MySQL client version"
-	MyConsts_SPrepareNotSupportedS,	"Prepare/UnPrepare is not supported by this MySQL server version"
+	DAConsts_SMaxConnectionsReached,	"Maximum connections reached in pool"
 	DAConsts_SCannotChangeIsUnicode,	"Cannot change IsUnicode if Size > 0"
 	DAConsts_SNoTimers,	"Not enough timers available"
 	DAConsts_SCompressorNotLinked,	"Compressor function is not linked"
@@ -1205,7 +1194,7 @@ BEGIN
 	DAConsts_SIsolationLevelNotSupportedWithMTS,	"Transaction isolation level is not supported with MTS"
 	DAConsts_SReadOnlyTransactionNotSupported,	"Readonly transactions are not supported by the database"
 	DAConsts_SOperationNotSupported,	"Operation is not supported by the database"
-	DAConsts_SMultipleTransactionsNotSupported,	"Multiple transactions are not supported by the database"
+	DAConsts_SNotCachedUpdate,	"Not in cached update mode"
 	DAConsts_SUpdateWrongDB,	"Cannot update, %s is not owned by %s"
 	DAConsts_SConnectionNotDefined,	"Connection is not defined"
 	DAConsts_SCannotConnect,	"Cannot connect to database"
@@ -1221,7 +1210,7 @@ BEGIN
 	DAConsts_SUnknownParamDataType,	"Unknown data type of parameter %s"
 	DAConsts_SRecordChanged,	"Record was changed by another user"
 	DAConsts_SStoredProcNotDefined,	"StoredProcName must be defined"
-	DAConsts_SMaxConnectionsReached,	"Maximum connections reached in pool"
+	DAConsts_SFieldNotFound,	"Field %s not found"
 	DAConsts_SCannotConvertType,	"Cannot convert type"
 	DAConsts_SIllegalFilter,	"Illegal filter expression"
 	DAConsts_SNeedBlobType,	"Field is not BLOB"
@@ -1237,7 +1226,7 @@ BEGIN
 	DAConsts_SInvalidComprBlobSize,	"Invalid compressed blob size"
 	DAConsts_SInvalidComprBlobHeader,	"Invalid compressed blob header"
 	DAConsts_SInvalidComprBlobData,	"Invalid compressed blob data"
-	DAConsts_SNotCachedUpdate,	"Not in cached update mode"
+	ADOConst_SMissingConnection,	"Missing Connection or ConnectionString"
 	ADOConst_SNoDetailFilter,	"Filter property cannot be used for detail tables"
 	ADOConst_SBookmarksRequired,	"Dataset does not support bookmarks, which are required for multi-record data controls"
 	ADOConst_SMissingCommandText,	"Missing %s property"
@@ -1253,7 +1242,7 @@ BEGIN
 	ADOConst_sValueAttr,	"Value"
 	DAConsts_SUnknownDataType,	"Unknown data type"
 	DAConsts_SDataTypeNotSupported,	"Data type is not supported"
-	DAConsts_SFieldNotFound,	"Field %s not found"
+	IdResourceStrings_RSStackENAMETOOLONG,	"File name too long."
 	IdResourceStrings_RSStackEHOSTDOWN,	"Host is down."
 	IdResourceStrings_RSStackEHOSTUNREACH,	"No route to host."
 	IdResourceStrings_RSStackENOTEMPTY,	"Directory not empty"
@@ -1269,7 +1258,7 @@ BEGIN
 	IdResourceStrings_RSPackageSizeTooBig,	"Package Size Too Big."
 	IdResourceStrings_RSSetSizeExceeded,	"Set Size Exceeded."
 	IdResourceStrings_RSNoEncodingSpecified,	"No encoding specified."
-	ADOConst_SMissingConnection,	"Missing Connection or ConnectionString"
+	IdResourceStrings_RSStackEAFNOSUPPORT,	"Address family not supported by protocol family."
 	IdResourceStrings_RSStackEADDRINUSE,	"Address already in use."
 	IdResourceStrings_RSStackEADDRNOTAVAIL,	"Cannot assign requested address."
 	IdResourceStrings_RSStackENETDOWN,	"Network is down."
@@ -1285,7 +1274,7 @@ BEGIN
 	IdResourceStrings_RSStackETIMEDOUT,	"Connection timed out."
 	IdResourceStrings_RSStackECONNREFUSED,	"Connection refused."
 	IdResourceStrings_RSStackELOOP,	"Too many levels of symbolic links."
-	IdResourceStrings_RSStackENAMETOOLONG,	"File name too long."
+	IdResourceStrings_RSStackEACCES,	"Access denied."
 	IdResourceStrings_RSStackEFAULT,	"Buffer fault."
 	IdResourceStrings_RSStackEINVAL,	"Invalid argument."
 	IdResourceStrings_RSStackEMFILE,	"Too many open files."
@@ -1301,7 +1290,7 @@ BEGIN
 	IdResourceStrings_RSStackESOCKTNOSUPPORT,	"Socket type not supported."
 	IdResourceStrings_RSStackEOPNOTSUPP,	"Operation not supported on socket."
 	IdResourceStrings_RSStackEPFNOSUPPORT,	"Protocol family not supported."
-	IdResourceStrings_RSStackEAFNOSUPPORT,	"Address family not supported by protocol family."
+	VDBConsts_SDeleteMultipleRecordsQuestion,	"Delete all selected records?"
 	VDBConsts_SDataSourceFixed,	"Operation not allowed in a DBCtrlGrid"
 	VDBConsts_SPropDefByLookup,	"Property already defined by lookup field"
 	VDBConsts_STooManyColumns,	"Grid requested to display more than 256 columns"
@@ -1317,7 +1306,7 @@ BEGIN
 	IdResourceStrings_RSStackError,	"Socket Error # %d\r\n%s"
 	IdResourceStrings_RSStackEINTR,	"Interrupted system call."
 	IdResourceStrings_RSStackEBADF,	"Bad file number."
-	IdResourceStrings_RSStackEACCES,	"Access denied."
+	DBConsts_SBcdOverflow,	"BCD overflow"
 	DBConsts_SInvalidBcdValue,	"%s is not a valid BCD value"
 	DBConsts_SInvalidFormatType,	"Invalid format type for BCD"
 	DBConsts_SCouldNotParseTimeStamp,	"Could not parse SQL TimeStamp string"
@@ -1333,7 +1322,7 @@ BEGIN
 	VDBConsts_SCancelEdit,	"Cancel edit"
 	VDBConsts_SRefreshRecord,	"Refresh data"
 	VDBConsts_SDeleteRecordQuestion,	"Delete record?"
-	VDBConsts_SDeleteMultipleRecordsQuestion,	"Delete all selected records?"
+	DBConsts_SDataSetOpen,	"Cannot perform this operation on an open dataset"
 	DBConsts_SNotEditing,	"Dataset not in edit or insert mode"
 	DBConsts_SDataSetClosed,	"Cannot perform this operation on a closed dataset"
 	DBConsts_SDataSetEmpty,	"Cannot perform this operation on an empty dataset"
@@ -1349,7 +1338,7 @@ BEGIN
 	DBConsts_SDataSetUnidirectional,	"Operation not allowed on a unidirectional dataset"
 	DBConsts_SUnassignedVar,	"Unassigned variant value"
 	DBConsts_SRecordNotFound,	"Record not found"
-	DBConsts_SBcdOverflow,	"BCD overflow"
+	DBConsts_SInvalidBoolValue,	"'%s' is not a valid boolean value for field '%s'"
 	DBConsts_SInvalidFloatValue,	"'%s' is not a valid floating point value for field '%s'"
 	DBConsts_SFieldTypeMismatch,	"Type mismatch for field '%s', expecting: %s actual: %s"
 	DBConsts_SFieldSizeMismatch,	"Size mismatch for field '%s', expecting: %d actual: %d"
@@ -1365,7 +1354,7 @@ BEGIN
 	DBConsts_SCircularDataLink,	"Circular datalinks are not allowed"
 	DBConsts_SLookupInfoError,	"Lookup information for field '%s' is incomplete"
 	DBConsts_SDataSourceChange,	"DataSource cannot be changed"
-	DBConsts_SDataSetOpen,	"Cannot perform this operation on an open dataset"
+	OleConst_SCannotActivate,	"OLE control activation failed"
 	OleConst_SNoWindowHandle,	"Could not obtain OLE control window handle"
 	OleConst_SInvalidLicense,	"License information for %s is invalid"
 	OleConst_SNotLicensed,	"License information for %s not found. You cannot use this control in design mode"
@@ -1381,7 +1370,7 @@ BEGIN
 	DBConsts_SFieldRangeError,	"%g is not a valid value for field '%s'. The allowed range is %g to %g"
 	DBConsts_SBcdFieldRangeError,	"%s is not a valid value for field '%s'. The allowed range is %s to %s"
 	DBConsts_SInvalidIntegerValue,	"'%s' is not a valid integer value for field '%s'"
-	DBConsts_SInvalidBoolValue,	"'%s' is not a valid boolean value for field '%s'"
+	ComStrs_sInvalidComCtl32,	"This control requires version 4.70 or greater of COMCTL32.DLL"
 	ComStrs_sDateTimeMax,	"Date exceeds maximum of %s"
 	ComStrs_sDateTimeMin,	"Date is less than minimum of %s"
 	ComStrs_sNeedAllowNone,	"You must be in ShowCheckbox mode to set to this date"
@@ -1397,7 +1386,7 @@ BEGIN
 	JConsts_sChangeJPGSize,	"Cannot change the size of a JPEG image"
 	JConsts_sJPEGError,	"JPEG error #%d"
 	JConsts_sJPEGImageFile,	"JPEG Image File"
-	OleConst_SCannotActivate,	"OLE control activation failed"
+	Consts_SWindowsVistaRequired,	"%s requires Windows Vista or later"
 	Consts_SXPThemesRequired,	"%s requires themes to be enabled"
 	Consts_STaskDlgButtonCaption,	"Button%d"
 	Consts_STaskDlgRadioButtonCaption,	"RadioButton%d"
@@ -1413,7 +1402,7 @@ BEGIN
 	ComStrs_sRichEditLoadFail,	"Failed to Load Stream"
 	ComStrs_sRichEditSaveFail,	"Failed to Save Stream"
 	ComStrs_sPageIndexError,	"%d is an invalid PageIndex value.  PageIndex must be between 0 and %d"
-	ComStrs_sInvalidComCtl32,	"This control requires version 4.70 or greater of COMCTL32.DLL"
+	Consts_SNoDefaultPrinter,	"There is no default printer currently selected"
 	Consts_SDuplicateMenus,	"Menu '%s' is already being used by another form"
 	Consts_SDockedCtlNeedsName,	"Docked control must have a name"
 	Consts_SDockTreeRemoveError,	"Error removing control from dock tree"
@@ -1429,7 +1418,7 @@ BEGIN
 	Consts_SErrorSettingCount,	"Error setting %s.Count"
 	Consts_SListBoxMustBeVirtual,	"Listbox (%s) style must be virtual in order to set Count"
 	Consts_SPageControlNotSet,	"PageControl must first be assigned"
-	Consts_SWindowsVistaRequired,	"%s requires Windows Vista or later"
+	Consts_SmkcHome,	"Home"
 	Consts_SmkcLeft,	"Left"
 	Consts_SmkcUp,	"Up"
 	Consts_SmkcRight,	"Right"
@@ -1445,7 +1434,7 @@ BEGIN
 	Consts_SIconToClipboard,	"Clipboard does not support Icons"
 	Consts_SCannotOpenClipboard,	"Cannot open clipboard: %s"
 	Consts_SInvalidMemoSize,	"Text exceeds memo capacity"
-	Consts_SNoDefaultPrinter,	"There is no default printer currently selected"
+	Consts_SMsgDlgHelp,	"&Help"
 	Consts_SMsgDlgAbort,	"&Abort"
 	Consts_SMsgDlgRetry,	"&Retry"
 	Consts_SMsgDlgIgnore,	"&Ignore"
@@ -1461,7 +1450,7 @@ BEGIN
 	Consts_SmkcPgUp,	"PgUp"
 	Consts_SmkcPgDn,	"PgDn"
 	Consts_SmkcEnd,	"End"
-	Consts_SmkcHome,	"Home"
+	Consts_SGridTooLarge,	"Grid too large for operation"
 	Consts_STooManyDeleted,	"Too many rows or columns deleted"
 	Consts_SIndexOutOfRange,	"Grid index out of range"
 	Consts_SFixedColTooBig,	"Fixed column count must be less than column count"
@@ -1477,7 +1466,7 @@ BEGIN
 	Consts_SMsgDlgNo,	"&No"
 	Consts_SMsgDlgOK,	"OK"
 	Consts_SMsgDlgCancel,	"Cancel"
-	Consts_SMsgDlgHelp,	"&Help"
+	Consts_SControlParentSetToSelf,	"A control cannot have itself as its parent"
 	Consts_SOKButton,	"OK"
 	Consts_SCancelButton,	"Cancel"
 	Consts_SYesButton,	"&Yes"
@@ -1493,7 +1482,7 @@ BEGIN
 	Consts_SVEnhMetafiles,	"Enhanced Metafiles"
 	Consts_SVIcons,	"Icons"
 	Consts_SVBitmaps,	"Bitmaps"
-	Consts_SGridTooLarge,	"Grid too large for operation"
+	Consts_SMDIChildNotVisible,	"Cannot hide an MDI Child Form"
 	Consts_SVisibleChanged,	"Cannot change Visible in OnShow or OnHide"
 	Consts_SCannotShowModal,	"Cannot make a visible window modal"
 	Consts_SScrollBarRange,	"Scrollbar property out of range"
@@ -1509,7 +1498,7 @@ BEGIN
 	Consts_SGroupIndexTooLow,	"GroupIndex cannot be less than a previous menu item's GroupIndex"
 	Consts_SNoMDIForm,	"Cannot create form. No MDI forms are currently active"
 	Consts_SImageCanvasNeedsBitmap,	"Can only modify an image if it contains a bitmap"
-	Consts_SControlParentSetToSelf,	"A control cannot have itself as its parent"
+	Consts_SOleGraphic,	"Invalid operation on TOleGraphic"
 	Consts_SUnknownExtension,	"Unknown picture file extension (.%s)"
 	Consts_SUnknownClipboardFormat,	"Unsupported clipboard format"
 	Consts_SOutOfResources,	"Out of system resources"
@@ -1525,7 +1514,7 @@ BEGIN
 	Consts_SCannotFocus,	"Cannot focus a disabled or invisible window"
 	Consts_SParentRequired,	"Control '%s' has no parent window"
 	Consts_SParentGivenNotAParent,	"Parent given is not a parent of '%s'"
-	Consts_SMDIChildNotVisible,	"Cannot hide an MDI Child Form"
+	RTLConsts_STimeEncodeError,	"Invalid argument to time encode"
 	HelpIntfs_hNoContext,	"No context-sensitive help installed"
 	HelpIntfs_hNoContextFound,	"No help found for context"
 	HelpIntfs_hNoIndex,	"Unable to open Index"
@@ -1541,7 +1530,7 @@ BEGIN
 	Consts_SInvalidPixelFormat,	"Invalid pixel format"
 	Consts_SScanLine,	"Scan line index out of range"
 	Consts_SChangeIconSize,	"Cannot change the size of an icon"
-	Consts_SOleGraphic,	"Invalid operation on TOleGraphic"
+	RTLConsts_SRegSetDataFailed,	"Failed to set data for '%s'"
 	RTLConsts_SResNotFound,	"Resource %s not found"
 	RTLConsts_SSeekNotImplemented,	"%s.Seek not implemented"
 	RTLConsts_SSortedListError,	"Operation not allowed on sorted list"
@@ -1557,7 +1546,7 @@ BEGIN
 	RTLConsts_SInvalidDateTime,	"''%s'' is not a valid date and time"
 	RTLConsts_SInvalidInteger,	"''%s'' is not a valid integer value"
 	RTLConsts_SInvalidTime,	"''%s'' is not a valid time"
-	RTLConsts_STimeEncodeError,	"Invalid argument to time encode"
+	RTLConsts_SInvalidName,	"''%s'' is not a valid component name"
 	RTLConsts_SInvalidProperty,	"Invalid property value"
 	RTLConsts_SInvalidPropertyElement,	"Invalid property element: %s"
 	RTLConsts_SInvalidPropertyPath,	"Invalid property path"
@@ -1573,7 +1562,7 @@ BEGIN
 	RTLConsts_SReadOnlyProperty,	"Property is read-only"
 	RTLConsts_SRegCreateFailed,	"Failed to create key %s"
 	RTLConsts_SRegGetDataFailed,	"Failed to get data for '%s'"
-	RTLConsts_SRegSetDataFailed,	"Failed to set data for '%s'"
+	RTLConsts_SAncestorNotFound,	"Ancestor for '%s' not found"
 	RTLConsts_SAssignError,	"Cannot assign a %s to a %s"
 	RTLConsts_SBitsIndexError,	"Bits index out of range"
 	RTLConsts_SCantWriteResourceStreamError,	"Can't write to a read-only resource stream"
@@ -1589,7 +1578,6 @@ BEGIN
 	RTLConsts_SInvalidFileName,	"Invalid file name - %s"
 	RTLConsts_SInvalidImage,	"Invalid stream format"
 	RTLConsts_SInvalidMask,	"'%s' is an invalid mask at (%d)"
-	RTLConsts_SInvalidName,	"''%s'' is not a valid component name"
 	SysConst_SShortDayNameSat,	"Sat"
 	SysConst_SLongDayNameSun,	"Sunday"
 	SysConst_SLongDayNameMon,	"Monday"
@@ -1598,6 +1586,7 @@ BEGIN
 	SysConst_SLongDayNameThu,	"Thursday"
 	SysConst_SLongDayNameFri,	"Friday"
 	SysConst_SLongDayNameSat,	"Saturday"
+	SysConst_SCannotCreateDir,	"Unable to create directory"
 	SysConst_SInvalidSourceArray,	"Invalid source array"
 	SysConst_SInvalidDestinationArray,	"Invalid destination array"
 	SysConst_SCharIndexOutOfBounds,	"Character index out of bounds (%d)"
@@ -1605,7 +1594,6 @@ BEGIN
 	SysConst_SInvalidCharCount,	"Invalid count (%d)"
 	SysConst_SInvalidDestinationIndex,	"Invalid destination index (%d)"
 	SysConst_SInvalidCodePage,	"Invalid code page"
-	RTLConsts_SAncestorNotFound,	"Ancestor for '%s' not found"
 	SysConst_SLongMonthNameMar,	"March"
 	SysConst_SLongMonthNameApr,	"April"
 	SysConst_SLongMonthNameMay,	"May"

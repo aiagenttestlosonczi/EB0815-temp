@@ -27,7 +27,8 @@ uses
   UnitIoSettings in 'UnitIoSettings.pas' {fromIoLayout},
   commonTypes in 'commonTypes.pas',
   tableHandler in 'tableHandler.pas',
-  IP_StrHandler in 'IP_StrHandler.pas';
+  IP_StrHandler in 'IP_StrHandler.pas',
+  csvHandler in 'csvHandler.pas';
 
 {$R *.RES}
 
@@ -56,7 +57,6 @@ uses
   Application.Initialize;
   Application.Title := 'METRIX Robot';
   Splash := TSplash.Create(nil) ; Splash.Show; Splash.Update;
-
 
 
   Application.CreateForm(TfrmMain, frmMain);
