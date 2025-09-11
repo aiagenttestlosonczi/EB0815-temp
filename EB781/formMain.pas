@@ -8842,7 +8842,8 @@ end;
 
 function TfrmMain.rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
 begin
-  currentContent[0] := getNewFileHeader();
+
+  currentContent[0] := getNewFileHeader()+#13#10;
   result := currentContent;
 end;
 
@@ -8871,12 +8872,12 @@ begin
   if (length(currentcontent)= 1) and (currentContent[0] = '') then
     begin
       setLength(newContent, 1);
-      newContent[0] := getNewFileHeader();
+      newContent[0] := getNewFileHeader()+#13#10;
     end
   else
     begin
       setLength(newContent, length(currentContent)+1);
-      newContent[0] := getNewFileHeader();
+      newContent[0] := getNewFileHeader()+#13#10;
       for i := 1 to length(newContent) - 1 do  newContent[i] := currentContent[i-1];
     end;
 
@@ -8912,10 +8913,17 @@ begin
   if length(lines[0])<>0 then
     begin
       if lines[0][1] = 'D' then csvHandler.writeToFile(rewriteFileHeader(lines), path, fileName)
-        else csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+        else
+          begin
+              showmessage('B: ' + inttostr(length(lines)));
+              csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+          end;
     end
-  else csvHandler.writeToFile(addFileHeader(lines), path, fileName);
-
+  else
+    begin
+      showmessage('A: ' + inttostr(length(lines)));
+      csvHandler.writeToFile(addFileHeader(lines), path, fileName);
+    end;
 
 end;
 
