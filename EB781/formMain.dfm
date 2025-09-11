@@ -728,7 +728,7 @@ object frmMain: TfrmMain
     Top = 34
     Width = 1412
     Height = 932
-    ActivePage = Tabmeres
+    ActivePage = TabAtall
     ActiveFont.Charset = DEFAULT_CHARSET
     ActiveFont.Color = clWhite
     ActiveFont.Height = -19
@@ -21611,7 +21611,7 @@ object frmMain: TfrmMain
         end
         object EtalonPanel: TAdvGroupBox
           Left = 5
-          Top = -3368
+          Top = -3391
           Width = 19
           Height = 206
           BorderColor = clCream
@@ -26299,6 +26299,21 @@ object frmMain: TfrmMain
               EdgePen.Color = clMedGray
               EdgePen.Style = psDot
               Color = 7361596
+            end
+            object chkRotateBackAfterMeas: TCheckBox
+              Left = 320
+              Top = 432
+              Width = 299
+              Height = 18
+              Caption = 'M'#233'r'#233's v'#233'g'#233'n visszaforg'#225's'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWhite
+              Font.Height = -15
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 33
+              OnClick = chkRotateBackAfterMeasClick
             end
           end
           object SQLIdoGroup: TAdvGroupBox
@@ -41490,7 +41505,7 @@ object frmMain: TfrmMain
     object MSGUzenet: TLabel
       Left = 117
       Top = 43
-      Width = 141
+      Width = 139
       Height = 107
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -41906,7 +41921,7 @@ object frmMain: TfrmMain
     Left = 1152
     Top = 778
     Bitmap = {
-      494C010104009400900C32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010104009400940C32003200FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000C80000006400000001002000000000008038
       0100000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

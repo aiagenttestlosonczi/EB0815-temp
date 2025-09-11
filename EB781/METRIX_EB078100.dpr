@@ -27,8 +27,7 @@ uses
   UnitIoSettings in 'UnitIoSettings.pas' {fromIoLayout},
   commonTypes in 'commonTypes.pas',
   tableHandler in 'tableHandler.pas',
-  IP_StrHandler in 'IP_StrHandler.pas',
-  csvHandler in 'csvHandler.pas';
+  IP_StrHandler in 'IP_StrHandler.pas';
 
 {$R *.RES}
 

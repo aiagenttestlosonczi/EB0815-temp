@@ -30,7 +30,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, CommonTypes, Generics.Collections, csvHandler, // unit5,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections,// unit5,
   ZipForge, DateUtils,IP_StrHandler,
   //CryptingIni,
   TWCam, AdvDateTimePicker, AdvEdit;
@@ -829,7 +829,8 @@ type
     cbFileNameWithDate: TCheckBox;
     cbFileNameWithOperation: TCheckBox;
     rgPlacePnIn: TRadioGroup;
-    btnSaveRes: TButton;                             //PM-25-0024
+    btnSaveRes: TButton;
+    chkRotateBackAfterMeas: TCheckBox;                             //PM-25-0024
 
     procedure FormCreate(Sender: TObject);
     //Metrix
@@ -1393,6 +1394,7 @@ type
     procedure dmcNotokToRobot();                    //PM-25-0024
     procedure setjumpToNextStep(b: boolean);                  //PM-25-0030
     function isjumpToNextStep(): boolean;           //PM-25-0030
+    function isRotateBackAfterMeas(): boolean;      //PM-25-0030
 
 //--Gép specifikus methodok------------------------------------------
     procedure LedStart_1_BE();                  //PM-25-0030
@@ -1533,10 +1535,10 @@ type
     procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
     procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
     procedure updateFileHeader(path, fileName: string);   //PM-25-0030
-    function isHeaderExistInFile(fileHandler: integer): boolean;  //PM-25-0030
     function rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
     function addFileHeader(currentContent: TStringArray): TStringArray;                               //PM-25-0030
-    function getNewFileHeader():string;                       //PM-25-0030
+    function getNewFileHeader():string;
+    procedure chkRotateBackAfterMeasClick(Sender: TObject);                       //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -5598,6 +5600,7 @@ begin
 
     AutoRestart.checked := VTM_File.readbool('Valtozok', 'AutRestart', false);
     TouchEn.Checked := VTM_File.Readbool('Valtozok', 'TouchEn', true);
+    chkRotateBackAfterMeas.Checked := VTM_File.ReadBool('Valtozok', 'RotateBackAfterMeas', true);
     WatchDog.checked := VTM_File.Readbool('Valtozok', 'MIdoFelugyelet', true);
     rgMeasUntil.ItemIndex := VTM_File.ReadInteger('Valtozok', 'MeresKeszHa',0);
     MintakerekPozicio.checked := VTM_File.Readbool('Valtozok', 'MintakerekFelugyelet', false);
@@ -8898,9 +8901,9 @@ begin
       fileHandler := filecreate(fullPath);
       fileClose(fileHandler);
     end;
-     showmessage('itt');
+
   lines.LoadFromFile(fullPath);
-     showmessage('ott');
+
   if lines.Count <> 0 then
     begin
       if lines[0][1] = 'D' then lines[0] := getNewFileHeader()
@@ -8913,14 +8916,6 @@ begin
 end;
 
 
-
-function TfrmMain.isHeaderExistInFile(fileHandler: integer): boolean; //PM-25-0030
-var
-  line : TStringArray;
-begin
-  line := csvHandler.getLine(fileHandler, 0);
-  result := line[1] = 'D';
-end;
 
 procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
 begin
@@ -9334,6 +9329,13 @@ procedure TfrmMain.chkLogClick(Sender: TObject);
 begin
   memo1.Lines.Clear;
   memo1.Visible := chkLog.Checked;
+end;
+
+procedure TfrmMain.chkRotateBackAfterMeasClick(Sender: TObject);
+begin
+  if init then
+    exit;
+  VTM_File.Writebool('Valtozok', 'RotateBackAfterMeas', chkRotateBackAfterMeas.Checked);
 end;
 
 procedure TfrmMain.CommNaploClick(Sender: TObject);
@@ -13738,22 +13740,12 @@ begin
           begin                 //kimenetek vezérlése a lépésnek megfelelően
             SetUzenet('170. Munkadarab KI', clBlack);  //<---Üzenet lépésről
             Darab_KI();
-            if not isRotationInPosition() then begin btnMotorToNextPosClick(nil); Sleep(500) end;
+            if (not isRotationInPosition()) and (isRotateBackAfterMeas()) then begin btnMotorToNextPosClick(nil); Sleep(500) end;
             setOutsWritten(true);
             setMseq(180);
             exit;
           end;
       end;
-//   171: //171: pozícira forgás munkadarabbal együtt
-//    begin
-//        if(isStepConditionOk(171)) then
-//        begin
-//          if not isRotationInPosition() then begin btnMotorToNextPosClick(nil); Sleep(500) end;
-//          setOutsWritten(true);
-//          setMseq(180);
-//          exit;
-//        end;
-//    end;
 
 
     180:   //180.LÉPÉS: Kézi üzem - Letolás be
@@ -14465,6 +14457,12 @@ begin
   Result:=jumpToNextStep;
   jumpToNextStep := false;
 end;
+
+function TfrmMain.isRotateBackAfterMeas(): boolean;      //PM-25-0030
+begin
+  result := chkRotateBackAfterMeas.Checked;
+end;
+
 
 procedure TfrmMain.dmcNotokToRobot();                    //PM-25-0024
 begin
