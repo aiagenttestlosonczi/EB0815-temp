@@ -30,7 +30,7 @@ uses
   VrThreads, ADODB, ccedlink, VrBlinkLed, MyAccess, MemDS, MemData,   //DBAccess,
   DBCtrls, AdvTouchKeyboard, CRGrid, DBAccess, jpeg, AdvPageControl, AdvGroupBox,
   AdvPanel, formula, IniLang2, pngimage, ValEdit, AdvToolBtn, // KeyPanel,
-  ColorButton, FOGUnit, CommonTypes, Generics.Collections, // unit5,
+  ColorButton, FOGUnit, CommonTypes, Generics.Collections, csvHandler, // unit5,
   ZipForge, DateUtils,IP_StrHandler,
   //CryptingIni,
   TWCam, AdvDateTimePicker, AdvEdit;
@@ -1498,6 +1498,7 @@ type
     procedure setBackKseq(cycleType: string);           //PM-25-0030
     function isStartableWithoutPart(): boolean;   //PM-25-0030
 
+
     function isStepConditionOk(stepNr: integer): Boolean; //PM-25-0030
     
 
@@ -1531,6 +1532,11 @@ type
     procedure rgMeasUntilClick(Sender: TObject);
     procedure pnlUpdateHeaderInOutFileClick(Sender: TObject);
     procedure btnSaveResClick(Sender: TObject);    //PM-25-0030
+    procedure updateFileHeader(path, fileName: string);   //PM-25-0030
+    function isHeaderExistInFile(fileHandler: integer): boolean;  //PM-25-0030
+    function rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+    function addFileHeader(currentContent: TStringArray): TStringArray;                               //PM-25-0030
+    function getNewFileHeader():string;                       //PM-25-0030
 
 
 //------------------------------------------Gép specifikus methodok--
@@ -2818,6 +2824,10 @@ begin
   FTForm.formulas[10, 1] := formatFloat('0.000', RaTemp);
   FTForm.formulas[10, 2] := formatFloat('0.000', RzTemp);
   FTForm.formulas[10, 3] := formatFloat('0.000', RMaxTemp);
+
+  RaTemp := 0;
+  RzTemp := 0;
+  RMaxTemp := 0;
 
   if Sender = btnCopyRz then
     FTForm.Eval;
@@ -5302,6 +5312,11 @@ begin
             lblRz.Caption := 'Rmax:' + formatFloat('0.000', RmaxTemp);
             SJStatus := 0;
             roughnessDone := true;
+            case AktCNC of
+              1: RzOk1 := true;
+              2: RzOk2 := true;
+              3: RzOk3 := true;
+            end;
           end;      //000
         end;         //ok
 
@@ -6848,7 +6863,7 @@ begin
         VTM_File.WriteInteger('Valtozok', 'ValidMaxdbCnt', ValidMaxdbCnt);  //
       end;
 
-      if SJ220VanBox.Checked then
+      if (SJ220VanBox.Checked) and (btnStart.Caption = 'START') then
         case AktCNC of
           1:
             if (ErdessegdbCnt1 >= 0) then
@@ -8100,9 +8115,7 @@ begin
   for i := 0 to Length(paths) - 1 do
     begin
        if Length(paths[i]) <= 2 then continue;
-        showmessage(paths[i] + inttostr(Length(paths[0])));
        if not DirectoryExists(paths[i]) then ForceDirectories(paths[i]);
-       showmessage('ok');
     end;
 
   result := paths;
@@ -8250,7 +8263,6 @@ begin
                           if not fileexists(PFName)
                               then begin
                                   fh:= filecreate(PFName);
-                                 // filewrite(fh,head[1],length(head));
                               end
                               else  fh:=fileopen(PFName,fmopenWrite or fmShareDenyNone);
                           fileseek(fh,0,2);  //append Fájl végétől visszalép 0 byte-ot és onnan kezdi, tehát a végéről.
@@ -8797,19 +8809,117 @@ begin
   Kbd_Panel.Visible := false;
 end;
 
-procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);
+procedure TfrmMain.pnlUpdateHeaderInOutFileClick(Sender: TObject);    //PM-25-0030
 var
-  fileName, filePath : string;
+  i: integer;
+  fileName, filePath, fullPath : string;
+  filePathList, filesPathsToUpdate: TStringArray;
+
+
 begin
-//fs
-  dateTimeToString(fileName,'yyyymmdd',MeresDt) ;
-  {$IFDEF  PPM_TOWER}
-    FName:=FName+'_automat';
-    if cbService.Checked and cbService.Visible then   FName:= FName + '_manual';
-  {$endif}
+   //Módosítandó fájlok neveinek kigyűjtése beállításokból
+   fileName := getFileName();
 
-  filePath:=HNSOperacio.text+fileName;
+   //Módosítandó fájlok mappáinak útja beállításokból
+   setLength(filePathList,4);
+   filePathList := getFilePaths();
 
+   //FullPath előállítása minden fájlkimenethez. fullPath = '' ha nincs használatban.
+   setLength(filesPathsToUpdate, 4);
+   for i := 0 to 3 do
+    begin
+
+      if filePathList[i] = '' then continue
+        else fullPath := filePathList[i] + fileName;
+
+
+      updateFileHeader(filePathList[i], fileName);
+
+    end;
+
+end;
+
+
+function TfrmMain.rewriteFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+begin
+
+  currentContent[0] := getNewFileHeader()+#13#10;
+  result := currentContent;
+end;
+
+
+function TfrmMain.getNewFileHeader():string;                       //PM-25-0030
+var
+  i: integer;
+  hdr : string;
+begin
+  hdr := 'Date;Time;PartID;CNC;Ok/Nok';
+  for i := 1 to etabla.RowCount-1 do
+    begin
+      if length(etabla.Cells[0,i]) = 0 then continue;
+
+      if (etabla.Cells[0,i][1] <> '!') and (length(etabla.Cells[0,i])<>0)  then hdr := hdr +';' + etabla.Cells[0,i];
+    end;
+
+  result := hdr;
+end;
+
+function TfrmMain.addFileHeader(currentContent: TStringArray): TStringArray;      //PM-25-0030
+var
+  i : integer;
+  newContent : TStringArray;
+begin
+  if (length(currentcontent)= 1) and (currentContent[0] = '') then
+    begin
+      setLength(newContent, 1);
+      newContent[0] := getNewFileHeader()+#13#10;
+    end
+  else
+    begin
+      setLength(newContent, length(currentContent)+1);
+      newContent[0] := getNewFileHeader()+#13#10;
+      for i := 1 to length(newContent) - 1 do  newContent[i] := currentContent[i-1];
+    end;
+
+  result := newContent;
+
+end;
+
+procedure TfrmMain.updateFileHeader(path, fileName: string);   //PM-25-0030
+var
+  fileHandler : integer; //A kernelben lérehozott fájl objektum azonosítására
+  lines : TStringList;
+  fullPath : string;
+begin
+  fullPath := path + fileName;
+  lines := TstringList.Create();
+  if not fileexists(fullPath) then
+    begin
+      fileHandler := filecreate(fullPath);
+      fileClose(fileHandler);
+    end;
+     showmessage('itt');
+  lines.LoadFromFile(fullPath);
+     showmessage('ott');
+  if lines.Count <> 0 then
+    begin
+      if lines[0][1] = 'D' then lines[0] := getNewFileHeader()
+        else lines.Insert(0,getNewFileHeader());
+    end
+  else lines.Insert(0,getNewFileHeader());
+
+  lines.SaveToFile(fullPath);
+  lines.Free;
+end;
+
+
+
+function TfrmMain.isHeaderExistInFile(fileHandler: integer): boolean; //PM-25-0030
+var
+  line : TStringArray;
+begin
+  line := csvHandler.getLine(fileHandler, 0);
+  result := line[1] = 'D';
 end;
 
 procedure TfrmMain.pnl_Meas_BottomPanelResize(Sender: TObject);
@@ -8818,6 +8928,7 @@ begin
 end;
 
 procedure TfrmMain.datMentes(Sender: TObject);
+//ToDo: ezt majd meg kell nézni
 var
   fi: file;
   fh, h: integer;
@@ -9016,8 +9127,7 @@ procedure TfrmMain.btnTesztClick(Sender: TObject);
 var
   message: String;
 begin
-  showmessage(IntToStr(rgMeasUntil.ItemIndex));
-  showmessage(rgMeasUntil.Items[rgMeasUntil.ItemIndex]);
+
 end;
 
 
@@ -13337,6 +13447,7 @@ begin
 
 end;
 
+
 procedure TfrmMain.PLC_Proc_Measure(Sender: TObject);       //PM-25-0024
 var
   i: integer;
@@ -13601,7 +13712,7 @@ begin
             SetUzenet('150. Hosszmérő elhúzás BE', clBlack);  //<---Üzenet lépésről
             HosszElhuzas_BE();
             setOutsWritten(true);
-            if (SJ220VanBox.checked and (k_seq = 0)) then setMseq(160)
+            if (SJ220VanBox.checked and (k_seq = 0) and isRMeasNeeded()) then setMseq(160)
               else setMseq(170);
             exit;
           end;
@@ -14087,6 +14198,7 @@ begin
 
     RzOk1 := false;
     RzOk2 := false;
+    RzOk3 := false;
 
     case AktCNC of
       1:
@@ -14433,7 +14545,11 @@ begin
 
   if RobotMod then
     case k_seq of
-      0: Result := Robot2Inp(RO_StartMeas_1);
+      0:
+        begin
+            Result := Robot2Inp(RO_StartMeas_1);
+            if result then selCnC(1);         
+        end;
       1..3: Result := Robot2Inp(RO_StartCalib);
     end
   else if PLCInp(I_StartG1) then begin selCNC(1); Result := true; exit; end
@@ -15045,6 +15161,7 @@ function TfrmMain.isStartableWithoutPart(): boolean;   //PM-25-0030
 begin
   Result := not cbForbidStartWithoutWp.Checked;
 end;
+
 
 
 function TfrmMain.isWpInMachine(): Boolean;      //PM-25-0030

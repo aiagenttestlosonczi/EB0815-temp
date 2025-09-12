@@ -13242,7 +13242,7 @@ function TfrmMain.MotorToNextPos(): boolean;       //PM-25-0030
 var
   isEdgeUP: boolean;
 begin
-  //ToDo: Tesztelni: Motor forgatása következő felfutó élig jeladón.
+  //DONE: Tesztelni: Motor forgatása következő felfutó élig jeladón.
   result := false;
   Motor_BE();     //Forgás be
   isEdgeUP := not prevMotorPos and isRotationInPosition();
@@ -14503,7 +14503,8 @@ end;
 
 function TfrmMain.isRotationInPosition(): boolean;		//PM-25-0030
 begin
-  Result := PLCInp(I_MotorPOZ);
+  if (getMseq() = 180) and (not isRotateBackAfterMeas()) then result := true
+    else  Result := PLCInp(I_MotorPOZ);
 
 end;
 
