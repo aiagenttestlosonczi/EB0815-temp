@@ -1,0 +1,10 @@
+# Delphi build és IDE cache fájlok
+*.dcu
+*.dcp
+*.dres
+*.rsm
+*.dsk
+*.identcache
+*.local
+*.dproj.local
+*.tvsconfig
