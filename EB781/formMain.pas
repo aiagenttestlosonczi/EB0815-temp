@@ -3991,7 +3991,9 @@ begin
                     begin                 //PM-25-0029
                       try
                             meret:=etabla.cells[15,m];
-                            meret:=ReplaceStr(meret,',','.');
+                            //2026.03.02 - Linamar Orosháza - Istvan Rovo - LPMSys átemelés fix
+                            //Vessző tizedesjel megtartása (magyar lokalizáció)
+                            //meret:=ReplaceStr(meret,',','.');  // KIKOMMENTELVE - LPMSys vesszőt vár
 
                             if MQB2020.checked then begin          //MQB 2020 formátum  Mx Ms, Mx+1
 
